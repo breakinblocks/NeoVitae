@@ -262,6 +262,43 @@ public class AthanorBlockEntity extends BaseBlockEntity implements MenuProvider,
         }
     };
 
+    public final IFluidHandler outputTankDrain = new IFluidHandler() {
+        @Override
+        public int getTanks() {
+            return outputTank.getTanks();
+        }
+
+        @Override
+        public FluidStack getFluidInTank(int tank) {
+            return outputTank.getFluidInTank(tank);
+        }
+
+        @Override
+        public int getTankCapacity(int tank) {
+            return outputTank.getTankCapacity(tank);
+        }
+
+        @Override
+        public boolean isFluidValid(int tank, FluidStack stack) {
+            return false;
+        }
+
+        @Override
+        public int fill(FluidStack resource, FluidAction action) {
+            return 0;
+        }
+
+        @Override
+        public FluidStack drain(FluidStack resource, FluidAction action) {
+            return outputTank.drain(resource, action);
+        }
+
+        @Override
+        public FluidStack drain(int maxDrain, FluidAction action) {
+            return outputTank.drain(maxDrain, action);
+        }
+    };
+
     @Override
     public Component getDisplayName() {
         return Component.literal("Athanor");
@@ -359,7 +396,7 @@ public class AthanorBlockEntity extends BaseBlockEntity implements MenuProvider,
 
     public IFluidHandler getFluidHandler(Direction direction) {
         if (direction == Direction.DOWN) {
-            return this.outputTank;
+            return this.outputTankDrain;
         }
         return this.inputTank;
     }

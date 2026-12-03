@@ -12,7 +12,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import com.breakinblocks.neovitae.common.NVSounds;
@@ -36,7 +35,7 @@ import java.util.Map;
  * Periodically scans for road rings and calculates tranquility bonus.
  * Players within range accumulate incense, which boosts self-sacrifice.
  */
-public class IncenseAltarBlockEntity extends BlockEntity {
+public class IncenseAltarBlockEntity extends BaseBlockEntity {
     public static final int MAX_CHECK_RANGE = 5; // Vertical range to check for roads
     public static final int MAX_ROAD_DISTANCE = 12; // Maximum road ring distance
 
@@ -147,6 +146,7 @@ public class IncenseAltarBlockEntity extends BlockEntity {
             }
         }
 
+        int previousRoadDistance = this.roadDistance;
         this.roadDistance = foundRoads;
         this.tranquilityMap = newTranquilityMap;
 
@@ -168,10 +168,16 @@ public class IncenseAltarBlockEntity extends BlockEntity {
         if (this.incenseAddition <= 0 && bonus > 0 && level != null) {
             level.playSound(null, worldPosition, NVSounds.INCENSE_IGNITE.get(), SoundSource.BLOCKS, 0.4f, 1.0f);
         }
+        boolean changed = this.incenseAddition != bonus || this.tranquility != appliedTranquility
+                || previousRoadDistance != foundRoads;
         this.incenseAddition = bonus;
         this.tranquility = appliedTranquility;
 
-        setChanged();
+        if (changed) {
+            setChanged();
+        } else {
+            setChangedNoSync();
+        }
     }
 
     public double getIncenseAddition() {

@@ -1,0 +1,14 @@
+{
+  "type": "modonomicon:image",
+  "border": true,
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "id": "intro_image",
+  "images": [
+    "neovitae:images/entries/alchemy_array/alchemy_array.png"
+  ],
+  "sort_number": 1,
+  "text": "book.neovitae.guide.alchemy_arrays.arcane_ash.intro_image.text",
+  "title": "The Alchemy Array"
+}

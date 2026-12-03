@@ -1,0 +1,14 @@
+{
+  "type": "modonomicon:image",
+  "border": true,
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "id": "recipe_image",
+  "images": [
+    "neovitae:images/entries/alchemy_array/divination_array.png"
+  ],
+  "sort_number": 2,
+  "text": "book.neovitae.guide.alchemy_arrays.sigil_divination.recipe_image.text",
+  "title": "The Divination Array"
+}

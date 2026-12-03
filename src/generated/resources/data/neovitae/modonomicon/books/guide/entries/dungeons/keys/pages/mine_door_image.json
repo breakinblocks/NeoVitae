@@ -1,0 +1,14 @@
+{
+  "type": "modonomicon:image",
+  "border": true,
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "id": "mine_door_image",
+  "images": [
+    "neovitae:images/entries/dungeon/mine_door.png"
+  ],
+  "sort_number": 6,
+  "text": "book.neovitae.guide.dungeons.keys.mine_door_image.text",
+  "title": "A Mine Door"
+}

@@ -4,6 +4,7 @@ import com.klikli_dev.modonomicon.api.datagen.CategoryProviderBase;
 import com.klikli_dev.modonomicon.api.datagen.EntryBackground;
 import com.klikli_dev.modonomicon.api.datagen.EntryProvider;
 import com.klikli_dev.modonomicon.api.datagen.book.BookIconModel;
+import com.klikli_dev.modonomicon.api.datagen.book.page.BookImagePageModel;
 import com.klikli_dev.modonomicon.api.datagen.book.page.BookTextPageModel;
 import com.breakinblocks.neovitae.NeoVitae;
 import com.breakinblocks.neovitae.common.block.NVBlocks;
@@ -66,6 +67,13 @@ public class RoutingNodesEntry extends EntryProvider {
                 + "things up; raise the figure once you are confident your sources can sustain it.\\\n\\\n"
                 + "[#](2E8B57)The throttle only affects Forge Energy. Item and fluid transfer rates scale "
                 + "automatically with Stack Upgrades and cannot be limited from this field.[#]()");
+
+        this.page("energy_image", () -> BookImagePageModel.create()
+                .withImages(Identifier.fromNamespaceAndPath(NeoVitae.MODID, "images/entries/routing/energy_network.png"))
+                .withTitle("Moving Forge Energy")
+                .withBorder(true)
+                .withText(this.context().pageText()));
+        this.pageText("A routing network carrying [#](8B0000)Forge Energy[#]() between its nodes.");
 
         this.page("other_nodes", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));

@@ -5,6 +5,7 @@ import com.klikli_dev.modonomicon.api.datagen.EntryBackground;
 import com.klikli_dev.modonomicon.api.datagen.EntryProvider;
 import com.klikli_dev.modonomicon.api.datagen.book.BookIconModel;
 import com.klikli_dev.modonomicon.api.datagen.book.page.BookCraftingRecipePageModel;
+import com.klikli_dev.modonomicon.api.datagen.book.page.BookImagePageModel;
 import com.klikli_dev.modonomicon.api.datagen.book.page.BookTextPageModel;
 import com.breakinblocks.neovitae.NeoVitae;
 import com.breakinblocks.neovitae.common.block.NVBlocks;
@@ -34,6 +35,13 @@ public class TabulaVitaeEntry extends EntryProvider {
                 .withText(this.context().pageText()));
         this.pageText("[#](2E8B57)When studying recipes in these pages or through JEI, hover over the arrow "
                 + "marked with an EV label to reveal the drain cost, crafting time, and required tier.[#]()");
+
+        this.page("gui_image", () -> BookImagePageModel.create()
+                .withImages(Identifier.fromNamespaceAndPath(NeoVitae.MODID, "images/entries/tabula_vitae/tabula_vitae_gui.png"))
+                .withTitle("The Table at Work")
+                .withBorder(true)
+                .withText(this.context().pageText()));
+        this.pageText("The Tabula Vitae's interface. The [#](8B0000)Orb of Vitae[#]() sits in the right-hand slot.");
 
         this.page("errors", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())

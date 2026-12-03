@@ -1,0 +1,14 @@
+{
+  "type": "modonomicon:image",
+  "border": true,
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "id": "gui_image",
+  "images": [
+    "neovitae:images/entries/spiritus/hellfire_forge_gui.png"
+  ],
+  "sort_number": 2,
+  "text": "book.neovitae.guide.spiritus.hellfire_forge.gui_image.text",
+  "title": "The Forge at Work"
+}

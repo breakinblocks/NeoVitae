@@ -4,9 +4,12 @@ import com.klikli_dev.modonomicon.api.datagen.CategoryProviderBase;
 import com.klikli_dev.modonomicon.api.datagen.EntryBackground;
 import com.klikli_dev.modonomicon.api.datagen.EntryProvider;
 import com.klikli_dev.modonomicon.api.datagen.book.BookIconModel;
+import com.klikli_dev.modonomicon.api.datagen.book.page.BookImagePageModel;
 import com.klikli_dev.modonomicon.api.datagen.book.page.BookTextPageModel;
+import com.breakinblocks.neovitae.NeoVitae;
 import com.breakinblocks.neovitae.common.item.NVItems;
 import com.klikli_dev.modonomicon.client.gui.book.theme.GuiSprite;
+import net.minecraft.resources.Identifier;
 
 public class CrystallizedSpiritusEntry extends EntryProvider {
 
@@ -35,6 +38,13 @@ public class CrystallizedSpiritusEntry extends EntryProvider {
                 + "Crystallarium has done its work.\\\n\\\n"
                 + "A cluster may grow up to [#](B8860B)7 spires[#]() tall.");
 
+        this.page("farm_image", () -> BookImagePageModel.create()
+                .withImages(Identifier.fromNamespaceAndPath(NeoVitae.MODID, "images/entries/spiritus/crystal_farm.png"))
+                .withTitle("A Crystal Farm")
+                .withBorder(true)
+                .withText(this.context().pageText()));
+        this.pageText("Rows of [#](8B0000)Crystallarium Maleficum[#]() under cultivation, with a routing network running overhead.");
+
         this.page("crystal_growth", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
@@ -47,6 +57,13 @@ public class CrystallizedSpiritusEntry extends EntryProvider {
                 + "chunk's dominant Aspect [#](2E8B57)does not match[#]() the cluster (for instance, a Raw chunk "
                 + "feeding a Ruina cluster), the cost rises to [#](B8860B)90 Spiritus[#]() per spire and growth "
                 + "runs at [#](B8860B)60%% speed[#](). Keep the chunk biased toward the Aspect you want to farm.");
+
+        this.page("farm_side_image", () -> BookImagePageModel.create()
+                .withImages(Identifier.fromNamespaceAndPath(NeoVitae.MODID, "images/entries/spiritus/crystal_farm_side.png"))
+                .withTitle("Spires of Many Aspects")
+                .withBorder(true)
+                .withText(this.context().pageText()));
+        this.pageText("The same farm from the side, with spires of several Aspects rising from their Crystallaria.");
 
         this.page("harvesting", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));

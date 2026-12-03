@@ -1,0 +1,14 @@
+{
+  "type": "modonomicon:image",
+  "border": true,
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "id": "gui_image",
+  "images": [
+    "neovitae:images/entries/tabula_vitae/tabula_vitae_gui.png"
+  ],
+  "sort_number": 2,
+  "text": "book.neovitae.guide.tabula_vitae.tabula_vitae.gui_image.text",
+  "title": "The Table at Work"
+}

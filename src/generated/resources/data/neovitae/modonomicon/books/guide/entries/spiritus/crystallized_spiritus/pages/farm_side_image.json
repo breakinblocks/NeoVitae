@@ -1,0 +1,14 @@
+{
+  "type": "modonomicon:image",
+  "border": true,
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "id": "farm_side_image",
+  "images": [
+    "neovitae:images/entries/spiritus/crystal_farm_side.png"
+  ],
+  "sort_number": 4,
+  "text": "book.neovitae.guide.spiritus.crystallized_spiritus.farm_side_image.text",
+  "title": "Spires of Many Aspects"
+}

@@ -53,6 +53,7 @@ Neo Vitae's original code is licensed under the [MIT License](LICENSE.md). Files
 - **Saereth** - Developer
 - **Jamiscus** - Artwork
 - **LadyMaehem** - Modeling and Texture Artwork
+- **Kythulhu** - Scriptura Vitae screenshots
 - **WayOfTime** - Original BloodMagic
 - **Azanor** - Inspiration for certain features from Thaumcraft
 - **Iron431** - Inspiration for certain features from Iron's Spells n' Spellbooks

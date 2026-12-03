@@ -1,0 +1,14 @@
+{
+  "type": "modonomicon:image",
+  "border": true,
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "id": "energy_image",
+  "images": [
+    "neovitae:images/entries/routing/energy_network.png"
+  ],
+  "sort_number": 5,
+  "text": "book.neovitae.guide.spiritus.routing_nodes.energy_image.text",
+  "title": "Moving Forge Energy"
+}

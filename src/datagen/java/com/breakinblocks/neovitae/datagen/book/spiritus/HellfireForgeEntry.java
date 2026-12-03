@@ -5,6 +5,7 @@ import com.klikli_dev.modonomicon.api.datagen.EntryBackground;
 import com.klikli_dev.modonomicon.api.datagen.EntryProvider;
 import com.klikli_dev.modonomicon.api.datagen.book.BookIconModel;
 import com.klikli_dev.modonomicon.api.datagen.book.page.BookCraftingRecipePageModel;
+import com.klikli_dev.modonomicon.api.datagen.book.page.BookImagePageModel;
 import com.klikli_dev.modonomicon.api.datagen.book.page.BookTextPageModel;
 import com.breakinblocks.neovitae.NeoVitae;
 import com.breakinblocks.neovitae.common.block.NVBlocks;
@@ -31,6 +32,13 @@ public class HellfireForgeEntry extends EntryProvider {
 
         this.page("crafting", () -> BookCraftingRecipePageModel.create()
                 .withRecipeId1(ResourceLocation.fromNamespaceAndPath(NeoVitae.MODID, "hellfire_forge")));
+
+        this.page("gui_image", () -> BookImagePageModel.create()
+                .withImages(ResourceLocation.fromNamespaceAndPath(NeoVitae.MODID, "images/entries/spiritus/hellfire_forge_gui.png"))
+                .withTitle("The Forge at Work")
+                .withBorder(true)
+                .withText(this.context().pageText()));
+        this.pageText("The Hellfire Forge's interface, with its [#](8B0000)Spiritus Gem[#]() seated in the top-right slot.");
 
         this.page("gem_absorption", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())

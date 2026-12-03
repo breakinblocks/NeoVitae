@@ -4,9 +4,12 @@ import com.klikli_dev.modonomicon.api.datagen.CategoryProviderBase;
 import com.klikli_dev.modonomicon.api.datagen.EntryBackground;
 import com.klikli_dev.modonomicon.api.datagen.EntryProvider;
 import com.klikli_dev.modonomicon.api.datagen.book.BookIconModel;
+import com.klikli_dev.modonomicon.api.datagen.book.page.BookImagePageModel;
 import com.klikli_dev.modonomicon.api.datagen.book.page.BookTextPageModel;
+import com.breakinblocks.neovitae.NeoVitae;
 import com.breakinblocks.neovitae.common.item.NVItems;
 import com.mojang.datafixers.util.Pair;
+import net.minecraft.resources.ResourceLocation;
 
 public class DivinationSigilEntry extends EntryProvider {
 
@@ -30,6 +33,13 @@ public class DivinationSigilEntry extends EntryProvider {
         this.pageText("Inscribe the array with [#](8B0000)Redstone Dust[#]() as the base and a "
                 + "[#](8B0000)Tabula Rasa[#]() as the catalyst. The sigil that emerges thrums faintly with "
                 + "awareness.\\\n\\\n[#](4A0080)To see is to begin understanding.[#]()");
+
+        this.page("recipe_image", () -> BookImagePageModel.create()
+                .withImages(ResourceLocation.fromNamespaceAndPath(NeoVitae.MODID, "images/entries/alchemy_array/divination_array.png"))
+                .withTitle("The Divination Array")
+                .withBorder(true)
+                .withText(this.context().pageText()));
+        this.pageText("The array takes on the glyph of divination once its [#](8B0000)Redstone Dust[#]() base is recognized.");
 
         this.page("usage", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));

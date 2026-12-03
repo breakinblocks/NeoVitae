@@ -4,9 +4,12 @@ import com.klikli_dev.modonomicon.api.datagen.CategoryProviderBase;
 import com.klikli_dev.modonomicon.api.datagen.EntryBackground;
 import com.klikli_dev.modonomicon.api.datagen.EntryProvider;
 import com.klikli_dev.modonomicon.api.datagen.book.BookIconModel;
+import com.klikli_dev.modonomicon.api.datagen.book.page.BookImagePageModel;
 import com.klikli_dev.modonomicon.api.datagen.book.page.BookTextPageModel;
+import com.breakinblocks.neovitae.NeoVitae;
 import com.breakinblocks.neovitae.common.item.NVItems;
 import com.mojang.datafixers.util.Pair;
+import net.minecraft.resources.ResourceLocation;
 
 public class ArcaneAshEntry extends EntryProvider {
 
@@ -24,6 +27,13 @@ public class ArcaneAshEntry extends EntryProvider {
                 + "were ever conceived, there was the [#](8B0000)Alchemy Array[#](). Inscribed with the [#](8B0000)Arcane Scribe Tool[#]() "
                 + "upon bare stone or earth, the array is the most fundamental expression of the art: "
                 + "a circle of intent, waiting to be given purpose.");
+
+        this.page("intro_image", () -> BookImagePageModel.create()
+                .withImages(ResourceLocation.fromNamespaceAndPath(NeoVitae.MODID, "images/entries/alchemy_array/alchemy_array.png"))
+                .withTitle("The Alchemy Array")
+                .withBorder(true)
+                .withText(this.context().pageText()));
+        this.pageText("A freshly inscribed [#](8B0000)Alchemy Array[#](), inert until given a base and a catalyst.");
 
         this.page("usage", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));

@@ -4,10 +4,13 @@ import com.klikli_dev.modonomicon.api.datagen.CategoryProviderBase;
 import com.klikli_dev.modonomicon.api.datagen.EntryBackground;
 import com.klikli_dev.modonomicon.api.datagen.EntryProvider;
 import com.klikli_dev.modonomicon.api.datagen.book.BookIconModel;
+import com.klikli_dev.modonomicon.api.datagen.book.page.BookImagePageModel;
 import com.klikli_dev.modonomicon.api.datagen.book.page.BookSpotlightPageModel;
 import com.klikli_dev.modonomicon.api.datagen.book.page.BookTextPageModel;
+import com.breakinblocks.neovitae.NeoVitae;
 import com.breakinblocks.neovitae.common.item.NVItems;
 import com.mojang.datafixers.util.Pair;
+import net.minecraft.resources.ResourceLocation;
 
 public class KeysEntry extends EntryProvider {
 
@@ -70,6 +73,13 @@ public class KeysEntry extends EntryProvider {
         this.pageText("[#](8B0000)Mine Dungeon Keys[#]() cannot be forged. The [#](8B0000)Foreman[#]() who "
                 + "guards the mine drops several at once, and the trial spawners in the Mines can drop them too. "
                 + "Best him and the deeper doors are yours. Steel your nerves, practitioner.");
+
+        this.page("mine_door_image", () -> BookImagePageModel.create()
+                .withImages(ResourceLocation.fromNamespaceAndPath(NeoVitae.MODID, "images/entries/dungeon/mine_door.png"))
+                .withTitle("A Mine Door")
+                .withBorder(true)
+                .withText(this.context().pageText()));
+        this.pageText("A sealed door in the deeper workings of [#](8B0000)The Mines[#](). Only a [#](8B0000)Mine Dungeon Key[#]() will open it.");
     }
 
     @Override

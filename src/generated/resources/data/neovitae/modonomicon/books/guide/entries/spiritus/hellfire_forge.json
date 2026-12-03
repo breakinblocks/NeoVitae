@@ -36,6 +36,20 @@
       "title2": ""
     },
     {
+      "type": "modonomicon:image",
+      "anchor": "",
+      "border": true,
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "images": [
+        "neovitae:images/entries/spiritus/hellfire_forge_gui.png"
+      ],
+      "text": "book.neovitae.guide.spiritus.hellfire_forge.gui_image.text",
+      "title": "The Forge at Work",
+      "use_legacy_rendering": false
+    },
+    {
       "type": "modonomicon:text",
       "anchor": "",
       "condition": {

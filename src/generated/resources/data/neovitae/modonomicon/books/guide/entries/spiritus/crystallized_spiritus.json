@@ -36,6 +36,20 @@
       "use_markdown_in_title": false
     },
     {
+      "type": "modonomicon:image",
+      "anchor": "",
+      "border": true,
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "images": [
+        "neovitae:images/entries/spiritus/crystal_farm.png"
+      ],
+      "text": "book.neovitae.guide.spiritus.crystallized_spiritus.farm_image.text",
+      "title": "A Crystal Farm",
+      "use_legacy_rendering": false
+    },
+    {
       "type": "modonomicon:text",
       "anchor": "",
       "condition": {
@@ -45,6 +59,20 @@
       "text": "book.neovitae.guide.spiritus.crystallized_spiritus.crystal_growth.text",
       "title": "book.neovitae.guide.spiritus.crystallized_spiritus.crystal_growth.title",
       "use_markdown_in_title": false
+    },
+    {
+      "type": "modonomicon:image",
+      "anchor": "",
+      "border": true,
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "images": [
+        "neovitae:images/entries/spiritus/crystal_farm_side.png"
+      ],
+      "text": "book.neovitae.guide.spiritus.crystallized_spiritus.farm_side_image.text",
+      "title": "Spires of Many Aspects",
+      "use_legacy_rendering": false
     },
     {
       "type": "modonomicon:text",

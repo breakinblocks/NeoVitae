@@ -21,6 +21,20 @@
       "use_markdown_in_title": false
     },
     {
+      "type": "modonomicon:image",
+      "anchor": "",
+      "border": true,
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "images": [
+        "neovitae:images/entries/alchemy_array/alchemy_array.png"
+      ],
+      "text": "book.neovitae.guide.alchemy_arrays.arcane_ash.intro_image.text",
+      "title": "The Alchemy Array",
+      "use_legacy_rendering": false
+    },
+    {
       "type": "modonomicon:text",
       "anchor": "",
       "condition": {

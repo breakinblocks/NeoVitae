@@ -69,6 +69,20 @@
       "use_markdown_in_title": false
     },
     {
+      "type": "modonomicon:image",
+      "anchor": "",
+      "border": true,
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "images": [
+        "neovitae:images/entries/routing/energy_network.png"
+      ],
+      "text": "book.neovitae.guide.spiritus.routing_nodes.energy_image.text",
+      "title": "Moving Forge Energy",
+      "use_legacy_rendering": false
+    },
+    {
       "type": "modonomicon:text",
       "anchor": "",
       "condition": {
@@ -217,9 +231,9 @@
       "condition": {
         "type": "modonomicon:none"
       },
+      "show_title_separator": true,
       "text": "book.neovitae.guide.spiritus.routing_nodes.network_image.text",
       "title": "",
-      "show_title_separator": true,
       "use_markdown_in_title": false
     },
     {
@@ -279,24 +293,24 @@
     },
     {
       "type": "modonomicon:text",
+      "anchor": "",
       "condition": {
         "type": "modonomicon:none"
       },
       "show_title_separator": true,
       "text": "book.neovitae.guide.spiritus.routing_nodes.fluid_bottleneck.text",
       "title": "book.neovitae.guide.spiritus.routing_nodes.fluid_bottleneck.title",
-      "anchor": "",
       "use_markdown_in_title": false
     },
     {
       "type": "modonomicon:text",
+      "anchor": "",
       "condition": {
         "type": "modonomicon:none"
       },
       "show_title_separator": true,
       "text": "book.neovitae.guide.spiritus.routing_nodes.fluid_runes.text",
       "title": "book.neovitae.guide.spiritus.routing_nodes.fluid_runes.title",
-      "anchor": "",
       "use_markdown_in_title": false
     }
   ],

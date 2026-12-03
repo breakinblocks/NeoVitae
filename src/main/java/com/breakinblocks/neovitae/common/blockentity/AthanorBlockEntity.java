@@ -35,6 +35,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
+import net.neoforged.neoforge.transfer.DelegatingResourceHandler;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.ResourceHandlerUtil;
 import net.neoforged.neoforge.transfer.access.ItemAccess;
@@ -44,6 +45,7 @@ import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
 import net.neoforged.neoforge.transfer.resource.ResourceStack;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
+import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 import com.breakinblocks.neovitae.client.particle.ColoredParticleOptions;
 import com.breakinblocks.neovitae.client.sound.LoopSoundManager;
 import com.breakinblocks.neovitae.util.helper.BlockEntityHelper;
@@ -229,6 +231,22 @@ public class AthanorBlockEntity extends BaseBlockEntity implements MenuProvider,
 
     public final Tank inputTank = new Tank();
     public final Tank outputTank = new Tank();
+    public final ResourceHandler<FluidResource> outputTankDrain = new DelegatingResourceHandler<>(outputTank) {
+        @Override
+        public boolean isValid(int index, FluidResource resource) {
+            return false;
+        }
+
+        @Override
+        public int insert(int index, FluidResource resource, int amount, TransactionContext transaction) {
+            return 0;
+        }
+
+        @Override
+        public int insert(FluidResource resource, int amount, TransactionContext transaction) {
+            return 0;
+        }
+    };
 
     public class Tank extends FluidStacksResourceHandler {
         Tank() { super(1, TANK_CAPACITY); }
@@ -328,7 +346,7 @@ public class AthanorBlockEntity extends BaseBlockEntity implements MenuProvider,
     }
 
     public static ResourceHandler<FluidResource> getFluidHandler(AthanorBlockEntity tile, @Nullable Direction side) {
-        return side == Direction.DOWN ? tile.outputTank : tile.inputTank;
+        return side == Direction.DOWN ? tile.outputTankDrain : tile.inputTank;
     }
 
     @Override
@@ -835,8 +853,8 @@ public class AthanorBlockEntity extends BaseBlockEntity implements MenuProvider,
     public boolean handleSlots(AthanorOutputHandler itemOutputHandler) {
         boolean outputChanged = false;
 
-        outputChanged |= moveBucket(INPUT_BUCKET_SLOT, inputTank, itemOutputHandler);
-        outputChanged |= moveBucket(OUTPUT_BUCKET_SLOT, outputTank, itemOutputHandler);
+        outputChanged |= moveBucket(INPUT_BUCKET_SLOT, inputTank, true, itemOutputHandler);
+        outputChanged |= moveBucket(OUTPUT_BUCKET_SLOT, outputTank, false, itemOutputHandler);
 
         ItemStack toolStack = athanorInv.getStackInSlot(TOOL_SLOT).copy();
         if (isToolSpent(toolStack)) {
@@ -854,7 +872,7 @@ public class AthanorBlockEntity extends BaseBlockEntity implements MenuProvider,
         return outputChanged;
     }
 
-    private boolean moveBucket(int bucketSlot, Tank tank, AthanorOutputHandler itemOutputHandler) {
+    private boolean moveBucket(int bucketSlot, Tank tank, boolean allowFill, AthanorOutputHandler itemOutputHandler) {
         ItemStack bucket = athanorInv.getStackInSlot(bucketSlot);
         if (bucket.isEmpty()) return false;
 
@@ -864,7 +882,7 @@ public class AthanorBlockEntity extends BaseBlockEntity implements MenuProvider,
 
         try (Transaction tx = Transaction.openRoot()) {
             ResourceStack<FluidResource> moved = ResourceHandlerUtil.moveFirst(tank, bucketHandler, r -> true, Integer.MAX_VALUE, tx);
-            if (moved == null) {
+            if (moved == null && allowFill) {
                 moved = ResourceHandlerUtil.moveFirst(bucketHandler, tank, r -> true, Integer.MAX_VALUE, tx);
             }
             if (moved == null) return false;

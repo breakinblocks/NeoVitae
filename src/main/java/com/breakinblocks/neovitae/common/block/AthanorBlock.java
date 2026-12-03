@@ -97,7 +97,7 @@ public class AthanorBlock extends Block implements EntityBlock {
         if (FluidUtil.interactWithFluidHandler(player, hand, pos, arc.inputTank)) {
             return InteractionResult.SUCCESS;
         }
-        if (FluidUtil.interactWithFluidHandler(player, hand, pos, arc.outputTank)) {
+        if (FluidUtil.interactWithFluidHandler(player, hand, pos, arc.outputTankDrain)) {
             return InteractionResult.SUCCESS;
         }
         return InteractionResult.TRY_WITH_EMPTY_HAND;

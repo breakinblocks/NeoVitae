@@ -70,7 +70,7 @@ public final class ElementRegistry {
 
     public static void render(GuiGraphicsExtractor guiGraphics, float partialTicks) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || mc.level == null || mc.options.hideGui || mc.getDebugOverlay().showDebugScreen()) {
+        if (mc.player == null || mc.level == null || mc.options.hideGui || mc.debugEntries.isOverlayVisible()) {
             return;
         }
         Window window = mc.getWindow();

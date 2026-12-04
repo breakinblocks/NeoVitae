@@ -20,15 +20,12 @@ public class SpikeArrayEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Spike Array");
-        this.pageText("The [#](8B0000)Spike Array[#]() is a cruel but effective ward. Any living creature that "
-                + "steps onto it suffers a full heart of damage. The array is nearly invisible once inscribed, "
-                + "making it ideal for defending passages or feeding certain... automated arrangements.");
+        this.pageText("The [#](8B0000)Spike Array[#]() deals one heart of damage to a living creature that steps on it. Players "
+                + "can trigger it as well.");
 
         this.page("recipe", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("Inscribe an [#](8B0000)Alchemy Array[#]() and apply the appropriate base and catalyst "
-                + "to form the spike glyph.\\\n\\\n"
-                + "[#](4A0080)The floor remembers every trespass.[#]()");
+        this.pageText("Draw the array where you want the trap. Use Cobblestone as the base and an Iron Ingot as the catalyst.");
     }
 
     @Override
@@ -38,7 +35,7 @@ public class SpikeArrayEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "An invisible ward that punishes those who tread upon it.";
+        return "Damage creatures that step onto the glyph.";
     }
 
     @Override

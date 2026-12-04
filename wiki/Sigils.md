@@ -1,86 +1,139 @@
 # Sigils
 
-A **Sigil** is a slate-inscribed focus that channels Essentia Vitae from your **[Anima](Blood-Orbs-and-Anima)** into a specific effect. Each one is forged by inscribing an **[Alchemy Array](Alchemy-Arrays)** with a Reagent (brewed in the **[Tabula Vitae](Tabula-Vitae-Flasks-and-Anointments)**) as the base and a **[Slate](Ara-Vitae-and-Runes)** as the catalyst. The slate's tier dictates the sigil's reach.
+Sigils draw Essentia Vitae (EV) from a bound [Anima](Blood-Orbs-and-Anima). Most are crafted in an [Alchemy Array](Alchemy-Arrays). The Sigil of Necromancy is made in the Athanor. Costs below are the base values for Minecraft 26.1.2.
 
-## Activation Schools
+## Activation
 
-Sigils fall into two schools of invocation:
-
-- **Use-on-cast** sigils perform a single act each time you invoke them, drawing a fixed measure of EV per use. The Water, Lava, Void, Blood Lamp, Air, Teleposition, Necromancy, and Bound Treasures sigils all behave this way.
-- **Toggleable** sigils maintain a continuous effect while held active, draining EV at a steady upkeep so long as their power flows.
-
-To toggle a sigil on or off, hold **Shift** and right-click into open air. Aiming at a block or creature performs that sigil's normal action instead, so the shift requirement protects against accidental toggles in the heat of work. An active toggleable sigil bears a faint enchantment shimmer, and its tooltip lists the EV it drains per interval. When your Anima runs dry, the sigil quietly deactivates until you refill and reignite it.
-
-The toggleable sigils are the **Sigil of the Green Grove**, **Sigil of the Fast Miner**, **Sigil of Magnetism**, **Sigil of the Frozen Lake**, **Sigil of Suppression**, and **Sigil of the Phantom Bridge**.
+Use a single-use effect such as the Water Sigil to pay once. For a toggleable effect, sneak and use the sigil in open air. Its glint shows when it’s active. If your network runs short, the unpaid amount can cost you health. A toggle switches off if its upkeep still can’t be paid.
 
 ## Sight and Information
 
 ### Divination Sigil
-The first lens through which a Vitaemancer peers into the invisible currents of EV. Activate toward open air to reveal the Essentia Vitae stored within your Anima; aim at an Ara Vitae to reveal its current tier, EV volume, and maximum capacity. Crafted with Redstone Dust as the array base and a Tabula Rasa as the catalyst. *To see is to begin understanding.*
 
-Hold sneak and press [Use] to open a configuration interface for arranging the on-screen HUD elements, namely the Incense Altar (light gray), the Seer's Sigil (purple), the Divination Sigil (lavender), the Spiritus Aura Gauge (orange), and the Sigil of Holding (green).
+Use the Divination Sigil in open air to read your bound Anima. When you're working at an Ara Vitae, use it on the altar to check its tier and how much Essentia Vitae it holds.
 
-### Seer's Sigil
-Where the Divination Sigil offers a glimpse, the Seer opens your perception wide. When aimed at an Ara Vitae, the display reveals the altar's tier, its current EV and maximum capacity, active crafting progress, EV consumed per tick during crafting, and the EV currently held in reserve by Charging Runes. Forged from the **Sight Reagent**.
+Place Redstone Dust on an Alchemy Array, then add a Tabula Rasa.
 
-While you carry a Seer's Sigil, looking at an active **Master Ritual Stone** outlines the ritual's working area in the world, drawing a colored box around each of its configured ranges. The sigil need only be on your person; it works from your inventory, from inside a Sigil of Holding, or worn in a Curios slot.
+Use the Edit HUD Layout key from the Controls menu to open the layout editor. Drag a display into place and save the layout.
+
+### Seer’s Sigil
+
+The Seer's Sigil shows how much EV a recipe has used and what's still in the altar. Use it in open air to check your bound Anima.
+
+Make Reagent Sight in the Tabula Vitae. Place it on an Alchemy Array first, then add a Tabula Robur.
+
+Look at an active Master Ritual Stone with the sigil on you to see its configured working areas. You can carry it in your inventory or a Sigil of Holding.
 
 ## Utility
 
 ### Sigil of the Blood Lamp
-Launches a mote of crystallized EV in the direction you face. When it strikes a surface, it anchors as a permanent floating light source for merely **10 EV**. Right-clicking a nearby surface places the light directly without launching a projectile. The sigil remembers a brightness level from 1 to 15; left-click to cycle up, sneak + left-click to cycle down. You can also right-click an already-placed light to brighten or dim it.
 
-Right-click a blood light with **Redstone Dust** to toggle redstone sensitivity; the light only glows while receiving a signal. Right-click with redstone again to disable that mode. Combine the sigil with any vanilla **dye** in a shapeless craft to change the color of future placements; place the sigil alone in a crafting grid to restore default red.
+Use the sigil in open air to fire a light, or use it on a surface to place the light directly. Each placement costs 10 EV.
+
+Left-click the air to raise the brightness and sneak-left-click to lower it. The sigil remembers a value from 1 to 15. On a placed light, right-click empty-handed to brighten it, or sneak-right-click to dim it.
+
+Right-click a light with Redstone Dust to put it under redstone control. It goes dark without a signal. Use Redstone Dust on it again for constant light.
+
+Craft the sigil with a dye to change the color of future lights. It keeps its binding and brightness. Craft the sigil by itself to restore the default red.
+
+Make Reagent Blood Light in the Tabula Vitae. Place it on an Alchemy Array first, then add a Tabula Animata.
 
 ### Sigil of Holding
-A vessel within a vessel, capable of containing up to five other sigils simultaneously. While held, it channels their passive effects and allows you to activate any of them at will. Press the **Open Holding** keybind to access its inventory; use the cycle keybinds or hold sneak and scroll to switch between stored sigils.
+
+Use the holding-inventory key to put up to five sigils inside. Cycle through them with the selection keys or by sneaking and scrolling. You can use the selected sigil without taking it out.
+
+Make Reagent Holding in the Tabula Vitae. Place it on an Alchemy Array first, then add a Tabula Animata.
 
 ### Sigil of Bound Treasures
-Links to a container and allows you to access its contents from anywhere. Shift-right-click a chest, barrel, or any container to bind it; right-click in the air to open the linked container remotely at a cost of **200 EV**. The container must be in a loaded chunk to open it, and its chunk is then held loaded for as long as you have it open, plus a minute after you close it. If the container is destroyed, the link is broken. Crafted with an **Eye of Ender** base and an **Tabula Animata** catalyst.
+
+Sneak-right-click a supported container to bind it. Use the sigil in open air to open the container for 200 EV. The target must still be there and its chunk must be loaded. Once you've opened the container, the sigil keeps its chunk loaded while you use it and for another minute after you close it. Use an Eye of Ender followed by a Tabula Animata to craft the sigil.
 
 ### Sigil of Magnetism
-Bends the subtle forces between you and nearby objects, extending item pickup range to **7 blocks**. Hold sneak and press [Use] to toggle. Drains **50 EV every 5 seconds** while active.
+
+The Sigil of Magnetism pulls dropped items and experience orbs in a box extending five blocks around you. Sneak and use it in open air to toggle the pull. It costs 50 EV every five seconds.
+
+Make Reagent Magnetism in the Tabula Vitae. Place it on an Alchemy Array first, then add a Tabula Animata.
 
 ### Sigil of the Fast Miner
-Infuses your muscles with vitaemantic vigor, granting the **Haste** effect while active. Toggle with sneak + [Use]. Drains **100 EV every 5 seconds**.
+
+Sneak and use the Sigil of the Fast Miner in open air for Haste. It draws 100 EV every five seconds while active.
+
+Make Reagent Fast Miner in the Tabula Vitae. Place it on an Alchemy Array first, then add a Tabula Robur.
 
 ### Sigil of the Green Grove
-Channels EV into the living earth, coaxing plants to grow with unnatural speed. Aim at a growable block and press [Use] for a burst of growth (150 EV). Hold sneak + [Use] to toggle a persistent aura that pulses every 5 seconds across a 7x7x5 volume centered on you.
+
+Use the sigil on a plant that accepts bone meal to attempt growth. For a whole field, sneak and use it in open air to switch on its area effect.
+
+The active sigil checks up to 15 blocks horizontally and four vertically from you. Each eligible plant has a 1-in-50 chance per tick of a bone-meal attempt. Grass blocks are skipped. You pay 150 EV every five seconds while it's on.
+
+Make Reagent Growth in the Tabula Vitae. Place it on an Alchemy Array first, then add a Tabula Robur.
 
 ### Sigil of Necromancy
-Calls upon the latent death in the world to raise an **Undead Servant** at the location you are aiming. Each use costs **2,000 EV** and summons one of four undead variants at random: zombie, husk, skeleton, or stray. Servants last 5 minutes before crumbling to dust; they cannot harm their master, drop no loot or experience, and are immune to sunlight. They follow you when idle and attack whatever you last struck. Shift-right-click a servant while holding the sigil to dismiss it early.
+
+Aim and use the sigil to raise a zombie, husk, skeleton or stray. Each summon costs 2,000 EV. A servant disappears after five minutes or when it gets more than 32 blocks away from you.
+
+Your servant fights your attacker or the last mob you struck and follows you when idle. Sneak-right-click your own servant with the sigil to dismiss it early.
+
+Use the Athanor with a Resonator, Tabula Robur, Rotten Flesh and Bone. The recipe consumes 1,000 mB of Essentia Vitae and 20 Raw Spiritus.
 
 ## Elemental and Environment
 
 ### Water Sigil
-Conjures a source of water from nothing for **100 EV** per use. If your Anima is insufficient, the sigil draws the toll from your own blood instead. The sigil may also serve as a component in the **Tabula Vitae** to automate the production of Water Buckets (the sigil is not consumed).
+
+Use the Water Sigil on a surface to place a water source. The base cost is 100 EV. If your Anima can't cover it, the missing EV can cost you health.
+
+Make Reagent Water in the Tabula Vitae. Place it on an Alchemy Array first, then add a Tabula Rasa.
+
+Combine the sigil with an empty Bucket in the Tabula Vitae to make a Water Bucket. The sigil is reusable.
 
 ### Lava Sigil
-Sister to the Water Sigil. Draws molten stone from the depths of your Anima for **1,000 EV**. If your reserves cannot bear it, **five hearts** are torn from your flesh instead. Like its cooler counterpart it can automate Lava Bucket production via the Tabula Vitae.
+
+Use the Lava Sigil on a surface to place lava. It costs 1,000 EV by default. If your Anima can't cover the cost, the shortfall can hurt you.
+
+Make Reagent Lava in the Tabula Vitae. Place it on an Alchemy Array first, then add a Tabula Rasa.
+
+Use the sigil and an empty Bucket in the Tabula Vitae to produce a Lava Bucket. You keep the sigil.
 
 ### Void Sigil
-Annihilates fluid on contact for **50 EV** per block erased. Invaluable for clearing treacherous lava flows or unwanted floods.
+
+Aim at a source block you could pick up with a bucket and use the Void Sigil. It destroys the fluid for 50 EV. On a supported tank it can drain and discard up to one bucket.
+
+Make Reagent Void in the Tabula Vitae. Place it on an Alchemy Array first, then add a Tabula Robur.
 
 ### Sigil of Suppression
-Banishes all fluids within roughly six blocks of you while active. The liquid vanishes as though it never existed and returns only after you move away. A powerful tool for traversing Nether lava oceans; deactivating above a chasm invites a swift end.
 
-### Sigil of the Frozen Lake
-Chills water beneath your feet as you walk, crystallizing it into solid ice within a two-block radius. Toggle with sneak + [Use]. The ice endures only as long as you remain near.
+The active sigil temporarily replaces suppressible fluid blocks up to ten blocks away. They return after you move out of range. The base upkeep is 400 EV every five seconds.
+
+Make Reagent Suppression in the Tabula Vitae. Place it on an Alchemy Array first, then add a Tabula Spiritus.
+
+### Sigil of the Frost Walker
+
+Sneak and use the Sigil of the Frost Walker in open air to switch it on. It turns water sources one block below your feet into ordinary ice, up to five blocks away along each horizontal axis. Walking away doesn't undo the ice. Upkeep is 100 EV every five seconds.
 
 ## Transport and Traversal
 
 ### Air Sigil
-Hurls you through the sky in whatever direction you face for **50 EV** per burst. The wind obeys, but gravity does not; the sigil offers no protection from the landing. More than one overconfident apprentice has drained their Anima mid-flight.
+
+Aim where you want to go and use the Air Sigil. Each burst costs 50 EV. Plan your landing before you launch because the sigil doesn't protect you from fall damage.
+
+Make Reagent Air in the Tabula Vitae. Place it on an Alchemy Array first, then add a Tabula Robur.
 
 ### Sigil of the Phantom Bridge
-Crystallizes EV into temporary platforms beneath your feet as you walk. The phantom blocks dissolve shortly after you leave them behind. *Between you and the void, blood is the only bridge you need.*
 
-### Teleposition Sigil
-Tears a momentary rift between you and a linked **Teleposer**, pulling you across any distance (even between dimensions) for **1,000 EV**. Sneak-click on a Teleposer to bind its location to the sigil. *Do not move the Teleposer afterward, or you may find yourself arriving somewhere unexpected.*
+Sneak and use the sigil in open air. It places a temporary platform beneath you over gaps. Keep an eye on your Anima while crossing: the base cost is 100 EV per tick.
+
+Make Reagent Phantom Bridge in the Tabula Vitae. Place it on an Alchemy Array first, then add a Tabula Animata.
+
+### Sigil of Teleposition
+
+Sneak and use the sigil on a Teleposer to bind it. Use it in open air for 1,000 EV to arrive one block above the linked Teleposer. If you move the block, bind the sigil again.
+
+Make Reagent Teleposition in the Tabula Vitae. Place it on an Alchemy Array first, then add a Tabula Spiritus.
 
 ## Related Foci
 
 ### Training Bracelet
-Not a sigil proper, but inscribed in an Alchemy Array all the same. Using the bracelet lists every **[Sentient Armor](Sentient-Armor)** upgrade your worn armor can learn by training, with its current level and a cap you set with - and +. The armor stops training a skill once it reaches the cap; **Off** blocks it and **Max** leaves it free. Shift-click jumps straight to Off or Max, and every change is kept immediately. Only one bracelet is active at a time, with priority off-hand > Curios > main inventory > add-ons.
 
-See also: **[Alchemy Arrays](Alchemy-Arrays)** (how sigils are inscribed), **[Tabula Vitae, Flasks and Anointments](Tabula-Vitae-Flasks-and-Anointments)** (where Reagents are brewed), **[Blood Orbs and Anima](Blood-Orbs-and-Anima)** (the network sigils draw from).
+Place Reagent Binding on an Alchemy Array and add a Diamond. If you own several bracelets, the game looks in your off-hand first, then supported accessory slots, main inventory and add-on inventories.
+
+The menu shows each trainable upgrade and its current level. Use the minus and plus buttons to set a cap. Off blocks training and Max removes the cap. Shift-click to jump to either setting. Changes save immediately. See [Sentient Armor](Sentient-Armor) for upgrade effects and training requirements.

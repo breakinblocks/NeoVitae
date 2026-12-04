@@ -21,19 +21,13 @@ public class TauFruitEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Tau Fruit");
-        this.pageText("[#](8B0000)Tau Fruit[#]() is first encountered growing wild in the [#](4A0080)Simple Dungeons[#]() "
-                + "of the Demon Realm. Once harvested, it can be cultivated, though as a native growth of "
-                + "that accursed place, its lifecycle is far more demanding than any mundane crop.\\\n\\\n"
-                + "Left to mature under ordinary conditions, it ripens into common [#](8B0000)Tau Fruit[#](), "
-                + "which can be refined into [#](8B0000)Tau Oil[#]().");
+        this.pageText("Bring [#](8B0000)Tau Fruit[#]() back from the Antechamber to plant at home. Left to grow on its own, the vine gives you ordinary fruit for Tau Oil.");
 
         this.page("tau_oil", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Tau Oil");
-        this.pageText("[#](8B0000)Tau Oil[#]() is rendered from its fruit upon the [#](8B0000)Tabula Vitae[#](). "
-                + "It carries a scent reminiscent of blood oranges, though with an unmistakable undertone "
-                + "of something decidedly otherworldly.");
+        this.pageText("Render Tau Fruit into [#](8B0000)Tau Oil[#]() at the Tabula Vitae. The oil smells of blood oranges. That's as close as this plant gets to an ordinary fruit.");
 
         this.page("tau_oil_uses", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
@@ -44,12 +38,9 @@ public class TauFruitEntry extends EntryProvider {
 
         this.page("saturated_tau", () -> BookSpotlightPageModel.create()
                 .withItem(NVBlocks.STRONG_TAU.asItem())
-                .withTitle("Saturated Tau")
+                .withTitle("Strong Tau")
                 .withText(this.context().pageText()));
-        this.pageText("There exists a darker method of cultivation. If a [#](4A0080)living creature[#]() stands "
-                + "atop the plant as it matures, the Tau vine will draw upon the creature's vitality to "
-                + "feed its own growth. The result is [#](8B0000)Saturated Tau[#](), a far more potent variant "
-                + "born from stolen life.");
+        this.pageText("A growing Tau vine can draw blood from creatures standing on it. Each eligible creature gives it a 20%% chance to turn into the saturated variety on that growth attempt. Keep feeding a saturated vine as it matures. Process its fruit in an Athanor with a Hydration Cell and 3,200 mB of Essentia Vitae for a Weak Blood Shard.");
 
         this.page("saturated_tau_ritual", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
@@ -59,7 +50,7 @@ public class TauFruitEntry extends EntryProvider {
                 + "in a chunk holding at least 10 [#](4A0080)Spiritus Nihilum[#](), and the circle feeds each vine "
                 + "itself.\\\n\\\n"
                 + "Every growth stage costs [#](8B0000)100 EV[#]() and [#](8B0000)0.5 Nihilum[#](), and every "
-                + "plant fed this way ripens as [#](8B0000)Saturated Tau[#](). A vine that is already fully "
+                + "plant fed this way ripens as [#](8B0000)Strong Tau[#](). A vine that is already fully "
                 + "grown is left as it is.");
     }
 

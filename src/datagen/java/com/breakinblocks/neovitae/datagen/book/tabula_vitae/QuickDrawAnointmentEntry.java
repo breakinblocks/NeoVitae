@@ -21,10 +21,9 @@ public class QuickDrawAnointmentEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Dexterity Alkahest");
-        this.pageText("[#](8B0000)Dexterity Alkahest[#]() loosens the mechanism and limbs of ranged weapons, reducing "
-                + "draw time by 33%%. In the heat of battle, those fractions of a second are the difference "
-                + "between life and death.\\\n\\\n"
-                + "Valid items: anything in [#](8B0000)#neovitae:anointable/bows[#]().\\\n\\\nApplies: Deft Hands I (256 shots)");
+        this.pageText("[#](8B0000)Dexterity Alkahest[#](). Deft Hands speeds up the draw of a bow or crossbow. At level "
+                + "I, each tick of drawing has a 25%% chance to count for an extra tick.\\\n\\\n"
+                + "Applies to [#](8B0000)#neovitae:anointable/bows[#](). A basic vial gives 256 uses.");
 
         this.page("recipe1", () -> BookTabulaVitaeRecipePageModel.create()
                 .withRecipeId1("neovitae:alchemytable/quick_draw_anointment")
@@ -43,7 +42,7 @@ public class QuickDrawAnointmentEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Hastens the draw of ranged weapons.";
+        return "Shortens bow and crossbow draw time.";
     }
 
     @Override

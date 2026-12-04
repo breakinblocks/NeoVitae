@@ -34,16 +34,17 @@ public class RitualMeteorEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Heaven's Wrath");
-        this.pageText("With enough [#](8B0000)Essentia Vitae[#]() and ambition, you can tear a celestial body from the void above and hurl it earthward. Place a suitable offering in a [#](8B0000)chest atop the Master Ritual Stone[#](), or drop it on the stone; the ritual consumes it along with an enormous expenditure of [#](8B0000)Essentia Vitae[#](), then calls down a meteor from the sky.\\\n\\\n"
-                + "The meteor settles in the air directly above the ritual, the [#](8B0000)lowest block of its sphere resting one block above the Master Ritual Stone[#](). The exact altitude is set by the meteor's outermost sphere radius - heavier offerings call larger meteors that hang higher overhead. When it materialises it detonates with a thunderous shock, leaving a sphere of layered resources to mine and process. The meteor fills only open space; any solid blocks it overlaps, including your own builds, are left untouched.\\\n\\\n"
-                + "If more than a tenth of that space is still blocked, the ritual keeps the offering and calls nothing down until the space is cleared. An offering left on the ground will not despawn while it waits. Fill the chest with offerings and keep an [#](8B0000)Endless Quarry[#]() working the last meteor, and the ritual calls them down one after another, in the order they sit in the chest.");
+        this.pageText("Put an offering in a [#](8B0000)chest on the Master Ritual Stone[#]() or drop it on the stone. When the rite takes the offering and its EV, a meteor forms overhead with its lowest block one block above the stone. A larger meteor needs more room.\\\n"
+                + "\\\n"
+                + "The impact leaves solid blocks in place and fills the open space with ore and rock. If more than a tenth of the meteor's space is blocked, the rite waits. An offering on the ground won't despawn while it waits.\\\n"
+                + "\\\n"
+                + "To call down several meteors, stock the chest in the order you want them and use an Endless Quarry to clear the last one.");
 
         this.page("offerings", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Offerings to the Sky");
-        this.pageText("The composition and scale of the meteor vary with the offering."
-                + "\\\n\\\nThe next page lists every offering your world recognizes, including any your modpack adds, with the cost, size and contents of the meteor each one calls down. Hover over a block to see its share of the meteor.");
+        this.pageText("The offering decides the meteor's size and contents. The recipe list includes any meteors added by your pack. Hover over a block to see its share of the meteor.");
 
         this.page("catalog", () -> BookMeteorCatalogPageModel.create()
                 .withTitle(this.context().pageTitle()));

@@ -33,16 +33,7 @@ public class RitualSphereCreateEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("The Lifted Earth");
-        this.pageText("Few rituals are as theatrical as this. The circle scoops a [#](8B0000)solid ellipsoidal "
-                + "volume[#]() of earth from directly beneath the [#](8B0000)Master Ritual Stone[#]() and teleports "
-                + "it skyward, blocks rising one by one until a [#](4A0080)floating moon of earth and stone[#]() "
-                + "hangs above the ritual where the ground used to be. The void left behind exactly mirrors the "
-                + "moon's shape, a bowl of empty air carved into the world.\\\n\\\n"
-                + "Each lifted block drains [#](8B0000)10 EV[#](). The ritual processes up to one hundred block "
-                + "checks per refresh and remembers where it left off, so even the largest moons assemble "
-                + "incrementally across many seconds of operation. The ritual auto-deactivates once the full "
-                + "volume has been swept. Claim-protected ground is left untouched, and the moon's destination "
-                + "skips blocks that fall within someone else's claim.");
+        this.pageText("The circle lifts a moon of earth from below the Master Ritual Stone and assembles it above you, one block at a time. Each block moved costs 10 EV. Each pulse checks up to 100 positions, then resumes where it left off. The ritual stops when it's swept the whole volume. It skips moves that claim protection won't allow.");
 
         this.page("foundation", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())

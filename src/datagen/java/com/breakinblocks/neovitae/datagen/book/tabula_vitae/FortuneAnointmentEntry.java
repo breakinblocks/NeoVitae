@@ -21,9 +21,9 @@ public class FortuneAnointmentEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Fortuna Extract");
-        this.pageText("[#](8B0000)Fortuna Extract[#]() coaxes the earth into yielding more than it should. The coating "
-                + "stacks with the Fortune enchantment for truly bountiful harvests."
-                + "\\\n\\\nValid items: anything in [#](8B0000)#neovitae:anointable/mining[#]().\\\n\\\nApplies: Fortunate (256 blocks)");
+        this.pageText("[#](8B0000)Fortuna Extract[#](). Fortunate I gives the tool one extra level of Fortune, "
+                + "including on a tool that already has the enchantment. It can't share a tool with Soft Grip.\\\n\\\n"
+                + "Applies to [#](8B0000)#neovitae:anointable/mining[#](). A basic vial gives 256 uses.");
 
         this.page("recipe1", () -> BookTabulaVitaeRecipePageModel.create()
                 .withRecipeId1("neovitae:alchemytable/fortune_anointment")
@@ -42,7 +42,7 @@ public class FortuneAnointmentEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Coaxes greater yield from harvested blocks.";
+        return "Adds Fortune to the tool's existing level.";
     }
 
     @Override

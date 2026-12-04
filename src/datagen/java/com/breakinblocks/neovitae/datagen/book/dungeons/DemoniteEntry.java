@@ -23,39 +23,31 @@ public class DemoniteEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Demonite");
-        this.pageText("[#](8B0000)Demonite Ore[#]() exists only within [#](8B0000)The Mines[#]() of the Endless Realm, "
-                + "accessible after obtaining a [#](8B0000)Mine Entrance Key[#]() and unsealing the [#](4A0080)Spatial Distortion[#]() "
-                + "that guards the passage. This ore yields [#](8B0000)Hellforged Ingots[#]() or "
-                + "[#](8B0000)Hellforged Sand[#]() through various processing methods.\\\n\\\n"
-                + "[#](2E8B57)A Silk Touch enchantment harvests the ore block itself. Without it, you receive "
-                + "clumps of Raw Demonite.[#]()");
+        this.pageText("Look for [#](8B0000)Demonite Ore[#]() in the Mines. Use Silk Touch to take the ore block home. Otherwise it drops Raw Demonite.");
 
         this.page("smelting", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Hellforged Ingot");
-        this.pageText("Both the raw ore and its mined clumps can be smelted into [#](8B0000)Hellforged Ingots[#](), "
-                + "the refined essence of demonic metallurgy. Consult JEI for these smelting recipes.");
+        this.pageText("Smelt or blast [#](8B0000)Raw Demonite[#]() or Hellforged Dust for Hellforged Ingots.");
 
         this.page("athanor_dust", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
-        this.pageTitle("Hellforged Sand");
-        this.pageText("[#](8B0000)Hellforged Sand[#]() can be produced within the [#](8B0000)Athanor[#]() from gravel, "
-                + "ore, or raw demonite. This powdered form is essential for advanced potion-craft.");
+        this.pageTitle("Hellforged Dust");
+        this.pageText("Put Demonite Gravel in the Athanor with a Cutting Fluid to make [#](8B0000)Hellforged Dust[#](). Smelt the dust into an ingot.");
 
         this.page("athanor_processing", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Demonite Processing");
-        this.pageText("The [#](8B0000)Athanor[#]() can further process demonite into fragments and gravel, "
-                + "offering multiple avenues to extract value from each piece of ore you wrest from the mines.");
+        this.pageText("Process Raw Demonite with Cutting Fluid for three Demonite Fragments. Switch the Athanor to a Resonator to turn a fragment into Demonite Gravel.");
 
         this.page("hellforged_block", () -> BookCraftingRecipePageModel.create()
                 .withTitle1("Hellforged Block")
                 .withRecipeId1(ResourceLocation.fromNamespaceAndPath(NeoVitae.MODID, "hellforged_block_from_ingots"))
                 .withText(this.context().pageText()));
-        this.pageText("Consult JEI for the Raw Hellforged Block recipe.");
+        this.pageText("Nine Hellforged Ingots craft into one [#](8B0000)Hellforged Block[#](). Nine pieces of Raw Demonite make a Raw Demonite Block instead.");
 
         this.page("decorative", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())

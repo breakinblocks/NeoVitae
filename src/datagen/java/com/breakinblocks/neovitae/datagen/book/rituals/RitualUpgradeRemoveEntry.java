@@ -33,12 +33,9 @@ public class RitualUpgradeRemoveEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Purification of Form");
-        this.pageText("Stand on the [#](8B0000)Master Ritual Stone[#]() while wearing [#](8B0000)Sentient Armor[#](). "
-                + "The ritual wipes [#](2E8B57)every upgrade[#]() from every Sentient piece you have equipped and "
-                + "resets your used [#](B8860B)Upgrade Points[#]() to zero, giving you a clean slate.\\\n\\\n"
-                + "Nothing is preserved. If you wish to keep your upgrades as reusable [#](8B0000)Tomes[#](), use "
-                + "[#](8B0000)Sentient Extraction[#]() instead, which extracts upgrades from a thrown "
-                + "piece of armor without destroying their accumulated knowledge.");
+        this.pageText("Stand on the Master Ritual Stone wearing the Sentient Armor you want to clear. [#](8B0000)Tabula Rasa[#]() removes the upgrades and resets their used points.\\\n"
+                + "\\\n"
+                + "To keep the training you've earned, use [#](8B0000)Sentient Extraction[#]() on a dropped armor piece. It returns the upgrades as tomes.");
     }
 
     @Override

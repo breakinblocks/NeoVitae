@@ -20,62 +20,42 @@ public class AspectedSpiritusEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Aspects of Spiritus");
-        this.pageText("Unleashing [#](8B0000)Spiritus[#]() into the atmosphere has proven most fruitful, empowering "
-                + "[#](8B0000)Rituals[#]() and producing [#](8B0000)Crystal Clusters[#]() of satisfying geometry. Yet these raw crystals "
-                + "feel somehow... [#](4A0080)conflicted[#](), as though warring natures strain against one another within.\\\n\\\n"
-                + "A focused mote of pure animus, paired with the right [#](8B0000)Spiritus Catalyst[#](), can coax these "
-                + "hidden facets into purer forms.");
+        this.pageText("A mature Raw crystal cluster can start a farm for another Aspect. Use the matching [#](8B0000)Spiritus "
+                + "Catalyst[#]() on the cluster while carrying an Animus Mote.");
 
         this.page("aspects", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("The four distinct [#](4A0080)Aspects[#]() of Spiritus:\n\n"
-                + "- [#](8B0000)Spiritus Invictus[#](): the unbroken; a fortress of intent that refuses to be undone.\n\n"
-                + "- [#](8B0000)Spiritus Nihilum[#](): the final silence; weight without haste, an ending given form.\n\n"
-                + "- [#](8B0000)Spiritus Vindicta[#](): the swift reckoning; vengeance taken before the offense is voiced.\n\n"
-                + "- [#](8B0000)Spiritus Ruina[#](): the slow undoing; patient decay that wears all things to ruin.\\\n\\\n"
-                + "Each Aspect can be burned in the [#](8B0000)Spiritus Crucible[#]() just as Raw Spiritus can, feeding the "
-                + "[#](8B0000)Aura[#]() with its particular resonance for your Rituals to draw upon.");
+        this.pageText("Alongside Raw, the four [#](4A0080)Aspects[#]() are Invictus, Nihilum, Vindicta and Ruina. A crystal "
+                + "burned in a [#](8B0000)Spiritus Crucible[#]() adds its own Aspect to that chunk.");
 
         this.page("sentient_aspects", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Sentient Tool Aspects");
-        this.pageText("Each Aspect also transforms the behavior of your [#](8B0000)Sentient Tools[#]():\n\n"
-                + "- [#](8B0000)Raw Spiritus[#](): Pure damage increase.\n\n"
-                + "- [#](8B0000)Spiritus Ruina[#](): Strikes may inflict poison or wither. Otherwise identical to Raw.\n\n"
-                + "- [#](8B0000)Spiritus Vindicta[#](): Moderate damage increase, heightened attack speed, and a movement speed "
-                + "boon that intensifies with greater Spiritus reserves.");
+        this.pageText("Raw increases a Sentient weapon's damage. Ruina can inflict Wither. Vindicta favors faster attacks and "
+                + "movement. The strength of the bonuses depends on your Spiritus reserves.");
 
         this.page("sentient_aspects2", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("- [#](8B0000)Spiritus Invictus[#](): Moderate damage increase, and slaying a foe grants you a protective "
-                + "shield of Absorption.\n\n"
-                + "- [#](8B0000)Spiritus Nihilum[#](): The greatest raw damage of any Aspect, at the cost of reduced attack speed.");
+        this.pageText("Invictus can give you Absorption after a kill. Nihilum gives a larger damage bonus at the cost of attack "
+                + "speed.");
 
         this.page("filling_gems", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("To fill a [#](8B0000)Spiritus Gem[#]() with a specific Aspect, feed a [#](8B0000)Spiritus Crucible[#]() "
-                + "Spiritus Crystals of that Aspect until the chunk's Aura runs thick with it. Then set the "
-                + "empty gem in that same Spiritus Crucible and [#](2E8B57)apply a redstone signal[#](); the vessel reverses its "
-                + "flow, and the gem drinks deeply from the Aura.\\\n\\\n"
-                + "[#](2E8B57)Right-click while holding a Sentient Tool to recalibrate it to the dominant Aspect "
-                + "in your inventory.[#]()");
+        this.pageText("To fill a gem with an Aspect, burn its crystals in a [#](8B0000)Spiritus Crucible[#](). Then put an empty"
+                + " gem in the crucible and apply redstone to draw Spiritus back out of the chunk.");
 
         this.page("filling_gems_purity", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("A gem holds but one Aspect at a time, and an empty one seizes upon whichever the Aura "
-                + "offers first. Where several mingle, they are taken in a fixed precedence: [#](8B0000)Raw[#]() "
-                + "before all others, then Ruina, Nihilum, Invictus, and Vindicta last.\\\n\\\n"
-                + "[#](2E8B57)Dedicate a separate chunk to each Aspect you mean to bottle. The faintest trace of "
-                + "Raw will claim the vessel before any other Aspect is so much as considered.[#]()");
+        this.pageText("A charged gem holds one Aspect. An empty gem in a powered crucible tries [#](8B0000)Raw[#]() first, then "
+                + "Ruina, Nihilum, Invictus and Vindicta. Use a chunk with just the Aspect you want if an empty gem keeps "
+                + "filling with the wrong one.");
 
         this.page("notes", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("Your [#](8B0000)Sentient Tools[#]() attune to whichever Aspect you carry in greatest quantity. "
-                + "Ten Spiritus Ruina in one [#](8B0000)Spiritus Gem[#]() and a thousand Raw in another means the blade "
-                + "remains Raw.\\\n\\\n"
-                + "[#](2E8B57)The Hellfire Forge accepts any Aspect of Spiritus for crafting, so there is no need to "
-                + "juggle multiple gems between stations.[#]()");
+        this.pageText("Use a Sentient Tool to update its attunement after changing gems. The largest total in your inventory "
+                + "determines its Aspect. For example, 1,000 Raw outweighs 10 Ruina. You can use any Aspect to fuel ordinary"
+                + " Hellfire Forge recipes.");
     }
 
     @Override
@@ -85,7 +65,7 @@ public class AspectedSpiritusEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Fracturing raw Spiritus into four elemental temperaments.";
+        return "Choose an Aspect for your gems, crystals and tools.";
     }
 
     @Override

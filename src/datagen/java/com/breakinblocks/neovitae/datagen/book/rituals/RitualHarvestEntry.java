@@ -33,7 +33,7 @@ public class RitualHarvestEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("The Reaper's Bounty");
-        this.pageText("This ritual commands an unseen sickle across your fields, harvesting mature crops and replanting them in a single sweep. Its reach spans eight blocks above and below the Master Ritual Stone, so stacked or sunken farms are gathered all at once. Place a [#](8B0000)chest[#]() atop the Master Ritual Stone and the bounty is funneled straight into it; without one it falls to the ground where it grew. Combined with the [#](8B0000)Ritual of Overgrowth[#](), you have the makings of a self-sustaining farm.");
+        this.pageText("The ritual harvests mature crops in an 11x17x11 area centered on its stone, so it reaches eight blocks above and below your floor. Crops that support replanting start growing again. Put a chest above the Master Ritual Stone to collect the harvest. Without one, drops land in the field. The ritual has special compatibility for most modded crops and special vanilla crops like sugar cane, bamboo and cactus.");
     }
 
     @Override

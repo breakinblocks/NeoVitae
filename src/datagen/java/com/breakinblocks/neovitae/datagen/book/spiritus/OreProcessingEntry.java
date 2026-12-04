@@ -22,141 +22,104 @@ public class OreProcessingEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("The Alchemy of Ore");
-        this.pageText("Blood has many uses, and among the most practical is the multiplication of mineral wealth. "
-                + "The [#](8B0000)Tabula Vitae[#]() doubles your ore, while the [#](8B0000)Athanor[#]() "
-                + "yields 3 ingots per raw ore, or 5 ingots per ore block.\\\n\\\n"
-                + "Both Athanor yields rise still further when [#](4A0080)Raw Spiritus[#]() saturates the chunk; "
-                + "see the [#](8B0000)Spiritus Boost[#]() page that follows. Every vein you mine becomes a bounty "
-                + "when viewed through the lens of [#](4A0080)Vitaemancy[#]().");
+        this.pageText("For supported ores, the [#](8B0000)Tabula Vitae[#]() turns an ore block into two dust. The "
+                + "[#](8B0000)Athanor[#]() chain starts with three fragments per raw ore or five per ore block.");
 
         this.page("basic_cutting", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Basic Cutting Fluid");
-        this.pageText("[#](8B0000)Cutting Fluid[#]() is prepared in the Tabula Vitae and serves as the universal "
-                + "reagent in every Athanor ore-processing step.\\\n\\\n"
-                + "Its recipe calls for [#](8B0000)Coal Dust[#](), which you can craft directly from a piece of "
-                + "[#](8B0000)Coal[#]() and [#](8B0000)Plant Oil[#]() to start the chain.\\\n\\\n"
-                + "[#](2E8B57)A simple Bottle of Water may substitute for the Water Sigil in the recipe.[#]()");
+        this.pageText("Make Basic [#](8B0000)Cutting Fluid[#]() in the Tabula Vitae. Its recipe accepts a Water Bottle or a "
+                + "Water Sigil. You can make the [#](8B0000)Coal Dust[#]() for it from [#](8B0000)Coal[#]() and "
+                + "[#](8B0000)Plant Oil[#]().");
 
         this.page("intermediate_cutting", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Intermediate Cutting Fluid");
-        this.pageText("A refined variant that endures eight times as long and hastens the Athanor's work "
-                + "by 50%%. The [#](8B0000)Tau Oil[#]() it demands, however, can only be found by those "
-                + "brave enough to [#](4A0080)delve into the demon realm[#]().");
+        this.pageText("Intermediate Cutting Fluid has 512 uses against the basic fluid's 64. It also gives the Athanor a 1.5× "
+                + "crafting speed multiplier.");
 
         this.page("advanced_cutting", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Advanced Cutting Fluid");
-        this.pageText("The apex of dissolution. This fluid persists sixty-four times longer, doubles crafting speed, "
-                + "and doubles the probability of bonus yields. The [#](8B0000)Hellforged Dust[#]() "
-                + "it requires lies buried in the deepest reaches of the [#](4A0080)Demon Realm[#]().");
+        this.pageText("Advanced Cutting Fluid has 4,096 uses, double the base crafting speed and a 2× multiplier on eligible "
+                + "bonus outputs. Its recipe uses Tau Oil and [#](8B0000)Hellforged Dust[#]().");
 
         this.page("tabula_dust", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Metal Dust at the Tabula Vitae");
-        this.pageText("The Tabula Vitae can grind ore directly into metallic dust, doubling your yield in a single "
-                + "step. This is the fastest path; it lacks the rich multiplier of the Athanor but rewards no "
-                + "fuel or chain refinement.\n\n"
-                + "- Iron Dust from Iron Ore (2 dust per block)\n"
-                + "- Gold Dust from Gold Ore (2 dust per block)\n"
-                + "- Copper Dust from Copper Ore (2 dust per block)");
+        this.pageText("Use a tier 1 orb or better in the Tabula Vitae to double iron, gold or copper ore into dust. Smelt each "
+                + "dust into an ingot.");
 
         this.page("athanor_ore", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("The Athanor Path");
-        this.pageText("Every Athanor ore-processing step uses [#](8B0000)Cutting Fluid[#](). The full chain is:\n\n"
-                + "1. Ore block becomes 5 [#](8B0000)Ore Fragments[#](), or raw ore becomes 3.\n"
-                + "2. Each fragment becomes 1 [#](8B0000)Ore Gravel[#]() via the Resonator (with a 50%% chance "
-                + "of Tiny Corrupted Dust on the side).\n"
-                + "3. Each gravel becomes 1 [#](8B0000)Metal Dust[#]().\n"
-                + "4. Each dust smelts to 1 ingot in any furnace.\n\n"
-                + "Patient refinement rewards the practitioner. Five ingots per silk-touched block, three per raw, "
-                + "before any bonus from the chunk's [#](4A0080)Raw Spiritus[#]().");
+        this.pageText("Use [#](8B0000)Cutting Fluid[#]() on ore for fragments, a Resonator on fragments for gravel, and "
+                + "[#](8B0000)Cutting Fluid[#]() on gravel for dust. Smelt the dust. The base yield is five ingots per ore "
+                + "block or three per raw ore.");
 
         this.page("spiritus_boost", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("The Spiritus Boost");
-        this.pageText("When [#](4A0080)Raw Spiritus[#]() saturates the chunk in which the Athanor sits, each "
-                + "ore-to-fragment craft has a chance to yield one extra fragment.\\\n\\\n"
-                + "- Below 5 Raw Spiritus, no bonus.\n"
-                + "- At 5 Raw Spiritus, the bonus chance is 33%%.\n"
-                + "- The chance rises linearly with chunk saturation, reaching 100%% at 100 Raw Spiritus.\n\n"
-                + "Each successful bonus has a small 2.5%% probability of consuming 1 Raw Spiritus from the chunk. "
-                + "Place your Athanor in a chunk steeped in slain blood and the yields climb to "
-                + "6 per ore block and 4 per raw ore at saturation.");
+        this.pageText("With ordinary Cutting Fluid, the chance of one bonus fragment starts at 33%% at 5 Raw and reaches 100%% "
+                + "at 100 Raw. Below 5 Raw there's no bonus. Tools with a bonus-output multiplier can produce more. Each "
+                + "extra fragment has a 2.5%% chance to consume one [#](4A0080)Raw Spiritus[#]().");
 
         this.page("smelting", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Smelting Metal Dust");
-        this.pageText("Metal Dust yields ingots in a standard furnace or blast furnace:\n\n"
-                + "- Iron Dust smelts into Iron Ingots\n"
-                + "- Gold Dust smelts into Gold Ingots\n"
-                + "- Copper Dust smelts into Copper Ingots");
+        this.pageText("Smelt iron, gold and copper dust in a furnace or blast furnace. One dust yields one ingot.");
 
         this.page("resonator", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("The Resonator");
-        this.pageText("Forged in the Hellfire Forge, the [#](8B0000)Resonator[#]() vibrates ore fragments into "
-                + "gravel for further refinement, producing [#](8B0000)Tiny Corrupted Dust[#]() as a byproduct. "
-                + "The [#](B8860B)Reinforced[#]() variant is far more resilient, and the "
-                + "[#](B8860B)Hellforged[#]() variant is nearly indestructible with doubled bonus outputs.");
+        this.pageText("A [#](8B0000)Resonator[#]() turns fragments into gravel and can yield [#](8B0000)Tiny Corrupted "
+                + "Dust[#](). Higher-tier resonators last longer, and the [#](B8860B)Hellforged[#]() version also improves "
+                + "bonus outputs.");
 
         this.page("gravel_sand", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("The Refinement Chain");
-        this.pageText("The full processing chain within the Athanor:\n\n"
-                + "- Ore Fragment to Ore Gravel (using Resonator)\n"
-                + "- Ore Gravel to Ore Dust (using Cutting Fluid)");
+        this.pageText("Use the Resonator for the fragment-to-gravel step. Switch back to Cutting Fluid for gravel-to-dust.");
 
         this.page("corrupted_dust", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("[#](8B0000)Tiny Corrupted Dust[#]() can be combined into full "
-                + "[#](8B0000)Corrupted Dust[#](), a potent catalyst that further amplifies ore yields. "
-                + "Consult JEI for the combination recipe.");
+        this.pageText("Combine four [#](8B0000)Tiny Corrupted Dust[#]() in a crafting grid to get one [#](8B0000)Corrupted "
+                + "Dust[#]().");
 
         this.page("corrupted_recipes", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Corrupted Catalysts");
-        this.pageText("Corrupted Dust merges with various materials in the Tabula Vitae to produce:\n\n"
-                + "- [#](8B0000)Corrupted Coal[#]()\n"
-                + "- [#](8B0000)Corrupted Iron[#]()\n"
-                + "- [#](8B0000)Corrupted Debris[#]()");
+        this.pageText("Use Corrupted Dust in Tabula Vitae recipes for [#](8B0000)Corrupted Coal[#](), [#](8B0000)Corrupted "
+                + "Iron[#]() and [#](8B0000)Corrupted Debris[#]().");
 
         this.page("fuel_cell", () -> BookCraftingRecipePageModel.create()
                 .withRecipeId1(ResourceLocation.fromNamespaceAndPath("neovitae", "furnacecell_primitive"))
                 .withText(this.context().pageText()));
-        this.pageText("The Athanor functions as a furnace, but accepts only two fuel sources: the "
-                + "[#](8B0000)Primitive Fuel Cell[#]() or a [#](8B0000)Lava Crystal[#]().");
+        this.pageText("For furnace recipes, put a supported furnace tool in the Athanor. A [#](8B0000)Primitive Fuel Cell[#]() "
+                + "is one option. For an EV-powered setup, use a bound [#](8B0000)Lava Crystal[#]().");
 
         this.page("fuel_info", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("On Fuel Efficiency");
-        this.pageText("The Primitive Fuel Cell endures for 128 individual operations, more than double what "
-                + "the Block of Coal in its recipe would yield in a furnace. Better still, it wears down "
-                + "only upon completing a craft, wasting nothing.\\\n\\\n"
-                + "[#](2E8B57)An efficient Vitaemancer wastes neither blood nor fuel.[#]()");
+        this.pageText("A Primitive Fuel Cell has 128 uses. It loses a use when a craft finishes.");
 
         this.page("custom_materials", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Custom Materials");
-        this.pageText("Neo Vitae's ore processing supports any material from any mod. "
-                + "On first launch, the mod scans for installed ores and auto-generates processing entries.\\\n\\\n"
-                + "Modpack makers can run [#](8B0000)/nvgenerate[#]() to re-scan after adding new mods, "
-                + "or manually edit [#](8B0000)config/neovitae/materials.json[#]() to add, remove, "
-                + "or customize materials. A restart is required for changes to take effect.");
+        this.pageText("Materials available to the ore-processing chain depend on what's installed and configured. Pack makers "
+                + "can inspect config/neovitae/materials.json and use [#](8B0000)/nvgenerate[#]() to run discovery again.");
     }
 
     @Override
@@ -166,7 +129,7 @@ public class OreProcessingEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Multiply your mineral wealth through cutting fluids, resonators, and the Athanor.";
+        return "Choose between quick ore doubling and a longer refining chain.";
     }
 
     @Override

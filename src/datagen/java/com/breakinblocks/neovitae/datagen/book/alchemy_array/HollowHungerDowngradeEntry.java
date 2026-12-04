@@ -21,11 +21,8 @@ public class HollowHungerDowngradeEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Hollow Hunger");
-        this.pageText("The armor feeds on you without pause, and no meal keeps the emptiness at bay "
-                + "for long. Your hunger drains faster at every level, whether you fight, mine, or "
-                + "simply stand still.\\\n\\\n"
-                + "[#](B8860B)Maximum level[#](): 5\\\n\\\n"
-                + "[#](4A0080)It is always hungry. Now, so are you.[#]()");
+        this.pageText("Hollow Hunger adds exhaustion every second. You'll need to eat more often even if you stand still. It has"
+                + " five levels.");
 
         this.page("recipe", () -> BookSentientDowngradeRecipePageModel.create()
                 .withRecipeId1("neovitae:downgrade/hollow_hunger"));
@@ -38,7 +35,7 @@ public class HollowHungerDowngradeEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "The armor feeds without pause, and so must you.";
+        return "Get hungry even while standing still.";
     }
 
     @Override

@@ -22,11 +22,9 @@ public class CapacityRuneEntry extends EntryProvider {
         this.page("intro", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
-        this.pageTitle("Rune of Capacity");
-        this.pageText("The [#](8B0000)Rune of Capacity[#]() deepens the altar's basin, allowing the [#](8B0000)Ara Vitae[#]() "
-                + "to hold more [#](4A0080)Essentia Vitae[#]() before overflowing. Each rune expands the reservoir "
-                + "by [#](8B0000)+20%%[#](), stacking additively. A deeper well means fewer interruptions during "
-                + "costly transmutations.");
+        this.pageTitle("Capacity Rune");
+        this.pageText("Each [#](8B0000)Capacity Rune[#]() adds [#](8B0000)2,000 EV[#]() to the altar's base "
+                + "capacity. Augmented Capacity Runes multiply the result.");
 
         this.page("recipe", () -> BookCraftingRecipePageModel.create()
                 .withRecipeId1(ResourceLocation.fromNamespaceAndPath(NeoVitae.MODID, "rune_capacity")));
@@ -35,12 +33,12 @@ public class CapacityRuneEntry extends EntryProvider {
 
     @Override
     protected String entryName() {
-        return "Rune of Capacity";
+        return "Capacity Rune";
     }
 
     @Override
     protected String entryDescription() {
-        return "Deepens the altar's reservoir to hold more Essentia Vitae.";
+        return "Adds room for 2,000 EV before augmented bonuses.";
     }
 
     @Override

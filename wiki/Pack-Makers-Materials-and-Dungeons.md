@@ -1,10 +1,10 @@
 # Pack Makers: Materials and Dungeons
 
-This page covers the parts of NeoVitae customization that live outside the DataMaps and recipes, namely the data-driven material system, the KubeJS event hooks, custom dungeon room authoring, and the telepose blacklist tags. See [Pack Makers Overview](Pack-Makers-Overview) for the index and [Pack Makers DataMaps and Recipes](Pack-Makers-DataMaps-and-Recipes) for tag/recipe details.
+Use this page to register ore-processing materials, handle crafting events or package a dungeon room. For recipe and tag formats, see [Data maps and recipes](Pack-Makers-DataMaps-and-Recipes).
 
 ## Data-Driven Material System
 
-NeoVitae's ore processing system is fully data-driven. Materials (dusts, gravels, fragments) are defined in a single JSON config and items are generated **at startup** via an in-memory resource pack. See [Athanor and Materials](Athanor-and-Materials) for the player-facing system.
+NeoVitae reads its material definitions at startup, registers items for the requested stages and generates their assets and recipes in memory. See [Athanor and Materials](Athanor-and-Materials) for the player-facing system.
 
 ### Config File
 
@@ -17,7 +17,7 @@ Each entry defines a processable material:
   "name": "tin",
   "color": "#C8C8D0",
   "stages": ["fragment", "gravel", "dust"],
-  "smelt_to": "create:tin_ingot",
+  "smelt_to": "yourmod:tin_ingot",
   "smelt_xp": 0.7,
   "ore_tag": "c:ores/tin",
   "raw_tag": "c:raw_materials/tin",
@@ -56,17 +56,17 @@ For each material, the system automatically generates:
 - **Tabula Vitae recipes**. Ore to dust, fragments to gravel with corrupted dust.
 - **Item models and translations**. Generated in-memory, no files needed.
 
-All recipes use `neoforge:item_exists` conditions so they silently disable if the output item's mod is not installed.
+For `smelt_to`, use the ID of an item your pack provides.
 
 ### Ore Generation Injection
 
-Any material flagged `generative` (the default) is automatically woven into NeoVitae's world-generation and reward systems. No recipe or tag authoring is required; a pack that adds platinum, mithril, or any ore the material system detects gets it everywhere for free.
+Set `generative` to include a material in the pool for dungeon ore placement, drops and meteor recipes that reference generative ores.
 
-- **Prismatic Demonite drops**. Mining Prismatic Demonite in the dungeon drops a random raw material drawn from the `raw_tag` of every generative material.
+- **Prismatic Demonite drops**. Mining Prismatic Demonite in the dungeon drops a raw item from the eligible generative materials.
 - **Dungeon iron-ore deposits**. The hand-placed ore in dungeon rooms (armory, ore cavern, crane) is swapped at placement time for a random spread of generative ores.
 - **Meteor ritual**. The default meteors include a weighted entry pointing at the generative ore set, so summoned meteors carry the pack's ores.
 
-These three systems all read the auto-populated `neovitae:generative_ores` block tag, which lists the ore blocks of every generative material. Ores that don't exist in the pack contribute nothing.
+Dungeon ore placement and meteor recipes can draw blocks from `neovitae:generative_ores`. Prismatic Demonite selects raw item drops.
 
 To pull a single ore out of all of this, set `"generative": false` on its material entry. When a material maps to more than one candidate (a stone and deepslate variant, or duplicate ores/raw items from several mods), pin the exact output: `gen_ore` chooses the block used by the block-placing systems (dungeon deposits, meteors) and `gen_raw` chooses the raw item used by Prismatic Demonite drops. Without them, generation uses the material's whole `c:ores/<name>` tag and `raw_tag` respectively.
 
@@ -86,7 +86,7 @@ A game restart is required after running the command for new items to appear.
 
 ### First-Run Auto-Discovery
 
-On the very first launch (when `materials.json` does not exist), the mod automatically runs the ore discovery process after the world loads. Any detected ores are added to the config and a notification is sent to players on join indicating a restart is needed.
+When the materials config is missing, the mod automatically runs the ore discovery process after the world loads. Any detected ores are added to the config and a notification is sent to players on join indicating a restart is needed.
 
 ### Adding a Custom Material Manually
 
@@ -97,111 +97,26 @@ On the very first launch (when `materials.json` does not exist), the mod automat
 
 ### Removing a Material
 
-Remove the entry from `materials.json` and restart. Existing items in the world will become unknown items.
+Remove the entry from `materials.json` and restart. Its generated item IDs will no longer be registered.
 
 ---
 
 ## KubeJS Event Hooks
 
-NeoVitae fires events that can be intercepted with KubeJS to add custom behavior, modify outputs, or cancel operations. Events live on `NeoForge.EVENT_BUS`.
-
-### Ritual Events
+NeoVitae posts these events on the NeoForge game event bus. In KubeJS 2101.7 on Minecraft 1.21.1, register a native listener with `NativeEvents.onEvent`. Each craft at tier 3 or higher has a 10% chance to double its output, up to the item's stack limit. Use `$` before the nested event name.
 
 ```js
-// server_scripts/blood_magic_rituals.js
-
-// Cancel or modify ritual activation
-NeoForgeEvents.onEvent('com.breakinblocks.neovitae.common.event.RitualEvent$Activate', event => {
-    const ritual = event.getRitual()
-    const player = event.getPlayer()
-    const pos = event.getPos()
-
-    // Require player to be at night for certain rituals
-    if (ritual.getName() === 'neovitae:night_ritual' && event.getLevel().isDay()) {
-        player.displayClientMessage(Component.literal('This ritual can only be performed at night!'), true)
-        event.setCanceled(true)
-        return
+// kubejs/startup_scripts/altar_bonus.js
+NativeEvents.onEvent('com.breakinblocks.neovitae.common.event.AraVitaeCraftEvent$Crafting', event => {
+    if (event.getTier() >= 3 && Math.random() < 0.1) {
+        const output = event.getOutput().copy()
+        output.setCount(Math.min(output.getMaxStackSize(), output.getCount() * 2))
+        event.setOutput(output)
     }
-
-    console.log(`Player ${player.getName().getString()} activated ritual at ${pos}`)
-})
-
-// React after ritual activation (cannot cancel)
-NeoForgeEvents.onEvent('com.breakinblocks.neovitae.common.event.RitualEvent$Activated', event => {
-    const ritual = event.getRitual()
-    const player = event.getPlayer()
-    // Grant advancement, award, etc.
-})
-
-// Cancel individual ritual performance ticks
-NeoForgeEvents.onEvent('com.breakinblocks.neovitae.common.event.RitualEvent$Perform', event => {
-    const ritual = event.getRitual()
-    const level = event.getLevel()
-
-    // Pause ritual during rain
-    if (level.isRaining() && ritual.getName() === 'neovitae:sun_ritual') {
-        event.setCanceled(true)
-    }
-})
-
-// React when ritual stops
-NeoForgeEvents.onEvent('com.breakinblocks.neovitae.common.event.RitualEvent$Stop', event => {
-    const breakType = event.getBreakType()
-    console.log(`Ritual stopped: ${breakType}`)
 })
 ```
 
-### Imperfect Ritual Events
-
-```js
-// server_scripts/blood_magic_imperfect.js
-
-NeoForgeEvents.onEvent('com.breakinblocks.neovitae.common.event.ImperfectRitualEvent$Activate', event => {
-    const ritual = event.getRitual()
-    const player = event.getPlayer()
-    const cost = event.getActivationCost()
-
-    // Require specific item in hand
-    if (ritual.getName() === 'neovitae:special_ritual') {
-        const mainHand = player.getMainHandItem()
-        if (!mainHand.is('minecraft:nether_star')) {
-            player.displayClientMessage(Component.literal('You need a Nether Star!'), true)
-            event.setCanceled(true)
-        }
-    }
-})
-
-NeoForgeEvents.onEvent('com.breakinblocks.neovitae.common.event.ImperfectRitualEvent$Activated', event => {
-    const ritual = event.getRitual()
-    const player = event.getPlayer()
-    const pos = event.getPos()
-    // Spawn particles, play sounds, log for analytics, etc.
-})
-```
-
-### Ara Vitae Craft Events
-
-```js
-// server_scripts/blood_magic_altar.js
-
-NeoForgeEvents.onEvent('com.breakinblocks.neovitae.common.event.AraVitaeCraftEvent$Crafting', event => {
-    const input = event.getInput()
-    const output = event.getOutput()
-    const tier = event.getTier()
-
-    // Chance for bonus output at higher tiers
-    if (tier >= 3 && Math.random() < 0.1) {
-        const bonusOutput = output.copy()
-        bonusOutput.setCount(output.getCount() * 2)
-        event.setOutput(bonusOutput)
-    }
-})
-
-NeoForgeEvents.onEvent('com.breakinblocks.neovitae.common.event.AraVitaeCraftEvent$Crafted', event => {
-    const output = event.getOutput()
-    console.log(`Crafted: ${output.getId()}`)
-})
-```
+For a ritual, use `RitualEvent$Activate` to inspect its player and crystal level before activation, or `RitualEvent$Perform` to skip work on a particular tick. Both accept `event.setCanceled(true)`. For an imperfect ritual, `ImperfectRitualEvent$Activate` also exposes the catalyst stats and EV cost.
 
 ### Event Reference
 
@@ -216,25 +131,14 @@ NeoForgeEvents.onEvent('com.breakinblocks.neovitae.common.event.AraVitaeCraftEve
 | `AraVitaeCraftEvent$Crafting` | Yes | Before altar craft completes |
 | `AraVitaeCraftEvent$Crafted` | No | After altar craft completes |
 | `ItemBindEvent` | Yes | When binding item to player |
-| `LaminaMaleficusEvent` | Yes | When dagger drains health |
-| `SentientArmourEvent` | Varies | Sentient armor upgrade events |
-| `AlchemyArrayCraftEvent` | Yes | Alchemy array crafting |
+| `SentientArmourEvent` | No | Sentient armor experience and level-up events |
+| `AlchemyArrayCraftEvent$Crafting` / `$Crafted` | Before only | Before and after an array craft |
 
-### Why Events Instead of Custom Ritual Types?
-
-1. **No Java required**. All customization via KubeJS scripts.
-2. **Hot-reloadable**. Use `/kubejs reload` to test changes instantly.
-3. **Composable**. Add multiple behaviors to existing rituals.
-4. **Safe**. Cannot break core mod functionality.
-5. **Flexible**. Combine with other KubeJS features (quests, rewards, etc.).
-
-For truly new ritual types (new effects, new multiblock structures), see the [API Overview](API-Overview).
-
----
+To register a new ritual implementation, see [API Overview](API-Overview).
 
 ## Custom Dungeon Rooms
 
-The [Endless Dungeon](The-Endless-Dungeon) is assembled from a registry of **dungeon rooms**, each composed of one or more NBT structures plus a JSON definition. Pack makers can add rooms by dropping the NBT and JSON in the right places and registering the room id with a Java addon.
+The [Endless Dungeon](The-Endless-Dungeon) is assembled from a registry of **dungeon rooms**, each composed of one or more NBT structures plus a JSON definition. Package the room definition and pool JSON with a Java addon. The room loader reads these resources from the classpath. A world datapack can supply the structure NBT.
 
 ### File Layout
 
@@ -292,7 +196,7 @@ A room definition is a single JSON object with these fields (output of `DungeonR
 
 ### Example: A Four-Way Corridor
 
-This is the actual `assets/neovitae/schematics/four_way_corridor.json` ships in NeoVitae:
+The shipped `four_way_corridor.json` puts all four doors in group 1. Each door can choose from the same room pools.
 
 ```json
 {
@@ -368,7 +272,7 @@ The shipped pools cover:
 | `room_pools/special/mine_entrances` | Doors that may upgrade to a mine entrance |
 | `room_pools/standard/mine_key` | Mine key special rooms |
 
-### Authoring a New Room (Datapack Side)
+### Authoring a New Room
 
 1. **Build the room** in a creative test world. Use a Structure Block to save it as an NBT file.
 2. **Drop the NBT** into `data/<your_namespace>/structure/<path>.nbt`. The path you choose here is the same path you'll use in `structureMap`.
@@ -376,12 +280,12 @@ The shipped pools cover:
    - Place door positions at the **outside edge** of where the door block sits (the door cover AABB will fill in around it).
    - Set `descriptorList` to fully enclose the structure footprint plus any overhangs.
    - For irregular rooms (e.g. an L-shape), use multiple rectangles in `descriptorList`.
-4. **Add the room to a pool** by appending its weighted id to the relevant pool file under `assets/<your_namespace>/schematics/room_pools/`.
-5. **Register the id**: a small Java addon needs to call `DungeonRoomRegistry.registerUnloadedDungeonRoom(new ResourceLocation("your_namespace", "your_room_id"))` during mod setup. Pure-datapack rooms can be added by overriding NeoVitae's existing pool JSONs and reusing room ids already registered.
+4. **Add the room to a pool** by adding its weighted ID to a pool packaged under `assets/<your_namespace>/schematics/room_pools/`.
+5. **Register the id**: a small Java addon needs to call `DungeonRoomRegistry.registerUnloadedDungeonRoom(ResourceLocation.fromNamespaceAndPath("your_namespace", "your_room_id"))` during mod setup. Register new pool IDs with `registerUnloadedDungeonRoomPool` and reference the pool from a room that can lead to it. On 26.1.2, use `Identifier` for these IDs.
 
 ### Tips
 
-- **Reference NeoVitae's generated JSONs** in the repo at `src/generated/resources/assets/neovitae/schematics/`. They cover every door arrangement (single door, multi-level, asymmetric waterway connectors, multi-NBT rooms) and are the authoritative examples.
+- **Reference NeoVitae's generated JSONs** in the repo at `src/generated/resources/assets/neovitae/schematics/`. They show several door arrangements (single door, multi-level, asymmetric waterway connectors, multi-NBT rooms).
 - **Indices group doors** that should accept the same neighbor pool. A four-way corridor with one index attaches anything to any door; a station with `index: 1` north/south for mine corridors and `index: 2` east for a side passage attaches different pools per direction.
 - **Ore density is per-room**: the fraction of raw dungeon stone converted to Demonite Ore (and occasionally Prismatic Demonite). Mines use 0.2-0.4, ore-cavern rooms 0.6, mine-key/deadend rooms 0.8.
 - **`/neovitae dungeon-showcase`** places every registered structure NBT in a grid for visual review. Use this to verify your NBT loads correctly before wiring up the JSON definition.
@@ -396,7 +300,7 @@ NeoVitae exposes two `telepose_blacklist` tags that prevent the Teleposer from m
 
 **Location:** `data/neovitae/tags/block/telepose_blacklist.json`
 
-Blocks in this tag cannot be teleposed. Useful for protecting bedrock-equivalents, modded "cannot be moved" blocks, or pack-defined infrastructure.
+Add a block to keep the Teleposer from moving it. For example, a pack can protect a reactor core.
 
 ```json
 {
@@ -413,7 +317,7 @@ Blocks in this tag cannot be teleposed. Useful for protecting bedrock-equivalent
 
 **Location:** `data/neovitae/tags/entity_type/telepose_blacklist.json`
 
-Entities in this tag cannot be teleposed. Useful for bosses, quest NPCs, and anything that should stay put.
+Add an entity type to keep bosses or quest NPCs in place.
 
 ```json
 {

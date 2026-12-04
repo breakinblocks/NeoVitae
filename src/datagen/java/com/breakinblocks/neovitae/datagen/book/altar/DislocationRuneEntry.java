@@ -23,10 +23,8 @@ public class DislocationRuneEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Displacement Rune");
-        this.pageText("The [#](8B0000)Displacement Rune[#]() widens the unseen channels through which "
-                + "[#](4A0080)Essentia Vitae[#]() flows between the altar and external vessels. Each rune "
-                + "increases the fluid transfer rate by a multiplicative [#](8B0000)+20%%[#](). Essential for any "
-                + "Vitaemancer who stores essence in outside tanks.");
+        this.pageText("Each [#](8B0000)Displacement Rune[#]() multiplies the amount of fluid the altar can move per "
+                + "pulse by [#](8B0000)1.2[#](). This applies to both the input and output buffers.");
 
         this.page("recipe", () -> BookCraftingRecipePageModel.create()
                 .withRecipeId1(ResourceLocation.fromNamespaceAndPath(NeoVitae.MODID, "rune_dislocation")));
@@ -40,7 +38,7 @@ public class DislocationRuneEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Widens the flow of Essentia Vitae to and from external vessels.";
+        return "Moves more EV per pulse between the basin and its buffers.";
     }
 
     @Override

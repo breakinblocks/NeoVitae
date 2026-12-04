@@ -23,18 +23,15 @@ public class ReinforcedDislocationRuneEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Reinforced Displacement Rune");
-        this.pageText("Bolstered with [#](8B0000)Netherite Scrap[#]() and [#](8B0000)Intricate Hellforged Parts[#]() from "
-                + "the [#](4A0080)Demon Realm[#](), this rune tears the channels between altar and vessel wide open. "
-                + "Each rune increases the flow rate by a multiplicative [#](8B0000)+40%%[#](); essence surges "
-                + "rather than trickles.");
+        this.pageText("Each reinforced rune multiplies the amount transferred per pulse by [#](8B0000)1.44[#](), the "
+                + "same as two ordinary Displacement Runes.");
 
         this.page("recipe", () -> BookCraftingRecipePageModel.create()
                 .withRecipeId1(ResourceLocation.fromNamespaceAndPath(NeoVitae.MODID, "rune_2_dislocation")));
 
         this.page("reversion", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("[#](2E8B57)Should you have need of the base rune again, the Athanor can strip the "
-                + "reinforcement and return it to its original form.[#]()");
+        this.pageText("[#](2E8B57)Use a Sanguine Reverter in the Athanor to recover the base rune.[#]()");
     }
 
     @Override
@@ -44,7 +41,7 @@ public class ReinforcedDislocationRuneEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "A rune tempered in hellfire, vastly widening the essence flow channel.";
+        return "Moves 44%% more EV per pulse.";
     }
 
     @Override

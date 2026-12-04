@@ -20,17 +20,13 @@ public class VoidSigilEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Void Sigil");
-        this.pageText("The [#](8B0000)Void Sigil[#]() annihilates fluid on contact, consuming 50 "
-                + "[#](4A0080)Essentia Vitae[#]() per block erased. Aim at any liquid and press [Use] to watch it "
-                + "vanish without a trace.\\\n\\\n"
-                + "Invaluable for clearing treacherous lava flows or unwanted floods without the tedium "
-                + "of conventional methods.");
+        this.pageText("Aim at a source block you could pick up with a bucket and use the [#](8B0000)Void Sigil[#](). It destroys"
+                + " the fluid for 50 EV. On a supported tank it can drain and discard up to one bucket.");
 
         this.page("recipe", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("Forge the [#](8B0000)Void Reagent[#]() in the [#](8B0000)Tabula Vitae[#](), then inscribe "
-                + "an [#](8B0000)Alchemy Array[#]() with the reagent as base and a slate as catalyst.\\\n\\\n"
-                + "[#](4A0080)What the void takes, it does not return.[#]()");
+        this.pageText("Make Reagent Void in the [#](8B0000)Tabula Vitae[#](). Place it on an [#](8B0000)Alchemy Array[#]() "
+                + "first, then add a Tabula Robur.");
     }
 
     @Override
@@ -40,7 +36,7 @@ public class VoidSigilEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Erase fluid from existence with a single gesture.";
+        return "Empty a fluid source or drain a tank.";
     }
 
     @Override

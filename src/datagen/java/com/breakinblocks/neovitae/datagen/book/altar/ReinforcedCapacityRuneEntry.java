@@ -22,29 +22,26 @@ public class ReinforcedCapacityRuneEntry extends EntryProvider {
         this.page("intro", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
-        this.pageTitle("Reinforced Rune of Capacity");
-        this.pageText("Infused with [#](8B0000)Netherite Scrap[#]() and [#](8B0000)Intricate Hellforged Parts[#]() from "
-                + "the [#](4A0080)Demon Realm[#](), this rune carves a far deeper basin into the altar's soul. "
-                + "Each rune adds [#](8B0000)+40%%[#]() to the reservoir, additively, twice the depth of its "
-                + "lesser kin.");
+        this.pageTitle("Reinforced Capacity Rune");
+        this.pageText("Each reinforced rune adds [#](8B0000)4,000 EV[#]() to the altar's base capacity. It also expands "
+                + "each fluid transfer buffer by 400 mB before augmented bonuses.");
 
         this.page("recipe", () -> BookCraftingRecipePageModel.create()
                 .withRecipeId1(ResourceLocation.fromNamespaceAndPath(NeoVitae.MODID, "rune_2_capacity")));
 
         this.page("reversion", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("[#](2E8B57)Should you have need of the base rune again, the Athanor can strip the "
-                + "reinforcement and return it to its original form.[#]()");
+        this.pageText("[#](2E8B57)Use a Sanguine Reverter in the Athanor to recover the base rune.[#]()");
     }
 
     @Override
     protected String entryName() {
-        return "Reinforced Rune of Capacity";
+        return "Reinforced Capacity Rune";
     }
 
     @Override
     protected String entryDescription() {
-        return "A rune tempered in hellfire, vastly deepening the altar's reservoir.";
+        return "Adds room for 4,000 EV before augmented bonuses.";
     }
 
     @Override

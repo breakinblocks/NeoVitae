@@ -23,70 +23,47 @@ public class TeleposerEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("The Teleposer");
-        this.pageText("[#](8B0000)Teleposers[#]() bend space through the power of blood, swapping everything "
-                + "above two linked points - blocks, items, entities, even you - in the blink of an eye.\\\n\\\n"
-                + "Craft a [#](8B0000)Teleposition Focus[#](), bind it to a target Teleposer, "
-                + "place it in a second, and apply a redstone signal. The exchange is instantaneous.");
+        this.pageText("To swap the space above two [#](8B0000)Teleposers[#](), bind a Teleposition Focus to the destination. Put the focus in the other Teleposer and give that Teleposer a redstone signal. Blocks, dropped items and creatures inside the exchange area can go with you.");
 
         this.page("recipe_teleposer", () -> BookCraftingRecipePageModel.create()
                 .withRecipeId1(ResourceLocation.fromNamespaceAndPath("neovitae", "teleposer"))
                 .withText(this.context().pageText()));
-        this.pageText("Nothing in [#](4A0080)Vitaemancy[#]() is free. Each block or entity transported costs "
-                + "1 [#](4A0080)Essentia Vitae[#]() per two blocks of distance, up to 1,000 per object "
-                + "and 10,000 total per activation.");
+        this.pageText("Each block position swapped or entity moved costs [#](4A0080)1 EV per two blocks of distance[#](), up to 1,000 EV each. Across dimensions, the rate is 1,000 EV each. The whole exchange is capped at 10,000 EV.");
 
         this.page("focus", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Teleposition Focus");
-        this.pageText("The basic [#](8B0000)Teleposition Focus[#]() is crafted in the Ara Vitae. "
-                + "It commands a modest 1x1x1 exchange zone directly above each Teleposer - enough to "
-                + "transport a single entity or block with precision.");
+        this.pageText("The basic [#](8B0000)Teleposition Focus[#]() swaps the 1x1x1 space immediately above each Teleposer. Infuse an Eye of Ender in the Ara Vitae to make one.");
 
         this.page("enhanced_focus", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Enhanced Focus");
-        this.pageText("The [#](8B0000)Enhanced Teleposition Focus[#](), also forged in the Ara Vitae, "
-                + "widens the exchange to a 3x3x3 volume centered above the Teleposer. "
-                + "Entire small structures can be relocated in a single pulse.");
+        this.pageText("Infuse your basic focus in the Ara Vitae to make an [#](8B0000)Enhanced Teleposition Focus[#](). It swaps a 3x3x3 area above each Teleposer.");
 
         this.page("reinforced_focus", () -> BookAraVitaeRecipePageModel.create()
                 .withRecipeId1(ResourceLocation.fromNamespaceAndPath("neovitae", "ara_vitae/enhanced_teleposer_focus"))
                 .withText(this.context().pageText()));
-        this.pageText("The [#](8B0000)Reinforced Teleposition Focus[#]() commands a 5x5x5 volume - "
-                + "a formidable displacement field.");
+        this.pageText("Craft an Enhanced Teleposition Focus with a Weak Blood Shard for a [#](8B0000)Reinforced Teleposition Focus[#](). It swaps a 5x5x5 area above each Teleposer.");
 
         this.page("linking", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Topologies of Transport");
-        this.pageText("Teleposers may be linked in many configurations: one-way (the receiving end stays inert), "
-                + "two-way (a Focus in each, swapping on either signal), or chained in sequence - "
-                + "A to B to C and back to A.\\\n\\\n"
-                + "From vertical elevators threading your tower to labyrinthine transit networks beneath the earth, "
-                + "the possibilities are boundless. Be creative, apprentice.");
+        this.pageText("A focus in one Teleposer lets you trigger the pair from that end. For an elevator with a button on each floor, give each Teleposer a focus bound to the other. You can also link several in a loop.");
 
         this.page("redstone", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("A Note on Redstone");
-        this.pageText("[#](2E8B57)Any redstone signal will rouse the Teleposer: dust running into its side, "
-                + "a repeater, a lever or button upon it, even an adjacent redstone block.[#]()\\\n\\\n"
-                + "[#](4A0080)Essentia Vitae[#]() is not free, so the Teleposer fires but once per signal. "
-                + "The current must fall away entirely before it will fire again. Precision in all things.");
+        this.pageText("A button gives the Teleposer one pulse. A lever works too, but you'll need to switch it off before you can trigger the next exchange.");
 
         this.page("spawners", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Relocating Spawners");
-        this.pageText("[#](8B0000)Mob spawners and trial spawners[#]() count as ordinary blocks to the "
-                + "Teleposer; their settings, current state, and any chained behavior ride along with them. "
-                + "Build your perfect chamber elsewhere, then transpose the spawner into it.\\\n\\\n"
-                + "Bedrock, end portals, command blocks, and similar [#](4A0080)protected blocks[#]() are "
-                + "rejected by the exchange. The full list is governed by the "
-                + "[#](2E8B57)#neovitae:telepose_blacklist[#]() block tag - pack authors can extend or "
-                + "shorten it to taste.");
+        this.pageText("[#](8B0000)Mob spawners and trial spawners[#]() keep their saved settings when they move. If either block at a matching position is in [#](2E8B57)#neovitae:telepose_blacklist[#](), that pair stays put. Other eligible positions in the same volume can still swap.");
     }
 
     @Override
@@ -96,7 +73,7 @@ public class TeleposerEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Bend space with blood - redstone-controlled spatial exchange.";
+        return "Swap blocks and creatures between two linked Teleposers.";
     }
 
     @Override

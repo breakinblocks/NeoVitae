@@ -20,53 +20,35 @@ public class SpiritusCatalystsEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Spiritus Catalysts");
-        this.pageText("Five catalysts exist, one for each Aspect of Spiritus: Raw, Ruina, Nihilum, Vindicta, "
-                + "and Invictus. Each is forged in the [#](8B0000)Hellfire Forge[#]() and serves two distinct purposes "
-                + "depending on the cluster you click with it.");
+        this.pageText("The [#](8B0000)Hellfire Forge[#]() makes a catalyst for each of the five Aspects. Pick one that matches "
+                + "the Aspect you want to grow.");
 
         this.page("bootstrap", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Bootstrapping Aspected Crystals");
-        this.pageText("A [#](8B0000)Crystallarium Maleficum[#]() will only grow [#](8B0000)Raw Spiritus[#]() clusters until "
-                + "the chunk's Aura is dominated by a different Aspect, and that demands aspected crystals "
-                + "you do not yet possess. The catalyst is the only way to break this cycle.\\\n\\\n"
-                + "Right-click a [#](8B0000)fully-grown Raw cluster[#]() with an aspected catalyst (Ruina, Nihilum, "
-                + "Vindicta, or Invictus) and the cluster transmutes into the catalyst's Aspect, restarting "
-                + "at age zero. The catalyst is consumed in the act.");
+        this.pageText("To start a Ruina, Nihilum, Vindicta or Invictus cluster, use that catalyst on a fully grown Raw cluster. "
+                + "It restarts with a single spire of the new Aspect.");
 
         this.page("animus_cost", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("Transmutation also demands one [#](8B0000)Animus Mote[#]() be present in your inventory; "
-                + "the mote is what splinters the cluster's natures into a single focused Aspect.\\\n\\\n"
-                + "Animus Motes drop from [#](8B0000)Daemonium Animaris[#]() in [#](2E8B57)Standard Dungeons[#](), and appear in "
-                + "[#](2E8B57)great_loot[#]() and [#](2E8B57)decent_loot[#]() Standard Dungeon chests. Four motes are enough to seed "
-                + "every Aspect lineage; thereafter you only need them when starting a new farm or seeding a "
-                + "fresh cluster type.\\\n\\\n"
-                + "[#](2E8B57)Once you have one aspected cluster of a given Aspect, burn its harvested shards in a "
-                + "Spiritus Crucible to make that Aspect dominant in the chunk. The Crystallarium will then form new "
-                + "clusters of that Aspect natively, no further motes required.[#]()");
+        this.pageText("Carry an [#](8B0000)Animus Mote[#]() for each conversion. The catalyst and one mote are consumed. Burn "
+                + "the new cluster's harvested crystals to build up its Aspect in the chunk. Once it's the strongest Aspect "
+                + "and reaches 99, a Crystallarium can seed it directly.");
 
         this.page("acceleration", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Accelerating Existing Clusters");
-        this.pageText("Right-click a cluster with a [#](8B0000)matching-Aspect[#]() catalyst (e.g., Ruina catalyst on a "
-                + "Ruina cluster) and the cluster's growth is supercharged: the per-spire Spiritus cost drops "
-                + "from 45 to [#](B8860B)25[#](), and growth accelerates tenfold. One dose fuels ten spires, netting "
-                + "[#](B8860B)+200 Spiritus per catalyst[#]() versus passive aura growth.\\\n\\\n"
-                + "A second dose extends the effect to twenty growths total. Same-aspect acceleration does "
-                + "[#](2E8B57)not[#]() consume an Animus Mote.");
+        this.pageText("Use a matching catalyst on an existing cluster to speed up its growth tenfold. The next ten spires cost "
+                + "[#](B8860B)25[#]() of their Aspect each instead of 45. The cluster can hold two full doses. This use "
+                + "doesn't take a mote.");
 
         this.page("automation_loop", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("Pair the catalyst with the [#](8B0000)Crystallum Fractura[#]() ritual for a hands-off farm: "
-                + "the ritual auto-harvests fully-grown clusters, doubles ambient growth, and (with the "
-                + "Master Ritual Stone attuned via the Ritual Configurator) can bias the +25%% injection bonus toward "
-                + "any Aspect you choose.\\\n\\\n"
-                + "A modest [#](8B0000)Routing Node[#]() arrangement can then ship harvested shards back into a "
-                + "[#](8B0000)Spiritus Crucible[#]() to maintain saturation, closing the loop. The exact layout is left as "
-                + "an exercise for the ambitious.");
+        this.pageText("Place the cluster in reach of a [#](8B0000)Crystallum Fractura[#]() ritual. The ritual harvests mature "
+                + "clusters and boosts growth. Route the drops to an unpowered [#](8B0000)Spiritus Crucible[#]() to feed the"
+                + " farm.");
     }
 
     @Override
@@ -76,7 +58,7 @@ public class SpiritusCatalystsEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Supercharging crystal growth for automated Spiritus production.";
+        return "Start an aspected crystal farm or speed up a growing cluster.";
     }
 
     @Override

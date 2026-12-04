@@ -21,44 +21,33 @@ public class DemonDropsEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Daemonium Trophies");
-        this.pageText("Each species of [#](8B0000)Daemonium[#]() yields a unique trophy material when slain. "
-                + "These materials cannot be obtained any other way and serve as key ingredients in recipes "
-                + "that require a tier 3 altar or higher to even begin approaching.");
+        this.pageText("Daemonium can leave trophies when they die. Some demons also carry another species' trophy. The following pages list the usual source for each.");
 
         this.page("fodder_drops", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Fodder Trophies");
-        this.pageText("[#](8B0000)Gore-Clotted Fang[#]() (Cruoris): A bloodied claw fragment, used in "
-                + "blood-themed recipes and infusions.\\\n\\\n"
-                + "[#](8B0000)Venomgland Sac[#]() (Pestis): An intact poison sac, potent in flask and "
-                + "potion crafting.\\\n\\\n"
-                + "[#](8B0000)Ectoplasmic Residue[#]() (Rancoris): Shimmering spectral goo, vital for "
-                + "ghostly and combat brews.\\\n\\\n"
-                + "[#](8B0000)Animus Mote[#]() (Animaris): A flickering soul fragment; the rarest fodder "
-                + "drop, essential for soul-binding recipes.");
+        this.pageText("[#](8B0000)Gore-Clotted Fang[#]() comes from Cruoris. You'll need one to refine Tainted Flesh into Vitae Morsels.\\\n"
+                + "\\\n"
+                + "[#](8B0000)Venomgland Sac[#]() comes from Pestis and [#](8B0000)Ectoplasmic Residue[#]() from Rancoris. Combine both with a Hollow Gut and a glass bottle to make Bottled Spite.\\\n"
+                + "\\\n"
+                + "[#](8B0000)Animus Mote[#]() comes from Animaris. It goes into the Hellforged Trim Ingot and the Grand Spiritus Gem.");
 
         this.page("standard_drops", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Standard and Elite Trophies");
-        this.pageText("[#](8B0000)Hollow Gut[#]() (Voraxis): A distended organ that never fills, used in "
-                + "hunger and drain recipes.\\\n\\\n"
-                + "[#](8B0000)Blight Marrow[#]() (Corrodis): Corroded bone seeping dark mist, key to wither "
-                + "and Ruina crafting.\\\n\\\n"
-                + "[#](8B0000)Revenant Plate[#]() (Fervidis): A chunk of undying chitin, prized for defensive "
-                + "and armor crafting.\\\n\\\n"
-                + "[#](8B0000)Frozen Marrow Shard[#]() (Doloris): Ice-veined bone, combining cold and anguish "
-                + "in a single reagent.");
+        this.pageText("[#](8B0000)Hollow Gut[#]() comes from Voraxis and goes into Bottled Spite.\\\n"
+                + "\\\n"
+                + "[#](8B0000)Blight Marrow[#]() comes from Corrodis. You'll need two pieces for a Blight Whetstone.\\\n"
+                + "\\\n"
+                + "Look for [#](8B0000)Revenant Plate[#]() on Fervidis and [#](8B0000)Frozen Marrow Shard[#]() on Doloris.");
 
         this.page("boss_drops", () -> BookSpotlightPageModel.create()
                 .withItem(NVItems.PERMAFROST_CORE.get())
                 .withTitle("Apex Trophies")
                 .withText(this.context().pageText()));
-        this.pageText("[#](8B0000)Cinder Heart Fragment[#]() (Ignis): A smoldering ember core that never "
-                + "fully cools. Combined with the [#](8B0000)Permafrost Core[#]() from Glaciaris, these two "
-                + "materials form the foundation of the most powerful demon-forged items, including the "
-                + "[#](4A0080)Sigil of the Damned[#]().");
+        this.pageText("Take a [#](8B0000)Cinder Heart Fragment[#]() from Ignis and a [#](8B0000)Permafrost Core[#]() from Glaciaris to the Hellfire Forge. Both go into the Sigil of the Damned.");
     }
 
     @Override

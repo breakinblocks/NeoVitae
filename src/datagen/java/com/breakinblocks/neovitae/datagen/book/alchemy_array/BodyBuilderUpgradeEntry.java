@@ -21,9 +21,7 @@ public class BodyBuilderUpgradeEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Body Builder");
-        this.pageText("The armor observes your habits of nourishment and responds in kind, hardening your "
-                + "frame against impact. Grants an [#](4A0080)anchored stance[#]() that resists being thrown and "
-                + "bolsters your vitality considerably.");
+        this.pageText("Body Builder helps you resist knockback. At levels 4 and 5 it also increases your maximum health.");
 
         this.page("details", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
@@ -38,7 +36,7 @@ public class BodyBuilderUpgradeEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Feed yourself well and the armor fortifies your body in turn.";
+        return "Stand your ground when you're hit.";
     }
 
     @Override

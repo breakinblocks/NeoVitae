@@ -21,9 +21,9 @@ public class SmeltingAnointmentEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Slow-burning Oil");
-        this.pageText("[#](8B0000)Slow-burning Oil[#]() infuses the tool with a smoldering heat that smelts blocks "
-                + "the instant they are broken. Ore becomes ingot in a single swing.\\\n\\\n"
-                + "Valid items: anything in [#](8B0000)#neovitae:anointable/mining[#]().\\\n\\\nApplies: Heated Tool I (256 blocks)");
+        this.pageText("[#](8B0000)Slow-burning Oil[#](). Heated Tool smelts drops that have a furnace recipe. Other "
+                + "drops stay as they are.\\\n\\\n"
+                + "Applies to [#](8B0000)#neovitae:anointable/mining[#](). A basic vial gives 256 uses.");
 
         this.page("recipe1", () -> BookTabulaVitaeRecipePageModel.create()
                 .withRecipeId1("neovitae:alchemytable/smelting_anointment")
@@ -39,7 +39,7 @@ public class SmeltingAnointmentEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Smelts blocks on contact through residual heat.";
+        return "Smelts eligible drops as you mine.";
     }
 
     @Override

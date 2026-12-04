@@ -26,11 +26,9 @@ public class ObsidianCloakFlaskEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Obsidian Cloak");
-        this.pageText("The [#](8B0000)Obsidian Cloak[#]() elixir sheathes the body in an invisible mantle of volcanic "
-                + "hardness, reducing all non-magical damage by 20%% per level. Arrows glance. Blades "
-                + "skid. Only [#](4A0080)arcane forces[#]() bypass it.\\\n\\\n"
-                + "Brewed by combining a flask of [#](8B0000)Hard Cloak[#]() with [#](8B0000)Diamond[#]() and [#](8B0000)Crying Obsidian[#]() "
-                + "at the Tabula Vitae.");
+        this.pageText("[#](8B0000)Obsidian Cloak[#]() cuts incoming damage by 20%% per level, including damage from "
+                + "blades and arrows. Direct magic damage bypasses it. Add a diamond and crying obsidian to a "
+                + "[#](8B0000)Hard Cloak[#]() flask.");
 
         this.page("recipe1", () -> BookFlaskRecipePageModel.create()
                 .withRecipeId1("neovitae:flask/hard_to_obsidian")
@@ -49,7 +47,7 @@ public class ObsidianCloakFlaskEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "A mantle of volcanic hardness against physical harm.";
+        return "Reduces incoming damage except direct magic.";
     }
 
     @Override

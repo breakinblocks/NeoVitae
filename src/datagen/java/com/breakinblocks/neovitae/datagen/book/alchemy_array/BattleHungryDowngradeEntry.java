@@ -21,10 +21,8 @@ public class BattleHungryDowngradeEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Battle Hungry");
-        this.pageText("The armor develops a bloodlust that seeps into your belly. If you fail to attack "
-                + "something recently, gnawing hunger overtakes you. Higher levels shorten the grace period "
-                + "and intensify the starvation.\\\n\\\n"
-                + "[#](4A0080)The armor feeds on violence. Deny it, and it feeds on you instead.[#]()");
+        this.pageText("After 30 seconds without dealing damage at level 1, you'll start gaining exhaustion each second. Dealing "
+                + "damage resets the timer. At level 5 you have 20 seconds between hits.");
 
         this.page("recipe", () -> BookSentientDowngradeRecipePageModel.create()
                 .withRecipeId1("neovitae:downgrade/battle_hungry"));
@@ -37,7 +35,7 @@ public class BattleHungryDowngradeEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "The armor craves combat; starve it of violence, and it starves you.";
+        return "Hunger builds between fights.";
     }
 
     @Override

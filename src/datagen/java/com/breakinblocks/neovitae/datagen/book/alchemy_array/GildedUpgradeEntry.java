@@ -21,14 +21,12 @@ public class GildedUpgradeEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Gilded");
-        this.pageText("The armor takes on a subtle golden sheen, marking you as an ally to the Piglins "
-                + "of the Nether. They regard you as they would any creature wearing gold.");
+        this.pageText("With Gilded on a full Sentient set, piglins recognize the armor as gold.");
 
         this.page("details", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("[#](B8860B)Trained by[#](): Handing a [#](8B0000)Gold Ingot[#]() directly to a Piglin. "
-                + "It must be given by hand, not dropped.\\\n\\\n"
-                + "[#](B8860B)Maximum level[#](): 1");
+        this.pageText("Look for a Gilded Tome in the Foreman's treasure. Apply it to your worn armor. This upgrade has one "
+                + "level.");
     }
 
     @Override
@@ -38,7 +36,7 @@ public class GildedUpgradeEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "A golden sheen earns the Piglins' grudging respect.";
+        return "Wear Sentient Armor around piglins.";
     }
 
     @Override

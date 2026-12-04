@@ -1,56 +1,37 @@
 # Blood Orbs and Anima
 
-Beneath the surface of the world lies your **Anima**, an invisible lattice of living energy. This is the network that binds your soul to every sigil you wield, every ritual you ignite, every vitaemantic instrument you have ever touched. Think of it as a vast, hidden reservoir of **Essentia Vitae** (EV) refined and stored beyond the physical realm, unique to you alone.
+Your **Anima** holds Essentia Vitae beyond the reach of a bucket. A bound Orb of Vitae connects that reserve to an [Ara Vitae](Ara-Vitae-and-Runes).
 
-## Binding
+## Binding and offering blood
 
-When you first grip a bindable item and will it to life, it imprints upon your Anima. From that moment forward, any EV cost the item demands is drawn from your network. Should the Anima run dry, some items will take payment directly from your flesh instead.
+Use a new orb once to bind it to yourself. Use it again in your main hand to offer one heart, worth **200 EV** by default before bonuses. An altar within five blocks receives the offering if its basin has room. Otherwise the orb stores as much as its own tank can hold. A Blessed Sacrifice from an Incense Altar lets you make a larger offering and leaves you with Soul Fray.
 
-Other workings, such as a hungry **[Ritual](Rituals)** that has drained you completely, inflict unceasing nausea until the ritual is silenced or your Anima is replenished.
+## Moving EV between orb, altar and Anima
 
-## Filling the Anima
+- **To fill the basin**, place a bound orb containing EV on the altar. With at least 1,000 EV of room in the basin, it empties at ten times the orb's usual fill rate. With less room, it sends EV to your Anima at the normal rate.
+- **To fill your Anima**, place an empty bound orb on an altar containing EV. If you just emptied the orb there, lift it out and put it back. Speed Runes increase the transfer rate.
+- **To fill an orb in combat**, hold it in your off hand when you kill a creature. You gain 10 EV per point of its maximum health, up to the space left in the orb. A creature with 20 health gives 200 EV before Bonus Sacrifice modifiers. This harvest goes into the orb you carry.
+- **For automatic charging**, place the orb in an [Orb Vitae Link](Automating-the-Ara-Vitae#with-an-orb-vitae-link). It draws from the basin whenever the altar and its crafting Links are idle.
 
-To fill your Anima, you require an **Orb of Vitae**, a crystallised anchor between your soul and the altar's power.
+## Orb tiers
 
-- **Right-click with the orb in hand** to open your essentia vitae. Near an Ara Vitae the blood flows straight into the altar's basin; away from one it is stored in the orb's own internal reservoir to carry and deposit later. While a **Blessed Sacrifice** from an Incense Altar is upon you, this offering is far greater, after which you fall into Soul Fray.
-- **Place the orb within a charged [Ara Vitae](Ara-Vitae-and-Runes).** The altar pours its Essentia Vitae through the orb into your Anima, limited only by your altar's Speed Runes.
+| Minimum altar tier | Orb of Vitae | Ingredient | Craft cost | Anima fill limit | Orb tank |
+| ---: | --- | --- | ---: | ---: | ---: |
+| 0 | Novicius | Diamond | 2,000 EV | 5,000 EV | 4,000 mB |
+| 1 | Discipulus | Block of Redstone | 5,000 EV | 25,000 EV | 6,000 mB |
+| 2 | Veneficus | Block of Gold | 25,000 EV | 150,000 EV | 8,000 mB |
+| 3 | Magus | Weak Blood Shard | 40,000 EV | 1,000,000 EV | 10,000 mB |
+| 4 | Dominus | Hellforged Block | 80,000 EV | 5,000,000 EV | 12,000 mB |
+| 5 | Divinus | Crystal Cluster | 200,000 EV | 10,000,000 EV | 14,000 mB |
 
-The orb harbors that internal reservoir between sacrifices. When you place an orb containing stored blood back upon an Ara Vitae, the altar drains the reservoir at **10x the normal fill rate** and rapidly refills the basin; if the basin is already nearly full, the EV is channeled into your Anima instead. Once the reservoir is empty the orb rests; lift it out and set it back and the altar fills your Anima as usual. To automate this, seat the orb in an **[Orb Vitae Link](Routing-Network)** beside an altar and let it charge your Anima continuously.
-
-### Harvest of the Slain
-
-Slay any creature while an Orb of Vitae rests in your off-hand and the orb drinks deeply of the fallen. The victim's life force is converted into EV and drawn directly into the orb's internal reservoir at **10 EV per point of maximum health**:
-
-- A slain zombie (20 HP) yields **200 EV**.
-- An Ender Dragon (200 HP) yields **2,000 EV**.
-
-The **Bonus Sacrifice** attribute further multiplies this harvest. Combine the orb's altar-drain behavior with combat farming; fill the orb on the battlefield, then drop it on the Ara Vitae for a 10x rate top-up.
-
-## Orb Tiers
-
-Each orb is forged at an Ara Vitae of its tier, and each raises your Anima's maximum capacity further than the last.
-
-| Tier | Orb            | Anima Capacity |
-|------|----------------|----------------|
-| 0    | Novicius Orb   | 5,000 EV       |
-| 1    | Discipulus Orb | 25,000 EV      |
-| 2    | Veneficus Orb  | 150,000 EV     |
-| 3    | Magus Orb      | 1,000,000 EV   |
-| 4    | Dominus Orb    | 5,000,000 EV   |
-| 5    | Divinus Orb    | 10,000,000 EV  |
-
-Should even the Divinus Orb not sate your ambitions, **Runes of the Orb** carved around the altar stretch the Anima further still. See **[Ara Vitae and Runes](Ara-Vitae-and-Runes)** for the rune families.
+Runes of the Orb raise the limit for Anima charging at that altar. The separate fluid tank in the orb stays the same size.
 
 ## Sanguine Ward
 
-Any Orb of Vitae held in the off-hand may be raised as a ward. Hold the **use key** to conjure a translucent barrier of crystallised Essentia Vitae before you. The ward persists for as long as you hold the key and vanishes the instant you release it.
+Hold the **Blood Shield** key with an orb in your off hand. It's bound to the right mouse button by default. Face an incoming projectile to block it. Tridents and Throwing Daggers stop at the ward where you can recover them. Melee attacks and projectiles from behind still hit you.
 
-While active, the ward stops **ranged attacks** that come from your **front arc**: arrows, tridents, fireballs, and anything else that flies. Ordinary shots are consumed outright, but anything you would normally get back, a **trident** or a **Throwing Dagger**, is set down at the face of the ward instead and falls to the ground for you to collect. Maintaining the ward drains **50 EV per second** from your Anima, and it cannot be raised at all if your Anima is below **200 EV**. The exact drain rate and threshold are configurable in `config/neovitae-server.toml`, so pack-makers may tune the cost to taste.
-
-> The ward turns aside arrows, not axes. Melee blows land through it as normal, and anything arriving from behind or the sides bypasses it entirely. It is an answer to skeletons and blaze fire, not to a creeper in your face.
+By default, raising the ward needs at least **200 EV** in your Anima. Keeping it up costs **50 EV per second**. Release the key to lower it.
 
 ## Reading the Anima
 
-A comparator placed against an Ara Vitae with a **Blood Stained Glass** block beneath it reads the Anima of whichever player's orb sits in the basin. Signal strength scales to the orb's tier, not the network's absolute size; the same 500,000 EV will overflow a Novicius reading but barely tickle a Magus. When the orb is bound to a team via NeoVitae Teams, the comparator reads the team's pooled Anima automatically. See the [Ara Vitae](Ara-Vitae-and-Runes) page for full redstone integration.
-
-See also: **[Sigils](Sigils)** (which draw on the Anima), **[Sentient Armor](Sentient-Armor)** (the Repair upgrade pays in EV), **[Spiritus, Aspects and Crystals](Spiritus-Aspects-and-Crystals)** (a parallel network for a different kind of will).
+Put Blood Stained Glass directly beneath an Ara Vitae and seat a bound orb in the basin. An adjacent comparator measures the owner's Anima against the orb's fill limit, including orb rune bonuses. With a Magus Orb and no bonuses, 500,000 EV fills half the meter.

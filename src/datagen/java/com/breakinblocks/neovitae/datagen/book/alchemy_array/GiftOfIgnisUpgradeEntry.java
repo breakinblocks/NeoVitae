@@ -21,15 +21,13 @@ public class GiftOfIgnisUpgradeEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Gift of Ignis");
-        this.pageText("The armor absorbs the memory of flame and learns to shield you from it. Grants "
-                + "[#](4A0080)Fire Resistance[#](). Higher levels extend the duration and reduce the cooldown "
-                + "between activations.");
+        this.pageText("When you catch fire and the armor is ready, it grants [#](4A0080)Fire Resistance[#](). At level 1 you're "
+                + "protected for 30 seconds, with a five-minute cooldown. At level 5 the protection lasts a minute and the "
+                + "cooldown drops to two minutes.");
 
         this.page("details", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("[#](B8860B)Trained by[#](): Being on fire. [#](2E8B57)A Potion of Fire Resistance is "
-                + "highly recommended during training.[#]()\\\n\\\n"
-                + "[#](B8860B)Maximum level[#](): 5");
+        this.pageText("[#](B8860B)Trained by[#](): Spending time on fire.\\\n\\\n[#](B8860B)Maximum level[#](): 5");
     }
 
     @Override
@@ -39,7 +37,7 @@ public class GiftOfIgnisUpgradeEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "The armor remembers the flame and learns to refuse it.";
+        return "Gain Fire Resistance when you catch fire.";
     }
 
     @Override

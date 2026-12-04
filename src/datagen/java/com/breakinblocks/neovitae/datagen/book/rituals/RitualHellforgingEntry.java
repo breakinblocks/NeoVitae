@@ -47,30 +47,26 @@ public class RitualHellforgingEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Hellforged Armor");
-        this.pageText("Each Hellforged piece gains armor, toughness and knockback resistance to match Netherite, "
-                + "and no longer burns in fire or lava.\\\n\\\n"
-                + "A Hellforged chestplate holds [#](B8860B)100[#]() more Upgrade Points, to "
-                + "[#](B8860B)700[#](), and learns [#](B8860B)half again as fast[#]() from training. Tomes and "
-                + "rituals are unaffected.");
+        this.pageText("Hellforged Sentient Armor has Netherite-grade armor, toughness and knockback resistance and won't burn in fire or lava.\\\n"
+                + "\\\n"
+                + "Hellforging a 600-point chestplate raises its capacity to [#](B8860B)700[#](). It earns [#](B8860B)50%% more training experience[#](). Tomes and rituals give their usual amounts.");
 
         this.page("tools", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Hellforged Tools");
-        this.pageText("A Hellforged Sentient tool mines, drops and lasts like Netherite even with no Spiritus "
-                + "carried, deals [#](B8860B)30%% more damage[#]() and drains a quarter less Spiritus per swing.\\\n\\\n"
-                + "The Lex Vitae takes the same damage and drain bonuses, grows half again as fast, and can switch "
-                + "between Fortune and Silk Touch: hold sneak and press the [#](8B0000)Cycle Mode[#]() key.");
+        this.pageText("A Hellforged Sentient tool keeps its Netherite-grade mining and durability even when you're out of Spiritus. By default it deals 30%% more damage and spends 25%% less Spiritus per swing.\\\n"
+                + "\\\n"
+                + "The Lex Vitae gains the same damage and drain bonuses and grows 50%% faster. To switch between Fortune and Silk Touch, hold Sneak and press Cycle Mode.");
 
         this.page("overcharge", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Overcharge");
-        this.pageText("A Hellforged tool or Lex Vitae keeps growing stronger past "
-                + "[#](4A0080)4,000 Spiritus[#](). Each doubling of what you carry adds the same amount, up to "
-                + "[#](4A0080)32,000[#](), where the bonuses Spiritus grants to damage, speed, drops and reach are "
-                + "half again their usual peak. "
-                + "The drain per swing rises with it.");
+        this.pageText("A Hellforged tool or Lex Vitae continues to grow stronger beyond "
+                + "[#](4A0080)4,000 Spiritus[#](). Every time your Spiritus doubles, its bonuses increase by the same amount, up to "
+                + "[#](4A0080)32,000[#](). At this point, the bonuses to damage, speed, drops, and reach are "
+                + "50%% stronger than their normal maximum. Keep in mind that each swing will also consume more Spiritus.");
     }
 
     @Override

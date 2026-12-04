@@ -22,22 +22,18 @@ public class HydrationEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("The Hydration Cell");
-        this.pageText("Fitted with a [#](8B0000)Primitive Hydration Cell[#](), the Athanor becomes a font of "
-                + "elemental water, saturating and transforming matter at the molecular level. "
-                + "Ensure you supply it with Water, or the cell thirsts in vain.\\\n\\\n"
-                + "[#](2E8B57)Hydration Cells degrade with use, but Unbreaking or Mending enchantments "
-                + "extend their service considerably.[#]()");
+        this.pageText("Insert a [#](8B0000)Primitive Hydration Cell[#]() to the Athanor and supply the fluid its recipe calls for. Most recipes use water. The cell wears as it works.");
 
         this.page("recipe_hydration", () -> BookCraftingRecipePageModel.create()
                 .withRecipeId1(ResourceLocation.fromNamespaceAndPath("neovitae", "primitive_hydration_cell"))
                 .withText(this.context().pageText()));
-        this.pageText("Among its many uses, the Hydration Cell can produce Clay - the [#](4A0080)Cornerstone of Balance[#]().");
+        this.pageText("A Hydration Cell can turn sand or terracotta into clay in the Athanor.");
 
         this.page("clay", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Clay and Terracotta");
-        this.pageText("The cell's waters can coax clay from the driest materials:\n\n"
+        this.pageText("The cell's waters can extract clay from the driest materials:\n\n"
                 + "- Sand to Clay (requires Water)\n"
                 + "- Terracotta to Clay (requires Water)");
 
@@ -45,7 +41,7 @@ public class HydrationEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Washing Away Color");
-        this.pageText("The Hydration Cell's waters can strip dye from woven and vitreous materials:\n\n"
+        this.pageText("The Hydration Cell's waters can strip dye from items and blocks as well:\n\n"
                 + "- Beds (any color to white)\n"
                 + "- Wool (any color to white)\n"
                 + "- Carpet (any color to white)\n"
@@ -59,17 +55,14 @@ public class HydrationEntry extends EntryProvider {
         this.pageTitle("Earth and Essence");
         this.pageText("Further transmutations the cell enables:\n\n"
                 + "- Dirt to Mud (requires Water)\n"
-                + "- [#](8B0000)Saturated Tau[#]() to [#](8B0000)Weak Blood Shard[#]() "
+                + "- [#](8B0000)Strong Tau[#]() to [#](8B0000)Weak Blood Shard[#]() "
                 + "(requires [#](4A0080)Essentia Vitae[#]())");
 
         this.page("concrete", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Setting Concrete");
-        this.pageText("All sixteen hues of Concrete Powder can be solidified into Concrete within the Athanor "
-                + "using the Hydration Cell and Water - a far tidier method than dumping powder into a stream.\\\n\\\n"
-                + "White, Light Gray, Gray, Black, Brown, Red, Orange, Yellow, Lime, Green, Cyan, Light Blue, "
-                + "Blue, Purple, Magenta, and Pink.");
+        this.pageText("Supply the Athanor with water and any color of concrete powder. The Hydration Cell sets the powder into concrete of the same color.");
 
         this.page("moss", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
@@ -89,7 +82,7 @@ public class HydrationEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Hastening Patina");
-        this.pageText("The cell accelerates the slow breath of oxidation upon copper, advancing it through each stage:\n\n"
+        this.pageText("The cell accelerates the oxidation of copper, advancing it through each stage:\n\n"
                 + "- Copper Block to Exposed, Exposed to Weathered, Weathered to Oxidized\n"
                 + "- Cut Copper through all oxidation stages\n"
                 + "- Cut Copper Stairs through all stages\n"
@@ -104,7 +97,7 @@ public class HydrationEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "The Hydration Cell saturates, dissolves, and transforms within the Athanor.";
+        return "The Hydration Cell saturates, dissolves, and transforms items within the Athanor.";
     }
 
     @Override

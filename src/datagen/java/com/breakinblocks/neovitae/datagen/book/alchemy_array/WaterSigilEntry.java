@@ -20,23 +20,18 @@ public class WaterSigilEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Water Sigil");
-        this.pageText("The [#](8B0000)Water Sigil[#]() conjures a source of water from nothing, drawn from "
-                + "the currents of your [#](8B0000)Anima[#]() at a cost of 100 [#](4A0080)Essentia Vitae[#]() per use. "
-                + "Aim at any solid surface and press [Use].\\\n\\\n"
-                + "Should your reserves prove insufficient, the sigil draws the toll from your own blood "
-                + "instead.");
+        this.pageText("Use the [#](8B0000)Water Sigil[#]() on a surface to place a water source. The base cost is 100 EV. If "
+                + "your [#](8B0000)Anima[#]() can't cover it, the missing EV can cost you health.");
 
         this.page("recipe", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("Forge the [#](8B0000)Water Reagent[#]() in the [#](8B0000)Tabula Vitae[#](), then inscribe "
-                + "an [#](8B0000)Alchemy Array[#]() with the reagent as base and a [#](8B0000)Tabula Rasa[#]() as "
-                + "catalyst.\\\n\\\n[#](4A0080)An endless spring, born of sacrifice.[#]()");
+        this.pageText("Make Reagent Water in the [#](8B0000)Tabula Vitae[#](). Place it on an [#](8B0000)Alchemy Array[#]() "
+                + "first, then add a [#](8B0000)Tabula Rasa[#]().");
 
         this.page("tabula_vitae", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("The [#](8B0000)Water Sigil[#]() may also serve as a component in the "
-                + "[#](8B0000)Tabula Vitae[#](), automating the production of [#](8B0000)Water Buckets[#](). "
-                + "The sigil itself is not consumed in this process.");
+        this.pageText("Combine the sigil with an empty Bucket in the [#](8B0000)Tabula Vitae[#]() to make a Water Bucket. The "
+                + "sigil is reusable.");
     }
 
     @Override
@@ -46,7 +41,7 @@ public class WaterSigilEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Conjure water from the currents of your Anima.";
+        return "Place a water source for 100 EV.";
     }
 
     @Override

@@ -33,7 +33,7 @@ public class RitualFeatheredKnifeEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Blood Freely Given");
-        this.pageText("Where the Well of Suffering takes from unwilling victims, this ritual draws from the practitioner's own vitality, a more honorable, if painful, path. Every second it takes half a heart from each blood mage near the Master Ritual Stone and deposits the [#](8B0000)Essentia Vitae[#]() into a nearby [#](8B0000)Ara Vitae[#](), stopping once you fall to 30%% of your health. Efficiency improves with [#](8B0000)Runes of Self Sacrifice[#]() and the [#](8B0000)Tough Palms[#]() upgrade. An [#](8B0000)Incense Altar[#]() only helps when the ritual is fed [#](8B0000)Spiritus Ruina[#]().");
+        this.pageText("Stand near the Master Ritual Stone with an [#](8B0000)Ara Vitae[#]() in range. By default the ritual takes half a heart each second from eligible players until they reach 30%% health. Runes of Self Sacrifice and Tough Palms improve the altar's yield. The ritual can use your incense bonus if the chunk has Spiritus Ruina.");
 
         this.page("spiritus_effects", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())

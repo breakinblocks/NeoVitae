@@ -24,11 +24,7 @@ public class KeysEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Dungeon Keys");
-        this.pageText("The [#](4A0080)Demon Realm[#]() does not yield its secrets freely. Its sealed doors "
-                + "demand [#](8B0000)Keys[#](), forged or found. The humblest is the "
-                + "[#](8B0000)Simple Dungeon Key[#](), recovered from [#](8B0000)Antechamber[#]() and dungeon "
-                + "chests or forged by your own hand; sturdier rooms call instead for a "
-                + "[#](8B0000)Standard Dungeon Key[#](). Each key opens only the kinds of door it was cut for.");
+        this.pageText("Use a [#](8B0000)Simple Dungeon Key[#]() on seals in the Antechamber. In an Endless dungeon, bring Standard Dungeon Keys for ordinary rooms. Both types can open connecting corridors.");
 
         this.page("spawner_drops", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
@@ -41,38 +37,25 @@ public class KeysEntry extends EntryProvider {
 
         this.page("distortions", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("As you delve deeper, you may encounter [#](4A0080)Spatial Distortions[#](), anomalies "
-                + "that conceal either a unique, uncraftable key or a door that only such a key can open. "
-                + "These fractures manifest only within the Endless Realm proper; you will never find one "
-                + "in the Antechamber.");
+        this.pageText("When the dungeon announces strange noises or a roar, new kinds of room can appear. You'll need a [#](8B0000)Mine Entrance Key[#]() for the mine entrance and another for the Foreman's chamber.");
 
         this.page("mines_key", () -> BookSpotlightPageModel.create()
                 .withItem(NVItems.MINE_ENTRANCE_KEY.get())
                 .withTitle("The Mines")
                 .withText(this.context().pageText()));
-        this.pageText("The passage to [#](8B0000)The Mines[#]() opens only to the "
-                + "[#](8B0000)Mine Entrance Key[#](). Forge it in the [#](8B0000)Hellfire Forge[#]() from a "
-                + "[#](8B0000)Tabula Animata[#](), an [#](8B0000)Echo Shard[#](), a [#](8B0000)Diamond[#](), "
-                + "and a [#](8B0000)Simple Dungeon Key[#]() - or recover one from the chests of standard "
-                + "dungeons. Beyond that threshold broods the [#](8B0000)Foreman[#](); fell him and he "
-                + "surrenders a clutch of [#](8B0000)Mine Dungeon Keys[#](), the only keys that breach the "
-                + "deeper workings, where [#](8B0000)Demonite Ore[#]() and rare plunder await.");
+        this.pageText("Forge a [#](8B0000)Mine Entrance Key[#]() from a Tabula Animata, an Echo Shard, a diamond and a Simple Dungeon Key. You can also find one in standard-dungeon loot.");
 
         this.page("simple_key", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Simple Dungeon Key");
-        this.pageText("A [#](8B0000)Simple Dungeon Key[#]() is forged in the [#](8B0000)Hellfire Forge[#]() "
-                + "from a pair of [#](8B0000)Iron Ingots[#]() and a pinch of [#](8B0000)Corrupted Dust[#](). "
-                + "One wonders why the demons never thought to simply pick the locks.");
+        this.pageText("Forge a [#](8B0000)Simple Dungeon Key[#]() from two iron ingots and [#](8B0000)Tiny Corrupted Dust[#](). One wonders why the demons never thought to pick the locks.");
 
         this.page("mine_key", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Mine Dungeon Key");
-        this.pageText("[#](8B0000)Mine Dungeon Keys[#]() cannot be forged. The [#](8B0000)Foreman[#]() who "
-                + "guards the mine drops several at once, and the trial spawners in the Mines can drop them too. "
-                + "Best him and the deeper doors are yours. Steel your nerves, practitioner.");
+        this.pageText("The Foreman drops two to four [#](8B0000)Mine Dungeon Keys[#](). Trial spawners in the Mines can also reward you with one. Once you've setup a torment nexus they can provide a consistent supply of keys and hellforged parts.");
 
         this.page("mine_door_image", () -> BookImagePageModel.create()
                 .withImages(ResourceLocation.fromNamespaceAndPath(NeoVitae.MODID, "images/entries/dungeon/mine_door.png"))

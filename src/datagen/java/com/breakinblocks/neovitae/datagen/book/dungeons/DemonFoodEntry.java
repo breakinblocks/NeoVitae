@@ -21,31 +21,25 @@ public class DemonFoodEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Tainted Provisions");
-        this.pageText("The dungeons offer little in the way of wholesome sustenance, but a resourceful "
-                + "vitaemancer can make do with what the dead leave behind.");
+        this.pageText("Save some Tainted Flesh for the Hellfire Forge. Eaten raw it can give you Wither, but it also goes into Vitae Morsels.");
 
         this.page("tainted_flesh", () -> BookSpotlightPageModel.create()
                 .withItem(NVItems.TAINTED_FLESH.get())
                 .withTitle("Tainted Flesh")
                 .withText(this.context().pageText()));
-        this.pageText("Dropped by most Daemonium, this dark meat staves off hunger but "
-                + "carries a [#](8B0000)risk of a brief withering curse[#](). Desperation "
-                + "food at best; useful as a crafting base at worst.");
+        this.pageText("Tainted Flesh restores four hunger points. Each piece has a 30%% chance of giving you Wither I for five seconds.");
 
         this.page("vitae_morsel", () -> BookSpotlightPageModel.create()
                 .withItem(NVItems.VITAE_MORSEL.get())
                 .withTitle("Vitae Morsel")
                 .withText(this.context().pageText()));
-        this.pageText("Tainted Flesh refined through the [#](8B0000)Hellfire Forge[#]() with a [#](8B0000)Weak Blood Shard[#]() and [#](8B0000)Gore-Clotted Fang[#](). Restores 8 hunger points and 12.8 saturation, and grants [#](2E8B57)Regeneration I and Resistance I for 30 seconds[#](). Can be eaten even when full.");
+        this.pageText("Forge two Tainted Flesh, one Weak Blood Shard and one Gore-Clotted Fang into four [#](8B0000)Vitae Morsels[#](). A morsel restores eight hunger points and 12.8 saturation and gives you Regeneration I and Resistance I for 30 seconds. You can eat one when you're full.");
 
         this.page("bottled_spite", () -> BookSpotlightPageModel.create()
                 .withItem(NVItems.BOTTLED_SPITE.get())
                 .withTitle("Bottled Spite")
                 .withText(this.context().pageText()));
-        this.pageText("A vile draught brewed from [#](8B0000)Ectoplasmic Residue[#](), "
-                + "[#](8B0000)Venomgland Sac[#](), and [#](8B0000)Hollow Gut[#](). Floods the body with "
-                + "[#](8B0000)unnatural might[#]() but dulls coordination and leaves the drinker lethargic. "
-                + "A combat stimulant with a bitter cost.");
+        this.pageText("A glass bottle, Ectoplasmic Residue, a Venomgland Sac and a Hollow Gut make two bottles in the forge. Each drink gives you [#](8B0000)Strength II[#]() for 30 seconds and Mining Fatigue I for 15 seconds.");
     }
 
     @Override

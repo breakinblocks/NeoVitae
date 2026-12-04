@@ -20,18 +20,13 @@ public class MovementArraysEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Movement Arrays");
-        this.pageText("A pair of arrays designed to hurl anything that crosses their threshold, players, "
-                + "creatures, loose items alike. One propels horizontally in the direction the entity faces; "
-                + "the other launches straight upward.");
+        this.pageText("A Speed Array sends entities in the direction the array faces. An Updraft Array sends them upward.");
 
         this.page("recipes", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("[#](8B0000)Speed Array[#](): Launches entities horizontally in the direction they face. "
-                + "Inscribed via [#](8B0000)Alchemy Array[#]().\\\n\\\n"
-                + "[#](8B0000)Updraft Array[#](): Hurls entities skyward with considerable force. "
-                + "Inscribed via [#](8B0000)Alchemy Array[#]().\\\n\\\n"
-                + "[#](2E8B57)Useful for rapid transit systems, mob processing, or simply entertaining "
-                + "oneself at a guest's expense.[#]()");
+        this.pageText("For a [#](8B0000)Speed Array[#](), use a Feather followed by Redstone Dust. For Updraft, use a Feather "
+                + "followed by Glowstone Dust. Line up the [#](8B0000)Speed Array[#]() with the route you want entities to "
+                + "take.");
     }
 
     @Override
@@ -41,7 +36,7 @@ public class MovementArraysEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Arrays of force, hurl creatures and objects with vitaemantic velocity.";
+        return "Launch entities forward or straight up.";
     }
 
     @Override

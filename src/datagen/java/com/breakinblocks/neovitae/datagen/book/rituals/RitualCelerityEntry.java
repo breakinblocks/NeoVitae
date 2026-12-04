@@ -33,12 +33,9 @@ public class RitualCelerityEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("The Quickened Hearth");
-        this.pageText("Every [#](8B0000)Athanor[#](), [#](8B0000)Hellfire Forge[#](), [#](8B0000)Tabula Vitae[#]() and "
-                + "[#](8B0000)Sanguine Crafter[#]() within the circle works at [#](8B0000)twice[#]() its usual pace. "
-                + "This adds to whatever already hastens the machine, such as an Athanor's tool or a rich Aura.\\\n\\\n"
-                + "A craft costs no more than it would without the ritual. The ritual itself draws "
-                + "[#](4A0080)Essentia Vitae[#]() each second for every machine that is working; idle machines cost nothing.\\\n\\\n"
-                + "[#](2E8B57)Its Deus form works ten times as fast.[#]()");
+        this.pageText("An Athanor, Hellfire Forge, Tabula Vitae or Sanguine Crafter in range works twice as fast, including any speed it already gets from its tools, aura or casings. The machine still pays its usual recipe cost.\\\n"
+                + "\\\n"
+                + "The ritual itself spends 5 EV each second for every machine that's working. Idle machines are free.");
     }
 
     @Override

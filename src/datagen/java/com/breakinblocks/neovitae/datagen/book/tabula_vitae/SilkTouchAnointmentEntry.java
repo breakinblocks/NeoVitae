@@ -20,10 +20,10 @@ public class SilkTouchAnointmentEntry extends EntryProvider {
         this.page("intro", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
-        this.pageTitle("Soft Coating");
-        this.pageText("[#](8B0000)Soft Coating[#]() wraps the tool's edge in a preserving membrane, allowing blocks "
-                + "to be harvested whole rather than shattered. Does not stack with the Silk Touch enchantment.\\\n\\\n"
-                + "Valid items: anything in [#](8B0000)#neovitae:anointable/mining[#]().\\\n\\\nApplies: Soft Touch I (256 blocks)");
+        this.pageTitle("Soft Grip");
+        this.pageText("[#](8B0000)Soft Grip[#](). Soft Touch gives a tool Silk Touch I if it doesn't already have "
+                + "it. Use it to collect blocks such as glass. It can't share a tool with Fortuna Extract.\\\n\\\n"
+                + "Applies to [#](8B0000)#neovitae:anointable/mining[#](). A basic vial gives 256 uses.");
 
         this.page("recipe1", () -> BookTabulaVitaeRecipePageModel.create()
                 .withRecipeId1("neovitae:alchemytable/silk_touch_anointment")
@@ -34,12 +34,12 @@ public class SilkTouchAnointmentEntry extends EntryProvider {
 
     @Override
     protected String entryName() {
-        return "Soft Coating";
+        return "Soft Grip";
     }
 
     @Override
     protected String entryDescription() {
-        return "Preserves blocks whole upon harvest.";
+        return "Grants Silk Touch.";
     }
 
     @Override

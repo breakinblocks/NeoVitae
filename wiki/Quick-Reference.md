@@ -1,140 +1,71 @@
 # Quick Reference
 
-A glossary of every term, resource, and abbreviation you'll encounter.
+## Blood, EV and Spiritus
 
-## Resources
+**Blood** is what you offer. The [Ara Vitae](Ara-Vitae-and-Runes) stores the resulting **Essentia Vitae (EV)** in its basin. A full bucket holds 1,000 EV.
 
-**Blood**. Raw, unrefined vitality torn from living flesh by blade or sacrifice. The crude material the Ara Vitae purifies.
+**Anima** is the EV reserve behind your bound tools. An empty, bound Orb of Vitae on a charged altar fills its owner's Anima. The orb also has a separate fluid tank. Kills with an orb in your off hand fill that tank.
 
-**Essentia Vitae** (EV). Refined blood. A luminous crimson fluid produced by the Ara Vitae. Pools in the altar's basin, may be siphoned by Dislocation Runes, drawn into a bucket, or consumed by altar crafting. **Throughout the mod, "EV" and "Essentia Vitae" are interchangeable.**
+**Spiritus** powers the Hellfire Forge and Sentient equipment. A player-credited kill on an enemy affected by **Soul Snare** drops Raw Spiritus. The five Aspects are Raw, Ruina, Nihilum, Vindicta and Invictus. See [Spiritus, Aspects and Crystals](Spiritus-Aspects-and-Crystals).
 
-**Spiritus**. A separate, parallel resource representing the latent magical energy of the world. Torn from slain creatures wounded by Throwing Daggers (more efficient with a Sentient Sword). Divided into five **Aspects**. See [Spiritus](Spiritus-Aspects-and-Crystals).
+## Altar and orb tiers
 
-**Anima**. Your personal, invisible reservoir of EV. Items bound to you draw from and replenish it across any distance, any world, any dimension. Capacity is set by the tier of your **Orb of Vitae**.
+| Altar tier | Orb of Vitae | Base Anima fill limit | A use for that tier |
+| ---: | --- | ---: | --- |
+| 0 | Novicius | 5,000 EV | Make a Tabula Rasa from deepslate. |
+| 1 | Discipulus | 25,000 EV | Make an Alchemy Flask. The orb qualifies for Throwing Daggers and Arcane Scribe Tools at the Tabula Vitae. |
+| 2 | Veneficus | 150,000 EV | Craft a Master Ritual Stone. |
+| 3 | Magus | 1,000,000 EV | Make the Tabula Spiritus used in a Tenebrae Diviner or Sanguine Crafter. |
+| 4 | Dominus | 5,000,000 EV | Make Tabula Aetherea. |
+| 5 | Divinus | 10,000,000 EV | Equip the orb as the tool for a Sanguine Deus Block in the Athanor. |
 
-## Containers
+See [Ara Vitae and Runes](Ara-Vitae-and-Runes) for the ring layouts and [Blood Orbs and Anima](Blood-Orbs-and-Anima) for orb ingredients and costs.
 
-**Orb of Vitae**. The vessel that links you to your Anima. Six tiers, each with vastly greater capacity than the last:
+## Tools and equipment
 
-| Tier | Name |
-| :---: | --- |
-| 1 | Novicius Orb of Vitae |
-| 2 | Discipulus Orb of Vitae |
-| 3 | Magus Orb of Vitae |
-| 4 | Dominator Orb of Vitae |
-| 5 | Imperator Orb of Vitae |
-| 6 | Dominus Orb of Vitae |
+| Item or working | Use |
+| --- | --- |
+| Self-sacrifice | Use a bound orb in your main hand. It supplies a nearby altar with room, or fills its own tank. An altar short on EV for a tier 0 recipe can also draw blood from nearby players without orbs. |
+| Sanguine Ward | With an orb in your off hand, hold the Blood Shield key to block projectiles from the front. The default cost is 50 EV per second. |
+| Sigil | A bound tool for a particular working. The Divination Sigil reads an altar. See [Sigils](Sigils) for activation and upkeep costs. |
+| Sigil of Holding | Holds five sigils. Sneak and use it to manage the contents. |
+| Throwing Dagger | Applies Soul Snare to eligible enemies. |
+| Amethyst Throwing Dagger | The Athanor uses it with a lingering flask to make eight tipped daggers. The current craft leaves the flask's effects off the result. |
+| Sentient tools | Use [Spiritus and Aspects](Spiritus-Aspects-and-Crystals). A Sentient Sword can harvest Spiritus from kills. |
+| Sentient Armor | Develop upgrades on a shared point budget. Sentient Evolution adds 100 points per activation to the chestpiece up to 500. Deus Sentient Evolution reaches 600. A Hellforged chestpiece reaches 700 under default settings. See [Sentient Armor](Sentient-Armor). |
+| Training Bracelet | Sets limits on training particular Sentient Armor upgrades. |
+| Arcane Scribe Tool | Draw an [Alchemy Array](Alchemy-Arrays) on a surface and offer the two ingredients in order. |
+| Ritual Diviner | Select a ritual and place its stone layout. Tenebrae and Deus diviners support higher rune tiers. |
+| Anointment | Apply a vial to compatible equipment in the other hand or at a smithing table. Charges wear down through use. |
+| Alchemy Flask | Holds eight doses and can carry multiple effects. See [Tabula Vitae, Flasks and Anointments](Tabula-Vitae-Flasks-and-Anointments). |
 
-## Altar Tiers
+## Workstations and utility blocks
 
-| Tier | Notable unlocks |
-| :---: | --- |
-| **0** | Basic altar, Sacrificial Knife, Tabula Vitae, Hellfire Forge, Throwing Daggers |
-| **I** | Upgrade Runes, sigil expansion, potioncrafting, off-hand orb harvesting |
-| **II** | Rituals, Sentient Armor, Demon Realm peek (Breaching the Edge of Demon Realm) |
-| **III** | Tenebrae Diviner, Sentient Evolution, Aspected Spiritus, permanent Endless Realm gate, Sanguine Crafter |
-| **IV** | Most devastating rituals, Hellforged Parts double rune power |
-| **V** | The pinnacle. Crystal Cluster capstones, nineteen runes per side, unlimited capacity |
+| Block | Use |
+| --- | --- |
+| Ara Vitae | Transmute one item or charge the owner of a bound orb from the basin. |
+| Tabula Vitae | Six ingredient slots and a separate orb slot for EV-powered recipes. |
+| Hellfire Forge | Craft with Spiritus and a gem. See [Hellfire Forge and Sentient Equipment](Hellfire-Forge-and-Sentient-Equipment). |
+| Athanor | Change the tool to cut ore, crush fragments, hydrate materials or remove enchantments. See [Athanor and Materials](Athanor-and-Materials). |
+| Teleposer | Exchange blocks between linked positions. See [Teleposer](Teleposer). |
+| Master Ritual Stone | Anchor a ritual layout. The inverted stone supports upside-down layouts. |
+| Imperfect Ritual Stone | Activate individual workings with a block above the stone. |
+| Blood Light | Adjust brightness, color and redstone control. |
+| Blood Lantern | Suppresses nearby non-monster spawns within 16 blocks by taxicab distance. Chunk-generation spawns and the dungeon dimension are exempt. |
+| Incense Altar | Prepare a Blessed Sacrifice with a tranquility garden. |
+| Blood Tank | Store and transfer fluid. |
+| Blood Battery | Store energy for powered blocks. |
+| Spirit Cache | A container that gives off red particles when it holds items. |
+| Spiritus Crystal | Grows by drawing Spiritus from the surrounding Aura. |
+| Spiritus Crucible | Release Spiritus from a gem, loose essence or crystal into the chunk. Apply redstone to fill a rechargeable gem from the Aura. |
+| Spiritus Conduit | Draw Aura from richer chunks 16 blocks away in the cardinal directions. Chain conduits to move it farther. |
+| Crystallarium Maleficum | Seeds a crystal above itself when the chunk has enough Spiritus of one Aspect. The default threshold is 99. |
+| Spirit Accumulator | Stores up to 1,000 Spiritus of one Aspect. Choose an Aspect and lock it. It draws up to 25 per tick from its chunk while leaving at least 30 behind. |
 
-See [Ara Vitae and Runes](Ara-Vitae-and-Runes) for construction details.
+## Networks and dungeons
 
-## Tools and Items
+**Routing Conduits and Nodes** move items, fluids and energy. Input Nodes collect from sources, Output Nodes supply destinations and the Master Routing Node manages the network. Spirit Accumulators supply Spiritus to the network. See [Routing Network](Routing-Network).
 
-**Self-sacrifice**. Right-click your bound Blood Orb to bleed into it, then drop the orb in an altar to transfer the EV. An empty altar mid-craft also draws blood from nearby players to finish Tier 0 recipes.
+**Breaching the Edge of Demon Realm** opens the starter dungeon. **Highway to Hell** opens the deeper dungeon. Both lead into the dungeon dimension, `neovitae:dungeon`. See [The Endless Dungeon](The-Endless-Dungeon).
 
-**Sigil**. A one-handed tool bound to your Anima. Each costs a specific amount of EV per activation. See [Sigils](Sigils).
-
-**Sigil of Holding**. Carries up to nine other sigils; cycle with a hotkey.
-
-**Sentient Sword / Tools**. Drink Spiritus from kills, grow stronger.
-
-**Sentient Armor**. Equipped with Upgrades and Downgrades. 100-point cap baseline; **Ritual of Sentient Evolution** raises it by 100 per activation, to a maximum of 500; the **Deus Sentient Evolution** then takes it to 600 and binds Blood Mending into every piece, and the **Ritual of Hellforging** takes a chestplate to 700. **Ritual of Sentient Penance** inscribes Downgrades from thrown catalyst items, freeing points to spend.
-
-**Throwing Dagger**. Early ranged weapon and a Spiritus harvester.
-
-**Amethyst Throwing Dagger**. Throwing dagger that can be tipped with potion effects via the Tabula Vitae.
-
-**Arcane Scribe Tool**. Strikes a circle on the ground; the starting Alchemy Array.
-
-**Ritual Diviner**. Inscribes ritual stone layouts in-world. Upgraded variants (**Tenebrae Diviner**) unlock more powerful rites.
-
-**Training Bracelet**. Curio that lets you train into specific Sentient Armor upgrades over time.
-
-**Sigil of Ritual Diviner**. Rotates through known ritual layouts; color-codes required runes.
-
-## Blocks
-
-**Ara Vitae**. The central altar.
-
-**Tabula Vitae**. Six-input alchemical bench.
-
-**Hellfire Forge**. Spiritus-fueled crafting station.
-
-**Athanor**. Material processor (raw -> fragment -> gravel -> dust -> ingot).
-
-
-**Teleposer**. Linked-position spatial exchange. See [Teleposer](Teleposer).
-
-**Master Ritual Stone**. Anchor for rituals. Inverted variant for ceiling/upside-down anchoring.
-
-**Imperfect Ritual Stone**. Cheap, single-shot rituals.
-
-**Blood Light**. Configurable colored light source. Brightness, hue, redstone sensitivity all tweakable.
-
-**Blood Lantern**. A soul lantern reforged in the altar. Wards a 16-block radius against passive and ambient mob spawns. Skips suppression in the Dungeon dimension.
-
-**Incense Altar**. Multi-block ritual aid for blessings.
-
-**Blood Tank**. EV reservoir block.
-
-**Blood Battery**. Energy storage block.
-
-**Spirit Cache**. Container that stores special dungeon loot and emits light when it has contents.
-
-**Spiritus Crystal**. Placeable crystal that grows by drawing Spiritus from the local field.
-
-**Spiritus Crucible**. The chunk Aura interface. Without redstone power, drains Spiritus from a held gem (or consumes a loose Spiritus item / Spiritus Crystal) into the surrounding chunk's Aura. With redstone power, reverses the flow and fills the gem from the Aura. See [Spiritus](Spiritus-Aspects-and-Crystals).
-
-**Spiritus Conduit**. Long-range Aura pylon. Each tick, pulls Spiritus from a chunk 16 blocks away in each cardinal direction toward its own chunk. Chain pylons to move Aura across distance.
-
-**Crystallarium Maleficum**. Seeder block. When air is above and the chunk holds enough Aura (default 99), it spends that Aura over time to form the first **[Spiritus Crystal](Spiritus-Aspects-and-Crystals)** of the chunk's dominant Aspect on its top face. Further growth is then handled by the crystal itself.
-
-**Spirit Accumulator**. Aura reservoir. Holds 1000 Spiritus of one Aspect. Placed unattuned; right-click to cycle the Aspect, crouch-click to lock it, or right-click with a Spiritus crystal to lock straight to that Aspect. Skims up to 25 per tick from its own chunk once locked, never below 30. Acts as a routing input node. See [Spiritus](Spiritus-Aspects-and-Crystals).
-
-## Networks
-
-**Routing Conduit**. Pipe for item/fluid/energy routing.
-
-**Input Routing Node**, **Output Routing Node**. The endpoints of a routing network.
-
-**Master Routing Node**. The brain of a routing network. Configures priorities, energy rates, filters.
-
-**Spiritus channel**. Output Nodes carry a Spiritus tab: pick an Aspect and a Keep figure, and the node holds its own chunk's Aura at that level, drawing from Spirit Accumulators on the network. No adjacent block required.
-
-See [Routing Network](Routing-Network).
-
-## Dimension
-
-**Dungeon dimension** (`neovitae:dungeon`). The Endless Realm. Procedurally assembled from hand-authored rooms.
-
-**Breaching the Edge of Demon Realm**. Tier II ritual; one-shot Starter tier dungeon, limited passage to the Demon Realm.
-
-**Highway to Hell**. Tier III ritual; permanent gate to the Endless tier dungeon.
-
-## Defenses
-
-**Sanguine Ward**. A shield raised with an Orb of Vitae in the off-hand. Stops ranged attacks from your front arc; melee still lands. Ordinary shots are consumed, while tridents and Throwing Daggers drop at the ward for retrieval. Costs EV per second while held. See [Blood Orbs and Anima](Blood-Orbs-and-Anima).
-
-**Soul Snare**. Invisible status effect applied by Throwing Daggers to hostile mobs on hit. A snared mob, when killed, yields **Raw Spiritus** to its killer (this is how daggers harvest before a Sentient Sword is in hand). Does not affect mob behavior.
-
-## Combat Modifiers
-
-**Anointments**. Tool/weapon coatings applied without breaking your hand-hold. Deplete with use, not time. See [Tabula Vitae, Flasks and Anointments](Tabula-Vitae-Flasks-and-Anointments).
-
-**Flask**. Reusable potion container with custom effect components and configurable duration tiers.
-
-**Upgrade / Downgrade**. Sentient Armor modifiers competing for a configurable point budget. See [Sentient Armor](Sentient-Armor).
-
-## In-Game Documentation
-
-**Scriptura Vitae**. The in-game guidebook. Modonomicon-powered with parallax category backgrounds, custom recipe page types for every machine, and full prose explanations of every system. Craft one in vanilla crafting; it's the canonical player reference.
+**Scriptura Vitae** is the in-game guide. Craft it from a book and four redstone dust. Its altar diagrams and recipe pages are available while you build.

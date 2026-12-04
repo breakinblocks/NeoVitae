@@ -23,12 +23,8 @@ public class BloodTankEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Blood Tank");
-        this.pageText("The [#](8B0000)Blood Tank[#]() is a portable reservoir, capable of holding [#](4A0080)Essentia Vitae[#]() "
-                + "and other fluids. Fill or drain it by right-clicking with a bucket or similar vessel. "
-                + "The tank faithfully retains its contents when broken, making it ideal for transporting "
-                + "large volumes between locations.\\\n\\\n"
-                + "It glows faintly according to its contents. Each tier doubles the previous capacity, "
-                + "beginning at [#](B8860B)16 Buckets[#]() and reaching a staggering [#](B8860B)524,288 Buckets[#]() at tier 16.");
+        this.pageText("Use a bucket to fill or drain a [#](8B0000)Blood Tank[#](). When you break the tank, its fluid stays "
+                + "inside. A tier 1 tank holds 16 buckets.");
 
         this.page("recipe", () -> BookHellfireForgeRecipePageModel.create()
                 .withRecipeId1(ResourceLocation.fromNamespaceAndPath(NeoVitae.MODID, "hellfire_forge/blood_tank")));
@@ -37,18 +33,15 @@ public class BloodTankEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Reinforcing the Vessel");
-        this.pageText("Combine two [#](8B0000)Blood Tanks[#]() with [#](8B0000)Glass[#]() and a [#](8B0000)Bloodstone[#]() in a crafting "
-                + "table. The resulting tank rises one tier above the primary input, and both tanks' fluid "
-                + "contents merge together.\\\n\\\n"
-                + "If both tanks hold the same fluid, volumes are added. If only one contains fluid, the "
-                + "result retains it. If they hold different fluids, the primary tank's contents take precedence.");
+        this.pageText("Upgrade the tank in a crafting grid using two tanks, [#](8B0000)Glass[#]() and "
+                + "[#](8B0000)Bloodstone[#](). If both tanks hold the same fluid, the result combines their contents. Empty "
+                + "one first if they hold different fluids and you want to keep both.");
 
         this.page("upgrade_recipe", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Upgrade Recipe");
-        this.pageText("[#](2E8B57)Each tier doubles the previous tier's capacity, so reinforce early and often. "
-                + "A few tiers of upgrading can mean the difference between a trickle and a torrent.[#]()");
+        this.pageText("Each tier doubles the capacity. Tier 2 holds 32 buckets, tier 3 holds 64 and tier 16 holds 524,288.");
     }
 
     @Override
@@ -58,7 +51,7 @@ public class BloodTankEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "A portable reservoir for Essentia Vitae and other vital fluids.";
+        return "Move a tank without emptying it.";
     }
 
     @Override

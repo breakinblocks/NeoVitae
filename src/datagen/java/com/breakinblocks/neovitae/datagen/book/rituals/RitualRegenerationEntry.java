@@ -33,8 +33,7 @@ public class RitualRegenerationEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("The Mending Circle");
-        this.pageText("This ritual suffuses the area with restorative energy, mending the wounds of all living entities within reach at the cost of [#](8B0000)Essentia Vitae[#]() from the activator's [#](4A0080)Anima[#]()."
-                + "\\\n\\\n[#](8B0000)Spiritus Ruina[#](): Enables a vampiric mode; hostile creatures are drained of vitality, and their stolen life force is used to heal nearby practitioners.");
+        this.pageText("The circle spends EV from the activator's Anima to give [#](8B0000)Regeneration[#]() to injured players in range. With [#](8B0000)Spiritus Ruina[#]() it can also drain nearby hostile mobs to help injured players recover.");
     }
 
     @Override
@@ -44,7 +43,7 @@ public class RitualRegenerationEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Mends the wounds of all within its reach.";
+        return "Gives Regeneration to injured players.";
     }
 
     @Override

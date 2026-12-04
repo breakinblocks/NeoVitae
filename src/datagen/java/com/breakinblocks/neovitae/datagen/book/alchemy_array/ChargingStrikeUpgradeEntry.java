@@ -21,8 +21,8 @@ public class ChargingStrikeUpgradeEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Charging Strike");
-        this.pageText("The armor learns to channel your momentum into devastating force. Sprinting attacks "
-                + "deal increased damage and knockback, up to +50%%.");
+        this.pageText("Land an attack while sprinting for 50%% extra damage at level 1, rising to 150%% at level 5. Charging "
+                + "Strike also increases knockback.");
 
         this.page("details", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
@@ -37,7 +37,7 @@ public class ChargingStrikeUpgradeEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Your momentum becomes a weapon; the faster you charge, the harder you strike.";
+        return "Hit harder when you sprint.";
     }
 
     @Override

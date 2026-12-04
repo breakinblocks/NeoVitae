@@ -23,18 +23,15 @@ public class ReinforcedAccelerationRuneEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Reinforced Acceleration Rune");
-        this.pageText("Tempered with [#](8B0000)Netherite Scrap[#]() and [#](8B0000)Intricate Hellforged Parts[#]() from "
-                + "the [#](4A0080)Demon Realm[#](), this rune warps time twice as aggressively, removing "
-                + "[#](8B0000)two ticks[#]() from the pulse delay instead of one. Fewer rune slots consumed, more "
-                + "room for other enchantments around the altar.");
+        this.pageText("Each reinforced rune takes [#](8B0000)two ticks[#]() off the interval between charging and fluid "
+                + "transfers. The shortest interval is still one tick.");
 
         this.page("recipe", () -> BookCraftingRecipePageModel.create()
                 .withRecipeId1(ResourceLocation.fromNamespaceAndPath(NeoVitae.MODID, "rune_2_acceleration")));
 
         this.page("reversion", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("[#](2E8B57)Should you have need of the base rune again, the Athanor can strip the "
-                + "reinforcement and return it to its original form.[#]()");
+        this.pageText("[#](2E8B57)Use a Sanguine Reverter in the Athanor to recover the base rune.[#]()");
     }
 
     @Override
@@ -44,7 +41,7 @@ public class ReinforcedAccelerationRuneEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "A rune tempered in hellfire, collapsing time twice as fast.";
+        return "Takes two ticks off the altar's pulse interval.";
     }
 
     @Override

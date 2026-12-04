@@ -1,35 +1,41 @@
 # Automating Spiritus
 
-A mature setup turns [Spiritus](Spiritus-Aspects-and-Crystals) into a self-sustaining farm: crystals grow, a ritual harvests them, the harvest is burned back into the chunk's Aura, and routing carries the surplus to your rituals, the [Hellfire Forge](Hellfire-Forge-and-Sentient-Equipment), and the [Athanor](Athanor-and-Materials). This page walks the full life cycle; the underlying mechanics are on the [Spiritus, Aspects and Crystals](Spiritus-Aspects-and-Crystals) page.
+Set up the crystal farm and its storage in one chunk, then put an output in each chunk where you spend [Spiritus](Spiritus-Aspects-and-Crystals). A Spiritus Aura Gauge helps you see which part of the setup is running short. Figures below use the Minecraft 26.1.2 defaults.
 
 ## The life cycle
 
-1. **Grow.** A **Crystallarium Maleficum** with open air above it seeds a one-spire crystal cluster after 50 seconds once its chunk holds at least **99** of its dominant Aspect, using up those 99. The cluster then grows on its own up to 7 spires, each spire costing **45** of its Aspect from the chunk. Growth speed scales with how much of the cluster's own Aspect the chunk holds, so a fuller chunk grows faster.
-2. **Aspect it (optional).** A Crystallarium seeds whichever Aspect is highest in its chunk, so a fresh chunk seeds Raw. To start another Aspect, right-click a fully grown (7-spire) Raw cluster with a **Spiritus Ruina, Nihilum, Vindicta or Invictus Catalyst** while carrying an **Animus Mote**. The catalyst and one mote are used up, and the cluster restarts as a one-spire cluster of that Aspect. Grow it out and burn its crystals; once that Aspect outweighs Raw and reaches 99, the Crystallarium seeds it directly. An aspected cluster in a chunk with none of its own Aspect falls back to Raw at 90 per spire and 60% speed.
-3. **Harvest.** The **Crystallum Fractura** ritual (see [Rituals](Rituals)) harvests fully grown clusters in range. Spiritus clusters are not broken: each resets to one spire and regrows, yielding 6 Spiritus Crystals (more with Fortune). Drops go into a chest directly above the Master Ritual Stone, which the Ritual Configurator can move up to 5 blocks away; with no chest they fall on the ground, and a full chest pauses the ritual. While running it **doubles** crystal growth and adds **+25%** to Spiritus injected in every chunk its area touches. To steer that bonus, right-click the Master Ritual Stone with the **Ritual Configurator** and pick an Aspect; the extra 25% on Raw injections then goes to that Aspect instead. Harvests gain Fortune from the chunk's density of each crystal's own Aspect (Fortune I above 30, II above about 53, III above about 77), so a Ruina-heavy chunk boosts Ruina crystals, and each Fortune harvest has about a 42% chance to use up 1 point of that Aspect. Geode clusters such as amethyst use the selected Aspect's density, or Raw.
-4. **Burn.** An unpowered **Spiritus Crucible** burns one Spiritus Crystal at a time while the chunk holds less than **50** of that crystal's Aspect, releasing **50** into the Aura (62.5 inside Crystallum Fractura's area). A spire costs 45 to grow, so every crystal is a net gain of 5, and far more with catalysts (see below).
-5. **Route.** Put an **Input Routing Node** on the harvest chest and an **Output Routing Node** against the Spiritus Crucible, both bound to a **Master Routing Node**, and the crystals feed themselves back in. To move Aura without a network, chain **Spiritus Conduit** pylons toward your worksite: each one checks the point 16 blocks away in each cardinal direction and pulls up to 1 per tick from any richer chunk until the two even out.
-6. **Bank and distribute.** A **Spirit Accumulator** on the farm chunk skims its Aspect above 30 into a 1,000-point reserve, and an **Output Routing Node** in another chunk keeps that chunk stocked from the same network. Each network link spans up to 16 blocks, so a chain of Routing Conduits carries Aura as far as you build it.
-7. **Consume.** Rituals such as Green Grove, Regeneration and Speed draw on the Aura for extra effects, a redstone-powered Spiritus Crucible fills the gem inside it from the chunk's Aura, and the Athanor's ore-yield boost scales with local Raw Spiritus.
+1. **Seed a cluster.** Leave air above a Crystallarium Maleficum and supply at least 99 of the Aspect you want. The Crystallarium uses the strongest Aspect. After 50 seconds of qualifying growth it spends 99 and places the first spire.
+2. **Grow it out.** A cluster can hold seven spires. Each new spire costs 45 of the cluster's own Aspect by default. An aspected cluster that can't draw enough of its own type can fall back to Raw at 90 per spire and 60% speed.
+3. **Harvest.** Put the cluster within reach of a [Crystallum Fractura](Rituals) ritual. It harvests a seven-spire cluster down to one, yielding six crystals before Fortune. Put a chest above the Master Ritual Stone for the drops. You can move the chest position with the Ritual Configurator.
+4. **Return the crystals.** Connect an Input Routing Node at the harvest chest to an Output Routing Node beside an unpowered Spiritus Crucible. Link both to a [Master Routing Node](Routing-Network) and enable their machine-facing sides. The crucible burns one crystal when its Aspect is below 50, adding up to 50 before ritual bonuses.
+5. **Store the surplus.** Attune a Spirit Accumulator to that Aspect and lock it. It draws up to 25 per tick from what the chunk holds above 30, leaving room for the crucible to accept more crystals. Its reserve holds 1,000.
+
+The ritual checks the cluster's own Aspect in the harvest chunk for Fortune. With 30 or less, you get six crystals. At 54 you get Fortune II, and at 77 you get Fortune III. At Fortune III, one harvest drops 6, 12, 18 or 24 crystals.
+
+## Making an aspected farm
+
+To start a Ruina, Nihilum, Vindicta or Invictus cluster, use that catalyst on a fully grown Raw cluster. It restarts with a single spire of the new Aspect.
+
+Carry an Animus Mote for each conversion. The catalyst and one mote are consumed. Burn the new cluster's harvested crystals to build up its Aspect in the chunk. Once it's the strongest Aspect and reaches 99, a Crystallarium can seed it directly.
+
+Use a matching catalyst on an existing cluster to speed up its growth tenfold. The next ten spires cost 25 of their Aspect each instead of 45. The cluster can hold two full doses. This use doesn't take a mote.
 
 ## The closed loop
 
-Catalyst + Crystallum Fractura + routing is a hands-off farm: the ritual harvests and the nodes ship the crystals back into the Spiritus Crucible. A **same-Aspect catalyst** on a matching cluster cuts the cost to **25** per spire and makes it grow ten times faster for the next 10 spires (two can be stacked), which turns the cycle strongly net-positive.
+The ritual doubles crystal growth and gives incoming Spiritus a 25% bonus in the affected chunks. Use the Ritual Configurator on the Master Ritual Stone to direct the bonus from Raw injections into a selected Aspect. A crystal grown for 45 and burned for 50 already earns 5 before that bonus. Keep some crystals out of the return line when you need them for crafting.
 
 ## Banking the surplus
 
-The Crucible stops burning crystals once their Aspect reaches 50, so a busy farm soon backs up with unburned crystals. Park a **[Spirit Accumulator](Spiritus-Aspects-and-Crystals)** in the farm chunk, right-click it to cycle to the farmed Aspect (or right-click it with a crystal of that Aspect, which attunes and locks it in one step), and crouch-click to lock it. It skims that Aspect above **30** into a **1,000**-point reserve at up to 25 per tick, which keeps the Crucible burning and banks the output. Crouch-clicking a locked Accumulator vents 50 back into the chunk, and unlocks it once it is empty.
+Right-click the Accumulator to cycle through the Aspects, then sneak-right-click to lock your choice. Or use a crystal of the desired Aspect to select and lock it in one step. You keep the crystal.
 
-The Accumulator joins the network like any node: it auto-binds to a Master, or to any node already on the network, within 16 blocks. Now put an **Output Routing Node** wherever you want Aura, open its **Spiritus** tab, pick an Aspect (or **All Aspects** to stock every one) and a **Keep** figure, and the network holds that chunk at that level, up to the chunk's cap. The node needs no adjacent block; it can stand alone in the chunk it feeds. An Omni Routing Node has the same tab.
+To change Aspect, sneak-right-click to vent up to 50 into the chunk. When the Accumulator is empty, sneak-right-click again to unlock it. Drawing it dry through the network leaves it locked. If you break the block, its stored Aspect and charge stay with it.
 
-This holds a chunk at a set level rather than evening it out with its neighbors the way a Spiritus Conduit does. One Accumulator on the farm plus one Output Routing Node per worksite keeps a ritual chunk, an Athanor chunk, and a Crystallarium chunk all topped up from a single crystal farm.
+Place the Accumulator within 16 blocks of a Master or a linked routing node. You can also link it with a Node Router. The network draws from its reserve, and the local Aura refills it.
 
-> A Spirit Accumulator in the **same chunk** as an Output Routing Node stocking the **same Aspect** will skim back whatever the node delivers above 30. Keep them in separate chunks, or set the node's Keep figure to 30 or lower.
+Open the Spiritus tab on an Output or Omni Routing Node. Choose an Aspect, or All Aspects, and set Keep to the amount you want in the node's chunk. The node can supply the Aura without a block attached.
+
+Put the Accumulator in the farm chunk and the output in your work chunk. If both handle the same Aspect in the same chunk, the Accumulator takes back anything the output supplies above 30. Use a separate locked Accumulator for each Aspect.
 
 ## Running multiple Aspects
 
-The Aura is **chunk-based** and caps at **100 per Aspect** by default (server-configurable), and a Crystallarium seeds only its chunk's highest Aspect. So farm each Aspect in its own chunk: keep that chunk biased to the Aspect by burning its crystals there, run a Crystallarium, a Spiritus Crucible and a Crystallum Fractura set to it, and carry the Aura out with Spiritus Conduits or a Spirit Accumulator on the routing network. Repeat per Aspect (Raw, Ruina, Nihilum, Vindicta, Invictus) for a full Spiritus supply.
-
-Because an Accumulator is locked to one Aspect at a time, run one per farmed Aspect. They can all share a single network; each Output Routing Node names the Aspect it wants and draws only from the matching Accumulators.
-
-See also: **[Spiritus, Aspects and Crystals](Spiritus-Aspects-and-Crystals)** (all the mechanics and numbers), **[Rituals](Rituals)** (Crystallum Fractura), **[Routing Network](Routing-Network)** (node setup).
+Keep a separate chunk for each Aspect you want the Crystallarium to seed reliably. Each farm can feed an Accumulator on the same [routing network](Routing-Network). Use the Spiritus tab on an Output or Omni Routing Node at the destination to select one Aspect or All Aspects. For a short route without a network, a Spiritus Conduit draws up to one unit per tick per richer neighbor and Aspect, checking 16 blocks away in each cardinal direction.

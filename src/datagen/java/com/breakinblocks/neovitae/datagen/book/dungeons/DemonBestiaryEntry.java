@@ -21,91 +21,51 @@ public class DemonBestiaryEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Bestiary");
-        this.pageText("A field guide to the creatures of the [#](4A0080)Demon Realm[#]() and the "
-                + "vitaemantic horrors that haunt its corridors. Study well; knowledge of your enemy is "
-                + "the difference between plunder and a shallow grave.");
+        this.pageText("Some of the creatures behind a dungeon seal will chase you. Others are content to shoot from across the room. Learn their attacks and check which trophies they can drop.");
 
         // --- Slime of Vitae ---
         addMob("slime_vitae", "neovitae:slime_vitae", "Slime of Vitae", 0.4f,
-                "A [#](8B0000)blood-red slime[#]() born of coagulated Essentia Vitae. Its touch "
-                        + "chills the body, slowing movement, and upon death it detonates in a burst of "
-                        + "[#](8B0000)raw magic damage[#](). Immune to magical attacks. Frequently "
-                        + "encountered in dungeon trial spawners, appearing in groups of three.\\\n\\\n"
-                        + "[#](2E8B57)Beware:[#]() if four small Slimes of Vitae gather nearby, they merge "
-                        + "into a larger, deadlier variant.");
+                "A blood-red Slime of Vitae slows what it touches. When it dies, it gives nearby creatures Instant Damage II. Other Slimes of Vitae are spared. It resists magic damage, so bring a physical weapon. Four small slimes close together can merge into a larger one.");
 
         // --- Daemonium Cruoris ---
         addMob("cruoris", "neovitae:daemonium_cruoris", "Daemonium Cruoris", 0.5f,
-                "The [#](8B0000)Blood Demon[#](). A shambling melee creature that attacks with "
-                        + "necrotic claw swipes and grave leaps. Relatively fragile at 30 HP but can close "
-                        + "distance quickly.\\\n\\\n"
-                        + "[#](2E8B57)Drops[#](): Gore-Clotted Fang, Tainted Flesh, Rotten Flesh");
+                "The [#](8B0000)Blood Demon[#]() has 30 HP. Watch for its claw swipes in close quarters and a running leap if you back away.\\\n\\\n[#](2E8B57)Drops[#](): Gore-Clotted Fang, Tainted Flesh, Rotten Flesh");
 
         // --- Daemonium Pestis ---
         addMob("pestis", "neovitae:daemonium_pestis", "Daemonium Pestis", 0.5f,
-                "The [#](2E8B57)Pestilence Spider[#](). A venomous creature with fang bites and "
-                        + "shadow lunges. Low health (30 HP) but its poison is deadly in groups.\\\n\\\n"
-                        + "[#](2E8B57)Drops[#](): Venomgland Sac, Tainted Flesh, Spider Eye, String");
+                "The [#](2E8B57)Pestilence Spider[#]() has 30 HP. Its fang bite and shadow lunge both inflict Poison II for five seconds.\\\n\\\n[#](2E8B57)Drops[#](): Venomgland Sac, Tainted Flesh, Spider Eye, String");
 
         // --- Daemonium Rancoris ---
         addMob("rancoris", "neovitae:daemonium_rancoris", "Daemonium Rancoris", 0.4f,
-                "The [#](4A0080)Spite Phantom[#](). A spectral ranged attacker that fires spectral "
-                        + "bolts and ectoplasmic bursts. Fragile (45 HP) but dangerous at range.\\\n\\\n"
-                        + "[#](2E8B57)Drops[#](): Ectoplasmic Residue, Tainted Flesh, Arrows, Bone");
+                "The [#](4A0080)Spite Phantom[#]() has 45 HP. Its spectral bolt slows one target. Watch the ground under your feet for its stronger ectoplasmic burst.\\\n\\\n[#](2E8B57)Drops[#](): Ectoplasmic Residue, Tainted Flesh, Arrows, Bone");
 
         // --- Daemonium Animaris ---
         addMob("animaris", "neovitae:daemonium_animaris", "Daemonium Animaris", 0.6f,
-                "The [#](4A0080)Soul Wraith[#](). A flying spectral entity that charges through "
-                        + "targets. Elusive and difficult to pin down at 30 HP.\\\n\\\n"
-                        + "[#](2E8B57)Drops[#](): Animus Mote, Phantom Membrane (rare)");
+                "The [#](4A0080)Soul Wraith[#]() has 30 HP. It flies through walls and charges through its target.\\\n\\\n[#](2E8B57)Drops[#](): Animus Mote, Phantom Membrane (rare)");
 
         // --- Daemonium Voraxis ---
         addMob("voraxis", "neovitae:daemonium_voraxis", "Daemonium Voraxis", 0.4f,
-                "The [#](8B0000)Voracious Oni[#](). A mid-tier threat with life-draining slash "
-                        + "attacks and hunger effects. Sturdy at 60 HP with decent armor.\\\n\\\n"
-                        + "[#](2E8B57)Drops[#](): Hollow Gut, Tainted Flesh, Leather, "
-                        + "Raw Demonite (rare)");
+                "The [#](8B0000)Voracious Oni[#]() has 60 HP and 6 armor. Both slashes inflict Hunger II, and it recovers health as it attacks.\\\n\\\n[#](2E8B57)Drops[#](): Hollow Gut, Tainted Flesh, Leather, Raw Demonite (rare)");
 
         // --- Daemonium Corrodis ---
         addMob("corrodis", "neovitae:daemonium_corrodis", "Daemonium Corrodis", 0.35f,
-                "[#](8B0000)The Wither Knight[#](). An elite melee combatant clad in heavy armor "
-                        + "with three attack phases. Every blow carries a withering curse that rots flesh on contact, "
-                        + "and its strikes often leave victims drained and enfeebled.\\\n\\\n"
-                        + "[#](2E8B57)Drops[#](): Blight Marrow, Raw Demonite, Tainted Flesh, Bone, "
-                        + "Wither Skeleton Skull (rare)");
+                "The [#](8B0000)Wither Knight[#]() has 100 HP and 15 armor. Its sweep, double sweep and slam can all inflict Wither. The slam can also give you Weakness.\\\n\\\n[#](2E8B57)Drops[#](): Blight Marrow, Raw Demonite, Tainted Flesh, Bone, Wither Skeleton Skull (rare)");
 
         // --- Daemonium Ignis ---
         addMob("ignis", "neovitae:daemonium_ignis", "Daemonium Ignis", 0.3f,
-                "The [#](8B0000)Fire Demon[#](). An apex predator wreathed in flame, immune to fire, "
-                        + "that alternates between fireball barrages, ground slams, and rapid sword "
-                        + "combos that leave victims barely able to move.\\\n\\\n"
-                        + "[#](2E8B57)Drops[#](): Cinder Heart Fragment, Tainted Flesh, Blaze Rod (rare)");
+                "The [#](8B0000)Fire Demon[#]() fights with fireballs, ground slams and rapid sword strikes. A sword combo starts with Slowness V and can set you on fire.\\\n\\\n[#](2E8B57)Drops[#](): Cinder Heart Fragment, Tainted Flesh, Raw Demonite, Blaze Rod (rare)");
 
         // --- Daemonium Fervidis ---
         addMob("fervidis", "neovitae:daemonium_fervidis", "Daemonium Fervidis", 0.3f,
-                "The [#](B8860B)Undying Brute[#](). A boss-adjacent horror (150 HP) with decay "
-                        + "swings, revenant smash leaps, and a defensive bear stance that grants "
-                        + "near-invulnerability.\\\n\\\n"
-                        + "[#](2E8B57)Drops[#](): Revenant Plate, Gore-Clotted Fang (rare), Raw Demonite, "
-                        + "Tainted Flesh, Gold Ingot");
+                "The [#](B8860B)Undying Brute[#]() has 150 HP. Step clear of its leaping smash. When it takes its bear stance, wait before attacking. For 2.5 seconds it has Resistance III and heals 5 HP each time a hit lands.\\\n\\\n[#](2E8B57)Drops[#](): Revenant Plate, Gore-Clotted Fang (rare), Raw Demonite, Tainted Flesh, Gold Ingot");
 
         // --- Daemonium Doloris ---
         addMob("doloris", "neovitae:daemonium_doloris", "Daemonium Doloris", 0.3f,
-                "The [#](4A0080)Wendigo of Pain[#](). An elite hunter (200 HP) with three-hit "
-                        + "combos, leap slams, and a ghost howl that phases it out of reality. Enters a dangerous "
-                        + "second phase at low health.\\\n\\\n"
-                        + "A vastly empowered variant known as [#](8B0000)The Foreman[#]() (600 HP, 25 damage, "
-                        + "16 armor) guards the mine entrance. Defeating it drops a clutch of [#](8B0000)Mine Dungeon Keys[#]().\\\n\\\n"
-                        + "[#](2E8B57)Drops[#](): Frozen Marrow Shard, Ectoplasmic Residue (rare), Raw Demonite, "
-                        + "Tainted Flesh, Ice");
+                "The [#](4A0080)Wendigo of Pain[#]() has 200 HP. Below half health it can add a third combo and a ghost howl to its slashes and leap slams.\\\n\\\nThe [#](8B0000)Foreman[#]() is a Doloris with 600 HP, 25 attack damage and 16 armor. Open his chamber with a Mine Entrance Key. He drops two to four Mine Dungeon Keys.\\\n\\\n[#](2E8B57)Drops[#](): Frozen Marrow Shard, Ectoplasmic Residue (rare), Raw Demonite, Tainted Flesh, Ice");
 
         // --- Daemonium Glaciaris ---
         addMob("glaciaris", "neovitae:daemonium_glaciaris", "Daemonium Glaciaris", 0.25f,
-                "The [#](4A0080)Ice Colossus[#](). The most dangerous creature in the Demon Realm "
-                        + "(250 HP) with ice projectiles, beam attacks, ice wall summons, shard bursts, and a "
-                        + "mist phase that renders it briefly invulnerable.\\\n\\\n"
-                        + "[#](2E8B57)Drops[#](): Permafrost Core, Frozen Marrow Shard (rare), Raw Demonite, "
-                        + "Blue Ice");
+                "The [#](4A0080)Ice Colossus[#]() has 250 HP. Its beam and ice bursts slow you. When snow and sparks flare around it in its defensive move, it heals 20 HP. In its mist phase, ordinary attacks can't damage it for nearly 20 seconds.\\\n\\\n[#](2E8B57)Drops[#](): Permafrost Core, Frozen Marrow Shard (rare), Raw Demonite, Blue Ice");
     }
 
     private void addMob(String id, String entityId, String name, float scale, String description) {
@@ -124,7 +84,7 @@ public class DemonBestiaryEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "A field guide to every known creature of the Demon Realm and beyond.";
+        return "Recognize dungeon creatures by their attacks and trophies.";
     }
 
     @Override

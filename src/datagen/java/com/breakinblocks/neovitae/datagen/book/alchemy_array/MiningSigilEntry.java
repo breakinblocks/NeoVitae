@@ -20,18 +20,13 @@ public class MiningSigilEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Sigil of the Fast Miner");
-        this.pageText("The [#](8B0000)Sigil of the Fast Miner[#]() infuses your muscles with vitaemantic vigor, "
-                + "granting the Haste effect while active. Stone yields faster, timber falls quicker, earth "
-                + "parts more readily.\\\n\\\n"
-                + "Toggle with sneak and [Use]. Drains 100 [#](4A0080)Essentia Vitae[#]() every 5 seconds while "
-                + "the effect persists.");
+        this.pageText("Sneak and use the [#](8B0000)Sigil of the Fast Miner[#]() in open air for Haste. It draws 100 EV every "
+                + "five seconds while active.");
 
         this.page("recipe", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("Forge the [#](8B0000)Mining Reagent[#]() in the [#](8B0000)Tabula Vitae[#](), then inscribe "
-                + "an [#](8B0000)Alchemy Array[#]() with the reagent as base and a [#](8B0000)Tabula Robur[#]() "
-                + "as catalyst.\\\n\\\n"
-                + "[#](4A0080)The earth parts before the blood-quickened hand.[#]()");
+        this.pageText("Make Reagent Fast Miner in the [#](8B0000)Tabula Vitae[#](). Place it on an [#](8B0000)Alchemy Array[#]()"
+                + " first, then add a [#](8B0000)Tabula Robur[#]().");
     }
 
     @Override
@@ -41,7 +36,7 @@ public class MiningSigilEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Blood-fueled haste for those who delve deep.";
+        return "Gain Haste while you mine.";
     }
 
     @Override

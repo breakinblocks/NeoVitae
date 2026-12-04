@@ -20,12 +20,7 @@ public class EssentiaVitaeBucketEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Collecting the Essence");
-        this.pageText("[#](4A0080)Essentia Vitae[#]() is potent within the Ara Vitae, where it fuels crafting "
-                + "and flows through your Orb into the [#](4A0080)Anima[#](). But what if you wish to "
-                + "place it in the world - to fill a moat around your Incense Altar, perhaps?\\\n\\\n"
-                + "Simply place an empty Bucket in the Ara Vitae while it holds at least 1,000 "
-                + "[#](4A0080)Essentia Vitae[#](). The altar fills the vessel in moments. "
-                + "One unit of EV equals one millibucket.");
+        this.pageText("You can bucket [#](4A0080)Essentia Vitae[#]() to place around your Incense Altar or for decoration. Fill buckets at the Ara Vitae but placing them in like any other craft. One EV is one millibucket, so you'll need 1,000 EV per bucket.");
 
         this.page("recipe", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())

@@ -24,7 +24,7 @@ public class RitualCrystalCatalystEntry extends EntryProvider {
                 .withMultiblockId(ResourceLocation.fromNamespaceAndPath(NeoVitae.MODID, "ritual/forsaken_soul"))
                 .withMultiblockName("The Ritual of Lost Souls")
                 .withText(this.context().pageText()));
-        this.pageText("[#](2E8B57)Use a Ritual Diviner for easier construction.[#]()");
+        this.pageText("[#](2E8B57)Use your Diviner on the Master Ritual Stone to lay out this circle.[#]()");
 
         this.page("stats", () -> BookRitualInfoPageModel.create()
                 .withText(RitualStatsHelper.generateStats("forsaken_soul")));
@@ -33,14 +33,7 @@ public class RitualCrystalCatalystEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Souls Unmoored");
-        this.pageText("When creatures perish within this ritual's domain, their departing essence is intercepted, "
-                + "not the vital spark, but the lingering [#](4A0080)demonic residue[#]() that clings to all mortal "
-                + "things. The circle condenses it into [#](8B0000)Spiritus Essence[#](), which falls to the ground "
-                + "[#](8B0000)where the creature died[#](). Pick it up with a [#](8B0000)Spiritus Gem[#]() in your "
-                + "inventory and the gem absorbs it, just as it does the essence a sentient weapon draws out.\n\n"
-                + "The watched volume is [#](B8860B)21x21x21[#](), centered on the Master Ritual Stone. Players are "
-                + "never harvested. Sturdier souls yield more: a common beast parts with a little, while the great "
-                + "horrors of the world surrender a great deal.");
+        this.pageText("When a living creature other than a player dies within the 21x21x21 area around the Master Ritual Stone, the ritual can draw out [#](8B0000)Spiritus Essence[#](). Pick it up with a compatible Spiritus Gem to collect it. Stronger creatures can yield more.");
     }
 
     @Override

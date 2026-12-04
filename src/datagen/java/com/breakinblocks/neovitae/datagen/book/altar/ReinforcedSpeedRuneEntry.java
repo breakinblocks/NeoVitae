@@ -23,18 +23,15 @@ public class ReinforcedSpeedRuneEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Reinforced Speed Rune");
-        this.pageText("Forged with [#](8B0000)Netherite Scrap[#]() and [#](8B0000)Intricate Hellforged Parts[#]() plundered "
-                + "from the [#](4A0080)Demon Realm[#](), this rune doubles the tempo of its lesser counterpart. "
-                + "The altar's transmutations quicken by [#](8B0000)+40%%[#]() per rune, additively; the basin "
-                + "practically hums with impatience.");
+        this.pageText("Each reinforced rune adds [#](8B0000)40%%[#]() to the altar's base crafting and orb transfer "
+                + "rates. A faster craft needs a basin that can supply EV at that rate.");
 
         this.page("recipe", () -> BookCraftingRecipePageModel.create()
                 .withRecipeId1(ResourceLocation.fromNamespaceAndPath(NeoVitae.MODID, "rune_2_speed")));
 
         this.page("reversion", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("[#](2E8B57)Should you have need of the base rune again, the Athanor can strip the "
-                + "reinforcement and return it to its original form.[#]()");
+        this.pageText("[#](2E8B57)Use a Sanguine Reverter in the Athanor to recover the base rune.[#]()");
     }
 
     @Override
@@ -44,7 +41,7 @@ public class ReinforcedSpeedRuneEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "A rune tempered in hellfire, doubling the altar's haste.";
+        return "Adds 40%% to the base crafting and orb transfer rates.";
     }
 
     @Override

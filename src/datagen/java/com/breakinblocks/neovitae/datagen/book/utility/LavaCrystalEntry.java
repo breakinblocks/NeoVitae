@@ -22,17 +22,12 @@ public class LavaCrystalEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Lava Crystal");
-        this.pageText("The [#](8B0000)Lava Crystal[#]() is a shard of imprisoned heat, born from molten rock "
-                + "and sustained by the power of your [#](4A0080)Anima[#](). So long as "
-                + "[#](4A0080)Essentia Vitae[#]() flows, it will never cool.\\\n\\\n"
-                + "[#](2E8B57)Use on any block in the world to ignite it, at a cost of 100 EV.[#]()");
+        this.pageText("A [#](8B0000)Lava Crystal[#]() draws heat from your Anima Network. Use the bound crystal against a surface where fire can catch to ignite the adjacent space for 100 EV.");
 
         this.page("recipe", () -> BookCraftingRecipePageModel.create()
                 .withRecipeId1(ResourceLocation.fromNamespaceAndPath("neovitae", "lava_crystal"))
                 .withText(this.context().pageText()));
-        this.pageText("Place a Lava Crystal in the fuel slot of any furnace, and it becomes an "
-                + "inexhaustible flame, drawing 50 [#](4A0080)Essentia Vitae[#]() per item smelted. "
-                + "Ten seconds of burn time per operation - exactly enough for one item.");
+        this.pageText("Place the bound crystal in a furnace's fuel slot. Each use supplies 200 ticks of burn time for 50 EV, enough for one standard furnace smelt. The crystal should stay in the slot to endlessly provide fuel for EV.");
     }
 
     @Override
@@ -42,7 +37,7 @@ public class LavaCrystalEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "A shard of eternal heat, fueled by the Anima.";
+        return "A shard of eternal heat, fueled by an Anima Network.";
     }
 
     @Override

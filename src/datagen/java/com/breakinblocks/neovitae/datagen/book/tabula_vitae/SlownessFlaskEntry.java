@@ -26,10 +26,8 @@ public class SlownessFlaskEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Slowness");
-        this.pageText("The [#](8B0000)Slowness[#]() elixir thickens the blood and deadens the limbs, reducing "
-                + "movement speed by 15%% per level. An effective tool for hindering pursuers "
-                + "or fleeing prey alike.\\\n\\\n"
-                + "Derived from a flask of either [#](8B0000)Speed[#]() or [#](8B0000)Jump Boost[#]().");
+        this.pageText("[#](8B0000)Slowness[#]() reduces movement speed by 15%% per level. Add a fermented spider eye to "
+                + "a flask of [#](8B0000)Speed[#]() or [#](8B0000)Jump Boost[#]() to brew it.");
 
         this.page("recipe1", () -> BookFlaskRecipePageModel.create()
                 .withRecipeId1("neovitae:flask/speed_to_slow")
@@ -49,7 +47,7 @@ public class SlownessFlaskEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Thickens the blood, deadening the limbs.";
+        return "Reduces movement speed.";
     }
 
     @Override

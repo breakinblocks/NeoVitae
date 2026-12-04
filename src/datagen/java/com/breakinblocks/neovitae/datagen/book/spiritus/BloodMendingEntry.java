@@ -23,23 +23,17 @@ public class BloodMendingEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Blood Mending");
-        this.pageText("Through the [#](8B0000)Hellfire Forge[#](), a practitioner can bind the restorative "
-                + "power of [#](4A0080)Essentia Vitae[#]() directly into their equipment. An item imbued with "
-                + "[#](8B0000)Blood Mending[#]() will slowly knit itself back together, drawing "
-                + "[#](4A0080)Essentia Vitae[#]() from the wielder's [#](8B0000)Soul Network[#]() each second.\\\n\\\n"
-                + "The enchantment requires a bound [#](8B0000)Orb of Vitae[#]() somewhere in the practitioner's "
-                + "inventory and sufficient reserves in their network to function. Only worn armor "
-                + "and held items benefit from this effect.");
+        this.pageText("Equip the damaged item or hold it in your hand and carry a bound [#](8B0000)Orb of Vitae[#](). "
+                + "[#](8B0000)Blood Mending[#]() draws EV from the bound network to restore durability. By default one "
+                + "durability costs 100 EV.");
 
         this.page("recipe", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Applying Blood Mending");
-        this.pageText("Place the item to enchant in the [#](8B0000)Hellfire Forge[#]() alongside a "
-                + "[#](4A0080)Tabula Robur[#](), [#](4A0080)Lapis Lazuli[#](), and [#](4A0080)Nether Wart[#](). "
-                + "The forge requires a minimum of [#](8B0000)400 Spiritus[#]() and will consume "
-                + "[#](8B0000)200 Spiritus[#]() in the process.\\\n\\\n"
-                + "The item will retain all of its existing enchantments and properties.");
+        this.pageText("Put the item in the [#](8B0000)Hellfire Forge[#]() with a [#](4A0080)Tabula Robur[#](), [#](4A0080)Lapis "
+                + "Lazuli[#]() and [#](4A0080)Nether Wart[#](). The forge needs at least [#](8B0000)400 Spiritus[#]() and "
+                + "spends 200. The item keeps its enchantments.");
     }
 
     @Override
@@ -49,7 +43,7 @@ public class BloodMendingEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Repair equipment by drawing on the power of your Soul Network.";
+        return "Repair held items and worn armor with EV.";
     }
 
     @Override

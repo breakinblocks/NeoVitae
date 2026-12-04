@@ -1,120 +1,58 @@
 # Athanor and Materials
 
-The **Athanor** is the alchemist's furnace, a vessel of transmutation that transcends mere smelting. Within its core you may quintuple ore yields, revert Orbs of Vitae, unmake Netherite and Reinforced Runes, and most critically distill **Weak Blood Shards** from Saturated Tau.
-
-> Most tools placed in the Athanor degrade over time, but Unbreaking or Mending enchantments will slow or halt their decay.
+The **Athanor** takes a tool in its top slot. Equip Cutting Fluid to cut ore, a Resonator to crush fragments, or a Hydration Cell to draw a Weak Blood Shard from Strong Tau. The recipe determines which tool and liquid you'll need.
 
 ## Operating the Athanor
 
-The Athanor is sided, much like a common furnace. By default **tools** enter and leave from the **top**, **inputs** and the fluid slots are reached from the four sides, and **outputs** emerge from the **bottom**. The input tank fills from the top and sides, and the output tank drains from the bottom.
+By default, tools enter through the top, ingredients and bucket slots are accessible from the sides, and finished items leave through the bottom. The input tank fills from the top or sides. The bottom face drains the output tank. Select an empty slot in the menu to change access for its group. Right-click a direction with an output selected to push finished items out. See [Automating the Athanor and Tabula Vitae](Automating-the-Athanor-and-Tabula-Vitae).
 
-Each group of slots can be opened to any side, the same way as the [Hellfire Forge](Hellfire-Forge-and-Sentient-Equipment#side-configuration). Click an empty slot in the menu and toggle the direction buttons that appear beside the screen; green sides reach that group of slots, red sides do not. With an output slot chosen, right-click a direction to push finished items out of that side. Opening one side to both the inputs and the outputs lets a single Hopper chain or Routing Node run the whole machine. Press **Ctrl+C** in a machine's menu to copy all of its side settings, including the push side, then **Ctrl+V** in another machine of the same kind to paste them.
+For furnace recipes, equip a **Primitive Fuel Cell** or a bound **Lava Crystal** in the tool slot. A fresh Primitive Fuel Cell has 128 uses. Ordinary Athanor recipes use their own tools in that same slot, so you can process ore with Cutting Fluid without a second fuel item.
 
-It accepts only two fuel sources, the **Primitive Fuel Cell** (a Block of Coal worked in a recipe) or a **Lava Crystal**. The Primitive Fuel Cell endures for **128 individual operations**, more than double what its Block of Coal would yield in a furnace, and wears down only on completing a craft so nothing is wasted. The Lava Crystal is a shard of imprisoned heat born from molten rock and sustained by your **[Anima](Blood-Orbs-and-Anima)**; placed in any furnace it becomes an inexhaustible flame, drawing **50 EV** per item smelted (ten seconds per operation, one item per cycle).
+### Spiritus sensitivity
 
-### Spiritus Sensitivity
+With no Raw [Spiritus](Spiritus-Aspects-and-Crystals) in the chunk, the Athanor works at half its base speed. The multiplier rises linearly to double speed at 100 Raw Spiritus. Each second spent working has a 5% chance to consume one Raw Spiritus. The [Ritual of Celerity](Rituals#automation-and-resources) doubles the pace again, or multiplies it by ten in its Deus form.
 
-The Athanor is sensitive to the **Raw [Spiritus](Spiritus-Aspects-and-Crystals)** saturating the surrounding chunk. With no spiritus present, the vessel operates at **half speed**; as raw spiritus builds toward 100, the Athanor accelerates to **double speed** at full saturation. While crafting, there is a **5% chance per second** that the Athanor consumes 1 raw spiritus from the chunk; keep Spiritus Crystals growing nearby to replenish what it consumes.
+Some recipes also need specific Aspects in the chunk. If the Athanor lacks the required Spiritus, dark particles appear and the craft stalls. It spends the recipe's Spiritus when the craft completes.
 
-For more speed, the **[Ritual of Celerity](Rituals#automation-and-resources)** doubles the pace of every Athanor in its area, and its Deus form multiplies it tenfold. This stacks with the tool and the Aura.
+### Reversion and disenchanting
 
-Some advanced recipes require a specific amount of spiritus in the chunk to craft. The Athanor's interface shows a gauge with current spiritus levels and a red overlay marking how much is needed. If the chunk lacks sufficient spiritus, the Athanor stalls and emits dark particles until the deficit is replenished. Spiritus costs are consumed on craft completion, not during progress.
+The **Sanguine Reverter** comes from the [Hellfire Forge](Hellfire-Forge-and-Sentient-Equipment). Fit it to recover materials from Novicius, Discipulus, Veneficus and Magus Orbs, or to recover a base rune from its reinforced form.
 
-### The Sanguine Reverter
+To disenchant, supply plain books and a single enchanted item or enchanted book. Each operation removes one enchantment from the item and transfers it to a book. Keep **5 Raw Spiritus** in the chunk, **100 mB of Essentia Vitae** in the input tank and space in the outputs for each operation. The stripped item comes out when its last enchantment is removed.
 
-Forged in the Hellfire Forge, the **Sanguine Reverter** is a tool of unmaking. It peels away the enchantments of creation, reducing Orbs of Vitae, Netherite, and Reinforced Runes back to their constituent materials. It is also the instrument by which **Weak Blood Shards** are born from **Saturated Tau**. Reversion targets include:
+## Ore processing
 
-- Novicius, Discipulus, Veneficus, and Magus Orbs of Vitae
-- Netherite Ingot
-- Any Reinforced Rune (back to base materials, invaluable when restructuring your altar)
+For ores with a registered processing chain, a [Tabula Vitae](Tabula-Vitae-Flasks-and-Anointments) with a tier 1 orb turns an ore block and Cutting Fluid into two dusts. The Athanor takes more steps and yields five dusts per ore block or three per raw ore before bonuses.
 
-### Disenchanting
+| Stage | Tool | Result |
+| --- | --- | --- |
+| Ore block or raw ore | Cutting Fluid | Five fragments per ore block or three per raw ore |
+| One fragment | Resonator | One gravel, with a 50% base chance of a Tiny Corrupted Dust |
+| One gravel | Cutting Fluid | One metal dust |
+| One dust | Furnace | One ingot for metals with a smelting recipe |
 
-The Reverter also strips **enchantments**. Place a stack of plain **Books** and a single enchanted item (gear, a tool, or an enchanted book) in the Athanor's inputs. Each operation lifts one enchantment onto a fresh enchanted book and removes it from the item, costing **5 raw spiritus and 100 mB of Essentia Vitae** per enchantment. Once the item has no enchantments left, it drops to the output. It runs only while you have books to receive enchantments and output space to hold them.
+**Basic Cutting Fluid** has 64 uses. **Intermediate Cutting Fluid** has 512 and works at 1.5 times the basic tool's speed. **Advanced Cutting Fluid** has 4,096 uses, works at twice the speed and doubles bonus-output chances. Brew them in the Tabula Vitae. Intermediate fluid uses Tau Oil, and advanced fluid also needs Hellforged Dust. A **Hellforged Resonator** doubles the normal 50% chance of Tiny Corrupted Dust per fragment.
 
-## Ore Processing: From Vein to Ingot
+### Getting more from a fragment
 
-You have two paths and you choose by tempo. The **[Tabula Vitae](Tabula-Vitae-Flasks-and-Anointments)** doubles your ore in a single quick step. The **Athanor** is slower but far more rewarding: a unified refinement chain yields **5 ingots per silk-touched ore block, 3 per raw ore** at the floor, and rises further when **[Raw Spiritus](Spiritus-Aspects-and-Crystals)** soaks the chunk.
+Four Tiny Corrupted Dust make one **Corrupted Dust**. At a Tabula Vitae with a tier 3 orb, one Corrupted Dust and one ore fragment make **two gravel**. For dungeon keys, take a single Tiny Corrupted Dust and two iron ingots to the Hellfire Forge to make a **Simple Dungeon Key**, an ingredient of the Mine Entrance Key.
 
-### Cutting Fluids
+### Raw Spiritus bonus
 
-Cutting Fluid is the universal reagent for every Athanor ore-processing step, prepared in the **[Tabula Vitae](Tabula-Vitae-Flasks-and-Anointments)**. Three grades exist:
+At the ore-to-fragment step, ordinary Cutting Fluid has no bonus chance below 5 Raw Spiritus in the chunk. The chance of one extra fragment starts at 33% at 5, reaches about 65% at 50, and reaches 100% at 100. That gives six fragments per ore block or four per raw ore at full saturation. Advanced Cutting Fluid doubles the chance, so a full chunk yields two bonus fragments. A successful bonus roll has a 2.5% chance to consume one Raw Spiritus.
 
-| Fluid | Effect |
-|-------|--------|
-| Basic Cutting Fluid | The baseline. A Bottle of Water may substitute for the Water Sigil in the recipe. |
-| Intermediate Cutting Fluid | Endures 8x as long, hastens the Athanor's work by 50%. Requires **Tau Oil** from the Demon Realm. |
-| Advanced Cutting Fluid | Persists 64x longer, doubles crafting speed, and doubles bonus-yield probability. Requires **Hellforged Dust** from the deepest Demon Realm. |
+## Hydration and Bloodstone Bricks
 
-### The Refinement Chain
+The **Primitive Hydration Cell** uses water for recipes such as clay from sand or terracotta, mud from dirt, concrete from colored powder, and mossy stonework. It can also wash dyes from building materials and advance copper oxidation. Check the recipe for the liquid it calls for.
 
-A single path from rock to ingot, every step driven by Cutting Fluid except the resonator stage:
-
-1. **Ore block + Cutting Fluid** = 5 **Ore Fragments**.
-2. **Raw ore + Cutting Fluid** = 3 **Ore Fragments**.
-3. **Each fragment + Resonator** = 1 **Ore Gravel**, with a 50% chance of a **Tiny Corrupted Dust** byproduct.
-4. **Each gravel + Cutting Fluid** = 1 **Metal Dust**.
-5. **Each dust smelted** in any furnace = 1 ingot.
-
-The **Resonator** is forged in the **[Hellfire Forge](Hellfire-Forge-and-Sentient-Equipment)**. **Reinforced** and **Hellforged** Resonator variants are far more durable; the Hellforged variant also doubles the Corrupted Dust byproduct rate.
-
-### Corrupted Dust
-
-The Resonator step throws off **Tiny Corrupted Dust** as a side product, a 50% chance per fragment (doubled by the Hellforged Resonator), so it builds up naturally as you refine ore. It has two uses today, with more planned:
-
-- **Simple Keys.** Two iron ingots and a single **Tiny Corrupted Dust** worked in the [Hellfire Forge](Hellfire-Forge-and-Sentient-Equipment) make a **Simple Key**, which is in turn an ingredient of the **Mine Entrance Key**. See [The Endless Dungeon](The-Endless-Dungeon) for what those keys open.
-- **Richer ore yields.** Combine four Tiny Corrupted Dust into one full **Corrupted Dust** at a crafting table, then refine an ore fragment with it in the [Tabula Vitae](Tabula-Vitae-Flasks-and-Anointments): the fragment yields **2 Ore Gravel** instead of the Resonator's 1. Corrupted Dust is the catalyst that pushes refinement past the standard chain.
-
-Further corrupted-material crafts (Corrupted Coal, Iron, and Debris among them) are planned for a future update, so it is worth banking any spare dust against them.
-
-### The Spiritus Boost
-
-When **Raw [Spiritus](Spiritus-Aspects-and-Crystals)** saturates the chunk in which the Athanor sits, every ore-to-fragment craft gains a chance to yield one extra fragment. The chance scales with chunk saturation:
-
-| Raw Spiritus in chunk | Bonus chance |
-|---|---|
-| Below 5 | 0% (no bonus) |
-| 5 | 33% |
-| 50 (midpoint) | ~67% |
-| 100 or higher | 100% (always +1) |
-
-Linear scaling between the thresholds. Each successful bonus has a small **2.5% chance** to consume **1 Raw Spiritus** from the chunk, so heavily saturated chunks deplete slowly under heavy industry. Pair an Athanor with a **Spiritus Crystal** array to keep the well topped up.
-
-At full saturation the Athanor effectively yields **6 ingots per silk-touched ore block** or **4 per raw ore** before any further bonus from advanced cutting fluid.
-
-### Yield Summary
-
-| Input | Floor (no spiritus) | Cap (100+ Raw Spiritus) |
-|---|---|---|
-| Ore block (Silk Touch) | **5 ingots** | **6 ingots** |
-| Raw ore | **3 ingots** | **4 ingots** |
-| Ore block via Tabula Vitae | 2 ingots | 2 ingots (no scaling) |
-| Ore block via vanilla furnace | 1 ingot | 1 ingot |
-
-### The Hydration Cell
-
-Fitted with a **Primitive Hydration Cell**, the Athanor becomes a font of elemental water. Supply it with Water, or the cell thirsts in vain. Among its uses:
-
-- **Saturated Tau -> Weak Blood Shard** (requires Essentia Vitae), the keystone production chain for Tier 3 altar capstones.
-- **Sand -> Clay** and **Terracotta -> Clay**.
-- **Dirt -> Mud**.
-- **Concrete Powder -> Concrete** for all sixteen hues.
-- Strips dye from beds, wool, carpets, and glass (any color to white/clear).
-- Cultivates moss on cobblestone, stone bricks, and their stair/slab/wall variants.
-- Hastens copper oxidation through every stage (block, cut, stairs, slabs).
-
-## Bloodstone Bricks
-
-Bloodstone Bricks are stone saturated with crystallised life force; dark and warm to the touch. Beyond their unsettling beauty, they serve as the **capstones for the Tier 3 Ara Vitae**. Their creation requires **Weak Blood Shards**, obtained by placing Saturated Tau in the Athanor with the Sanguine Reverter, and the Saturated Tau itself comes from the Demon Realm. See **[Ara Vitae and Runes](Ara-Vitae-and-Runes)** for the tier-construction chart.
+For a **Weak Blood Shard**, use a different liquid. Equip a Hydration Cell, put **Strong Tau** in an ingredient slot and fill the tank with **3,200 mB of Essentia Vitae**. The shard and three deepslate make four **Bloodstone Bricks**, the capstones for a [tier 3 altar](Ara-Vitae-and-Runes).
 
 ## Sanguine Deus Block
 
-A **Hellforged Block** steeped in Essentia Vitae and every Aspect at once. Craft it in the Athanor with a **Divinus Orb of Vitae** in the tool slot (it guides the work and is not spent), a Hellforged Block in the input, **10,000 mB of Essentia Vitae** in the tank, and **40 of every Spiritus** in the chunk: Raw, Ruina, Nihilum, Vindicta and Invictus, all consumed when the block is done.
+Place a **Divinus Orb of Vitae** in the tool slot, a Hellforged Block in the input and **10,000 mB of Essentia Vitae** in the tank. The chunk must supply **40 each** of Raw, Ruina, Nihilum, Vindicta and Invictus. The craft consumes those amounts when it finishes.
 
-Placed beneath **[The Endless Quarry](Rituals)**, it gives the widest scan of any foundation: radius 255, a 511×511 footprint down to bedrock. The Hellforged Block it is made from gives radius 127. Both blocks also work as **beacon bases**.
+A Sanguine Deus Block under [The Endless Quarry](Rituals) gives a radius of 255 blocks, a 511×511 footprint. A Hellforged Block gives a radius of 127.
 
 ## Bucket of Essentia Vitae
 
-Essentia Vitae is potent within the Ara Vitae, but it can also be poured into the world. Place an empty **Bucket** in the **[Ara Vitae](Ara-Vitae-and-Runes)** while it holds at least 1,000 EV and the altar fills the vessel in moments. One unit of EV equals one millibucket. Useful for filling a moat around your Incense Altar, or for any working that calls for liquid lifeforce. It is emphatically not blood; blood would have coagulated long ago.
-
-See also: **[Ara Vitae and Runes](Ara-Vitae-and-Runes)** (the altar that consumes the materials), **[Hellfire Forge and Sentient Equipment](Hellfire-Forge-and-Sentient-Equipment)** (forges the Sanguine Reverter and Resonators), **[Spiritus, Aspects and Crystals](Spiritus-Aspects-and-Crystals)** (the chunk-aura the Athanor draws on), **[Tabula Vitae, Flasks and Anointments](Tabula-Vitae-Flasks-and-Anointments)** (where Cutting Fluid is brewed).
+An empty bucket on a tier 0 [Ara Vitae](Ara-Vitae-and-Runes) takes **1,000 EV** to fill. The bucket holds 1,000 mB, enough to supply part of a hydration recipe or place a source in the world.

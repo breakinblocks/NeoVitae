@@ -26,8 +26,8 @@ public class SlowFallingFlaskEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Slow Falling");
-        this.pageText("The [#](8B0000)Slow Falling[#]() elixir loosens gravity's grip, allowing the drinker to drift "
-                + "gently earthward like a feather on still air. All fall damage is negated entirely.");
+        this.pageText("[#](8B0000)Slow Falling[#]() slows your descent and protects you from fall damage while it "
+                + "lasts. A phantom membrane and a Simple Catalyst brew the base flask.");
 
         this.page("recipe1", () -> BookFlaskRecipePageModel.create()
                 .withRecipeId1("neovitae:flask/slow_fall")
@@ -43,7 +43,7 @@ public class SlowFallingFlaskEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Loosens gravity's grip to a gentle drift.";
+        return "Slows your descent.";
     }
 
     @Override

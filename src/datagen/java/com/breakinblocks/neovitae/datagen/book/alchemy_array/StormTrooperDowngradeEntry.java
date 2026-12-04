@@ -21,9 +21,7 @@ public class StormTrooperDowngradeEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Storm Trooper");
-        this.pageText("The armor interferes with your aim, introducing wild inaccuracy to every arrow "
-                + "and bolt you loose. Bows and crossbows become exercises in frustration.\\\n\\\n"
-                + "[#](4A0080)Your hands are steady. The armor is not.[#]()");
+        this.pageText("Shots can veer away from where you aimed. Each level increases the spread.");
 
         this.page("recipe", () -> BookSentientDowngradeRecipePageModel.create()
                 .withRecipeId1("neovitae:downgrade/storm_trooper"));
@@ -36,7 +34,7 @@ public class StormTrooperDowngradeEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "The armor ruins your aim; every shot goes astray.";
+        return "Make your projectiles less accurate.";
     }
 
     @Override

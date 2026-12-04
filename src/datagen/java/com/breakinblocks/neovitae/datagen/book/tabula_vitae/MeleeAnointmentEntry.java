@@ -21,9 +21,9 @@ public class MeleeAnointmentEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Honing Oil");
-        this.pageText("[#](8B0000)Honing Oil[#]() sharpens the edge of any blade it touches to a lethal keenness, "
-                + "adding 3 points of melee damage per strike.\\\n\\\n"
-                + "Valid items: anything in [#](8B0000)#neovitae:anointable/melee[#]().\\\n\\\nApplies: Whetstone I (256 hits)");
+        this.pageText("[#](8B0000)Honing Oil[#](). Whetstone I adds two attack damage. Use it against any target. Holy "
+                + "Water gives a larger bonus against the undead, but the two coatings are incompatible.\\\n\\\n"
+                + "Applies to [#](8B0000)#neovitae:anointable/melee[#](). A basic vial gives 256 uses.");
 
         this.page("recipe1", () -> BookTabulaVitaeRecipePageModel.create()
                 .withRecipeId1("neovitae:alchemytable/melee_damage_anointment")
@@ -42,7 +42,7 @@ public class MeleeAnointmentEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Hones the blade to a lethal keenness.";
+        return "Adds two attack damage at level I.";
     }
 
     @Override

@@ -21,10 +21,7 @@ public class LimpLegDowngradeEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Limp Leg");
-        this.pageText("The armor stiffens around your legs, hobbling your stride. Reduces movement "
-                + "speed by up to 70%%.\\\n\\\n"
-                + "[#](B8860B)Maximum level[#](): 10\\\n\\\n"
-                + "[#](4A0080)Every step is a negotiation with the armor's weight.[#]()");
+        this.pageText("Limp Leg slows you by 10%% at level 1 and 80%% at level 10.");
 
         this.page("recipe", () -> BookSentientDowngradeRecipePageModel.create()
                 .withRecipeId1("neovitae:downgrade/speed_decrease"));
@@ -37,7 +34,7 @@ public class LimpLegDowngradeEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "The armor hobbles your stride; each step heavier than the last.";
+        return "Trade movement speed for upgrade capacity.";
     }
 
     @Override

@@ -24,7 +24,7 @@ public class RitualPhantomBridgeEntry extends EntryProvider {
                 .withMultiblockId(ResourceLocation.fromNamespaceAndPath(NeoVitae.MODID, "ritual/phantom_bridge"))
                 .withMultiblockName("Ritual of the Phantom Bridge")
                 .withText(this.context().pageText()));
-        this.pageText("[#](2E8B57)Use a Ritual Diviner for easier construction.[#]()");
+        this.pageText("[#](2E8B57)Use your Diviner on the Master Ritual Stone to lay out this circle.[#]()");
 
         this.page("stats", () -> BookRitualInfoPageModel.create()
                 .withText(RitualStatsHelper.generateStats("phantom_bridge")));
@@ -33,8 +33,7 @@ public class RitualPhantomBridgeEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Spectral Pathways");
-        this.pageText("This ritual weaves [#](4A0080)phantom matter[#]() beneath the feet of any practitioner within its reach, translucent platforms that solidify only when stepped upon, allowing passage across chasms and voids.\\\n\\\n"
-                + "When the ritual falls silent, the phantom bridges dissolve like morning mist. Invaluable for traversing dangerous terrain or constructing in treacherous places.");
+        this.pageText("Walk across a gap inside the ritual's reach and phantom blocks form beneath your feet. They're solid enough to stand on. The bridge disappears when the ritual stops.");
     }
 
     @Override

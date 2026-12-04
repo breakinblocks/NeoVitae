@@ -1,94 +1,79 @@
 # Sentient Armor
 
-The armor worn by a Vitaemancer is no inert collection of plates. Bound through the **Ritual of Binding** described on the **[Hellfire Forge and Sentient Equipment](Hellfire-Forge-and-Sentient-Equipment)** page, Sentient Armor breathes, learns, and grows alongside its wearer. Each piece begins equivalent to iron in its protection but carries **100 Upgrade Points** that it spends as you teach it new skills.
+Draw an [Alchemy Array](Alchemy-Arrays), place **Reagent Binding** on it and add one piece of iron armor. Repeat for each piece. The chestplate stores the set’s upgrades and starts with 100 Upgrade Points by default. Wear the full set when training and using its skills. These values are for Minecraft 26.1.2.
 
-The armor is alive, and it watches everything you do. Be deliberate in what you teach it. Hold sneak while examining a piece to see what it has learned so far.
+## Specialization
 
-## Specialisation
-
-The armor grows in many directions at once, but its capacity is finite. Trying to master everything yields mastery of nothing. Consider forging multiple chestplates, each trained for a specific purpose, such as a miner's set, a warrior's set, or an explorer's set. The Vitaemancer has devised **[Rituals](Rituals)** to assist with focused training, and the **Ritual of Sentient Evolution** to imbue your armor with a greater capacity for growth. Stand upon the Master Ritual Stone while clad in Sentient Armor, and the circle pours its power into the symbiotic plates. Each evolution adds **100 Upgrade Points** of capacity, up to a maximum of **500** after four evolutions; the ritual deactivates after each one, and tells you when the armor can evolve no further. Past that point, the **Deus Sentient Evolution**, ringed in Deus Ritual Stones and woken with a Divinus Activation Crystal, raises armor at 500 to **600 Upgrade Points** and binds **Blood Mending** into every piece you wear.
+Use the [Ritual of Sentient Evolution](Rituals) while wearing your chestplate. Each activation adds 100 points of capacity, up to 500. Deus Sentient Evolution raises that to 600 and adds Blood Mending to eligible worn armor. A spare chestplate lets you keep different skills for mining and fighting.
 
 ## Upgrade Tomes
 
-**Upgrade Tomes** are crystallised records of a particular skill, each carrying the experience needed to inscribe one or more levels of its upgrade onto a chestplate. They come from three places:
-
-- **Dungeon loot.** Tomes are scattered through the loot tables of **The Mines** (ore chambers, the Smithy) and the Foreman's hoard.
-- **Sentient Extraction.** Throw an already-trained piece of Sentient Armor onto the small zone above this ritual's Master Ritual Stone and it will extract every upgrade currently inscribed on the armor as a separate Tome, preserving the accumulated experience. The armor itself is left stripped but intact. See **[Rituals](Rituals)**.
-- **Combining duplicates.** Two tomes of the same upgrade can be merged at a vanilla crafting table to consolidate their experience.
-
-Press [Use] while holding a tome to inscribe one level of that skill onto your worn chestplate, assuming sufficient Upgrade Points remain. Hold sneak and [Use] to inscribe as much as possible at once. The tome is consumed in the process, transferring its stored experience to the chestplate. If insufficient points remain, the tome applies what it can and retains the rest; unless less than one level's worth remains, in which case the tome crumbles to nothing.
-
-Tomes are the key to deliberate specialisation; focus your training on the abilities that serve you best and discard the rest. Maintain separate chestplates for different purposes, each with its own set of tomes.
+You can find tomes in dungeon loot, make certain tomes in the Tabula Vitae or recover trained upgrades with Sentient Extraction. Two matching tomes combine at a crafting table. Use a tome while wearing your Sentient Armor to apply one level, or sneak and use it to apply as much as you can. A partially spent tome keeps its remaining XP.
 
 ## Training Bracelet
 
-To impose order on the armor's undirected growth, the Vitaemancer wears the **[Training Bracelet](Sigils#training-bracelet)**, a focus inscribed in an Alchemy Array. Using it lists every upgrade your armor can learn by training, beside the level each has reached. Set a cap with - and +; once the armor reaches it, it stops training that skill. **Off** blocks a skill and **Max** leaves it free, and shift-click jumps straight to either. Changes are kept immediately. Only one bracelet is active at a time (priority: off-hand, Curios, main inventory, then add-ons). Pack makers can change which upgrades appear with the `neovitae:trainable` sentient upgrade tag.
+Use the Training Bracelet to choose which skills your armor can learn and how far you want to train them.
 
-The bracelet only governs what the armor learns on its own. Upgrade Tomes and rituals are deliberate acts, so a tome you read always applies, even past a cap or for a skill the bracelet blocks.
+Place Reagent Binding on an Alchemy Array and add a Diamond. If you own several bracelets, the game looks in your off-hand first, then supported accessory slots, main inventory and add-on inventories.
+
+The menu shows each trainable upgrade and its current level. Use the minus and plus buttons to set a cap. Off blocks training and Max removes the cap. Shift-click to jump to either setting. Changes save immediately. The cap applies to training. You can still apply a tome to a capped skill.
 
 ## Upgrades
 
-Most upgrades are trained by performing the matching activity while wearing the chestplate; every time you do, the armor banks experience toward the next level. How much it banks depends on the upgrade:
+Some skills gain XP in proportion to the event, such as the damage you deal or the health you recover. Others give a point per action or per tick. For the numeric thresholds, see [Upgrade Values](#upgrade-values).
 
-- **Proportional** upgrades bank experience equal to the *magnitude* of the event: the damage taken or dealt, the health restored, the experience collected, or the distance moved. Bigger events teach the armor faster.
-- **Per-event** upgrades bank a flat point each time: one per block mined, or one per tick spent on fire or poisoned.
-
-A few upgrades (Brilliance, Curios Sockets, Elytra, Gilded, Skilled) are not trained through activity at all; they are inscribed onto an Upgrade Tome and then applied to the armor. Brilliance and Curios Sockets are crafted in the Tabula Vitae and Elytra in an Alchemy Array; the others are found as tomes in dungeon loot. Each upgrade levels up at its own experience thresholds. The **Trained by** column gives the exact trigger.
-
-| Upgrade | Effect | Trained by |
-|---------|--------|------------|
-| Body Builder | Anchored stance that resists being thrown; greatly bolsters vitality. | Eating food: experience equal to the food points restored when you eat. |
-| Brilliance | Inscribe knowledge upon tomes and the armor crystallises into diamond-like hardness. | Inscribe a Brilliance Tome in the Tabula Vitae (diamond, written book, netherite ingot, shulker shell; Master orb, 10,000 EV), then apply it. Each tome grants one level, to a maximum of six. |
-| Charging Strike | Your momentum becomes a weapon; the faster you charge, the harder you strike. | Dealing damage *while sprinting*: experience equal to the damage dealt. |
-| Curios Sockets (*Socketed*) | The armor grows sockets to hold your vitaemantic trinkets. | Applied from a tome found in the Foreman's hoard; not trained. |
-| Deus Sanguinis | Each level grants 10 Blood Siphon and 10 Blood Shield, up to 100 of each (95% caps): the damage you deal feeds your network and the damage you take is paid from it. Needs a Hellforged chestplate at 700 Upgrade Points; costs up to 200. | Starts from the **Tome of Deus Sanguinis** (Tabula Vitae: Prismatic Spiritus Gem, Hellforged Block, Tabula Aetherea, Nether Star, Netherite Block, Totem of Undying; Transcendent orb, 1,000,000 EV). Then trains as your network spends EV, at most one credit every 10 seconds. |
-| Dwarven Might | The deeper you dig, the faster the armor drives your arms. | Breaking blocks: one point per block. |
-| Elytra | Wings of living tissue unfurl from the chestplate; take to the sky. | Inscribe an Elytra Tome in an Alchemy Array (Binding Reagent, Elytra), or find one in the Foreman's hoard; not trained. |
-| Experienced | The armor draws deeper knowledge from each fallen foe. | Collecting experience: points equal to the orb value picked up. |
-| Fierce Strike | Each blow teaches the armor to sharpen the next. | Dealing damage: experience equal to the damage dealt. |
-| Gift of Ignis | The armor remembers the flame and learns to refuse it. | One point per tick spent on fire. |
-| Gilded | A golden sheen earns the Piglins' grudging respect. | Applied from a tome found in the Foreman's hoard; not trained. |
-| Healthy | Greatly increases the punishment your body can endure. | Restoring health (regeneration, potions, vitaemantic healing): experience equal to the health restored. |
-| Pin Cushion | Every arrow absorbed teaches the armor to turn the next aside. | Taking *projectile* damage: experience equal to the damage taken. |
-| Poison Resistance | The armor learns to purge venom from your blood. | One point per tick you are poisoned. |
-| Quick Feet | The armor quickens your step with every mile traveled. | Distance moved on the ground: experience equal to the blocks travelled. |
-| Repair | The armor knits its own wounds shut, slowly restoring worn equipment. | Durability restored to the chestplate: points equal to the durability mended. |
-| Skilled | Increases the Luck attribute by 2 per level (up to +10), improving loot rolls. | Applied from a tome found in the loot of The Mines; not trained. |
-| Soft Fall | The armor absorbs impact; the ground softens beneath you. | Taking *fall* damage: experience equal to the damage taken. |
-| Strong Legs | The armor coils like a spring; launch yourself skyward. | Rising through the air (jumping/launching): experience equal to the height gained. |
-| Tough | Hardens against melee, explosions, and all close-range violence. | Taking non-projectile damage: experience equal to the damage taken. |
-| Tough Palms | Calloused hands yield more Essentia Vitae with each sacrifice. | Taking self-sacrifice damage (dagger or altar): experience equal to the damage taken. |
+| Upgrade | Effect | How to learn it |
+| --- | --- | --- |
+| Body Builder | Body Builder helps you resist knockback. At levels 4 and 5 it also increases your maximum health. | Eating food. |
+| Brilliance | At level 6, Brilliance adds 5 armor and 10 armor toughness. Use a Brilliance Tome to gain a level. | Use a crafted Brilliance Tome. |
+| Charging Strike | Land an attack while sprinting for 50% extra damage at level 1, rising to 150% at level 5. Charging Strike also increases knockback. | Deal damage while sprinting. |
+| Deus Sanguinis | Apply the Tome of Deus Sanguinis to a Hellforged chestplate. When you land a damaging hit, Blood Siphon adds EV to your network. Blood Shield spends EV from that network to absorb incoming damage. | Apply the tome to a Hellforged chestplate with 700 points of capacity. Spending EV then trains it. |
+| Dwarven Might | Dwarven Might increases mining efficiency. From level 2, breaking a block also gives you Haste for a short time. You can move on to a different kind of block and still trigger it. | Break blocks. |
+| Elytra | An Elytra Tome lets you glide while wearing your Sentient Armor. Apply the tome to your worn set to add the wings. | Use the tome made from Reagent Binding and Elytra. |
+| Experienced | Experience orbs give you 15% more XP at level 1. At level 10, picking up an orb is worth 150% more than usual. | Pick up experience. |
+| Fierce Strike | Fierce Strike adds half a point of attack damage at level 1. At level 10 it adds seven points. | Deal damage. |
+| Gift of Ignis | When you catch fire and the armor is ready, it grants Fire Resistance. At level 1 you're protected for 30 seconds, with a five-minute cooldown. At level 5 the protection lasts a minute and the cooldown drops to two minutes. | Spend time on fire. |
+| Gilded | With Gilded on a full Sentient set, piglins recognize the armor as gold. | Apply a Gilded Tome from the Foreman’s treasure. |
+| Healthy | Healthy adds two hearts at level 1. A fully trained chestplate gives you 25 extra hearts. | Restore health. |
+| Pin Cushion | Arrows and other projectiles deal 10% less damage at level 1. By level 10 the reduction reaches 80%. | Take projectile damage. |
+| Poison Resistance | The first level cures Poison I and needs a minute to recharge. The fifth level can cure Poison IV or weaker every five seconds. | Spend time poisoned. |
+| Quick Feet | Quick Feet increases movement speed by 10% at level 1 and 130% at level 10. Starting at level 6, you also gain Speed while sprinting. | Move horizontally while on the ground. |
+| Repair | Every five seconds Repair picks a worn armor piece and restores two durability. | Restore durability to the chestplate. |
+| Skilled | Each level adds 2 Luck, up to 10. The bonus affects loot that uses Luck. | Apply a Skilled Tome. Check The Mines for loot. |
+| Socketed | Each level adds a Sentient Armor Socket for a compatible trinket. | Apply the Socketed tome from the Tabula Vitae or the Foreman’s treasure. |
+| Soft Fall | Soft Fall reduces fall damage by 20% per level. At level 5 it absorbs the whole hit. | Take fall damage. |
+| Strong Legs | At level 1 your jump strength increases by 10% and you take 33% less fall damage. At level 10 you gain 130% jump strength and take 95% less fall damage. | Gain height. |
+| Tough | Tough reduces most direct hits by 10% at level 1 and 80% at level 10. Fire, explosions, falls and projectiles bypass it. | Take damage that Tough can reduce. |
+| Tough Palms | Tough Palms adds 15% to the EV you gain from self-sacrifice per level, up to a 150% bonus. | Take self-sacrifice damage. |
+| Unbounded Flight | Apply a Tome of Unbounded Flight to a fully evolved set to fly and hover. This upgrade costs 20 Upgrade Points. | Apply the Tome of Unbounded Flight to fully evolved armor. |
 
 ## Downgrades
 
-Every upgrade has a shadow. Downgrades are deliberate curses that hobble you in one respect and carry a **negative point cost**, freeing Upgrade Points to reinvest elsewhere; a chestplate burdened with the right curses can hold upgrades beyond its normal capacity.
+A downgrade frees points for another skill on the same chestplate. Check the penalty before choosing a catalyst.
 
-Downgrades are imposed by the **Ritual of Sentient Penance** (see **[Rituals](Rituals)**): stand on the Master Ritual Stone wearing your Sentient chestplate and throw the matching catalyst item onto the stone. Each catalyst consumed inscribes one level of its curse. To lift a curse, run the chestplate through **Sentient Extraction**; the downgrade comes back as a tome along with your upgrades.
+Stand at the Master Ritual Stone of an active Ritual of Sentient Penance wearing your Sentient Armor. Drop the matching catalyst on the stone to apply a level. Sentient Extraction can take the downgrade back off with the other upgrades.
 
 | Downgrade | Effect | Catalyst |
-|-----------|--------|----------|
-| Battle Hungry | The armor craves combat; starve it of violence, and it starves you. | Rotten Flesh |
-| Concrete Shoes | The armor drags you down; water becomes a grave. | Water Bucket |
-| Crippled Arm | The armor locks your off-hand; one arm must suffice. | Shield |
-| Diseased | The armor festers, choking your body's ability to heal. | Ghast Tear |
-| Dulled Blade | The armor bleeds your strength; every strike lands softer. | Stone Sword |
-| Hollow Hunger | The armor feeds on you without pause; your hunger drains faster at all times. | Hollow Gut |
-| Leadened Pick | The armor drags at your arms; mining becomes a crawl. | Stone Pickaxe |
-| Limp Leg | The armor hobbles your stride; each step heavier than the last. | Soul Sand |
-| Poisoned Blood | The armor's tissue turns venomous, periodically poisoning you. | Venomgland Sac |
-| Quenched | The armor seals your throat; no potion shall pass your lips. | Glass Bottle |
-| Storm Trooper | The armor ruins your aim; every shot goes astray. | Arrow |
+| --- | --- | --- |
+| Battle Hungry | After 30 seconds without dealing damage at level 1, you'll start gaining exhaustion each second. Dealing damage resets the timer. At level 5 you have 20 seconds between hits. | Rotten Flesh |
+| Concrete Shoes | Concrete Shoes reduces swim speed by 10% at the first level and 80% at the tenth. Allow extra time to cross deep water. | Water Bucket |
+| Crippled Arm | You can't use a shield, torch or other item in your off-hand while Crippled Arm is active. | Shield |
+| Diseased | At level 10 you'll receive 80% less healing. A heal worth ten hearts restores two. | Ghast Tear |
+| Dulled Blade | Dulled Blade lowers your attack damage. At level 1 you lose 10% of your base attack damage. At level 10 you lose 80%. | Stone Sword |
+| Hollow Hunger | Hollow Hunger adds exhaustion every second. You'll need to eat more often even if you stand still. It has five levels. | Hollow Gut |
+| Leadened Pick | The first level reduces your block-breaking speed by 10%. At the tenth level you mine 80% more slowly. | Stone Pickaxe |
+| Limp Leg | Limp Leg slows you by 10% at level 1 and 80% at level 10. | Soul Sand |
+| Poisoned Blood | At level 1 you'll get Poison I for four seconds every 30 seconds. At level 3 it's Poison II for eight seconds every 20 seconds. | Venomgland Sac |
+| Quenched | You can't use items with a drinking animation while Quenched is active. That includes potions and milk. | Glass Bottle |
+| Storm Trooper | Shots can veer away from where you aimed. Each level increases the spread. | Arrow |
 
 ## Hellforging
 
-At the end of the road lies the **[Ritual of Hellforging](Rituals#sentient-armor-workings)**. Throw a piece of Sentient Armor onto its circle together with a **Prismatic Spiritus Gem** and a **Hellforged Ingot** and the piece is Hellforged, taking on a forged copper tint. A chestplate must first reach **600 Upgrade Points** through the Deus Sentient Evolution; the other pieces can be forged at any time.
-
-- Every Hellforged piece gains armor, toughness and knockback resistance to match Netherite, and does not burn in fire or lava.
-- A Hellforged chestplate holds **700 Upgrade Points** and learns **1.5x as fast** from training. Tomes and rituals apply at their usual rate.
+Put a piece of Sentient Armor, a Prismatic Spiritus Gem and a Hellforged Ingot in the [Ritual of Hellforging](Rituals#sentient-armor-workings). A chestplate must reach 600 points of capacity first. With the default settings, a Hellforged chestplate holds 700 points and gains training XP 50% faster. A Hellforged piece also gains Netherite-level defenses and fire resistance.
 
 ## Caretaking
 
-Sentient Equipment rivals Diamond in resilience and is repaired in an anvil with additional **Binding Reagent** (brewed in the **[Tabula Vitae](Tabula-Vitae-Flasks-and-Anointments)**). The armor is also highly receptive to enchantment. To strip all upgrades and recover their points, use the **Tabula Rasa** ritual.
+Use Reagent Binding and an anvil to repair a piece. To recover trained upgrades as tomes, use Sentient Extraction. To clear the armor’s training, use the Tabula Rasa ritual.
 
 ## Upgrade Values
 
@@ -151,20 +136,20 @@ Only active while wearing the full set.
 
 ### Dwarven Might
 
-Haste is granted each time you break a block.
+From level 2, breaking a block grants Haste. The mining bonus applies to mining efficiency.
 
 | Level | XP | Points | Effect |
 |-------|----|--------|--------|
-| 1 | 128 | 5 | +10% mining speed |
-| 2 | 512 | 10 | +20% mining speed, Haste I for 2.5s |
-| 3 | 1,024 | 18 | +30% mining speed, Haste I for 3s |
-| 4 | 2,048 | 32 | +40% mining speed, Haste II for 5s |
-| 5 | 8,192 | 60 | +50% mining speed, Haste II for 5s |
-| 6 | 16,000 | 90 | +60% mining speed, Haste II for 5s |
-| 7 | 32,000 | 140 | +70% mining speed, Haste II for 5s |
-| 8 | 50,000 | 180 | +80% mining speed, Haste II for 7.5s |
-| 9 | 80,000 | 240 | +100% mining speed, Haste III for 7.5s |
-| 10 | 150,000 | 300 | +120% mining speed, Haste III for 7.5s |
+| 1 | 128 | 5 | +10% mining efficiency |
+| 2 | 512 | 10 | +20% mining efficiency, Haste I for 2.5s |
+| 3 | 1,024 | 18 | +30% mining efficiency, Haste I for 3s |
+| 4 | 2,048 | 32 | +40% mining efficiency, Haste II for 5s |
+| 5 | 8,192 | 60 | +50% mining efficiency, Haste II for 5s |
+| 6 | 16,000 | 90 | +60% mining efficiency, Haste II for 5s |
+| 7 | 32,000 | 140 | +70% mining efficiency, Haste II for 5s |
+| 8 | 50,000 | 180 | +80% mining efficiency, Haste II for 7.5s |
+| 9 | 80,000 | 240 | +100% mining efficiency, Haste III for 7.5s |
+| 10 | 150,000 | 300 | +120% mining efficiency, Haste III for 7.5s |
 
 ### Elytra and Gilded
 
@@ -249,7 +234,7 @@ When you catch fire, the armor grants Fire Resistance, then needs to recover bef
 
 ### Poison Resistance
 
-Poison of the listed strength or weaker is cured as soon as it takes hold.
+When the cooldown is ready, the armor removes Poison up to the listed strength. The cooldown is 60, 40, 30, 15 or 5 seconds, depending on level.
 
 | Level | XP | Points | Effect |
 |-------|----|--------|--------|
@@ -319,6 +304,8 @@ From level 6 the armor also grants Speed while you sprint.
 
 ### Tough
 
+Fire, explosions, falls, projectiles and damage that bypasses invulnerability are excluded.
+
 | Level | XP | Points | Effect |
 |-------|----|--------|--------|
 | 1 | 30 | 5 | -10% damage taken |
@@ -349,7 +336,7 @@ From level 6 the armor also grants Speed while you sprint.
 
 ## Downgrade Values
 
-Each catalyst thrown into the Ritual of Sentient Penance adds one level. The points are given back to the armor.
+Each catalyst thrown into the Ritual of Sentient Penance adds one level. The listed negative cost frees that much capacity at the indicated level.
 
 | Downgrade | Points per level | Effect per level |
 |-----------|------------------|------------------|
@@ -362,9 +349,9 @@ Each catalyst thrown into the Ritual of Sentient Penance adds one level. The poi
 | Leadened Pick | -10 / -17 / -28 / -42 / -60 / -80 / -100 / -125 / -160 / -200 | -10 / 20 / 30 / 40 / 45 / 50 / 60 / 65 / 70 / 80% block breaking speed |
 | Limp Leg | -10 / -17 / -28 / -42 / -60 / -80 / -100 / -125 / -160 / -200 | -10 / 20 / 30 / 40 / 45 / 50 / 60 / 65 / 70 / 80% movement speed |
 | Poisoned Blood | -40 / -80 / -120 | Every 30 / 25 / 20s, Poison I / I / II for 4 / 6 / 8s |
-| Quenched | -100 | Cannot drink potions |
+| Quenched | -100 | Blocks drinks, including potions and milk, and extinguishes the wearer while the full set is active |
 | Storm Trooper | -10 / -25 / -40 / -65 / -90 | Projectiles you fire stray by up to 4 / 8 / 12 / 16 / 20% of their speed |
 
 Four exhaustion is one food point.
 
-See also: **[Hellfire Forge and Sentient Equipment](Hellfire-Forge-and-Sentient-Equipment)** (how the binding is performed), **[Sigils](Sigils)** (the Training Bracelet that directs growth), **[Rituals](Rituals)** (Sentient Evolution, Sentient Penance, Sentient Extraction, Tabula Rasa), **[Alchemy Arrays](Alchemy-Arrays)** (where binding and bracelet are inscribed).
+Related pages include **[Hellfire Forge and Sentient Equipment](Hellfire-Forge-and-Sentient-Equipment)** (how the binding is performed), **[Sigils](Sigils)** (the Training Bracelet that directs growth), **[Rituals](Rituals)** (Sentient Evolution, Sentient Penance, Sentient Extraction, Tabula Rasa), **[Alchemy Arrays](Alchemy-Arrays)** (where binding and bracelet are inscribed).

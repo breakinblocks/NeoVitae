@@ -22,10 +22,7 @@ public class IncenseAltarEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("The Incense Altar");
-        this.pageText("The [#](8B0000)Incense Altar[#]() is a meditative focus - a multiblock apparatus that "
-                + "stills the mind and opens the veins. When you stand within its calming aura and draw your blade, "
-                + "the surrounding [#](4A0080)Tranquility[#]() deepens the sacrifice, multiplying the "
-                + "[#](4A0080)Essentia Vitae[#]() gained from self-offering.");
+        this.pageText("Stand near an [#](8B0000)Incense Altar[#]() to receive Blessed Sacrifice. The garden's [#](4A0080)Tranquility[#]() increases the EV you can draw from your next self sacrifice.");
 
         this.page("recipe_incense", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
@@ -35,18 +32,13 @@ public class IncenseAltarEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Constructing the Focus");
-        this.pageText("[#](2E8B57)Place the altar upon a 3x3 platform of solid blocks (this foundation is important "
-                + "for later expansion). Remain within five blocks of the altar to receive its blessing.[#]()\\\n\\\n"
-                + "When the altar awakens, flame particles dance from its crown and a "
-                + "[#](8B0000)Blessed Sacrifice[#]() settles upon you, lasting thirty seconds. While it holds, the next "
-                + "time you right-click your [#](8B0000)Orb of Vitae[#]() you spill a single, potent offering of nearly all "
-                + "your blood into the orb, then fall into [#](8B0000)Soul Fray[#]() until you may be blessed again.");
+        this.pageText("Set the altar on a 3x3 platform. Stay within five blocks to receive [#](8B0000)Blessed Sacrifice[#](). Use your Orb of Vitae while the blessing lasts. A ceremonial offering takes you down to about a tenth of your maximum health. It fills a nearby Ara Vitae if there's room, or your orb otherwise. Soul Fray prevents another ceremonial offering until it wears off. If something prevents you from taking damage this will not work.");
 
         this.page("setup_image", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Foundation Layout");
-        this.pageText("[Image: Basic setup showing the 3x3 square of blocks before the path blocks.]");
+        this.pageText("Center the altar on the middle block of the 3x3 platform. Leave room beyond each side for a path three blocks wide.");
 
         this.page("tranquility", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
@@ -54,7 +46,7 @@ public class IncenseAltarEntry extends EntryProvider {
         this.pageTitle("The Weight of Tranquility");
         this.pageText("The strength of your enhanced sacrifice scales with the area's total "
                 + "[#](4A0080)Tranquility[#](). Hover over the Incense Altar with a "
-                + "[#](8B0000)Divination Sigil[#]() or [#](8B0000)Seer's Sigil[#]() to reveal two readings: "
+                + "[#](8B0000)Divination Sigil[#]() or [#](8B0000)Seer's Sigil[#]() to reveal two readings. The first is "
                 + "the total Tranquility above, and the percentage bonus below.\\\n\\\n"
                 + "When you sacrifice, your normal yield is multiplied by (1 + bonus/100).");
 
@@ -62,13 +54,13 @@ public class IncenseAltarEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Reading the Signs");
-        this.pageText("[Image: Incense HUD, default in top left corner, showing a self-sacrifice bonus of +20%%.]");
+        this.pageText("A bonus of +20%% means a sacrifice worth 100 EV before incense yields 120 EV.");
 
         this.page("paths_intro", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Walking Paths of Peace");
-        this.pageText("To deepen the area's [#](4A0080)Tranquility[#](), lay four paths of consecrated "
+        this.pageText("To increase the area's [#](4A0080)Tranquility[#](), lay four paths of consecrated "
                 + "[#](8B0000)Path blocks[#]() outward from the 3x3 foundation, one toward each cardinal direction, "
                 + "each three blocks wide.\\\n\\\n"
                 + "Every step outward along the paths is a [#](4A0080)ring[#](): the square two blocks from the altar "
@@ -95,7 +87,7 @@ public class IncenseAltarEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Laws of the Path Rings");
-        this.pageText("Each ring obeys ancient geometric constraints:\n\n"
+        this.pageText("Each ring most follow geometric constraints:\n\n"
                 + "- The twelve path blocks of a ring must share the same elevation.\n"
                 + "- A ring may sit up to five blocks higher or lower than the ring inside it.\n"
                 + "- A ring counts only when every ring inside it is complete.\n"
@@ -150,7 +142,7 @@ public class IncenseAltarEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("A Garden of Calm");
-        this.pageText("[Image: A simple Incense Altar setup. Note the optional mixing of different path blocks.]");
+        this.pageText("You can keep wooden paths near the altar and lay stronger material farther out. For a ring to count, its paths must reach all four sides.");
     }
 
     @Override

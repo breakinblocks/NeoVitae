@@ -1,17 +1,15 @@
 # CC: Tweaked
 
-With CC: Tweaked installed, computers and turtles can read the state of most Neo Vitae machines directly, instead of through a comparator.
-
-A computer finds a block when it sits next to it or is connected to it through a wired modem. A turtle can wrap the block it faces with `peripheral.wrap("front")`. Every block below has its own peripheral type, so `peripheral.find` picks it out by name:
+Connect a CC: Tweaked computer to an Ara Vitae to read its EV, capacity and crafting progress. Place the computer beside the altar or connect it through a wired modem. On a turtle, use `peripheral.wrap("front")` for the block it's facing. On a wired network, look up the block by its peripheral type.
 
 ```lua
 local altar = peripheral.find("ara_vitae")
-print(altar.getEssence() .. " / " .. altar.getCapacity() .. " EV")
+if altar then
+    print(altar.getEssence() .. " / " .. altar.getCapacity() .. " EV")
+end
 ```
 
-Everything here is read-only. Blocks that hold items or fluids also keep CC's usual `inventory` and `fluid_storage` methods (`list`, `pushItems`, `tanks` and so on), so a computer can move items in and out as well as read them.
-
-Progress values run from 0 to 1. Status and reason values are lowercase strings, and a method returns `nil` when there is nothing to report.
+NeoVitae's methods read machine state. Where CC: Tweaked exposes an inventory or fluid tank, you can also use its transfer methods. Progress is a fraction from 0 to 1. The tables below give the idle values for each method.
 
 ## Ara Vitae
 
@@ -48,7 +46,7 @@ Type `vitae_link`.
 | `isLinked()` | Whether the Link is bound to an altar |
 | `isCrafting()` | Whether the Link is crafting right now |
 | `getEssenceProgress()` | EV put into the current craft so far |
-| `getEssenceRequired()` | Total EV the current craft needs, or 0 when idle |
+| `getEssenceRequired()` | EV the input item needs, or 0 if it has no matching recipe |
 
 ## Orb Vitae Link
 
@@ -62,7 +60,7 @@ Type `orb_vitae_link`.
 | `isLinked()` | Whether the Link is bound to an altar |
 | `isPaused()` | Whether a redstone signal is pausing the Link |
 
-Both Anima methods return 0 when no bound orb is seated.
+Both Anima methods return 0 if the orb's missing or unbound. Use `hasOrb()` to check whether the slot contains an orb.
 
 ## Master Ritual Stone
 
@@ -74,7 +72,7 @@ Type `master_ritual_stone`. Works on the inverted stone too.
 | `isSuspended()` | Whether redstone is holding the ritual paused |
 | `getRitual()` | The running ritual's ID, such as `neovitae:crystallum_fractura`, or `nil` |
 | `getRunningTime()` | Ticks the current ritual has been running |
-| `getCooldown()` | Ticks left on a cooldown set with `/neovitae ritual <pos> cooldown`; the stone does nothing until it reaches 0 |
+| `getCooldown()` | Ticks left before the stone can process its ritual again |
 | `getOwnerAnima()` | EV in the ritual owner's Anima |
 
 ## Spirit Accumulator
@@ -94,7 +92,7 @@ Type `athanor`.
 | Method | Returns |
 | --- | --- |
 | `getProgress()` | Progress of the current operation |
-| `getIdleReason()` | Why it is stalled, or `nil` |
+| `getIdleReason()` | Why it's stalled, or `nil` |
 
 Idle reasons: `output_full`, `spent_tool`, `tool_unbound`, `not_enough_spiritus`, `not_enough_ev`.
 
@@ -105,7 +103,7 @@ Type `tabula_vitae`. Either half of a joined pair reports the pair's state.
 | Method | Returns |
 | --- | --- |
 | `getProgress()` | Progress of the current craft |
-| `getIdleReason()` | Why it is stalled, or `nil` |
+| `getIdleReason()` | Why it's stalled, or `nil` |
 
 Idle reasons: `no_recipe`, `no_orb`, `orb_unbound`, `tier_too_low`, `not_enough_ev`, `output_blocked`, `no_network`, `cutting_fluid_unbound`.
 
@@ -124,8 +122,8 @@ Type `sanguine_crafter`. Connect to the controller block.
 | Method | Returns |
 | --- | --- |
 | `getProgress()` | Progress of the current craft |
-| `getStatus()` | What the crafter is doing; matches the [status line](Sanguine-Crafter#status-messages) |
-| `getMode()` | `auto`, `crafting`, `tabula` or `forge` |
+| `getStatus()` | The crafter's [status line](Sanguine-Crafter#status-messages) |
+| `getMode()` | `auto`, `crafting`, `tabula`, `forge`, `packing` or `unpacking` |
 | `isFormed()` | Whether the multiblock is complete |
 
 Status values: `crafting`, `idle`, `not_formed`, `no_owner`, `disabled`, `no_template`, `no_recipe`, `missing_ingredients`, `no_orb`, `tier_too_low`, `not_enough_ev`, `not_enough_spiritus`, `output_full`, `limit_reached`.

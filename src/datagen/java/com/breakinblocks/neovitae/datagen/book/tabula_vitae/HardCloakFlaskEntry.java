@@ -26,9 +26,8 @@ public class HardCloakFlaskEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Hard Cloak");
-        this.pageText("The [#](8B0000)Hard Cloak[#]() elixir stiffens the wearer's skin and armor alike, granting "
-                + "3 points of Armor Toughness per level. Blows that would pierce through find "
-                + "an unexpected resilience beneath.");
+        this.pageText("[#](8B0000)Hard Cloak[#]() adds three points of armor toughness per level. Brew it with obsidian "
+                + "and a Simple Catalyst.");
 
         this.page("recipe1", () -> BookFlaskRecipePageModel.create()
                 .withRecipeId1("neovitae:flask/hard_cloak")
@@ -47,7 +46,7 @@ public class HardCloakFlaskEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Stiffens flesh and armor with alchemical rigidity.";
+        return "Adds armor toughness.";
     }
 
     @Override

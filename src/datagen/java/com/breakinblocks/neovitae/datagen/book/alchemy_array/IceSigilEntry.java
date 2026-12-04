@@ -22,12 +22,10 @@ public class IceSigilEntry extends EntryProvider {
         this.page("intro", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
-        this.pageTitle("Sigil of the Frozen Lake");
-        this.pageText("The [#](8B0000)Sigil of the Frozen Lake[#]() chills the water beneath your feet as you walk, "
-                + "crystallizing it into solid ice within a two-block radius. The effect is reminiscent of "
-                + "ancient frost enchantments, but drawn from [#](4A0080)Essentia Vitae[#]() rather than arcane "
-                + "inscriptions.\\\n\\\n"
-                + "Toggle it with sneak and [Use]. The ice endures only as long as you remain near.");
+        this.pageTitle("Sigil of the Frost Walker");
+        this.pageText("Sneak and use the Sigil of the Frost Walker in open air to switch it on. It turns water sources one block"
+                + " below your feet into ordinary ice, up to five blocks away along each horizontal axis. Walking away "
+                + "doesn't undo the ice. Upkeep is 100 EV every five seconds.");
 
         this.page("recipe", () -> BookAlchemyArrayRecipePageModel.create()
                 .withRecipeId1(ResourceLocation.fromNamespaceAndPath(NeoVitae.MODID, "array/frost_sigil")));
@@ -35,12 +33,12 @@ public class IceSigilEntry extends EntryProvider {
 
     @Override
     protected String entryName() {
-        return "Sigil of the Frozen Lake";
+        return "Sigil of the Frost Walker";
     }
 
     @Override
     protected String entryDescription() {
-        return "Walk upon water made solid by the chill of your Anima.";
+        return "Freeze water sources underfoot.";
     }
 
     @Override

@@ -20,49 +20,37 @@ public class RedstoneAutomationEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Redstone and Automation");
-        this.pageText("The [#](8B0000)Ara Vitae[#]() is a marvel, but even a devoted Vitaemancer tires of standing "
-                + "vigil over every slate. Fortunately, the altar accepts mechanical servants; items and "
-                + "[#](4A0080)Essentia Vitae[#]() can be piped in and out.\\\n\\\nThe basin holds a [#](8B0000)single "
-                + "item[#]() at a time. A simple [#](8B0000)Hopper[#]() feeds them in one by one, and the altar");
+        this.pageText("Connect a hopper or item pipe to the [#](8B0000)Ara Vitae[#]() to feed it an ingredient. The "
+                + "altar makes the product in that same slot.");
 
         this.page("stacking", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("transmutes each in turn, drawing [#](4A0080)Essentia Vitae[#]() as it works. Keep the basin "
-                + "supplied with essence and it labors without pause.\\\n\\\nThe altar makes no distinction between input "
-                + "and output. Without a filter, items will cycle in and out as fast as your transfer system allows. "
-                + "The [#](8B0000)Routing Nodes[#]() may serve you well here.");
+        this.pageText("Filter the extracting pipe so it leaves the ingredient alone. A [#](8B0000)Vitae Link[#]() gives "
+                + "you separate input and output slots if you're producing several grades of slate.");
 
         this.page("fluid_transfer", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("The altar also permits the transfer of [#](4A0080)Essentia Vitae[#]() to and from external tanks. "
-                + "Connect your fluid conduit of choice and you can stockpile excess essence for later workings."
-                + "\\\n\\\n[#](2E8B57)The flow is sluggish by default. Acceleration Runes quicken the altar's pulse, "
-                + "while Displacement Runes widen the channel through which essence flows.[#]()");
+        this.pageText("A fluid pipe can supply or collect [#](4A0080)Essentia Vitae[#]() from the altar. The basin "
+                + "moves EV through its buffers in pulses. Use [#](8B0000)Displacement Runes[#]() for larger pulses "
+                + "or [#](8B0000)Acceleration Runes[#]() for shorter intervals.");
 
         this.page("internal_tank", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("Remember: the [#](4A0080)Essentia Vitae[#]() piped in or out does not come directly from the "
-                + "altar's main basin. A hidden secondary reservoir, holding [#](8B0000)up to 10%%[#]() of the altar's "
-                + "total capacity, acts as the intermediary. If essence seems to vanish from the basin without "
-                + "explanation, or the numbers never quite add up, this phantom vessel is the culprit.");
+        this.pageText("Input and output have separate buffers, each holding [#](8B0000)10%%[#]() of the basin's "
+                + "capacity. On a fresh altar the output buffer can fill before you see the basin rise.");
 
         this.page("comparator", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("A comparator placed beside the [#](8B0000)Ara Vitae[#]() reads the level of "
-                + "[#](4A0080)Essentia Vitae[#]() within, much like a chest.\\\n\\\nPlace a [#](8B0000)Blood Stained Glass[#]() "
-                + "block directly beneath the altar, and the comparator instead reads the [#](4A0080)Anima[#]() of "
-                + "whoever owns the orb resting in the altar's basin. The signal strength scales to the orb's "
-                + "tier, not the maximum capacity of the network.");
+        this.pageText("A comparator beside the altar measures the basin's fill. Put [#](8B0000)Blood Stained Glass[#]() "
+                + "beneath the altar and a bound orb in the basin to measure the orb owner's [#](4A0080)Anima[#]() "
+                + "instead.");
 
         this.page("comparator_examples", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("For example, [#](8B0000)500,000 EV[#]() would register as overflowing through a Weak "
-                + "Novicius Orb, but only half-strength through a Magus Orb. Clever use of this lets you "
-                + "shut down costly rituals before your [#](4A0080)Anima[#]() runs dry.\\\n\\\n"
-                + "[#](2E8B57)When the orb is bound to a team via NeoVitae Teams, the comparator reads the "
-                + "team's pooled Anima automatically; no special setup is needed.[#]()\\\n\\\n"
-                + "[#](2E8B57)Place a Redstone Lamp beneath the altar and it will emit a redstone pulse the instant "
-                + "a transmutation completes, useful for chained automation.[#]()");
+        this.pageText("The Anima signal scales to the seated orb's fill limit, including Rune of the Orb bonuses. With "
+                + "no bonuses, 500,000 EV is halfway to a Magus Orb's limit.\\\n\\\n"
+                + "For a craft-completion pulse, place a [#](8B0000)Redstone Lamp[#]() or [#](8B0000)Note "
+                + "Block[#]() directly beneath the altar.");
     }
 
     @Override
@@ -72,7 +60,7 @@ public class RedstoneAutomationEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Mechanical servants for the Ara Vitae: hoppers, pipes, and comparators.";
+        return "Filter the crafting slot, pipe EV and measure the basin with redstone.";
     }
 
     @Override

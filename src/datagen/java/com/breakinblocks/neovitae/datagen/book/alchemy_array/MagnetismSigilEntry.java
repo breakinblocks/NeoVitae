@@ -20,16 +20,13 @@ public class MagnetismSigilEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Sigil of Magnetism");
-        this.pageText("The [#](8B0000)Sigil of Magnetism[#]() bends the subtle forces between you and nearby objects, "
-                + "extending your item pickup range to 7 blocks while active. Hold the sigil, then hold "
-                + "sneak and press [Use] to toggle the effect.\\\n\\\n"
-                + "The sigil drains 50 [#](4A0080)Essentia Vitae[#]() every 5 seconds while its pull persists.");
+        this.pageText("The [#](8B0000)Sigil of Magnetism[#]() pulls dropped items and experience orbs in a box extending five "
+                + "blocks around you. Sneak and use it in open air to toggle the pull. It costs 50 EV every five seconds.");
 
         this.page("recipe", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("Forge the [#](8B0000)Magnetism Reagent[#]() in the [#](8B0000)Tabula Vitae[#](), then inscribe "
-                + "an [#](8B0000)Alchemy Array[#]() with the reagent as base and a slate as catalyst.\\\n\\\n"
-                + "[#](4A0080)The world draws near to those who command it.[#]()");
+        this.pageText("Make Reagent Magnetism in the [#](8B0000)Tabula Vitae[#](). Place it on an [#](8B0000)Alchemy Array[#]() "
+                + "first, then add a Tabula Animata.");
     }
 
     @Override
@@ -39,7 +36,7 @@ public class MagnetismSigilEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Extend your reach; items drift toward you unbidden.";
+        return "Draw dropped items and XP orbs toward you.";
     }
 
     @Override

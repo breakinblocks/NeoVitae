@@ -23,18 +23,15 @@ public class ReinforcedSacrificeRuneEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Reinforced Rune of Sacrifice");
-        this.pageText("Tempered with [#](8B0000)Netherite Scrap[#]() and [#](8B0000)Intricate Hellforged Parts[#]() from "
-                + "the [#](4A0080)Demon Realm[#](), the reinforced rune wrings twice the essence from every "
-                + "offering, [#](8B0000)+20%%[#]() per rune, additively. The altar's appetite for sacrifice "
-                + "grows ever more insatiable.");
+        this.pageText("Each reinforced rune adds [#](8B0000)20%%[#]() of the base EV from a creature sacrifice "
+                + "delivered to this altar.");
 
         this.page("recipe", () -> BookCraftingRecipePageModel.create()
                 .withRecipeId1(ResourceLocation.fromNamespaceAndPath(NeoVitae.MODID, "rune_2_sacrifice")));
 
         this.page("reversion", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("[#](2E8B57)Should you have need of the base rune again, the Athanor can strip the "
-                + "reinforcement and return it to its original form.[#]()");
+        this.pageText("[#](2E8B57)Use a Sanguine Reverter in the Athanor to recover the base rune.[#]()");
     }
 
     @Override
@@ -44,7 +41,7 @@ public class ReinforcedSacrificeRuneEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "A rune tempered in hellfire, doubling the harvest from slain creatures.";
+        return "Adds 20%% to the base yield of a creature sacrifice.";
     }
 
     @Override

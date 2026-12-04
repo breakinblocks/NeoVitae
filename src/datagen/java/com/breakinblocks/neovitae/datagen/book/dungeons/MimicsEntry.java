@@ -20,18 +20,11 @@ public class MimicsEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Ethereal Mimics");
-        this.pageText("[#](8B0000)Ethereal Mimics[#]() are blocks of a curious [#](4A0080)liminal[#]() nature. "
-                + "They adopt the appearance of any block presented to them, yet remain completely "
-                + "intangible, as though they exist only partially in our reality. This makes them "
-                + "ideal for concealing pitfall traps, hidden passages, and secret chambers.\\\n\\\n"
-                + "You may encounter them within the [#](8B0000)Endless Realm[#](), where they were "
-                + "clearly put to devious use.");
+        this.pageText("An [#](8B0000)Ethereal Mimic[#]() looks solid even when you can walk straight through it. Watch your footing in the dungeon. A block that looks like part of the floor could be covering a pit.");
 
         this.page("recipe", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("[#](2E8B57)Right-click a placed Ethereal Mimic with any block to assign it that "
-                + "block's appearance. It will look solid to the eye but offer no resistance to passage.[#]()\\\n\\\n"
-                + "Consult JEI for the crafting recipe.");
+        this.pageText("Right-click a placed Ethereal Mimic with a block to copy its appearance. You can walk through the disguise.");
     }
 
     @Override

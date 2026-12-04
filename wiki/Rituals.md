@@ -1,44 +1,44 @@
 # Rituals
 
-When your **[Ara Vitae](Ara-Vitae-and-Runes)** reaches Tier 2, the boundaries of Vitaemancy expand dramatically. You gain access to **Rituals**, vast sigil-circles that channel your Anima into sustained, powerful effects upon the world itself.
+At Tier 2, your [Ara Vitae](Ara-Vitae-and-Runes) can make a Weak Activation Crystal and the inscription tools for a Ritual Diviner. A completed circle draws EV from the crystal owner's Anima.
 
 ## The Art of Ritual
 
-To perform a ritual you require:
+Gather these before you lay out the circle.
 
 - An **Activation Crystal**. At Tier 2, only the Weak Crystal is available.
 - A **Master Ritual Stone** (exactly one, at the heart of every circle).
 - Sufficient **Ritual Stones** to form the pattern.
-- A **Ritual Diviner** (strongly recommended). Hold Sneak and press Use or Attack while looking at empty air to cycle through available rituals. Check rune requirements by hovering over the Diviner in your inventory while sneaking.
+- A **Ritual Diviner** to place and inscribe the stones for you. Use it in the air to open the list of rituals it can build. Sneak and use it in the air to turn the pattern.
 
-Place the Master Ritual Stone, then hold Use with the Diviner aimed at it until every stone has been placed and inscribed with the correct element. Finally, press Use on the Master Ritual Stone with your Activation Crystal in hand. If the circle is complete, you will feel a rush of energy and the ritual awakens.
+Place the Master Ritual Stone and use the Diviner on it once. It'll take blank stones from your inventory as it builds. To preview the pattern, sneak and use the Diviner on the stone. When the circle is complete, use your bound Activation Crystal on the stone.
 
-If you instead feel a push but are too weak, your Anima lacks the EV needed for activation. Fill your reserves and try again. If the runes feel misconfigured, something obstructs or misaligns the pattern; clear the area and reassemble with care. Remember that some rituals extend several blocks above and below the Master Ritual Stone.
+If the crystal says you're too weak, refill its owner's Anima. If the runes are misconfigured, check above and below the Master Ritual Stone for missing stones and obstructions.
 
-If nothing happens at all, ensure the crystal is bound to an Anima; press Use while holding it to bind it to yours. A crystal need not be bound to your own Anima; if you acquire another Vitaemancer's crystal, you can activate rituals using their EV. Guard yours well.
+If the stone doesn't respond, hold the crystal and press Use to bind it. A borrowed, bound crystal draws EV from its owner's Anima. Guard yours well.
 
-All rituals respond to a redstone signal. A lever on the Master Ritual Stone provides a simple means of silencing it; combine this with redstone automation (see **[Ara Vitae and Runes](Ara-Vitae-and-Runes)**'s comparator section) to ensure rituals shut down before your Anima runs dry.
+A redstone signal pauses a regular Master Ritual Stone. An Inverted Master Ritual Stone runs while it's powered. A button or pressure plate lets you trigger a short burst.
 
 ## Activation Crystals
 
-A properly inscribed circle is inert without the spark of will to awaken it. The Activation Crystal serves as that spark, opening a conduit between your Anima and the waiting runes.
+Use a bound Activation Crystal on a completed circle. Its tier determines which rituals it can activate.
 
 - **Weak Activation Crystal** - forged in the Ara Vitae from a Lava Crystal. Activates basic rituals.
-- **Awakened Activation Crystal** - resonates with deeper currents; required for advanced rituals. Forged in the Ara Vitae from a Weak Crystal.
+- **Awakened Activation Crystal**. Infuse a Weak Activation Crystal in a Tier 4 Ara Vitae to activate advanced rituals.
 
 ## Ritual Stones and the Diviner
 
-**Ritual Stones** are the foundation upon which every circle is inscribed. Each serves as a vessel for elemental resonance. The **Elemental Inscription Tools** can paint stones by hand and never break, so feel free to use them for decoration as well as function.
+The Diviner inscribes blank Ritual Stones as it builds. To paint one by hand, use an **Elemental Inscription Tool**. The tool lasts as long as you need it.
 
-Breaking an inscribed stone returns a **blank** Ritual Stone rather than the inscribed one, so a dismantled circle goes straight back into building the next. The Diviner re-inscribes whatever it places, so blanks are all you ever need to carry. Use the Inscription Tools if you want a specific element kept for decoration.
+Breaking an inscribed Ritual Stone returns a blank stone. You can reuse it in the next circle.
 
-The **Ritual Diviner** is the master architect's wand. Tap Use while aiming at a Master Ritual Stone and the Diviner constructs the selected ritual, consuming Ritual Stones from your inventory. It can clear soft obstructions like tall grass and snow, but not solid blocks. The base Diviner requires one of each Elemental Inscription Tool (1,000 EV each, Tier 2 altar). For the most advanced patterns, upgrade with **Tenebrae Inscription Tools** (2,000 EV each, Tier 3 altar). The Diviner and its Tenebrae variant are inexhaustible.
+The **Ritual Diviner** can replace grass and other replaceable blocks. Remove solid obstructions and let the Diviner try again. The base Diviner needs all four elemental inscription tools (1,000 EV each at Tier 2). To upgrade it, make two Tenebrae Inscription Tools for 2,000 EV apiece at Tier 3.
 
-You can also change the facing of the completed ritual by pressing Use in the air; this only matters for asymmetrical rituals such as the Ritual of Speed.
+Sneak and use the Diviner in the air to rotate the pattern before building it. Check the arrow for a directional ritual such as the Ritual of Speed.
 
 ## Ritual Configurator
 
-The **Ritual Configurator** is essential for mastery over your circles. Right-click a Master Ritual Stone with it to open its panel, which names the ritual and lists every zone it uses with the zone's current size. Hover a zone to see how far it can reach.
+Right-click a Master Ritual Stone with a **Ritual Configurator** to inspect its ritual and the size of each zone. Hover over a zone to see how far you can move or extend it.
 
 To reshape a zone, select it, press **Edit area in world**, then click two opposite corners. A zone that is a single block, such as a ritual's chest, takes one click instead. Sneak + Use in the air cancels an edit.
 
@@ -53,7 +53,7 @@ A few rituals add their own settings to the panel:
 
 The Configurator also links rituals to a **[Ritual Anchor](#ritual-anchor)**.
 
-Some rituals can be expanded far beyond their default range, but EV cost scales to match. Tread carefully with your reserves.
+Changing an area can put more targets in reach. Check how the individual ritual charges for its work.
 
 ## Ritual Ledger
 
@@ -97,42 +97,42 @@ Craft it from a Master Blood Orb or better, two blank Ritual Stones, a Tabula Sp
 | Ritual of Harvest (*The Reaper's Bounty*) | Reaps and replants mature crops. Drops go into a container directly above the Master Ritual Stone, or onto the ground if there is none. **Cost:** 3 EV per crop harvested, charged only when something is actually reaped; an idle field costs nothing. Refreshes every 20 ticks (1 s). If the output container has no free slot the ritual waits and charges nothing. |
 | Ritual of the Shepherd (*The Tending Circle*) | Hastens the growth of young animals and coaxes ready adults into breeding, spending a little EV to feed them (no food or chest required). Raw Spiritus quickens its pulse. |
 | Ritual of Butchering (*The Culling*) | Reaps grown animals in range and gathers their drops into a chest above the stone, while sparing a breeding stock. Set how many of each species to keep with the Ritual Configurator. |
-| Ritual of Overgrowth (*Verdant Awakening*) | Suffuses the earth with life, hastening all growth. Crops, saplings, cactus, sugar cane, bamboo, budding amethyst and Spiritus crystals in range all receive growth ticks. **Cost:** 20 EV per growth tick applied, charged only when a block actually grows; nothing in range means no drain. Refreshes every 20 ticks (1 s), quickened to 10 ticks by **Raw Spiritus** in the chunk. **Spiritus Invictus** hydrates farmland, **Spiritus Ruina** afflicts nearby mobs with Plant Leech, **Spiritus Vindicta** scales the chance each block is grown, and **Spiritus Nihilum** feeds Tau in range so it ripens as Saturated Tau with no creature standing on it, for 100 EV and 0.5 Nihilum per growth stage. |
+| Ritual of Overgrowth (*Verdant Awakening*) | Suffuses the earth with life, hastening all growth. Crops, saplings, cactus, sugar cane, bamboo, budding amethyst and Spiritus crystals in range all receive growth ticks. **Cost:** 20 EV per growth tick applied, charged only when a block actually grows; nothing in range means no drain. Refreshes every 20 ticks (1 s), quickened to 10 ticks by **Raw Spiritus** in the chunk. **Spiritus Invictus** hydrates farmland, **Spiritus Ruina** afflicts nearby mobs with Plant Leech, **Spiritus Vindicta** scales the chance each block is grown, and **Spiritus Nihilum** feeds Tau in range so it ripens as Strong Tau with no creature standing on it, for 100 EV and 0.5 Nihilum per growth stage. |
 | The Endless Quarry (*Deep Earth Communion*) | A patient, incremental ore drain. The ritual scans the column **beneath** the Master Ritual Stone (square footprint, **bedrock-deep**) and reaps each ore it finds (anything in the `neovitae:quarry_blocks` tag, which holds ores, glowstone, bone blocks, quartz blocks and gilded blackstone by default, plus AE2's fluix and certus quartz blocks when AE2 is installed). **Collection priority:** if a container (chest, barrel, ender chest, modded storage, etc.) sits **directly on top** of the master stone, the ore is inserted into it as an **item**; one ore block becomes one ore item. If there is no container, or the container is full, the ritual falls back to placing the ore **as a block** in the first empty slot of a **3×3×3 placement volume** directly above the master stone. **Cost:** 50 EV per ore moved. **Pacing:** up to **30 ores** and **1,000 solid-block checks per refresh** (open air is skipped, up to 16,384 positions per refresh) (refresh every 40 ticks / 2 s) with a saved cursor so a full sweep resumes across many refreshes. **Scan radius** scales with the block placed directly beneath the master stone: default = 3 (7×7 footprint), iron block = 7 (15×15), gold block = 15 (31×31), diamond block = 31 (63×63), netherite block = 63 (127×127), Hellforged Block = 127 (255×255), **Sanguine Deus Block = 255 (511×511)**. Unloaded chunks are pulled into memory as the scan reaches them, so a quarry tucked into a corner of base will still mine columns far from any player. Ores in claim-protected territory are left alone. **Spiritus Invictus** packs each emptied slot with the surrounding stone. **Spiritus Ruina** also destroys filler rock in range (the `neovitae:quarry_filler` tag: overworld and nether base stone, cobblestone variants, end stone), up to 30 blocks per refresh at 10 EV each, with a 10% chance to drain 0.1 Ruina on each refresh that destroys anything (at least 0.1 Ruina must be present). Use it to strip a meteor down to its ores and clear room for the next one; underground it digs a pit to bedrock. Ruina takes priority over Invictus. |
 | Hymn of Siphoning (*The Thirsting Stone*) | Draws surrounding fluids into a waiting vessel. |
 | Ritual of the Mason (*The Mason's Spiritus*) | Places blocks drawn from an adjacent container into the empty spaces of its area. **Shape** is chosen in the Ritual Configurator: Solid, Shell (outer skin only), Floor, Walls, Roof, Frame (the twelve edges), Cylinder, Hollow Cylinder, Sphere, or Hollow Sphere. Cylinders are vertical; hollow cylinders have open ends, while hollow spheres are closed shells. Rounded shapes fit the configured box: equal dimensions give circles or spheres, unequal dimensions give ellipses or ellipsoids. A one-block-high cylinder makes a disk or ring. Both normal and Deus Mason support these modes; range limits still count the full box. An area one block thick has no inside, so Shell fills it solid and Frame traces its outline. **Raw Spiritus** in the chunk sets both the pace and how large an area you may configure: none = 1 block per pulse and 5,000 blocks of area, 20 raw = 4 per pulse and 20,000 (reach 24), 50 raw = 8 per pulse and 80,000 (reach 40). The aura is spent as it works (0.01 raw per block), so the ritual settles at whatever pace your supply sustains; it never stalls, only slows. If the aura lapses you keep the area you configured but cannot enlarge it until the Spiritus returns. Costs 10 EV per block placed. Blocks that cannot survive where they would land are skipped rather than destroyed. |
-| Ritual of the Full Spring (*The Spring Eternal*) | Places water source blocks in the world; while any **Raw Spiritus** aura is present in the chunk, also fills any fluid tank directly above the Master Ritual Stone with water (1,000 mB per refresh). |
-| Serenade of the Nether (*Infernal Invocation*) | Tears open a seam to the molten depths. |
-| Ritual of the Satiated Stomach (*The Inexhaustible Feast*) | Feeds all practitioners from a nearby larder. |
+| Ritual of the Full Spring (*The Spring Eternal*) | Places water sources. With at least 1 Raw Spiritus in the chunk, a compatible tank accepts up to 1,000 mB plus 100 mB per point of Raw Spiritus each pulse. Water and tank zones default to the same position above the Master Ritual Stone. Move a zone with the Configurator to use both. |
+| Serenade of the Nether (*Infernal Invocation*) | Places lava above the stone. Put a compatible tank in the tank zone to collect buckets of lava. Raw Spiritus reduces the EV cost. |
+| Ritual of the Satiated Stomach (*The Inexhaustible Feast*) | Feeds hungry players from a chest. Without suitable food, it restores up to four hunger points per player. Both methods draw EV. |
 | Ritual of Celerity (*The Quickened Hearth*) | Every Athanor, Hellfire Forge, Tabula Vitae and Sanguine Crafter in an 11x7x11 area works at **twice** its usual speed, on top of anything else that speeds it up (an Athanor tool, a saturated Aura, Swift casings). A craft costs the same EV and Spiritus as it always does. **Cost:** 5 EV per second for each machine that is working; idle machines are free. Needs an Awakened Activation Crystal. Its Deus form, **Deus Celerity**, covers a 27x11x27 area at **ten times** the speed for 25 EV per working machine per second. When two Celerity rituals reach the same machine, the faster one applies. |
 | Crystallum Fractura | Harvests mature crystal clusters and weaves a 2x growth aura + 1.25x spiritus injection across the chunks in range. See **[Spiritus, Aspects and Crystals](Spiritus-Aspects-and-Crystals)** for aspect bias details. |
-| Ritual of Enchanted Vitae | Throw one item and any number of enchanted books onto the 5x2x5 area above the Master Ritual Stone. The rite reads the books and binds every enchantment the item can carry, then returns the books unspent. There is no level ceiling: a Sharpness 99 book binds Sharpness 99. Where two books offer the same enchantment the higher level wins, and an offer no better than what the item already holds is passed over. **Conflicts halt the rite.** If two offered enchantments cannot share an item, or an offer quarrels with something already on the item, nothing is bound: the owner is told which pair is at fault and the books carrying them glow for 10 seconds. A halted rite does **not** restart when you remove a book, so sweeping up a good book alongside the bad one cannot commit a partial set. Lift the item off the stone and offer it again to resume; the rite then names exactly what it is about to bind before the five-second charge. Cost is 2,000 EV per bound level, multiplied by how rare the enchantment is (up to 5x for the rarest), taken in one draw when the rite completes. If your network cannot cover the cost, nothing is bound. |
+| Ritual of Enchanted Vitae | Drop one item and its enchanted books into the 5×2×5 zone above the stone. The rite applies the highest compatible level offered for each enchantment, even above its usual limit. Books are returned by default. A conflict with another book or the item stops the rite. It names the pair, and the offending books glow for ten seconds. Pick up the item, remove the unwanted book and drop the item again. The rite lists the enchantments before charging for five seconds. Each enchantment costs 2,000 EV times its resulting level, multiplied by rarity up to fivefold. The rite draws the total at completion. |
 
 ### World-Shaping and Discovery
 
 | Ritual | Effect |
 |--------|--------|
 | Dawn of the New Moon (*The Lifted Earth*) | Scoops a solid ellipsoidal volume of terrain from **below** the Master Ritual Stone and teleports it **upward** to float above the ritual, leaving a matching ellipsoidal void beneath. Each lifted block drains **10 EV**; up to 100 blocks checked per refresh, with the cursor saved between refreshes so a full lift completes incrementally. The **size of the lifted moon is set by the block directly beneath the master stone**: default = 33 across, iron block = 41, gold block = 49, diamond block = 57, **netherite block = 65**. The source volume starts at the first block found straight down from the master stone, two blocks below it on solid ground or however far below it the terrain is when the ritual is built in the air, and extends down for the full diameter; the destination floats two blocks above the master and rises the same height. Claim-protected source blocks are skipped, and the destination is only populated where claim rules permit placement. The ritual auto-stops once the full volume has been swept. |
-| Ritual of Meteo (*Heaven's Wrath*) | Watches for a specific catalyst item dropped within the ritual area, consumes it, and crashes a corresponding meteor from above. The meteor's sphere comes to rest with its **lowest block one block above the Master Ritual Stone**, so the ritual circle is preserved. The exact landing altitude is calculated per-catalyst from the recipe's outermost sphere radius. Catalysts are defined by **meteor recipes** (consult JEI); each names the meteor that answers. |
+| Ritual of Meteo (*Heaven's Wrath*) | Put the offering in a chest on the Master Ritual Stone or drop it on the stone. A meteor recipe sets the offering, EV, size and contents. Its lowest block forms one block above the stone. If more than a tenth of the space is blocked, the rite waits for you to clear it. See the meteor recipes in JEI. |
 | All Consuming Void (*The Devouring Maw*) | Erases blocks one at a time from a small 3×3×3 box directly beneath the Master Ritual Stone. **No drops, no items left behind, no echo of what was there.** Volume can be expanded with the Ritual Configurator to a reach of 64 blocks down and 32 wide. 10 EV per block consumed; default refresh is 10 ticks, accelerated by **Raw Spiritus** in the chunk (down to one tick at high saturation). **Spiritus modes:** **Spiritus Invictus** moves the block to a 3×3×3 placement volume above the master stone instead of consuming it. **Spiritus Ruina** reads items in a chest above the master stone as a whitelist, consuming only matching blocks. Claim-protected blocks are skipped. |
-| Breaching the Edge of Demon Realm (*A Crack in the Veil*) | One-shot rite that assembles a **Starter tier dungeon** structure at the Master Ritual Stone, the entry tier of the Demon Realm experience. Consumes a large EV pool. |
-| Highway to Hell (*Beyond the Threshold*) | Opens a permanent gateway to the **Endless tier dungeon**: a vast procedural dungeon (Mines, Foreman fight, aspected loot) that goes on forever and can be returned to as often as you like. Consumes a very large EV pool to forge the gateway. |
+| Breaching the Edge of Demon Realm (*A Crack in the Veil*) | Builds an entrance at the ritual site. Use the Inversion Pillar to reach the Antechamber in the dungeon dimension. |
+| Highway to Hell (*Beyond the Threshold*) | Builds an entrance to the Endless dungeon. Use the Inversion Pillar to enter or return. Beyond the sealed chambers are the Foreman's arena and the Demonite mines. |
 
 ### Buffs and Practitioner Effects
 
 | Ritual | Effect |
 |--------|--------|
-| Soaring Skies (*Wings of the Condor*) | Bestows true flight upon all within the circle. |
+| Soaring Skies (*Wings of the Condor*) | Lets players fly inside the circle. |
 | Ritual of Speed (*Quickened Blood*) | Hurls every non-sneaking entity in the area in the master stone's facing direction. **Sneak** within the area instead and the ritual applies Speed II for 30 minutes; useful for transit or as a launcher cannon, depending on stance. Spectators are ignored. **Tip:** mount on an **Inverted Master Ritual Stone** and trigger with a pressure plate or button so the launcher only fires while the signal is active. |
-| Ritual of Regeneration (*The Mending Circle*) | Mends the wounds of all within its reach. |
-| Ritual of the Phantom Bridge (*Spectral Pathways*) | Weaves spectral platforms beneath your feet. |
-| The Gathering (*The Hoarder's Breeze*) | A persistent wind that gathers all loose items. With a chest on the Master Ritual Stone, items anywhere in range go straight into it, even from behind blocks, and once it is full they are dropped on top of it; without one, they are carried to the owner. |
+| Ritual of Regeneration (*The Mending Circle*) | Gives injured players Regeneration. With Spiritus Ruina it can draw health from nearby hostile mobs. |
+| Ritual of the Phantom Bridge (*Spectral Pathways*) | Forms temporary solid blocks underfoot as you walk across a gap. |
+| The Gathering (*The Hoarder's Breeze*) | Draws loose items toward the owner. Put a chest above the Master Ritual Stone to collect items from the area, including items behind blocks. Overflow drops on top of the chest. |
 
 ### Suppression and Denial
 
 | Ritual | Effect |
 |--------|--------|
-| Dome of Suppression (*The Parted Tide*) | Holds all fluids at bay within a warded dome. |
+| Dome of Suppression (*The Parted Tide*) | Clears fluids from the dome around the Master Ritual Stone. |
 | The Sinner's Burden (*The Weight of Guilt*) | Denies the sky to all within its domain. |
 
 ### Sentient Armor Workings
@@ -147,15 +147,13 @@ Craft it from a Master Blood Orb or better, two blank Ritual Stones, a Tabula Sp
 
 ## Animal Husbandry: A Self-Sustaining Farm
 
-Two rituals work hand in hand to run an animal farm that needs no tending of your own: the **Ritual of the Shepherd** and the **Ritual of Butchering**. Both default to the same 11x3x11 footprint, so building them over the same pen lets them act on the one flock.
+The **Ritual of the Shepherd** and **Ritual of Butchering** both default to an 11x3x11 area. Set their areas over the same pen to breed animals and collect drops from the surplus.
 
 **The Shepherd** keeps the herd growing. Each pulse it advances any young animals toward adulthood and sets ready adults to breeding, paying a small amount of EV per animal in place of feed, so it needs no food and no chest. A chunk rich in Raw Spiritus quickens its pulse.
 
 **The Butchering** keeps the herd in check. Each pulse it slays grown animals and gathers their drops into a chest set above its Master Ritual Stone. It counts the pen by species and only culls a kind while more than your chosen number of that kind remain, so a breeding stock always survives. Set that number with the **Ritual Configurator**: right-click the stone and adjust the **Keep per species** dial.
 
-Run together over one pen, the Shepherd replaces what the Butchering takes. The young grow, the adults breed, the surplus is reaped into your chest, and the breeding stock you set is never touched. Walk away and return to a steady supply of meat, leather, wool, and whatever else your animals drop, with the flock none the smaller for it.
-
-Practical notes:
+When you set up the pen, check the stones, the chest and the fence.
 
 - Both rituals build from standard runes and activate with a standard Activation Crystal, so neither needs an advanced diviner.
 - The Butchering wants a chest directly above its stone to collect drops; without one, the drops simply fall in the pen.

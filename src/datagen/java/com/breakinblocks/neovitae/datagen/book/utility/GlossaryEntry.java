@@ -20,57 +20,37 @@ public class GlossaryEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Lexicon of the Art");
-        this.pageText("Vitaemancy has its own language, forged over centuries by practitioners who understood "
-                + "that naming a thing grants power over it. Study these terms well, apprentice - "
-                + "you will encounter them throughout this grimoire and in practice.");
+        this.pageText("A Vitaemancer keeps two reserves in mind, apprentice. One is the crimson fluid you can see in the basin. This is Essential Vitae (EV) which is refined from blood that you siphoned from yourself or enemies. The other is the Anima, which is EV that exists only in Anima network. Your bound tools draw from your Anima, sigils and rituals all draw from your Anima network. ");
 
         this.page("blood", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Blood");
-        this.pageText("[#](8B0000)Blood[#]() is the raw, unrefined substance found coursing through every living creature. "
-                + "When you offer your own vitality, or when a creature falls with an orb in your grasp, "
-                + "it is this crude vitality you offer to the Ara Vitae for purification.");
+        this.pageText("When you offer your own blood, you give up health. The [#](8B0000)Ara Vitae[#]() or an Orb of Vitae takes that offering as Essentia Vitae.");
 
         this.page("essentia_vitae", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Essentia Vitae");
-        this.pageText("[#](4A0080)Essentia Vitae[#]() is blood that has been sanctified within the Ara Vitae - "
-                + "refined into a luminous crimson fluid of considerable power. It pools in the altar's basin, "
-                + "may be siphoned with Dislocation Runes, drawn into a bucket, or consumed in altar crafting.\\\n\\\n"
-                + "When this grimoire speaks of the altar's capacity or contents, it refers to Essentia Vitae.");
+        this.pageText("[#](4A0080)Essentia Vitae[#]() is the crimson fluid in the altar's basin. Crafting in the altar spends it. You can also draw it into a bucket or move it through the altar's tanks.");
 
         this.page("lp", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("EV (Abbreviation)");
-        this.pageText("Throughout this grimoire and in conversation among practitioners, "
-                + "[#](4A0080)Essentia Vitae[#]() is often shortened to [#](4A0080)EV[#](). "
-                + "Whether it pools in the basin of your Ara Vitae or flows invisibly through your "
-                + "[#](4A0080)Anima[#](), it is the same substance, the refined essence of life.\\\n\\\n"
-                + "EV is consumed when activating Sigils, empowering Rituals, and fueling the Tabula Vitae.");
+        this.pageText("[#](4A0080)EV[#]() stands for Essentia Vitae. The same unit measures the fluid in your altar and the reserve in your Anima. Sigils, rituals and the Tabula Vitae draw on that reserve.");
 
         this.page("anima", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("The Anima");
-        this.pageText("Your [#](4A0080)Anima[#]() is the invisible reservoir woven into the fabric of your very soul. "
-                + "Every Vitaemancer possesses one, unique and untouchable by others. Items bound to you "
-                + "draw from and replenish this wellspring.\\\n\\\n"
-                + "The capacity of your Anima is determined by the tier of your [#](8B0000)Orb of Vitae[#](). "
-                + "Greater orbs hold vastly more EV.");
+        this.pageText("Your [#](4A0080)Anima[#]() holds the EV available to items bound to you. An Orb of Vitae sets how much EV you can store. A higher-tier orb can fill a larger reserve. Until you have attuned yourself to a higher tier orb you will always have a maximum Anima network of the largest orb you've bound yourself to. ");
 
         this.page("refinement", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("The Path of Refinement");
-        this.pageText("To distill the essence of this lexicon:\\\n\\\n"
-                + "- [#](8B0000)Blood[#]() (raw): torn from living flesh by blade or sacrifice\n"
-                + "- [#](4A0080)Essentia Vitae[#]() (refined): sanctified within the [#](8B0000)Ara Vitae[#](), "
-                + "pooling as luminous crimson fluid\\\n\\\n"
-                + "The Ara Vitae transmutes blood into EV. An [#](8B0000)Orb of Vitae[#]() placed within draws that EV "
-                + "into your [#](4A0080)Anima[#](), where it fuels your instruments across any distance.");
+        this.pageText("An Orb of Vitae in the Ara Vitae draws EV from the basin into its owner's Anima Network or via an Orb Link, which is recommended to use as it's more convenient.");
     }
 
     @Override

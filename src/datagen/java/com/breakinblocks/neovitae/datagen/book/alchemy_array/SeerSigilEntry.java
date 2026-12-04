@@ -20,17 +20,13 @@ public class SeerSigilEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Seer's Sigil");
-        this.pageText("Where the [#](8B0000)Divination Sigil[#]() offers a glimpse, the [#](8B0000)Seer's Sigil[#]() "
-                + "opens your perception wide. It reveals not only the [#](4A0080)Essentia Vitae[#]() within your "
-                + "[#](8B0000)Anima[#](), but lays bare the inner workings of the [#](8B0000)Ara Vitae[#]() itself "
-                + ", crafting progress, consumption rates, and more.\\\n\\\n"
-                + "It also provides the same display configuration as its lesser counterpart.");
+        this.pageText("The Seer's Sigil shows how much EV a recipe has used and what's still in the altar. Use it in open air to"
+                + " check your bound [#](8B0000)Anima[#]().");
 
         this.page("recipe", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("First, forge the [#](8B0000)Sight Reagent[#]() in the [#](8B0000)Tabula Vitae[#](). "
-                + "Then inscribe an [#](8B0000)Alchemy Array[#]() with the reagent as base and a slate as "
-                + "catalyst.\\\n\\\n[#](4A0080)When mere sight is no longer sufficient.[#]()");
+        this.pageText("Make Reagent Sight in the [#](8B0000)Tabula Vitae[#](). Place it on an [#](8B0000)Alchemy Array[#]() "
+                + "first, then add a Tabula Robur.");
 
         this.page("hud", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
@@ -43,11 +39,8 @@ public class SeerSigilEntry extends EntryProvider {
 
         this.page("ritual_area", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("The Seer also lays bare the reach of your [#](4A0080)rituals[#](). Look upon an active "
-                + "[#](8B0000)Master Ritual Stone[#]() and the ritual's working area is traced in the world, a "
-                + "colored boundary drawn around each of its ranges, exactly the zones the "
-                + "[#](8B0000)Ritual Configurator[#]() defines.\\\n\\\n"
-                + "[#](2E8B57)The sigil need only be on your person: in your pack, tucked within a Sigil of Holding, or worn as a charm.[#]()");
+        this.pageText("Look at an active [#](8B0000)Master Ritual Stone[#]() with the sigil on you to see its configured working"
+                + " areas. You can carry it in your inventory or a Sigil of Holding.");
     }
 
     @Override
@@ -57,7 +50,7 @@ public class SeerSigilEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "A deeper sight, reveals the full workings of the Ara Vitae.";
+        return "Check an altar's progress and see ritual ranges.";
     }
 
     @Override

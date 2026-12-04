@@ -24,7 +24,7 @@ public class RitualExpulsionEntry extends EntryProvider {
                 .withMultiblockId(ResourceLocation.fromNamespaceAndPath(NeoVitae.MODID, "ritual/expulsion"))
                 .withMultiblockName("Ritual of Expulsion")
                 .withText(this.context().pageText()));
-        this.pageText("[#](2E8B57)Use a Ritual Diviner for easier construction.[#]()");
+        this.pageText("[#](2E8B57)Use your Diviner on the Master Ritual Stone to lay out this circle.[#]()");
 
         this.page("stats", () -> BookRitualInfoPageModel.create()
                 .withText(RitualStatsHelper.generateStats("expulsion")));
@@ -33,7 +33,7 @@ public class RitualExpulsionEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("The Warding Gale");
-        this.pageText("Where the Ritual of Containment imprisons, this circle repels. A wave of [#](4A0080)vitaemantic force[#]() radiates outward from the [#](8B0000)Master Ritual Stone[#](), driving all creatures beyond its boundaries. Practitioners remain unaffected, allowing you to ward your sanctum against uninvited guests.");
+        this.pageText("The circle pushes animals and monsters away from its center. Players can pass through the ward freely.");
     }
 
     @Override

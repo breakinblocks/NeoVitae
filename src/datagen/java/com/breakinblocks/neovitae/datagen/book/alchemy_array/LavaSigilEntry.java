@@ -20,22 +20,18 @@ public class LavaSigilEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Lava Sigil");
-        this.pageText("Sister to the [#](8B0000)Water Sigil[#](), the [#](8B0000)Lava Sigil[#]() draws molten stone "
-                + "from the depths of your [#](8B0000)Anima[#]() at a cost of 1,000 [#](4A0080)Essentia Vitae[#](). "
-                + "The price reflects the violence of the element, and if your reserves cannot bear it, "
-                + "five hearts are torn from your flesh instead.");
+        this.pageText("Use the [#](8B0000)Lava Sigil[#]() on a surface to place lava. It costs 1,000 EV by default. If your "
+                + "[#](8B0000)Anima[#]() can't cover the cost, the shortfall can hurt you.");
 
         this.page("recipe", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("Forge the [#](8B0000)Lava Reagent[#]() in the [#](8B0000)Tabula Vitae[#](), then inscribe "
-                + "an [#](8B0000)Alchemy Array[#]() with the reagent as base and a [#](8B0000)Tabula Rasa[#]() as "
-                + "catalyst.\\\n\\\n[#](4A0080)Handle with the reverence due to hellfire.[#]()");
+        this.pageText("Make Reagent Lava in the [#](8B0000)Tabula Vitae[#](). Place it on an [#](8B0000)Alchemy Array[#]() "
+                + "first, then add a [#](8B0000)Tabula Rasa[#]().");
 
         this.page("tabula_vitae", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("Like its cooler counterpart, the [#](8B0000)Lava Sigil[#]() may serve as a component in the "
-                + "[#](8B0000)Tabula Vitae[#]() to automate the production of [#](8B0000)Lava Buckets[#](). "
-                + "The sigil is not consumed.");
+        this.pageText("Use the sigil and an empty Bucket in the [#](8B0000)Tabula Vitae[#]() to produce a Lava Bucket. You keep "
+                + "the sigil.");
     }
 
     @Override
@@ -45,7 +41,7 @@ public class LavaSigilEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Summon molten stone at a steep cost to your Anima.";
+        return "Place a lava source for 1,000 EV.";
     }
 
     @Override

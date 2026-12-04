@@ -26,8 +26,8 @@ public class SpeedFlaskEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Speed");
-        this.pageText("The [#](8B0000)Speed[#]() elixir quickens the drinker's stride, increasing movement speed "
-                + "by 20%% per level. Even a single dose transforms a cautious walk into a predator's lope.");
+        this.pageText("[#](8B0000)Speed[#]() increases movement speed by 20%% per level. Brew it with sugar and a "
+                + "Simple Catalyst.");
 
         this.page("recipe1", () -> BookFlaskRecipePageModel.create()
                 .withRecipeId1("neovitae:flask/speed_boost")
@@ -46,7 +46,7 @@ public class SpeedFlaskEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Quickens the stride beyond mortal pace.";
+        return "Increases movement speed.";
     }
 
     @Override

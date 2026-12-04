@@ -26,8 +26,8 @@ public class StrengthFlaskEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Strength");
-        this.pageText("The [#](8B0000)Strength[#]() elixir floods the muscles with [#](4A0080)Essentia Vitae[#](), adding 3 points "
-                + "of attack damage per level. What was once an even fight becomes decidedly one-sided.");
+        this.pageText("[#](8B0000)Strength[#]() adds three attack damage per level. Brew it with blaze powder and a "
+                + "Simple Catalyst.");
 
         this.page("recipe1", () -> BookFlaskRecipePageModel.create()
                 .withRecipeId1("neovitae:flask/strength")
@@ -46,7 +46,7 @@ public class StrengthFlaskEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Surges the body with unnatural might.";
+        return "Increases attack damage.";
     }
 
     @Override

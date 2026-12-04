@@ -2,105 +2,43 @@
 
 > *So you wish to walk the path of Vitaemancy. Very well.*
 
-This is a map of the journey; from your first tentative cuts to forces that reshape reality itself. Read it once for orientation, then begin.
+Start with an **Ara Vitae**, a diamond and enough health to make your first offering. The **Scriptura Vitae** shows altar layouts and crafting recipes in game. Craft the book by surrounding a book with redstone dust on its four sides.
 
-## Planning Tools
+## Tier 0 · Make and bind your first orb
 
-Two web planners help you design builds before you place a block. Both use the mod's own numbers, and both let you save a plan as JSON or share it with a link.
+1. Place an Ara Vitae and use it with a diamond in your main hand. Stay within four blocks while it draws blood. With no orb in your inventory, the altar can draw half a heart at a time until the recipe has enough EV. It stops drawing from you at three health points or less.
+2. When the diamond becomes a **Novicius Orb of Vitae**, take it with an empty hand. Use the orb once to bind it to yourself.
+3. Use the bound orb again near the altar to offer one heart. Away from the altar it carries the EV in its own tank. Leave an empty bound orb in a basin containing EV to fill your **Anima**.
 
-- **[Altar Planner](https://breakinblocks.github.io/NeoVitae/)**. Build an Ara Vitae of any tier in 3D, place each rune where you want it, and see its capacity, speed, sacrifice production and craft times.
-- **[Tranquility Garden Planner](https://breakinblocks.github.io/NeoVitae/garden.html)**. Lay out the path rings and tranquility blocks around an Incense Altar and see the self sacrifice bonus it gives.
+Offer deepslate and 1,000 EV to make **Tabula Rasa**. You'll use one tablet to craft the **Tabula Vitae**, your alchemical workbench. See [Ara Vitae and Runes](Ara-Vitae-and-Runes) and [Blood Orbs and Anima](Blood-Orbs-and-Anima).
 
-## Tier 0, The First Altar
+## Tier 1 · Runes, arrays and flasks
 
-Your first act as a Vitaemancer is to construct an **Ara Vitae**.
+Build a ring of eight runes below the altar. A block of redstone and 5,000 EV now make a **Discipulus Orb of Vitae**. Bind it before putting it into the Tabula Vitae. The orb sets the recipe tier, and its owner's Anima supplies the EV.
 
-1. Place a single Ara Vitae block on flat stone.
-2. Lay a **diamond** upon the bare altar. With no Essentia Vitae of its own, the altar draws blood from any nearby who carry no Blood Orb, refining it into **Essentia Vitae (EV)** until the working completes. It never kills, taking only what it needs.
-3. The diamond is transfigured into your first **Novicius Orb of Vitae**. Bind it to yourself by right-clicking with it in hand.
+- **For sigils**, make an Arcane Scribe Tool at the table and use it on a surface to draw an [Alchemy Array](Alchemy-Arrays). Add its two ingredients in the order the recipe shows. The Divination Sigil lets you read the altar.
+- **For Spiritus**, make Throwing Daggers at the table. Kill a hostile creature while it's snared to collect Raw Spiritus. A [Hellfire Forge](Hellfire-Forge-and-Sentient-Equipment) uses Spiritus for items such as Spiritus Gems and the Sentient Sword.
+- **For flasks**, offer a glass bottle and 4,000 EV on the tier 1 altar. Brew effects into the flask at your [Tabula Vitae](Tabula-Vitae-Flasks-and-Anointments). A full flask holds eight doses.
+- **For ore processing**, a tier 1 table can turn a supported ore block and Cutting Fluid into two dusts. See [Athanor and Materials](Athanor-and-Materials) for the longer refinement chain.
 
-From then on you offer your own blood at will: **right-click your bound Blood Orb**. Near an altar the blood flows straight into the basin. Away from an Ara Vitae it is stored in the orb instead, to carry and pour in later.
+## Tier 2 · Rituals and the first dungeon
 
-With EV in the basin, the altar can craft:
+Add the outer rune ring and Blood Stained Glass capstones. A block of gold on the altar makes a **Veneficus Orb of Vitae**. It qualifies for the **Master Ritual Stone** recipe. Use a Ritual Diviner to lay out the stones for a [ritual](Rituals).
 
-- **Tabula Rasa**. The substrate for almost every sigil.
-- **Throwing Daggers**. Early ranged weapon and the seed of the Spiritus economy.
-- Higher **Blood Orbs**, sigils, and more.
+**Breaching the Edge of Demon Realm** opens the starter dungeon. Look for **Tau Fruit**. Once you have **Strong Tau**, put it in an Athanor with a **Hydration Cell** and **3,200 mB of Essentia Vitae** to make a Weak Blood Shard. One shard and three deepslate make four Bloodstone Bricks, enough for the tier 3 capstones. See [The Endless Dungeon](The-Endless-Dungeon).
 
-See **[Ara Vitae and Runes](Ara-Vitae-and-Runes)** for the full tier diagram.
+## Tier 3 · Tenebrae and Sentient Armor
 
-## Tier 0, The Tabula Vitae
+Use Tabula Spiritus and Inscription Tools of Tenebrae to upgrade your Ritual Diviner to **Ritual Diviner [Tenebrae]**. **Highway to Hell** opens the deeper dungeon, where Demonite supplies the hellforged material for your next altar upgrade.
 
-The **Tabula Vitae** is your first alchemical bench. With an Orb of Vitae placed inside, it draws EV from your Anima to brew:
+**Sentient Evolution** adds 100 upgrade points per activation to the worn Sentient chestpiece, up to 500. **Sentient Penance** applies downgrades from offered catalysts. **Sentient Extraction** moves upgrades from an offered armor piece onto tomes. The **Tabula Rasa** ritual clears upgrades from equipped pieces. See [Sentient Armor](Sentient-Armor) for the requirements and [Spiritus, Aspects and Crystals](Spiritus-Aspects-and-Crystals) for the Aspects that affect rituals and tools.
 
-- **Arcane Scribe Tools** for drawing alchemy arrays
-- Reagents for sigil crafting
-- Early anointments for your blades
-- 2× ore processing recipes
-- A long list of utility reagents
+## Tiers 4 and 5 · Hellforged Blocks and Crystal Clusters
 
-See **[Tabula Vitae, Flasks and Anointments](Tabula-Vitae-Flasks-and-Anointments)**.
+Use Hellforged Blocks at the four cardinal points of the tier 4 altar. A Hellforged Block transmuted with 80,000 EV also makes the **Dominus Orb of Vitae**. To get more from a rune slot, reinforce the rune with Netherite Scrap and Hellforged Parts.
 
-## Tier 0, Alchemy Arrays
+Tier 5 has 172 rune slots. Crystal Clusters or Crystal Cluster Bricks cap the four outer pillars. Transmute a Crystal Cluster with 200,000 EV to make the **Divinus Orb of Vitae**.
 
-Strike the ground with an **Arcane Scribe Tool** and a circle of power awakens. The **Alchemy Array** accepts two offerings; some combinations yield crafted objects (your first sigil, the **Divination Sigil**, comes from here), others invoke immediate effects on the world.
+## Planning tools
 
-See **[Alchemy Arrays](Alchemy-Arrays)** for the full array catalog.
-
-## Tier 0, The Hellfire Forge
-
-The **Hellfire Forge** is fueled by **Spiritus**, a residue you tear from creatures wounded by your Throwing Daggers. (A **Sentient Sword** harvests it far more efficiently.) From this forge come **Spiritus Gems**, **Sentient Tools**, **Explosive Charges**, and more daggers.
-
-See **[Hellfire Forge and Sentient Equipment](Hellfire-Forge-and-Sentient-Equipment)** and **[Spiritus, Aspects and Crystals](Spiritus-Aspects-and-Crystals)**.
-
-## Tier I, Upgrade Runes
-
-The second altar tier unlocks **Upgrade Runes** and a wider sigil catalog. Hold an **Orb of Vitae** in your off-hand while killing creatures to harvest EV directly into your Anima, sparing your own veins.
-
-Continue expanding the altar; its hunger grows with your ambition.
-
-## Tier I, Potioncrafting
-
-If altar construction starts to drag, the **potioncrafting system** opens at Tier I. Prepare **Alchemy Flasks** or tip **Amethyst Throwing Daggers** with dozens of effects. A Vitaemancer with a well-stocked flask belt is never truly in danger.
-
-## Tier II, Rituals and Sentient Armor
-
-The true scope of Vitaemancy reveals itself here. You gain the ability to inscribe **Rituals** via the Master Ritual Stone, and to forge **Sentient Armor**, equipment that grows stronger through the trials you endure.
-
-Upgrade both the altar and your **Ritual Diviner** to unlock more potent rites.
-
-See **[Rituals](Rituals)** and **[Hellfire Forge and Sentient Equipment](Hellfire-Forge-and-Sentient-Equipment)**.
-
-## Tier II, Dungeoneering
-
-Perform the **Breaching the Edge of Demon Realm** ritual and you tear a wound in the veil for limited passage into the **Demon Realm**. There you may find **Tau Fruit**. Cultivate it into **Saturated Tau**, refine it in the Athanor to produce **Weak Blood Shards**, the key to the next tier, stronger anointments, and potion catalysts.
-
-See **[The Endless Dungeon](The-Endless-Dungeon)** and **[Athanor and Materials](Athanor-and-Materials)**.
-
-## Tier III, The Tenebrae Diviner
-
-Tier III unlocks the **Ritual Diviner [Tenebrae]** and a vast repertoire of advanced rites. Automate your EV supply, soar in unfettered flight within your sanctum, call down a **meteor** laden with bounty.
-
-## Tier III, Sentient Evolution
-
-Your Sentient Armor may start to feel cramped by its modest point cap. With the Tenebrae Diviner, perform the **Ritual of Sentient Evolution** to raise your armor's capacity by **100** points per activation, from the starting **100** up to a maximum of **500**. The **Ritual of Sentient Penance** inscribes **Downgrades**, deliberate curses with negative point costs, from catalyst items thrown onto the stone, freeing even more points to spend. The **Sentient Extraction** ritual strips a thrown piece of armor's upgrades into **Upgrade Tomes** you can store in a **Training Bracelet** or re-apply selectively. If you would rather wipe a worn set without producing tomes, use **Tabula Rasa** to reset every Sentient piece you have equipped back to a clean slate.
-
-See **[Sentient Armor](Sentient-Armor)** for the full upgrade/downgrade tree.
-
-## Tier III, Aspected Spiritus
-
-The **Ritual Configurator** and the five **Aspects of Spiritus** (Raw, Ruina, Nihilum, Vindicta, Invictus) refine your rituals and reshape how your Sentient Tools behave.
-
-See **[Spiritus, Aspects and Crystals](Spiritus-Aspects-and-Crystals)**.
-
-## Tier III, The Endless Realm
-
-The **Highway to Hell** ritual tears open a permanent gate to the Endless tier dungeon. Come armed and armored; the realm does not suffer the unprepared. Delve deep enough and you may unearth **Demonite Ore**, the capstone material for the ultimate altar tiers, alongside the **Dominus Orb of Vitae**.
-
-## Tier IV, Devastating Rites
-
-Tier IV grants the most destructive rituals and the most potent crafts in all of Vitaemancy. With fortune, you may recover **Intricate Hellforged Parts** from the deep dungeon; combined with **Netherite Scrap**, they double the power of every rune on your altar.
-
-## Tier V, The Pinnacle
-
-The ultimate Ara Vitae. **Crystal Clusters** crown its pillars. An immense ring of nineteen runes per side girds its foundation. Capacity and crafting power without equal. What you do with that power is yours to decide.
+Use the [Altar Planner](https://breakinblocks.github.io/NeoVitae/) to test rune placements, capacity and craft times before laying the rings. The [Tranquility Garden Planner](https://breakinblocks.github.io/NeoVitae/garden.html) lets you arrange the paths and surroundings for an Incense Altar. Both planners can export a layout.

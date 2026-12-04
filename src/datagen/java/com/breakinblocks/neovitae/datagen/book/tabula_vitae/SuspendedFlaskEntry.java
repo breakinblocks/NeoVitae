@@ -26,10 +26,8 @@ public class SuspendedFlaskEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Suspended");
-        this.pageText("The [#](8B0000)Suspended[#]() elixir severs the drinker's connection to gravity entirely. "
-                + "You cannot jump. You cannot fall. You simply exist at whatever height you currently occupy, "
-                + "sliding along an invisible plane as though the world were made of glass.\\\n\\\n"
-                + "Derived from a flask of [#](8B0000)Gravity[#]().");
+        this.pageText("[#](8B0000)Suspended[#]() switches off gravity while the effect lasts. Add a fermented spider "
+                + "eye to a flask of [#](8B0000)Gravity[#]() to brew it.");
 
         this.page("recipe1", () -> BookFlaskRecipePageModel.create()
                 .withRecipeId1("neovitae:flask/gravity_to_suspended")
@@ -45,7 +43,7 @@ public class SuspendedFlaskEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Severs the body from gravity's dominion.";
+        return "Switches off gravity.";
     }
 
     @Override

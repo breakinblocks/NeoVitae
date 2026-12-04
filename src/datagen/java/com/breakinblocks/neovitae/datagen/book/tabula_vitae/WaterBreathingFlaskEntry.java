@@ -26,8 +26,8 @@ public class WaterBreathingFlaskEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Water Breathing");
-        this.pageText("The [#](8B0000)Water Breathing[#]() elixir grants the lungs the ability to draw air from "
-                + "water itself. Depths that would drown a lesser soul become your domain.");
+        this.pageText("[#](8B0000)Water Breathing[#]() lets you stay submerged without running out of air while the "
+                + "effect lasts.");
 
         this.page("recipe1", () -> BookFlaskRecipePageModel.create()
                 .withRecipeId1("neovitae:flask/water_breathing")
@@ -43,7 +43,7 @@ public class WaterBreathingFlaskEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Grants the lungs dominion over water.";
+        return "Breathe underwater.";
     }
 
     @Override

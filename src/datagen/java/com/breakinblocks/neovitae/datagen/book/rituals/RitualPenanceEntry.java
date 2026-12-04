@@ -33,12 +33,7 @@ public class RitualPenanceEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("The Willing Burden");
-        this.pageText("Strength has a price, and here you choose to pay it in advance. This rite "
-                + "inscribes [#](8B0000)Downgrades[#]() onto worn Sentient Armor: deliberate curses "
-                + "that weaken you in one respect and, in exchange, [#](4A0080)free Upgrade "
-                + "Points[#]() for the abilities you value more.\\\n\\\n"
-                + "Every curse and its catalyst item is cataloged under [#](8B0000)Downgrades[#]() "
-                + "in the Alchemy Arrays chapter.");
+        this.pageText("Downgrades give a Sentient chestplate more points to spend on other abilities. Each comes with a drawback and has its own catalyst. You'll find the catalyst list under [#](8B0000)Downgrades[#]() in the Alchemy Arrays chapter.");
 
         this.page("usage", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));

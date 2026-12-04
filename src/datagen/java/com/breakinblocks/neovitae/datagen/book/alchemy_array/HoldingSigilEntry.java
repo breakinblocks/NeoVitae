@@ -20,17 +20,13 @@ public class HoldingSigilEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Sigil of Holding");
-        this.pageText("The [#](8B0000)Sigil of Holding[#]() is a vessel within a vessel, capable of containing "
-                + "up to five other [#](8B0000)Sigils[#]() simultaneously. While held, it channels their passive "
-                + "effects and allows you to activate any of them at will.\\\n\\\n"
-                + "Press the Open Holding keybind to access its inventory. Use the cycle keybinds or hold "
-                + "sneak and scroll to switch between stored sigils.");
+        this.pageText("Use the holding-inventory key to put up to five sigils inside. Cycle through them with the selection keys"
+                + " or by sneaking and scrolling. You can use the selected sigil without taking it out.");
 
         this.page("recipe", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("Forge the [#](8B0000)Holding Reagent[#]() in the [#](8B0000)Tabula Vitae[#](), then inscribe "
-                + "an [#](8B0000)Alchemy Array[#]() with the reagent as base and a slate as catalyst.\\\n\\\n"
-                + "[#](4A0080)One hand to hold the world's power.[#]()");
+        this.pageText("Make Reagent Holding in the [#](8B0000)Tabula Vitae[#](). Place it on an [#](8B0000)Alchemy Array[#]() "
+                + "first, then add a Tabula Animata.");
     }
 
     @Override
@@ -40,7 +36,7 @@ public class HoldingSigilEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Carry five sigils in one, their power at your fingertips.";
+        return "Carry and select up to five sigils.";
     }
 
     @Override

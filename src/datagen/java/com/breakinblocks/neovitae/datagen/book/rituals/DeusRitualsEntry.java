@@ -24,17 +24,17 @@ public class DeusRitualsEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("The Deus Rituals");
-        this.pageText("The greatest workings are ringed in [#](8B0000)Deus Ritual Stones[#](). Each Deus ritual is a mightier "
-                + "form of a ritual you already know, its circle wrapped in an outer crown of Deus stones.\\\n\\\n"
+        this.pageText("The greatest ritual are ringed in [#](8B0000)Deus Ritual Stones[#](). Each Deus ritual is a mightier "
+                + "form of a ritual you already know.\\\n\\\n"
                 + "Inscribe them with the [#](8B0000)Ritual Diviner [Deus][#]() and wake them with a "
-                + "[#](8B0000)Divinus Activation Crystal[#](). Most answer to the same Spiritus as their lesser forms; "
-                + "where one does not, its page says so.");
+                + "[#](8B0000)Divinus Activation Crystal[#](). Most utilize the same Spiritus options as their lesser forms. If the "
+                + "available spiritus options are different the page will specify.");
 
         this.page("deus_well_of_suffering", () -> BookMultiblockPageModel.create()
                 .withMultiblockId(ResourceLocation.fromNamespaceAndPath(NeoVitae.MODID, "ritual/deus_well_of_suffering"))
                 .withMultiblockName("Deus Well of Suffering")
                 .withText(this.context().pageText()));
-        this.pageText("The Well's reach extends to [#](8B0000)32 blocks[#]() and every wound yields [#](8B0000)twice[#]() the Essentia Vitae.");
+        this.pageText("The Deus Well gives twice the EV for each wound. Its default damage area is 21x21x21. You can extend its reach to 32 blocks with the Ritual Configurator.");
 
         this.page("deus_well_of_suffering_stats", () -> BookRitualInfoPageModel.create()
                 .withText(RitualStatsHelper.generateStats("deus_well_of_suffering")));
@@ -43,7 +43,7 @@ public class DeusRitualsEntry extends EntryProvider {
                 .withMultiblockId(ResourceLocation.fromNamespaceAndPath(NeoVitae.MODID, "ritual/deus_torment_nexus"))
                 .withMultiblockName("Deus Torment Nexus")
                 .withText(this.context().pageText()));
-        this.pageText("Spawners are found up to [#](8B0000)64 blocks[#]() away, each operation rolls [#](8B0000)three times[#]() the loot, and each simulated kill costs under half the EV.");
+        this.pageText("You can configure the spawner zone out to 64 blocks. The Deus Nexus allows up to three times as many loot rolls per batch. At default settings each simulated kill costs 35 EV, down from 75.");
 
         this.page("deus_torment_nexus_stats", () -> BookRitualInfoPageModel.create()
                 .withText(RitualStatsHelper.generateStats("deus_torment_nexus")));
@@ -52,7 +52,7 @@ public class DeusRitualsEntry extends EntryProvider {
                 .withMultiblockId(ResourceLocation.fromNamespaceAndPath(NeoVitae.MODID, "ritual/deus_magnetism"))
                 .withMultiblockName("Deus Endless Quarry")
                 .withText(this.context().pageText()));
-        this.pageText("Moves [#](8B0000)four times[#]() the ore each pulse, and a [#](8B0000)Sanguine Deus Block[#]() beneath the master stone reaches [#](8B0000)511x511[#](). Choose [#](8B0000)Silk Touch[#]() or [#](8B0000)Fortune III[#]() in the Ritual Configurator. Spiritus in the chunk does not change how it digs.");
+        this.pageText("Moves [#](8B0000)four times[#]() the ore each pulse, and a [#](8B0000)Sanguine Deus Block[#]() beneath the master stone reaches [#](8B0000)511x511[#](). Choose [#](8B0000)Silk Touch[#]() or [#](8B0000)Fortune III[#]() in the Ritual Configurator. Spiritus in the chunk does not change how it mines.");
 
         this.page("deus_magnetism_stats", () -> BookRitualInfoPageModel.create()
                 .withText(RitualStatsHelper.generateStats("deus_magnetism")));
@@ -81,7 +81,7 @@ public class DeusRitualsEntry extends EntryProvider {
                 .withMultiblockId(ResourceLocation.fromNamespaceAndPath(NeoVitae.MODID, "ritual/deus_green_grove"))
                 .withMultiblockName("Deus Overgrowth")
                 .withText(this.context().pageText()));
-        this.pageText("Tends [#](8B0000)three times[#]() the area and pulses [#](8B0000)twice[#]() as often before any Spiritus is added.");
+        this.pageText("Tends a 15x9x15 garden, up from 9x9x9. It pulses twice as often as the ordinary Ritual of Overgrowth before any Spiritus bonuses.");
 
         this.page("deus_green_grove_stats", () -> BookRitualInfoPageModel.create()
                 .withText(RitualStatsHelper.generateStats("deus_green_grove")));

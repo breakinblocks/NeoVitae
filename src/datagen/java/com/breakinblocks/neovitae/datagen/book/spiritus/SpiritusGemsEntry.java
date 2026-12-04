@@ -21,21 +21,15 @@ public class SpiritusGemsEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Spiritus Gems");
-        this.pageText("The fragments of [#](8B0000)Spiritus[#]() you have gathered thus far are potent, yet unwieldy. "
-                + "What you require is a vessel, a crystalline prison to contain and compress that malice into "
-                + "something manageable. The [#](8B0000)Spiritus Gem[#]() is precisely such an artifact.\\\n\\\n"
-                + "Better still, the gem hungers. Drop loose Spiritus upon the ground nearby, and the gem will "
-                + "devour it of its own accord.");
+        this.pageText("Carry a [#](8B0000)Spiritus Gem[#]() to gather loose [#](8B0000)Spiritus[#](). A charged gem holds a "
+                + "single Aspect, so keep separate gems if you want to collect several.");
 
         this.page("spawner_capture", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Caging the Cage");
-        this.pageText("A charged gem can do more than hoard malice. Crouch and right-click a "
-                + "[#](8B0000)Monster Spawner[#]() or [#](8B0000)Trial Spawner[#]() with a gem holding at least "
-                + "[#](8B0000)200 Spiritus[#](), and that reserve is spent to wrench the block free of the world. It "
-                + "drops as an item, its bound creature and settings carried with it, ready to be set down again "
-                + "wherever you please.");
+        this.pageText("Sneak and use a charged gem on a [#](8B0000)Monster Spawner[#]() or [#](8B0000)Trial Spawner[#]() to pick"
+                + " it up. The default cost is [#](8B0000)200 Spiritus[#](). The dropped block keeps its spawner settings.");
 
         this.page("gem_stats", () -> BookSpiritusGemStatsPageModel.create()
                 .withTitle(this.context().pageTitle()));
@@ -45,53 +39,46 @@ public class SpiritusGemsEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Petty Spiritus Gem");
-        this.pageText("Your first vessel holds a modest amount of [#](8B0000)Spiritus[#](), crude, but far more practical than "
-                + "loose fragments rattling about your pack.\\\n\\\n"
-                + "[#](2E8B57)To transfer Spiritus between gems, right-click while holding the gem you wish to empty. "
-                + "Its contents flow into the first valid gem in your inventory.[#]()");
+        this.pageText("Use a gem to move some of its [#](8B0000)Spiritus[#]() into compatible storage you're carrying. Each use "
+                + "transfers at most a tenth of the held gem's capacity. A Petty [#](8B0000)Spiritus[#]() Gem holds 64.");
 
         this.page("lesser_intro", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("Your [#](8B0000)Petty Spiritus Gem[#]() has served its purpose, but its capacity chafes against "
-                + "your ambitions. By working it with [#](8B0000)Diamond[#](), [#](8B0000)Lapis[#](), and [#](8B0000)Redstone[#]() within "
-                + "the Forge, you have discovered a method to quadruple its containment.");
+        this.pageText("For a Lesser Spiritus Gem, combine a Petty gem with a [#](8B0000)Diamond[#](), Block of "
+                + "[#](8B0000)Lapis[#]() Lazuli and Block of [#](8B0000)Redstone[#]() in the forge. The recipe needs 60 "
+                + "Spiritus and spends 20.");
 
         this.page("lesser", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Lesser Spiritus Gem");
-        this.pageText("This reinforced gem markedly outclasses its predecessor in containment.\\\n\\\n"
-                + "[#](2E8B57)When upgrading, the Forge draws Spiritus from the gem being crafted before tapping "
-                + "the gem in its Gem Slot. The newly forged gem retains any leftover Spiritus from the "
-                + "process.[#]()");
+        this.pageText("A Lesser gem holds 256 Spiritus. When upgrading a gem, the forge can use Spiritus from the ingredient "
+                + "gem. The upgraded gem keeps what's left after crafting.");
 
         this.page("common_intro", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("Your [#](8B0000)Lesser Spiritus Gem[#]() is a noted improvement, yet once more you press against "
-                + "its limits. Further refinement demands a [#](8B0000)Tabula Animata[#]() from the [#](8B0000)Ara Vitae[#](), "
-                + "combined with another [#](8B0000)Diamond[#]() and a [#](8B0000)Block of Gold[#](), quadrupling capacity once again.");
+        this.pageText("Use a Lesser gem, [#](8B0000)Diamond[#](), [#](8B0000)Block of Gold[#]() and [#](8B0000)Tabula "
+                + "Animata[#]() for a Common Spiritus Gem. You need at least 240 Spiritus. The forge spends 50.");
 
         this.page("common", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Common Spiritus Gem");
-        this.pageText("This intricate gem holds an impressive reserve of [#](8B0000)Spiritus[#](). A worthy vessel for a "
-                + "practitioner of growing renown.");
+        this.pageText("A Common gem holds 1,024 [#](8B0000)Spiritus[#](). That's enough to meet the minimum for the Greater gem "
+                + "recipe.");
 
         this.page("greater_intro", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("The [#](8B0000)Common Spiritus Gem[#]() is a fine achievement, yet you sense the limits of mortal "
-                + "craft closing in. To break through demands the culmination of all you have learned; "
-                + "a [#](8B0000)Tabula Spiritus[#](), a [#](8B0000)Weak Blood Shard[#](), and a [#](8B0000)Spiritus Crystal[#]().\\\n\\\n"
-                + "The rewards, however, shall be commensurate. Your [#](8B0000)Sentient Tools[#]() will reach potencies "
-                + "you have only dreamed of...");
+        this.pageText("Combine a Common gem with a [#](8B0000)Tabula Spiritus[#](), [#](8B0000)Weak Blood Shard[#]() and "
+                + "[#](8B0000)Spiritus Crystal[#]() to make a Greater gem. The recipe needs 1,000 Spiritus and spends 100.");
 
         this.page("greater", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Greater Spiritus Gem");
-        this.pageText("This masterwork of [#](4A0080)vitaemantic[#]() artifice holds an astounding reserve of [#](8B0000)Spiritus[#](). "
-                + "Few vessels in existence can rival its containment.");
+        this.pageText("A Greater gem holds 4,096 [#](8B0000)Spiritus[#](). For still more storage, use it with an Animus Mote, "
+                + "Tabula Aetherea and Permafrost Core to make a Grand [#](8B0000)Spiritus[#]() Gem. The Grand gem holds "
+                + "16,384.");
     }
 
     @Override
@@ -101,7 +88,7 @@ public class SpiritusGemsEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Crystalline vessels that imprison and compress Spiritus.";
+        return "Store Spiritus for tools and forge recipes.";
     }
 
     @Override

@@ -21,9 +21,9 @@ public class LootingAnointmentEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Plunderer's Glint");
-        this.pageText("[#](8B0000)Plunderer's Glint[#]() draws forth spoils from the slain that would otherwise remain "
-                + "hidden. The coating stacks with the Looting enchantment.\\\n\\\n"
-                + "Valid items: anything in [#](8B0000)#neovitae:anointable/melee[#]().\\\n\\\nApplies: Plundering I (256 hits)");
+        this.pageText("[#](8B0000)Plunderer's Glint[#](). Plundering I adds one level of Looting to the weapon, "
+                + "including any Looting it already has.\\\n\\\n"
+                + "Applies to [#](8B0000)#neovitae:anointable/melee[#](). A basic vial gives 256 uses.");
 
         this.page("recipe1", () -> BookTabulaVitaeRecipePageModel.create()
                 .withRecipeId1("neovitae:alchemytable/looting_anointment")
@@ -42,7 +42,7 @@ public class LootingAnointmentEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Draws greater spoils from the slain.";
+        return "Increases the weapon's Looting level.";
     }
 
     @Override

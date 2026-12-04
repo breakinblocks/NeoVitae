@@ -21,14 +21,12 @@ public class CuriosSocketsUpgradeEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Socketed");
-        this.pageText("The armor opens hidden recesses within itself, forming [#](8B0000)Sentient Armor "
-                + "Socket[#]() slots that can hold compatible [#](4A0080)Vitaemancy[#]() trinkets.");
+        this.pageText("Each level adds a [#](8B0000)Sentient Armor Socket[#]() for a compatible trinket.");
 
         this.page("details", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("This upgrade cannot be trained; only inscribed via [#](8B0000)Upgrade Tome[#](). "
-                + "Each tome adds one additional socket.\\\n\\\n"
-                + "[#](2E8B57)Requires the Curios API.[#]()");
+        this.pageText("Use a tome for each new socket. The Tabula Vitae recipe takes a Written Book, Shulker Shell, Ender Pearl,"
+                + " Gold Ingot and 5,000 EV.");
     }
 
     @Override
@@ -38,7 +36,7 @@ public class CuriosSocketsUpgradeEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "The armor grows sockets to hold your vitaemantic trinkets.";
+        return "Equip more compatible trinkets.";
     }
 
     @Override

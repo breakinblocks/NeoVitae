@@ -20,32 +20,19 @@ public class UpgradeTomesEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Upgrade Tomes");
-        this.pageText("[#](4A0080)Upgrade Tomes[#]() are crystallized records of a particular skill, each carrying "
-                + "the experience needed to inscribe one or more levels of its upgrade onto a chestplate. They "
-                + "come from several places:\\\n\\\n"
-                + "- The loot tables of [#](8B0000)The Mines[#]() (ore chambers, the Smithy, Foreman's hoard).\n\n"
-                + "- The [#](8B0000)Sentient Extraction[#]() ritual, which extracts the upgrades from a "
-                + "thrown sentient armor piece as tomes.\n\n"
-                + "- Combining two tomes of the same upgrade at a vanilla crafting table.\n\n"
-                + "- Inscribing select tomes, such as [#](8B0000)Brilliance[#]() and [#](8B0000)Curios Sockets[#](), in the Tabula Vitae.\\\n\\\n"
-                + "Press [Use] while holding a tome to inscribe one level of that skill onto your worn chestplate, "
-                + "assuming sufficient [#](B8860B)Upgrade Points[#]() remain. Hold sneak and press [Use] to "
-                + "inscribe as much as possible at once.");
+        this.pageText("You can find tomes in dungeon loot, make certain tomes in the Tabula Vitae or recover trained upgrades "
+                + "with [#](8B0000)Sentient Extraction[#](). Two matching tomes combine at a crafting table. Use a tome "
+                + "while wearing your Sentient Armor to apply one level, or sneak and use it to apply as much as you can.");
 
         this.page("consumption", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("The [#](4A0080)Tome[#]() is consumed in the process, transferring all stored experience "
-                + "to the chestplate. If insufficient [#](B8860B)Upgrade Points[#]() remain, the tome applies "
-                + "what it can and retains the rest, unless less than one level's worth remains, in which "
-                + "case the tome crumbles to nothing.");
+        this.pageText("The chestplate needs enough [#](B8860B)Upgrade Points[#]() for each new level. Check its remaining "
+                + "capacity before using a tome with several levels stored.");
 
         this.page("strategy", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("Tomes are the key to deliberate specialization. Focus your training on the abilities "
-                + "that serve you best, and discard the rest.\\\n\\\n"
-                + "[#](2E8B57)Consider maintaining separate chestplates for different purposes, one for "
-                + "mining, another for combat, a third for exploration. Each can be trained with its own "
-                + "set of tomes.[#]()");
+        this.pageText("A spare chestplate lets you switch between different upgrades. Put mining tomes on one and combat tomes "
+                + "on the other.");
     }
 
     @Override
@@ -55,7 +42,7 @@ public class UpgradeTomesEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Crystallized knowledge, inscribe specific skills onto your sentient armor.";
+        return "Transfer a specific skill to your chestplate.";
     }
 
     @Override

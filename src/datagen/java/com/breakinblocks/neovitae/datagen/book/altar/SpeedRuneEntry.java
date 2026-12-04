@@ -23,10 +23,9 @@ public class SpeedRuneEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Speed Rune");
-        this.pageText("The [#](8B0000)Speed Rune[#]() quickens the altar's heartbeat. Every transmutation the "
-                + "[#](8B0000)Ara Vitae[#]() performs, the consumption of [#](4A0080)Essentia Vitae[#](), the slow "
-                + "reshaping of matter, accelerates by [#](8B0000)+20%%[#]() per rune, stacking additively. "
-                + "Be warned: an empty altar also loses progress faster with these runes in place.");
+        this.pageText("Each [#](8B0000)Speed Rune[#]() adds [#](8B0000)20%%[#]() to the base rate at which the altar "
+                + "spends EV on a recipe or transfers EV through an orb. You'll need the same total EV for the "
+                + "recipe.");
 
         this.page("recipe", () -> BookCraftingRecipePageModel.create()
                 .withRecipeId1(ResourceLocation.fromNamespaceAndPath(NeoVitae.MODID, "rune_speed")));
@@ -40,7 +39,7 @@ public class SpeedRuneEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Hastens the altar's transmutations, for those who cannot abide waiting.";
+        return "Speeds up altar crafts and orb transfers.";
     }
 
     @Override

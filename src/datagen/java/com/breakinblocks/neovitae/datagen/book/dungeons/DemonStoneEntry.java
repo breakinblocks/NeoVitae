@@ -20,36 +20,27 @@ public class DemonStoneEntry extends EntryProvider {
         this.page("intro", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
-        this.pageTitle("Demon Stone");
-        this.pageText("The [#](4A0080)Demon Realm[#]() is built from a pale-blue material unknown to our "
-                + "world, a substance practitioners have taken to calling [#](8B0000)Demon Stone[#](). "
-                + "Its creation is deceptively simple: an infusion of ordinary stone with a measure "
-                + "of [#](4A0080)Spiritus[#](). Yet the result is something fundamentally alien.");
+        this.pageTitle("Dungeon Stone");
+        this.pageText("The pale blue stone in the Demon Realm is [#](8B0000)Dungeon Stone[#](). To make four blocks in the Hellfire Forge, use three Smooth Stone, a diamond and a gem holding at least 128 Raw Spiritus. The forge spends 16.");
 
         this.page("recipe_stone", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("Consult JEI for the Demon Stone recipe.");
+        this.pageText("Use the Hellfire Forge recipe for [#](8B0000)Dungeon Stone[#]().");
 
         this.page("recipe_spread", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("A troubling property of this material: it is [#](4A0080)aggressively transmutative[#](). "
-                + "Any attempt to combine Demon Stone with ordinary stone simply yields more Demon Stone, "
-                + "as though the material hungers to convert all it touches. Consult JEI for the spread recipes.");
+        this.pageText("Craft Dungeon Stone with ordinary stone to make more of the dungeon material. A piece of aspected Dungeon Stone spreads its own color through the batch.");
 
         this.page("variants_info", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Colored Variants");
-        this.pageText("Introducing stone to [#](4A0080)Ruina[#](), [#](4A0080)Nihilum[#](), "
-                + "[#](4A0080)Invictus[#](), or [#](4A0080)Vindicta[#]() Spiritus produces colored variants "
-                + "of Demon Stone, each carrying the faintest resonance of its aspect. All variants "
-                + "can be shaped in a stonecutter into various decorative patterns. Consult JEI for "
-                + "variant and spread recipes.");
+        this.pageText("Ruina, Nihilum, Invictus and Vindicta each give Dungeon Stone a different color. Use a stonecutter to turn the stone into decorative shapes.");
     }
 
     @Override
     protected String entryName() {
-        return "Demon Stone";
+        return "Dungeon Stone";
     }
 
     @Override

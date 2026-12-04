@@ -34,7 +34,19 @@ public class RitualCrystallumFracturaEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Crystallum Fractura");
-        this.pageText("A unified harvest engine that gathers fully-grown [#](8B0000)Spiritus Crystals[#]() along with amethyst and other geode crystal clusters once they mature. Within its aura, Spiritus Crystal growth doubles, nearby [#](2E8B57)budding blocks[#]() are coaxed to grow far faster so their geodes keep yielding, and any spiritus injected into a chunk is amplified by [#](B8860B)+25%%[#]().");
+        this.pageText("Harvest mature Spiritus Crystals and geode clusters inside the circle. Spiritus Crystals grow twice as fast here, and the ritual also encourages budding geode blocks to grow. A chunk in its aura receives 25%% more Spiritus from injections.");
+
+        this.page("how_to_generate", () -> BookTextPageModel.create()
+                .withTitle(this.context().pageTitle())
+                .withText(this.context().pageText()));
+        this.pageTitle("Generating Spiritus");
+        this.pageText("To turn this ritual into a Spiritus farm:"
+                + "\n\n1. Burn Spiritus in a [#](8B0000)Spiritus Crucible[#]() within range to seed the chunk."
+                + "\n2. Place a [#](8B0000)Crystallarium Maleficum[#]() so it forms [#](8B0000)Spiritus Crystal[#]() clusters from the saturated Aura."
+                + "\n3. The ritual's [#](B8860B)2x growth aura[#]() drives clusters to maturity at double speed."
+                + "\n4. Once fully grown, the ritual reaps the crystals and the cluster regrows from its central spire, ready for the next cycle."
+                + "\n5. Place a chest atop the Master Ritual Stone to gather the harvest; without one the crystals fall to the ground. A [#](2E8B57)full chest pauses the ritual[#]() until room is made."
+                + "\n\n[#](2E8B57)Each Spiritus Crucible-burned crystal yielded only 5 net Spiritus by hand; with the +25%% injection bonus and 2x growth, the same crystals net you considerably more per cycle.[#]()");
 
         this.page("fortune", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())

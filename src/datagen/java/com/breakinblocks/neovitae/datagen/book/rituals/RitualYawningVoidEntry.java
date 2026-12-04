@@ -33,14 +33,9 @@ public class RitualYawningVoidEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("The Devouring Maw");
-        this.pageText("The circle opens a hunger in the earth that simply [#](8B0000)consumes[#](). One block per "
-                + "refresh is unmade beneath the [#](8B0000)Master Ritual Stone[#]() and returned to nothing; "
-                + "no drops, no items, no echo of what it was. The scan begins at the top of the volume and works "
-                + "its way downward, with the cursor saved between refreshes so a paused or interrupted dig "
-                + "resumes where it left off.\\\n\\\n"
-                + "The default scan volume is a small 3x3x3 box directly beneath the master stone. Use the "
-                + "[#](8B0000)Ritual Configurator[#]() to expand the volume; it can reach 64 blocks straight down "
-                + "and 32 wide, opening genuine chasms in the world.");
+        this.pageText("Leave room below the Master Ritual Stone. The circle destroys one block per operation without dropping it. It starts in a 3x3x3 area directly beneath the stone and costs 10 EV per block by default.\\\n"
+                + "\\\n"
+                + "Use the Ritual Configurator to set the working area. The ritual skips positions where it doesn't have permission to break blocks.");
 
         this.page("spiritus_effects", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())

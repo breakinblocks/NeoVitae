@@ -24,7 +24,7 @@ public class RitualLavaEntry extends EntryProvider {
                 .withMultiblockId(ResourceLocation.fromNamespaceAndPath(NeoVitae.MODID, "ritual/lava"))
                 .withMultiblockName("Serenade of the Nether")
                 .withText(this.context().pageText()));
-        this.pageText("[#](2E8B57)Use a Ritual Diviner for easier construction.[#]()");
+        this.pageText("[#](2E8B57)Use your Diviner on the Master Ritual Stone to lay out this circle.[#]()");
 
         this.page("stats", () -> BookRitualInfoPageModel.create()
                 .withText(RitualStatsHelper.generateStats("lava")));
@@ -33,14 +33,13 @@ public class RitualLavaEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Infernal Invocation");
-        this.pageText("This ritual tears open a seam to the molten depths, conjuring lava source blocks above the [#](8B0000)Master Ritual Stone[#](). The heat it radiates is palpable; handle with the respect due to the Nether's own blood.");
+        this.pageText("The Serenade opens a seam to the Nether. Leave the space above the Master Ritual Stone clear and lava wells up there as a source block.");
 
         this.page("tank_fill", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Channeled Reservoir");
-        this.pageText("Place any fluid container (a [#](8B0000)Blood Tank[#]() or compatible tank from another tradition) directly above the [#](8B0000)Master Ritual Stone[#]() and the ritual will pipe one bucket of lava into it each cycle instead of spilling a source block into the world."
-                + "\n\nWhen the vessel has no room for another bucket, the ritual grows patient: it probes the container less and less frequently, doubling the wait between attempts, so a sealed tank never burdens the server. The moment space reappears it ramps straight back up to its normal cadence of one bucket every ten ticks.");
+        this.pageText("Place a [#](8B0000)Blood Tank[#]() or another tank that accepts lava above the Master Ritual Stone. The ritual offers a full bucket every ten ticks by default. If the tank can't take a bucket, the ritual waits progressively longer between attempts. A successful fill restores the usual pace.");
 
         this.page("spiritus_effects", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())

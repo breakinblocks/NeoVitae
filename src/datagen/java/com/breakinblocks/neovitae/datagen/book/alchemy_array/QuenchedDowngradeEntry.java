@@ -21,9 +21,7 @@ public class QuenchedDowngradeEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Quenched");
-        this.pageText("The armor rejects all liquid sustenance, clamping your throat shut against any "
-                + "potion you attempt to consume. No healing draughts, no buffs, no alchemical aids.\\\n\\\n"
-                + "[#](4A0080)The armor alone shall sustain you, or so it believes.[#]()");
+        this.pageText("You can't use items with a drinking animation while Quenched is active. That includes potions and milk.");
 
         this.page("recipe", () -> BookSentientDowngradeRecipePageModel.create()
                 .withRecipeId1("neovitae:downgrade/quenched"));
@@ -36,7 +34,7 @@ public class QuenchedDowngradeEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "The armor seals your throat; no potion shall pass your lips.";
+        return "Lose the ability to drink.";
     }
 
     @Override

@@ -23,26 +23,19 @@ public class LiquifiedExperienceArrayEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Array of Liquified Experience");
-        this.pageText("Learning is a fluid thing, and the [#](8B0000)Array of Liquified Experience[#]() proves it "
-                + "literally. Inscribe the glyph atop a chest and set a tank against it.\\\n\\\n"
-                + "Every [#](8B0000)Tome of Peritia[#]() resting in that chest is bled of what it holds, and the "
-                + "learning runs out as [#](4A0080)Liquified Experience[#]() into the waiting vessel.");
+        this.pageText("Put Tomes of Peritia in a chest, draw the array on top and add an Amethyst Shard followed by Lapis "
+                + "Lazuli. Place a fluid tank against the chest or the array.");
 
         this.page("usage", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("The tank may sit against the array or against the chest itself; the glyph finds it either way. "
-                + "It works once a second and cares nothing for whether you are watching.\\\n\\\n"
-                + "Feed the array a [#](8B0000)redstone signal[#]() and the current runs backwards: the tank is drained "
-                + "and the tomes drink it back down.\\\n\\\n"
-                + "[#](4A0080)Knowledge poured out is knowledge that can be poured back.[#]()");
+        this.pageText("Once a second the array transfers stored XP from the tomes into the tank. Power the array with redstone "
+                + "to drain the tank back into the tomes.");
 
         this.page("compat", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("Neo Vitae brews its own [#](4A0080)Liquified Experience[#](), so the array needs nothing else "
-                + "installed to work.\\\n\\\n"
-                + "Should your world already hold another mod's experience fluid, name it in the server config under "
-                + "[#](8B0000)liquified_experience.preferred_fluid[#]() and the array will read and write that instead. "
-                + "The same section sets how many millibuckets a single point of experience is worth.");
+        this.pageText("The array uses NeoVitae's [#](4A0080)Liquified Experience[#]() by default. The server setting "
+                + "liquified_experience.preferred_fluid selects a different XP fluid. The same config section sets the mB "
+                + "per XP.");
 
         this.page("recipe", () -> BookAlchemyArrayRecipePageModel.create()
                 .withRecipeId1(ResourceLocation.fromNamespaceAndPath(NeoVitae.MODID, "array/liquified_experience")));
@@ -55,7 +48,7 @@ public class LiquifiedExperienceArrayEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Drains Tomes of Peritia into a tank, or fills them back from one.";
+        return "Move XP between Tomes of Peritia and a tank.";
     }
 
     @Override

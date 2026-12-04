@@ -53,19 +53,13 @@ public class RitualStatsHelper {
         int refreshCost = stats != null ? stats.refreshCost() : ritual.getRefreshCost();
         int refreshTime = stats != null ? stats.refreshTime() : ritual.getRefreshTime();
         if (refreshCost > 0) {
-            boolean perOperation = stats != null && stats.perOperation();
-            sb.append(perOperation ? "[#](8B0000)Cost:[#]() " : "[#](8B0000)Upkeep:[#]() ")
-                    .append(String.format("%,d", refreshCost)).append(" EV");
-            if (perOperation) {
+            sb.append("[#](8B0000)Base cost:[#]() ").append(String.format("%,d", refreshCost)).append(" EV");
+            if (stats != null && stats.perOperation()) {
                 sb.append(" per use");
-            } else if (refreshTime == 1) {
-                sb.append("/tick");
-            } else if (refreshTime == 20) {
-                sb.append("/sec");
-            } else {
-                sb.append(" every ").append(refreshTime).append(" ticks");
             }
             sb.append("\\\n");
+            sb.append("[#](8B0000)Base interval:[#]() ").append(refreshTime)
+                    .append(refreshTime == 1 ? " tick" : " ticks").append("\\\n");
         }
 
         // Rune counts

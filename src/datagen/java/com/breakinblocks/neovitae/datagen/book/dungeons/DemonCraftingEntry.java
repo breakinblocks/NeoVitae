@@ -21,51 +21,33 @@ public class DemonCraftingEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Forged from Damnation");
-        this.pageText("The [#](8B0000)Hellfire Forge[#]() can transmute daemonium trophies into items of "
-                + "terrible power. All recipes in this section require at minimum a tier 3 altar and "
-                + "blood orb to have reached the dungeons in the first place.");
+        this.pageText("Bring daemonium trophies to a charged [#](8B0000)Hellfire Forge[#](). The recipe determines which trophies, Spiritus type and charge you'll need.");
 
         this.page("sigil_damned", () -> BookSpotlightPageModel.create()
                 .withItem(NVItems.SIGIL_DAMNED.get())
                 .withTitle("Sigil of the Damned")
                 .withText(this.context().pageText()));
-        this.pageText("A passive sigil that empowers its bearer while anywhere in their inventory, including inside a Sigil of Holding or a Curios slot. Grants "
-                + "[#](4A0080)+50 Bonus Spiritus Collection[#](), [#](8B0000)+25 Bonus Sacrifice[#](), "
-                + "and [#](8B0000)+25 Blood Siphon[#](), turning a quarter of the damage you deal into Essentia "
-                + "Vitae. Kills also heal you, up to 2 hearts.\\\n\\\n"
-                + "Forged from a [#](8B0000)Cinder Heart Fragment[#](), [#](8B0000)Permafrost Core[#](), "
-                + "[#](4A0080)Greater Spiritus Gem[#](), and [#](8B0000)Tabula Spiritus[#]().");
+        this.pageText("Carry the bound [#](8B0000)Sigil of the Damned[#]() in your inventory or a Sigil of Holding for +50 Bonus Spiritus Collection, +25 Bonus Sacrifice and +25 Blood Siphon. Each kill heals you for 10%% of the target's maximum health, up to two hearts.\\\n"
+                + "\\\n"
+                + "Forge the sigil from a Cinder Heart Fragment, a Permafrost Core, a Greater Spiritus Gem and a Tabula Spiritus.");
 
         this.page("blight_whetstone", () -> BookSpotlightPageModel.create()
                 .withItem(NVItems.BLIGHT_WHETSTONE.get())
                 .withTitle("Blight Whetstone")
                 .withText(this.context().pageText()));
-        this.pageText("A single-use anointment applicator that coats a weapon in Spiritus Ruina, "
-                + "inflicting [#](8B0000)Wither[#]() on struck targets for 60 seconds.\\\n\\\n"
-                + "Requires [#](4A0080)Spiritus Ruina[#]() in the forge. Crafted from "
-                + "[#](8B0000)Blight Marrow[#](), a [#](4A0080)Ruina Crystal Catalyst[#](), "
-                + "and a [#](8B0000)Tabula Spiritus[#]().");
+        this.pageText("Forge a [#](8B0000)Blight Whetstone[#]() with two Blight Marrow, a Spiritus Ruina Catalyst and a Tabula Spiritus. The forge needs at least 800 Spiritus Ruina and spends 80.");
 
         this.page("trim_ingot", () -> BookSpotlightPageModel.create()
                 .withItem(NVItems.DEMONITE_TRIM_INGOT.get())
                 .withTitle("Hellforged Trim Ingot")
                 .withText(this.context().pageText()));
-        this.pageText("A deep blood-red trim material for armor decoration. Apply it at a smithing "
-                + "table like any other trim material to give your gear a [#](8B0000)demonic[#]() accent "
-                + "unique to the Demon Realm.\\\n\\\n"
-                + "Forged from a [#](8B0000)Hellforged Ingot[#](), an [#](4A0080)Animus Mote[#](), "
-                + "and a [#](8B0000)Weak Blood Shard[#]().");
+        this.pageText("A [#](8B0000)Hellforged Trim Ingot[#]() gives armor trim a deep red color. Make one from a Hellforged Ingot, an Animus Mote and a Weak Blood Shard, then use it with an armor trim template at a smithing table.");
 
         this.page("grand_gem", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Grand Spiritus Gem");
-        this.pageText("The [#](4A0080)Grand Spiritus Gem[#]() can now be forged using materials from "
-                + "the Demon Realm. It requires a [#](4A0080)Greater Spiritus Gem[#](), an "
-                + "[#](8B0000)Animus Mote[#](), a [#](8B0000)Tabula Aetherea[#](), and a "
-                + "[#](8B0000)Permafrost Core[#]().\\\n\\\n"
-                + "With 4000 minimum spiritus and 400 drain, this is among the most demanding recipes "
-                + "in the forge.");
+        this.pageText("To forge a [#](4A0080)Grand Spiritus Gem[#](), combine a Greater Spiritus Gem, an Animus Mote, a Tabula Aetherea and a Permafrost Core. The forge needs at least 4,000 Spiritus and spends 400.");
     }
 
     @Override

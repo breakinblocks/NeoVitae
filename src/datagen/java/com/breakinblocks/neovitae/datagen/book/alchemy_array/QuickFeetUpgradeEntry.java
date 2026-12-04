@@ -21,13 +21,12 @@ public class QuickFeetUpgradeEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Quick Feet");
-        this.pageText("The armor attunes itself to the cadence of your stride, propelling you ever faster. "
-                + "Increases movement speed up to 150%%.");
+        this.pageText("Quick Feet increases movement speed by 10%% at level 1 and 130%% at level 10. Starting at level 6, you "
+                + "also gain Speed while sprinting.");
 
         this.page("details", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("[#](B8860B)Trained by[#](): Running.\\\n\\\n"
-                + "[#](B8860B)Maximum level[#](): 10");
+        this.pageText("[#](B8860B)Trained by[#](): Moving on the ground.\\\n\\\n[#](B8860B)Maximum level[#](): 10");
     }
 
     @Override
@@ -37,7 +36,7 @@ public class QuickFeetUpgradeEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "The armor quickens your step with every mile traveled.";
+        return "Move faster on foot.";
     }
 
     @Override

@@ -26,8 +26,8 @@ public class WeaknessFlaskEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Weakness");
-        this.pageText("The [#](8B0000)Weakness[#]() elixir saps the muscles of their vigour, reducing attack damage "
-                + "by 4 points per level. A creature so afflicted strikes with all the force of a child.");
+        this.pageText("[#](8B0000)Weakness[#]() reduces attack damage by four points per level. Brew it with a "
+                + "fermented spider eye and a Simple Catalyst.");
 
         this.page("recipe1", () -> BookFlaskRecipePageModel.create()
                 .withRecipeId1("neovitae:flask/weakness")
@@ -46,7 +46,7 @@ public class WeaknessFlaskEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Saps the muscles, rendering strikes feeble.";
+        return "Reduces attack damage.";
     }
 
     @Override

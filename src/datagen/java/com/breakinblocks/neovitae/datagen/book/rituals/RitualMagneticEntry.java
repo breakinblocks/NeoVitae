@@ -24,7 +24,7 @@ public class RitualMagneticEntry extends EntryProvider {
                 .withMultiblockId(ResourceLocation.fromNamespaceAndPath(NeoVitae.MODID, "ritual/magnetism"))
                 .withMultiblockName("The Endless Quarry")
                 .withText(this.context().pageText()));
-        this.pageText("[#](2E8B57)Use a Ritual Diviner for easier construction.[#]()");
+        this.pageText("[#](2E8B57)Use your Diviner on the Master Ritual Stone to lay out this circle.[#]()");
 
         this.page("stats", () -> BookRitualInfoPageModel.create()
                 .withText(RitualStatsHelper.generateStats("magnetism")));
@@ -33,54 +33,27 @@ public class RitualMagneticEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Deep Earth Communion");
-        this.pageText("The earth surrenders her hidden veins, one block at a time. The circle scans the volume "
-                + "[#](8B0000)beneath the Master Ritual Stone[#]() and reaps each ore it finds, sending it "
-                + "[#](8B0000)above[#]() the master stone for collection.\\\n\\\n"
-                + "Each teleport drains [#](8B0000)50 EV[#](); the ritual checks up to a thousand solid blocks per "
-                + "refresh, passing quickly over open air, moves up to [#](8B0000)thirty ores[#]() per refresh, and remembers where it paused so a "
-                + "full sweep resumes incrementally across many refreshes. The ritual will [#](8B0000)load unloaded "
-                + "chunks[#]() as the scan reaches them, so a quarry tucked into one corner of a base still reaps "
-                + "ore from distant columns. Ores in claim-protected territory are left alone.");
+        this.pageText("The quarry searches beneath the Master Ritual Stone and brings ore to the surface for [#](8B0000)50 EV per block[#](). Each pass stops after 30 ores, 1,000 solid blocks or 16,384 positions, including air. The next pass picks up where it left off. It loads chunks as it reaches them and leaves claim-protected ore in place.");
 
         this.page("collection", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Receiving the Bounty");
-        this.pageText("Place a [#](8B0000)container[#]() (chest, barrel, ender chest, modded storage of any "
-                + "stripe) [#](8B0000)directly on top[#]() of the Master Ritual Stone, and each reaped ore is "
-                + "inserted into the container as an [#](8B0000)item[#]() - one block of ore becomes one item of "
-                + "the same ore.\\\n\\\n"
-                + "If there is no container above the stone, or the container is full, the ritual falls back to "
-                + "placing the ore [#](8B0000)as a block[#]() in the first empty slot of a [#](B8860B)3x3x3[#]() "
-                + "volume directly above the master stone. Wrap that volume in walls and the ores will stack up "
-                + "until you mine them out. When the volume is also full, the ritual idles patiently until you "
-                + "make room.");
+        this.pageText("Put a chest or another compatible item inventory directly above the Master Ritual Stone to collect ore blocks. If it can't accept an ore, the quarry looks for an empty space in the 3x3x3 placement zone above the stone. Clear that zone if both outputs fill.");
 
         this.page("backfill", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Closing the Wounds");
-        this.pageText("Left to itself the circle takes the ore and leaves the hollow, and in time the ground "
-                + "beneath a quarry becomes more hole than earth.\n\n"
-                + "Let [#](4A0080)Spiritus Invictus[#]() gather in the chunk and the rite grows tidier: each "
-                + "emptied slot is packed with the [#](8B0000)surrounding stone[#]() as the ore leaves it. The fill "
-                + "takes after whatever the quarry is cutting through, so deepslate closes over deepslate and "
-                + "netherrack over netherrack, and the seam is invisible.\n\n"
-                + "Only honest rock is used to seal the gap; nothing you have built and nothing of worth will ever "
-                + "be drawn in to fill a hole. Withhold the Invictus and the quarry digs as it always did.");
+        this.pageText("By default the quarry leaves a hole where it mined each ore. [#](8B0000)Spiritus Invictus[#]() fills the hole with a copy of nearby natural stone. With no suitable neighbor, it uses stone.");
 
         this.page("scouring", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Scouring the Rock");
-        this.pageText("Let [#](4A0080)Spiritus Ruina[#]() gather in the chunk and the circle stops sparing the "
-                + "rock around the ore. [#](8B0000)Stone, cobblestone, netherrack[#]() and the other common filler "
-                + "rock in range is destroyed outright, up to [#](8B0000)thirty blocks[#]() per refresh at "
-                + "[#](8B0000)10 EV[#]() each, until only the ore and open air remain.\n\n"
-                + "This is the way to strip a fallen meteor down to its riches, and it leaves room for the next one "
-                + "to fall. Beneath the earth it carves a pit all the way to bedrock, so feed it Ruina only where "
-                + "you mean to dig. Ruina takes priority over Invictus, and anything built from other blocks is "
-                + "left untouched.");
+        this.pageText("[#](8B0000)Spiritus Ruina[#]() lets the quarry destroy common filler rock as well as mining ore. It removes up to 30 filler blocks per refresh for 10 EV apiece. This includes player-placed blocks in the filler tag, such as cobblestone. Keep buildings out of the working area.\\\n"
+                + "\\\n"
+                + "Use it to clear the stone from a fallen meteor. If Ruina and Invictus are both present, Ruina takes priority.");
 
         this.page("foundation", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())

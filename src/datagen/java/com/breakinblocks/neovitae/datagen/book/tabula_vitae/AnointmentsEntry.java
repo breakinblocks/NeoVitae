@@ -20,26 +20,21 @@ public class AnointmentsEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Anointments");
-        this.pageText("Where flasks empower the body, [#](8B0000)Anointments[#]() empower the hand. These are "
-                + "[#](4A0080)alchemical coatings[#]() for your tools, weapons, and [#](8B0000)Charges[#](). Hold the anointment "
-                + "in one hand and press Use to apply it to the item in your other hand. Not every coating "
-                + "suits every instrument; choose wisely."
-                + "\\\n\\\nUnlike elixirs, anointments are not governed by time. They diminish with each use of "
-                + "the coated tool, fading stroke by stroke until spent.");
+        this.pageText("An [#](8B0000)anointment[#]() coats a tool or weapon for a limited number of uses. Hold the vial "
+                + "in one hand and the item in the other, then use the vial. The item's tooltip shows which coating "
+                + "took hold.");
 
         this.page("slate_vial", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Tabula Vial");
-        this.pageText("The [#](8B0000)Tabula Vial[#]() is prepared at the Tabula Vitae (recipe: neovitae:alchemytable/slate_vial). "
-                + "Ordinary glass cannot withstand the reactive compounds within an anointment. This vial, "
-                + "reinforced with powdered slate, contains what lesser vessels cannot.");
+        this.pageText("The [#](8B0000)Tabula Vial[#]() holds the coating until you're ready to apply it. A Tabula Rasa "
+                + "and five glass blocks make eight vials at a Tabula Vitae with a tier 1 orb.");
 
         this.page("smithing", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("An [#](8B0000)anointment[#]() may also be applied via a smithing table, where it takes the place "
-                + "of a smithing template. This proves especially useful for two-handed weapons and other "
-                + "situations where one's hands are otherwise occupied.");
+        this.pageText("To apply a coating at a smithing table, put the anointment in the template slot and the item in "
+                + "the base slot. Leave the addition slot empty. An incompatible coating won't produce a result.");
     }
 
     @Override

@@ -1676,7 +1676,7 @@ public class NVLanguageProvider extends LanguageProvider implements com.klikli_d
         add("ritual.neovitae.green_grove.spiritus.invictus", "Spiritus Invictus: Hydrates nearby farmland to full moisture.");
         add("ritual.neovitae.green_grove.spiritus.ruina", "Spiritus Ruina: Applies Plant Leech to nearby mobs.");
         add("ritual.neovitae.green_grove.spiritus.vindicta", "Spiritus Vindicta: Scales growth success chance up to 100%%.");
-        add("ritual.neovitae.green_grove.spiritus.nihilum", "Spiritus Nihilum: Feeds Tau in range so it ripens as Saturated Tau with no creature standing on it, for 100 EV and 0.5 Nihilum per growth stage.");
+        add("ritual.neovitae.green_grove.spiritus.nihilum", "Spiritus Nihilum: Feeds Tau in range so it ripens as Strong Tau with no creature standing on it, for 100 EV and 0.5 Nihilum per growth stage.");
         addRitual("well_of_suffering", "Well of Suffering", "Damages every hostile creature in range and channels their pain into Essentia Vitae at the master stone.");
         addRitual("feathered_knife", "Ritual of the Willing Sacrifice", "Wounds the practitioner standing on the master stone, converting their health into EV for the altar.");
         addRitual("harvest", "Ritual of Harvest", "Reaps every mature crop in range and replants the seeds. Place a chest atop the Master Ritual Stone to collect the yield; otherwise it drops where it grew.");
@@ -1719,7 +1719,7 @@ public class NVLanguageProvider extends LanguageProvider implements com.klikli_d
         add("ritual.neovitae.deus_green_grove.spiritus.invictus", "Spiritus Invictus: Hydrates nearby farmland to full moisture.");
         add("ritual.neovitae.deus_green_grove.spiritus.ruina", "Spiritus Ruina: Applies Plant Leech to nearby mobs.");
         add("ritual.neovitae.deus_green_grove.spiritus.vindicta", "Spiritus Vindicta: Scales growth success chance up to 100%%.");
-        add("ritual.neovitae.deus_green_grove.spiritus.nihilum", "Spiritus Nihilum: Feeds Tau in range so it ripens as Saturated Tau with no creature standing on it, for 100 EV and 0.5 Nihilum per growth stage.");
+        add("ritual.neovitae.deus_green_grove.spiritus.nihilum", "Spiritus Nihilum: Feeds Tau in range so it ripens as Strong Tau with no creature standing on it, for 100 EV and 0.5 Nihilum per growth stage.");
         addRitual("deus_placer", "Deus Mason", "A Deus Mason: lays eight times as many blocks each pulse across four times the volume and twice the reach.");
         add("ritual.neovitae.deus_placer.placerRange.info", "The area the Mason fills.");
         add("ritual.neovitae.deus_placer.spiritus.raw", "Raw Spiritus quickens the work and widens the domain: 20 raw for 32 blocks a pulse and 80,000 blocks of room, 50 raw for 64 and 320,000.");

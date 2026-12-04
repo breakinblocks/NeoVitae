@@ -20,18 +20,14 @@ public class RedstoneArraysEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Redstone Arrays");
-        this.pageText("These arrays bridge the gap between vitaemancy and redstone engineering.\\\n\\\n"
-                + "The [#](8B0000)Signal Array[#]() outputs a redstone signal from 0 to 15, proportional to "
-                + "the Essentia Vitae stored in the owner's soul network. It scales linearly up to "
-                + "1,000,000 EV. Requires a bound [#](8B0000)Arcane Ash[#]() to function.");
+        this.pageText("A [#](8B0000)Signal Array[#]() checks its owner's Anima Network twice a second. An empty or unbound network gives"
+                + " no signal. Any positive balance gives at least strength 1, rising to strength 15 at 1,000,000 EV. Use "
+                + "Redstone Dust followed by a Gold Ingot.");
 
         this.page("trigger", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("The [#](8B0000)Trigger Array[#]() emits a brief redstone pulse whenever a mob or player "
-                + "steps on it. The pulse lasts half a second, long enough for any standard redstone "
-                + "mechanism to detect.\\\n\\\n"
-                + "It functions much like a pressure plate, but is nearly invisible once inscribed.\\\n\\\n"
-                + "[#](4A0080)The blood knows who walks above it.[#]()");
+        this.pageText("A [#](8B0000)Trigger Array[#]() emits a half-second redstone pulse when a mob or player touches it. Use "
+                + "Redstone Dust as the base and an Iron Ingot as the catalyst.");
     }
 
     @Override
@@ -41,7 +37,7 @@ public class RedstoneArraysEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Arrays that interface with redstone mechanisms.";
+        return "Read your Anima Network with redstone or detect a passing mob.";
     }
 
     @Override

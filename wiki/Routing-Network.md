@@ -2,35 +2,35 @@
 
 > *Hauling materials by hand is beneath a blood mage of your stature.*
 
-The **Routing Network** is NeoVitae's logistics layer, moving items, fluids, Forge Energy, and Spiritus through invisible channels at your decree, sorted and filtered face by face. This page is more technical than the dungeon material; read it once, build a small test network, then come back for the details.
+The **Routing Network** moves items, fluids and Forge Energy between blocks. It can also supply a chunk's Spiritus aura from an accumulator linked to the same network.
 
 For spatial transport of *blocks themselves*, see [Teleposer](Teleposer). For running an [Ara Vitae](Ara-Vitae-and-Runes) unattended from the network, see [Automating the Ara Vitae](Automating-the-Ara-Vitae).
 
-## The Three Components
+## Nodes and conduits
 
-A complete Routing Network has exactly three kinds of node, and a network needs all three to do work.
+Start with one Master Routing Node. Add an input and an output, or give an Omni Node both jobs.
 
 | Block | Role |
 | --- | --- |
-| **Master Routing Node** | The brain. One per network. Holds upgrades, energy throttle, and the graph itself. |
+| **Master Routing Node** | Stores the network's connections, upgrade slots and energy throttle. Use one per network. |
 | **Input Routing Node** | Pulls items, fluids, or FE out of an adjacent inventory / tank / energy buffer. |
 | **Output Routing Node** | Pushes items, fluids, or FE into an adjacent inventory / tank / energy buffer. |
 | **Omni Routing Node** | Both of the above in one block. Each of its faces is set to Input, Output, Both, or Off. |
-| **Routing Conduit** | A passive relay that extends reach between active nodes. Pure plumbing. |
+| **Routing Conduit** | Connects nodes that would otherwise be too far apart. |
 
 Every network requires **exactly one Master**. All other nodes must trace a path back to it, either directly or via conduits. Input and Output nodes interact with any **adjacent** block that supports item, fluid, or energy transfer; they have no internal storage of their own.
 
-One further block joins a network without being a node block of its own: the **[Spirit Accumulator](Spiritus-Aspects-and-Crystals)** binds and links exactly like an Input Node, and offers whatever Spiritus it holds to the network. See [Spiritus](#spiritus) below.
+The **[Spirit Accumulator](Spiritus-Aspects-and-Crystals)** links like an Input Node and supplies its stored Spiritus to the network.
 
 ## How Connections Happen
 
 ### Auto-Bind
 
-Place an Input, Output, or Conduit within **16 blocks** of an existing network. It seeks a connection on its own, first the nearest **Master** in range; failing that, the closest already-bound node, inheriting that node's Master; failing both, it sits unbound. A successful auto-bind manifests as a brief **violet thread** arcing to the partner. No arc means no bind.
+Place a node or conduit within **16 blocks** of the network. It tries the nearest Master first, then the closest bound node. A violet thread shows which block it linked to. If neither is in range, it stays unbound.
 
 ### The Node Router
 
-When auto-bind is insufficient (long runs, dense layouts), the **Node Router** performs manual linking.
+Use the **Node Router** to choose your own links in a crowded build or connect a run of conduits.
 
 A right-click with the router in hand links rather than opening the node's screen, so there is no need to sneak.
 
@@ -44,14 +44,14 @@ Each successful link emits a violet arcane bolt.
 
 ## Configuring a Node Face
 
-When placed, an Input or Output Node detects every adjacent block, but it remains **dormant on every side** until configured. No external filter items are required; **each of the six faces carries its own filter** woven into the node itself. By default every side is disabled, and nothing flows.
+A new Input or Output Node starts with all six faces disabled. Open its menu to enable the face against your machine. Each face has its own filter.
 
 Open the node's UI. The right column hosts directional buttons **D**own, **U**p, **N**orth, **S**outh, **W**est, **E**ast, with a block icon on sides facing inventories. The UI opens to the side facing an inventory by default (or Down if none does). Button orientation follows your facing direction; top is always "forward."
 
-On the left column there are three controls:
+Use the controls on the left to configure the selected face.
 
-- **Enable / Disable**. Wakes the selected side. A disabled face blocks *everything* regardless of filter configuration.
-- **Items / Fluids / Energy tab**. Cycles the panel between item filtering, fluid filtering, and the per-face energy switch. Output Nodes add a fourth stop, **Spiritus**.
+- **Enable / Disable** allows or stops item, fluid and energy transfer on the selected face.
+- **Items / Fluids / Energy** cycles between item filters, fluid filters and the energy switch. Output and Omni Nodes also have a **Spiritus** tab.
 - **Mode**. Toggles the filter behavior. See below.
 
 The center of the UI is the **ghost grid**, a nine-wide field the currently-selected side uses to record what it permits or denies. When you fill the visible slots, a fresh **page** opens automatically; the **<** and **>** arrows above the grid page through them, so a single face can hold as many filters as you need. **Priority** buttons raise and lower the side's weight; **higher priority is served first** within the network.
@@ -106,14 +106,14 @@ The Omni Node has **no connection stubs**. Where the other nodes grow a visible 
 
 ### Spiritus
 
-The **Spiritus** tab is the odd one out: it has no ghost grid, no faces, and no adjacent block. It appears on **Output Nodes** only, and it stocks the node's **own chunk** with Spiritus drawn from [Spirit Accumulators](Spiritus-Aspects-and-Crystals) elsewhere on the network.
+The **Spiritus** tab on Output and Omni Nodes stocks the node's **own chunk** from [Spirit Accumulators](Spiritus-Aspects-and-Crystals) on the network. You don't need an adjacent tank.
 
-Two controls:
+Set both values for the chunk you want to stock.
 
 - **Type**. Cycles through **Off**, the five Aspects (Raw, Ruina, Nihilum, Vindicta, Invictus) and **All Aspects**. Off disables the channel for this node; All Aspects stocks every Aspect the network can supply, each to the same Keep figure.
 - **Keep**. The amount of that Aspect to maintain in the node's chunk. Adjust in steps of **10**, or **100** with **Shift** held, up to **1000**. Zero disables the channel.
 
-The node tops its chunk up toward the Keep figure and stops, exactly like a Keep Amount on an Output face, and it never pushes past the chunk's own Aura ceiling (**100** per Aspect by default), so a Keep figure larger than the ceiling simply fills the chunk. Face **Enable** flags and Priority work as usual; the Spiritus channel reads the **Up** face's priority.
+The node stops at the Keep target or the chunk's Aura ceiling, whichever comes first. The default ceiling is **100 per Aspect**. Spiritus uses the **Up** face's priority. Choose the aspect and Keep amount even if you aren't using the node's sides for other channels.
 
 Since no neighbor block is involved, an Output Node dedicated to Spiritus can sit alone in the chunk it feeds. Place one in each chunk that needs Aura and let the network keep them all supplied.
 
@@ -130,53 +130,51 @@ The Master has two upgrade slots, each accepting one upgrade type:
 - **Routing Stack Upgrade** (stack slot, up to **64**) raises the **transfer ceiling** for all three resource types at once. A base operation moves **16 items**, **1,000 mB of fluid**, and **10,000 FE**; each upgrade adds another **16 items / 1,000 mB / 10,000 FE** on top.
 - **Routing Speed Upgrade** (speed slot, up to **19**) shortens the **pulse interval**. The base rate is one operation every **20 ticks** (one second); each upgrade shaves off one tick, so 19 upgrades bring it down to one operation every tick.
 
-Combine them according to taste and resource budget.
-
 ### Energy Throttle
 
 Below the upgrade slots sits an **Energy (FE/t)** field. The value you type is the rate the network **requests** from the energy channel each pulse, defaulting to **500 FE/t**.
 
-The true ceiling is set by the Routing Stack Upgrades installed above. Each upgrade raises the maximum FE/t the network can physically move; the field's label shows this ceiling. Type a figure higher than the ceiling and the ceiling prevails; the network moves the smaller of the two.
+The label beside the throttle shows the maximum rate allowed by your Routing Stack Upgrades. The network uses the lower of that maximum and your throttle setting.
 
-Why throttle at all? A modest setting spares your generators and prevents one network from collapsing a fragile power grid. Start low; raise once your sources can sustain it.
+Lower the throttle if a destination is drawing power faster than your generators can replace it.
 
 > The throttle only affects Forge Energy. Item and fluid transfer rates scale automatically with Routing Stack Upgrades.
 
-## A Worked Example: Auto-Smelting Farm
+## Smelting cobblestone automatically
 
-Pull cobblestone from a generator, smelt it, drop smooth stone into storage.
+Pull cobblestone from a generator, smelt it into stone and send the stone to storage.
 
 1. **Master Routing Node** somewhere central, within auto-bind range of every worker node.
 2. **Input Node** against the cobble generator's chest. Enable the face, items tab, **Whitelist**, drop cobblestone into a ghost slot.
 3. **Output Node** against the input side of your furnaces. Enable, **Whitelist** + cobblestone ghost.
-4. **Input Node** against the output side of the furnaces. Enable, **Whitelist** + smooth stone ghost.
-5. **Output Node** against storage. Enable, **Blacklist** with empty grid (everything through; the input filter already enforced "only smooth stone").
+4. **Input Node** against the output side of the furnaces. Enable the face and whitelist stone.
+5. **Output Node** against storage. Enable the face and whitelist stone so other items can't fill the chest.
 
 If all four are within 16 blocks of the Master or a previously-linked node, they auto-bind. Look for four violet threads. If any miss, hit them with the Node Router.
 
-## Topology and Reach
+## Extending a network
 
 ### Chained Conduits
 
 A single auto-bind is limited to 16 blocks, but a **chain** of conduits can extend arbitrarily far. Each new conduit auto-binds to the previous one, inheriting the same Master.
 
-### Unloaded Reach
+### Unloaded chunks
 
-The Master remembers the full shape of its network, and the **Routing Conduits threading it together do not need to stay in loaded chunks for the network to function**. So long as the Master and the Input/Output nodes you care about are loaded, the conduits between them may rest in unloaded space. Break a conduit mid-network while you are present and the Master forgets it instantly; everything downstream recalculates.
+The Master remembers the network's connections. Keep the Master and active Input and Output Nodes loaded. The conduits between them can be in unloaded chunks. Breaking a conduit updates the paths through it.
 
-### Self-Mending and Rescan
+### Repairing a network
 
-Once per minute the Master sweeps loaded portions of its graph, scrubbing positions that no longer hold a routing-node block. Individual nodes stamp their own coordinates into save data; if a node awakens at a different location it discards its old allegiance and seeks a new Master.
+Once a minute, the Master checks its loaded connections and removes missing nodes. A node moved to new coordinates clears its saved links and looks for a Master.
 
-For a truly ruined network, an administrator may invoke `/neovitae routing rescan` while looking at or standing near the afflicted Master. The Master abandons every remembered connection and walks nearby loaded chunks, rebuilding its graph from scratch. Use it after save-file surgery, chunk regeneration, or world-edit catastrophes.
+An administrator can rebuild the connections with `/neovitae routing rescan` while looking at or standing near the Master. This clears its saved connections and scans nearby loaded chunks again.
 
 ## Practical Tips
 
-- **Start every face disabled** and turn them on one at a time. The most common bug is a forgotten Enable flag.
-- **Use priorities sparingly.** Raise priorities only for known-critical inputs and outputs.
-- **Throttle FE before you trust the network.** 500 FE/t default is conservative; raise once generation matches.
-- **Fluid Auto-Match is the right default** for a face pointing at a single-fluid tank. Switch to Whitelist/Blacklist only when triaging multiple liquids.
-- For block-level transport (spawners, structures, vertical elevators), the **[Teleposer](Teleposer)** is the correct tool, not the Routing Network.
+- If nothing moves, check the Enable flag on both ends.
+- Give a critical destination a higher priority so it receives materials first.
+- Start at the default 500 FE/t and increase it if generation keeps up.
+- Use Fluid Auto-Match on a tank that already holds the fluid you want to move. Use a whitelist to choose the fluid yourself.
+- To move a spawner or a roomful of blocks, see the [Teleposer](Teleposer).
 
 ## Why router upgrades may not fill the altar faster
 

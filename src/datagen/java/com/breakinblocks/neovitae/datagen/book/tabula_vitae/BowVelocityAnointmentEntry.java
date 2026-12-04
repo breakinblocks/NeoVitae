@@ -21,10 +21,9 @@ public class BowVelocityAnointmentEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Archer's Polish");
-        this.pageText("[#](8B0000)Archer's Polish[#]() reduces friction along the bowstring and arrow shaft, launching "
-                + "projectiles at 50%% greater velocity. The increased speed translates directly into "
-                + "proportionally greater damage. Stacks with existing enchantments."
-                + "\\\n\\\nValid items: anything in [#](8B0000)#neovitae:anointable/bows[#]().\\\n\\\nApplies: Sniping (256 shots)");
+        this.pageText("[#](8B0000)Archer's Polish[#](). Sniping I makes arrows fly 25%% faster. The coating also "
+                + "reduces base damage to compensate for the added speed.\\\n\\\n"
+                + "Applies to [#](8B0000)#neovitae:anointable/bows[#](). A basic vial gives 256 uses.");
 
         this.page("recipe1", () -> BookTabulaVitaeRecipePageModel.create()
                 .withRecipeId1("neovitae:alchemytable/bow_velocity_anointment")
@@ -43,7 +42,7 @@ public class BowVelocityAnointmentEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Propels arrows with unnatural swiftness.";
+        return "Shoots faster arrows.";
     }
 
     @Override

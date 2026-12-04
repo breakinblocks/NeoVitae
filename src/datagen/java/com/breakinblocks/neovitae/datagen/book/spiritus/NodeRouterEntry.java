@@ -20,17 +20,15 @@ public class NodeRouterEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Node Router");
-        this.pageText("The [#](8B0000)Node Router[#]() is the weaver's needle that stitches your [#](8B0000)Routing Nodes[#]() into "
-                + "a coherent network. Right-click one node, then another within 16 blocks, and the two are linked. "
-                + "The router remembers the last node, so you can keep clicking to chain a whole line together.\\\n\\\n"
-                + "[#](2E8B57)Right-click any other block to deselect. See the Routing Nodes entry for the full "
-                + "picture.[#]()");
+        this.pageText("Right-click a node with the [#](8B0000)Node Router[#](), then click a second node within 16 blocks. When "
+                + "linking ordinary nodes, the second becomes your new starting point. Use the router on another block to "
+                + "clear the selection.");
 
         this.page("recipe", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Node Router");
-        this.pageText("A slender wand of bound Spiritus. Unremarkable in appearance, indispensable in practice.");
+        this.pageText("Select a Master when you want to attach several nearby nodes to the same network.");
     }
 
     @Override
@@ -40,7 +38,7 @@ public class NodeRouterEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "The binding wand that weaves Routing Nodes into networks.";
+        return "Link routing nodes by hand.";
     }
 
     @Override

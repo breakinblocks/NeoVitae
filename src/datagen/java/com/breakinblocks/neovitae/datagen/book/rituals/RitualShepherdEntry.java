@@ -33,7 +33,7 @@ public class RitualShepherdEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("The Tending Circle");
-        this.pageText("The circle keeps a watchful eye over the flock within its bounds. Young creatures grow to adulthood at a quickened pace, while grown animals are coaxed into breeding of their own accord. A trickle of [#](8B0000)Essentia Vitae[#]() feeds them in place of grain, so neither food nor a chest is required. A chunk rich in [#](8B0000)Raw Spiritus[#]() quickens the circle's pulse.");
+        this.pageText("The Shepherd spends EV to help young animals grow and to bring ready adults into breeding condition. You don't need to supply food or a chest. Raw Spiritus in the chunk shortens the wait between pulses.");
     }
 
     @Override

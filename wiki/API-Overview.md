@@ -1,34 +1,24 @@
 # API Overview
 
-The Neo Vitae API lets addon mods interact with Neo Vitae's core systems including Animas, Ara Vitaes, Altar Runes, Rituals, Sigils, and Sentient Armor. It is intended for **mod developers** who want to extend, modify, or integrate with Neo Vitae from their own mod.
-
-If you're a player looking for in-game mechanics rather than code, start at the [Home](Home) page and the per-system player guides such as [Rituals](Rituals), [Sigils](Sigils), and [Sentient Armor](Sentient-Armor).
-
-For complete signatures, types, and method-by-method details, see [API Reference](API-Reference).
-
----
+Use the NeoVitae API to read a player's Anima, register a ritual or add effects to Sentient Armor. The [API Reference](API-Reference) lists the interfaces and their methods.
 
 ## Minecraft / NeoForge Version Notes
 
-Neo Vitae targets multiple Minecraft + NeoForge versions in parallel. The API surface is the same on all of them, but a handful of upstream classes have been renamed by Minecraft itself between versions. The wiki uses **1.21.1 names** as its canonical reference. The table below maps each renamed type so 26.1 readers can substitute without confusion.
+Examples use 1.21.1 names. If you're building for 26.1.2, use the types from that branch.
 
 | 1.21.1 / NeoForge 21.x | 26.1 / NeoForge 26.x | Notes |
 |---|---|---|
-| `net.minecraft.resources.ResourceLocation` | `net.minecraft.resources.Identifier` | Same identity, renamed by Mojang in 1.21.2. Static factories renamed accordingly (`ResourceLocation.fromNamespaceAndPath` -> `Identifier.fromNamespaceAndPath`). |
-| `net.minecraft.world.item.ItemStack` (as recipe output) | `net.minecraft.world.item.ItemStackTemplate` | 26.1 introduced a template wrapper for recipe outputs to allow late binding. Convert to a runtime `ItemStack` via `template.create()`. |
+| `net.minecraft.resources.ResourceLocation` | `net.minecraft.resources.Identifier` | Both types have a `fromNamespaceAndPath` factory. |
+| `net.minecraft.world.item.ItemStack` (as recipe output) | `net.minecraft.world.item.ItemStackTemplate` | Convert the template to a runtime `ItemStack` via `template.create()`. |
 | `net.neoforged.neoforge.fluids.FluidStack` (as recipe output) | `net.neoforged.neoforge.fluids.FluidStackTemplate` | Same wrapper concept as `ItemStackTemplate`. |
 | `IFluidHandler.fill / drain` with `FluidAction` | `Transaction`-scoped `ResourceHandler<FluidResource>.insert / extract` | NeoForge 26.x switched to the transactional resource-handler model for capabilities. |
-| `@OnlyIn(Dist.CLIENT)` (member-stripping) | *Removed* | 26.1 no longer strips members at runtime. See the `26.1_primer.md` for the replacement patterns (call-site gating, helper class isolation, `FMLEnvironment.getDist()`). |
 
-Anything not in this table behaves identically between versions. If you're writing addon code and seeing a `NoSuchMethodError` or `ClassNotFoundException` referencing one of the renamed types, swap the name from the column matching your target.
-
----
 
 ## Getting Started
 
 ### Adding the API Dependency
 
-Add Neo Vitae as a dependency in your `build.gradle`:
+For 1.21.1, add NeoVitae and its repositories to your addon's `build.gradle`.
 
 ```groovy
 repositories {
@@ -55,7 +45,9 @@ dependencies {
 }
 ```
 
-You can find the version of the latest released artifact [here](https://maven.breakinblocks.com/#/releases/com/breakinblocks/neovitae/neovitae).
+For 26.1.2, keep the BreakInBlocks and Klikli repositories. Add `https://cursemaven.com` for GeckoLib, which this branch resolves as `curse.maven:geckolib-388172:7913641`. Include `com.klikli_dev:modonomicon-26.1.2-neoforge:2.0.0` on your development runtime classpath. NeoVitae declares Modonomicon as a compile-only dependency and supplies it separately for its development runs.
+
+Choose the NeoVitae artifact built for your Minecraft version. [BreakInBlocks Maven releases](https://maven.breakinblocks.com/#/releases/com/breakinblocks/neovitae/neovitae)
 
 > **Note:** The API classes are in the main mod JAR under `com.breakinblocks.neovitae.api`. There is no separate api artifact.
 
@@ -63,7 +55,7 @@ You can find the version of the latest released artifact [here](https://maven.br
 
 ## API Package Structure
 
-All API classes live in the main source set at `src/main/java/com/breakinblocks/neovitae/api/`. There is no separate API artifact or source set; you compile against the main jar and the same classes are loaded at runtime.
+The source tree below lists the main addon entry points.
 
 ```
 com.breakinblocks.neovitae.api/
@@ -168,7 +160,7 @@ The patterns below cover the most common addon entry points. Each links to its f
 import com.breakinblocks.neovitae.api.NeoVitaeAPI;
 import com.breakinblocks.neovitae.api.INeoVitaeAPI;
 
-// Get the API instance (safe to call from FMLCommonSetupEvent or later)
+// Call after NeoVitae initializes its API during common setup.
 INeoVitaeAPI api = NeoVitaeAPI.getInstance();
 ```
 
@@ -180,9 +172,8 @@ See the [Anima System](API-Reference#anima-system) reference for full details, i
 INeoVitaeAPI api = NeoVitaeAPI.getInstance();
 
 IAnima anima = api.getAnima(player.getUUID());
-if (anima != null) {
-    int currentEV = anima.getCurrentEV();
-}
+if (anima == null) return;
+int currentEV = anima.getCurrentEV();
 
 AnimaTicket ticket = AnimaTicket.create(100);
 SyphonResult result = anima.syphonAndDamage(player, ticket);
@@ -193,13 +184,13 @@ if (result.success()) {
 
 ### Registering a Custom Ritual
 
-See the [Ritual System](API-Reference#ritual-system) reference for `IRitual`, `RitualComponent`, and `AreaDescriptor` details. Players-facing ritual info lives in [Rituals](Rituals).
+See the [Ritual System](API-Reference#ritual-system) reference for `IRitual`, `RitualComponent`, and `AreaDescriptor` details. For activation and upkeep in-game, see [Rituals](Rituals).
 
 ```java
-public static final DeferredRegister<Ritual> RITUALS =
+public static final DeferredRegister<IRitual> RITUALS =
     DeferredRegister.create(NeoVitaeRegistries.RITUAL_KEY, "yourmodid");
 
-public static final DeferredHolder<Ritual, MyCustomRitual> MY_RITUAL =
+public static final DeferredHolder<IRitual, MyCustomRitual> MY_RITUAL =
     RITUALS.register("my_ritual", MyCustomRitual::new);
 
 public YourMod(IEventBus modBus) {
@@ -230,7 +221,7 @@ See the [Sentient Armor System](API-Reference#sentient-armor-system) reference f
 ```java
 ISentientArmorManager manager = api.getSentientArmorManager();
 if (manager.hasFullSet(player)) {
-    ResourceLocation upgradeId = ResourceLocation.fromNamespaceAndPath("neovitae", "strong_legs");
+    ResourceLocation upgradeId = ResourceLocation.fromNamespaceAndPath("neovitae", "jump");
     int level = manager.getUpgradeLevel(player, upgradeId);
     manager.grantUpgradeExperience(player, upgradeId, 10.0f);
 }
@@ -238,19 +229,10 @@ if (manager.hasFullSet(player)) {
 
 ---
 
-## Important Notes
-
-- **Hellfire Forge** - Recipe type is `neovitae:hellfire_forge`, recipe directory is `hellfire_forge/`. Internal references use `HELLFIRE_FORGE_*` naming.
-- **API classes in main JAR** - there is no separate API artifact or source set. Compile against the main jar; the same classes are loaded at runtime.
-- **Modonomicon transitive dependency** - addons that compile against NeoVitae may need Modonomicon on the classpath (for `NVGuideBookItem`).
-- **API stability** - The interfaces in `com.breakinblocks.neovitae.api.*` are the supported surface for addons. Classes outside that package (including the `common.*` helpers listed above) are used by addons in practice but are not held to the same stability guarantees and may shift between releases. Pin your dependency to a known-good version range.
-- **`@OnlyIn` is not used in this API on 1.21.1 in a way that affects addons**, but if you backport patterns from this doc to the 26.1 port note that the annotation is removed there. Always gate client references through `client/` packages.
-- **Reporting issues** - please include the Neo Vitae version, NeoForge version, relevant code snippets, and full error logs.
-
----
+Classes under `common` are implementation details. Check those calls when changing the NeoVitae version your addon targets.
 
 ## See Also
 
-- [API Reference](API-Reference) - Full per-system signatures, codecs, JSON formats, and worked examples.
+- [API Reference](API-Reference) - Per-system signatures, codecs, JSON formats, and worked examples.
 - [Rituals](Rituals), [Sigils](Sigils), [Sentient Armor](Sentient-Armor) - Player-facing gameplay docs for the systems you'll be hooking into.
 - [Home](Home) - Wiki index.

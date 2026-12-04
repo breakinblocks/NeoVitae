@@ -23,10 +23,9 @@ public class OrbRuneEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Rune of the Orb");
-        this.pageText("The [#](8B0000)Rune of the Orb[#]() resonates with the [#](8B0000)Orb of Vitae[#]() resting within the "
-                + "altar, stretching the boundaries of your [#](4A0080)Anima[#](). While the orb sits in the basin, "
-                + "each rune increases its capacity by [#](8B0000)+2%%[#]() additively. The orb must remain within "
-                + "the altar to benefit; remove it, and the expansion fades.");
+        this.pageText("Each [#](8B0000)Rune of the Orb[#]() lets a bound orb fill its owner's [#](4A0080)Anima[#]() by "
+                + "an extra [#](8B0000)20%%[#]() of the orb's base limit. The rune doesn't enlarge the fluid tank "
+                + "you carry in the orb.");
 
         this.page("recipe", () -> BookCraftingRecipePageModel.create()
                 .withRecipeId1(ResourceLocation.fromNamespaceAndPath(NeoVitae.MODID, "rune_orb")));
@@ -40,7 +39,7 @@ public class OrbRuneEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Stretches the Orb of Vitae's capacity while it rests in the altar.";
+        return "Raises the Anima fill limit for an orb at this altar.";
     }
 
     @Override

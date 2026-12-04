@@ -22,31 +22,18 @@ public class BloodLanternEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Blood Lantern");
-        this.pageText("The [#](8B0000)Blood Lantern[#]() is a soul lantern reforged within the "
-                + "[#](8B0000)Ara Vitae[#](), its pale fire stained crimson by the essence that "
-                + "courses through it. It hangs and stands like any lantern, and waterlogs all "
-                + "the same.\\\n\\\n"
-                + "Where it burns, things that flee the light find no purchase: passive creatures "
-                + "and ambient drifters cannot draw breath within sixteen blocks of its flame.");
+        this.pageText("A Soul Lantern turns crimson in the [#](8B0000)Ara Vitae[#](). Hang your Blood Lantern or stand it on a block to keep new passive spawns away.");
 
         this.page("recipe", () -> BookAraVitaeRecipePageModel.create()
                 .withRecipeId1(ResourceLocation.fromNamespaceAndPath("neovitae", "ara_vitae/blood_lantern"))
                 .withText(this.context().pageText()));
-        this.pageText("Place a [#](8B0000)Soul Lantern[#]() in a tier-one Ara Vitae with at least "
-                + "1,500 [#](4A0080)Essentia Vitae[#]() and the altar will draw the cold fire out, "
-                + "feeding it on warmer stuff.");
+        this.pageText("Infuse a Soul Lantern in the bare [#](8B0000)Ara Vitae[#]() with 1,500 EV.");
 
         this.page("warding", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("The Quieting Glow");
-        this.pageText("Within a sixteen-block radius, [#](8B0000)passive and ambient mobs[#]() "
-                + "simply will not spawn. Cows, sheep, bats, fish, axolotls, and the like all "
-                + "find the air unwelcoming. [#](2E8B57)Hostile monsters are unaffected[#]() - the "
-                + "lantern wards against life, not malice.\\\n\\\n"
-                + "Within the [#](8B0000)Dungeon dimension[#]() the warding lies dormant; the "
-                + "demonic air there already smothers passive life, and the lantern would only "
-                + "waste cycles searching for prey that was never coming.");
+        this.pageText("The ward blocks ordinary passive and ambient spawns, including livestock, bats and fish. Count 16 blocks of travel along the axes from the flame. Monsters still spawn, and the ward skips newly generated terrain and the dungeon dimension. Server configuration can disable spawn suppression.");
     }
 
     @Override

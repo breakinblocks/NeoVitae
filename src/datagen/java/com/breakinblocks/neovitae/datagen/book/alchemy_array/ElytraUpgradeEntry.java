@@ -24,20 +24,17 @@ public class ElytraUpgradeEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Elytra");
-        this.pageText("The armor sprouts membranes of living tissue, granting true flight. This upgrade "
-                + "cannot be trained; it must be inscribed via [#](8B0000)Upgrade Tome[#]().");
+        this.pageText("An Elytra Tome lets you glide while wearing your Sentient Armor. Apply the tome to your worn set to add "
+                + "the wings.");
 
         this.page("details", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("The wings draw upon the chestplate's vitality, wearing it down at half the rate of conventional "
-                + "elytra. The aesthetic is, admittedly, rather striking.");
+        this.pageText("You'll use the wings to glide from a height. The chestplate takes the place of your equipped Elytra.");
 
         this.page("recipe", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("The [#](8B0000)Elytra Tome[#]() is forged in an [#](8B0000)Alchemy Array[#]() from a "
-                + "[#](8B0000)Binding Reagent[#]() and an [#](8B0000)Elytra[#](). Apply it to your "
-                + "[#](8B0000)Sentient Chestplate[#]() to unfurl the wings.\\\n\\\n"
-                + "[#](4A0080)Blood gave you life. Now it gives you the sky.[#]()");
+        this.pageText("Place a Reagent Binding on an [#](8B0000)Alchemy Array[#](), then add an [#](8B0000)Elytra[#]() to make "
+                + "the tome.");
 
         this.page("array_recipe", () -> BookAlchemyArrayRecipePageModel.create()
                 .withRecipeId1(ResourceLocation.fromNamespaceAndPath(NeoVitae.MODID, "array/elytra_tome")));
@@ -50,7 +47,7 @@ public class ElytraUpgradeEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Wings of living tissue unfurl from the chestplate, take to the sky.";
+        return "Glide in your Sentient Plate.";
     }
 
     @Override

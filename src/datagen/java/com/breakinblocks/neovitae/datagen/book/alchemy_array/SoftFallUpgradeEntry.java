@@ -21,8 +21,7 @@ public class SoftFallUpgradeEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Soft Fall");
-        this.pageText("The armor absorbs the shock of descent, cushioning your landing with increasing "
-                + "skill. At its peak, fall damage is negated entirely.");
+        this.pageText("Soft Fall reduces fall damage by 20%% per level. At level 5 it absorbs the whole hit.");
 
         this.page("details", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
@@ -37,7 +36,7 @@ public class SoftFallUpgradeEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "The armor learns to absorb impact; the ground softens beneath you.";
+        return "Reduce the damage from a fall.";
     }
 
     @Override

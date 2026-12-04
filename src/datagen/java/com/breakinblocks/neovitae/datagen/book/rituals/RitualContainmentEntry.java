@@ -24,7 +24,7 @@ public class RitualContainmentEntry extends EntryProvider {
                 .withMultiblockId(ResourceLocation.fromNamespaceAndPath(NeoVitae.MODID, "ritual/containment"))
                 .withMultiblockName("Ritual of Containment")
                 .withText(this.context().pageText()));
-        this.pageText("[#](2E8B57)Use a Ritual Diviner for easier construction.[#]()");
+        this.pageText("[#](2E8B57)Use your Diviner on the Master Ritual Stone to lay out this circle.[#]()");
 
         this.page("stats", () -> BookRitualInfoPageModel.create()
                 .withText(RitualStatsHelper.generateStats("containment")));
@@ -33,7 +33,7 @@ public class RitualContainmentEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("The Invisible Cage");
-        this.pageText("An unseen barrier of [#](4A0080)vitaemantic force[#]() encircles the ritual, preventing any creature from escaping its boundaries. Those that try are pushed inexorably back toward the center. Practitioners pass through freely, making this ideal for penning livestock or trapping hostile entities for your purposes.");
+        this.pageText("Animals and monsters that stray just outside the circle get pushed back toward its center. You can walk through freely to feed the animals or collect their drops.");
     }
 
     @Override

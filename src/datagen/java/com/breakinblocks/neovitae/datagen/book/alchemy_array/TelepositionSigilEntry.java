@@ -19,29 +19,24 @@ public class TelepositionSigilEntry extends EntryProvider {
         this.page("intro", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
-        this.pageTitle("Teleposition Sigil");
-        this.pageText("The [#](8B0000)Teleposition Sigil[#]() tears a momentary rift between you and a linked "
-                + "[#](8B0000)Teleposer[#](), pulling you across any distance, even between dimensions, for "
-                + "1,000 [#](4A0080)Essentia Vitae[#]().\\\n\\\n"
-                + "Sneak-click on a [#](8B0000)Teleposer[#]() to bind its location to the sigil. "
-                + "[#](2E8B57)Do not move the Teleposer afterward, or you may find yourself arriving "
-                + "somewhere... unexpected.[#]()");
+        this.pageTitle("Sigil of Teleposition");
+        this.pageText("Sneak and use the sigil on a [#](8B0000)Teleposer[#]() to bind it. Use it in open air for 1,000 EV to "
+                + "arrive one block above the linked [#](8B0000)Teleposer[#](). If you move the block, bind the sigil again.");
 
         this.page("recipe", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("Forge the [#](8B0000)Teleposition Reagent[#]() in the [#](8B0000)Tabula Vitae[#](), then inscribe "
-                + "an [#](8B0000)Alchemy Array[#]() with the reagent as base and a slate as catalyst.\\\n\\\n"
-                + "[#](4A0080)The distance between here and there is merely a matter of blood.[#]()");
+        this.pageText("Make Reagent Teleposition in the [#](8B0000)Tabula Vitae[#](). Place it on an [#](8B0000)Alchemy "
+                + "Array[#]() first, then add a Tabula Spiritus.");
     }
 
     @Override
     protected String entryName() {
-        return "Teleposition Sigil";
+        return "Sigil of Teleposition";
     }
 
     @Override
     protected String entryDescription() {
-        return "Tear through space itself to reach a bound Teleposer.";
+        return "Return to a bound Teleposer, even across dimensions.";
     }
 
     @Override

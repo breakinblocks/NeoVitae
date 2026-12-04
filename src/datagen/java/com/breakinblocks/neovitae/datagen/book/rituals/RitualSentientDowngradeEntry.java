@@ -33,12 +33,7 @@ public class RitualSentientDowngradeEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("The Price of Power");
-        this.pageText("Throw a piece of [#](8B0000)Sentient Armor[#]() onto the small [#](B8860B)5x2x5[#]() zone "
-                + "above the [#](8B0000)Master Ritual Stone[#](). The ritual extracts every upgrade currently "
-                + "inscribed on it as a separate [#](8B0000)Upgrade Tome[#](), preserving the accumulated "
-                + "experience inside each, then strips the armor piece clean.\\\n\\\n"
-                + "This is the [#](2E8B57)preservation[#]() rite. Use it when you want to reshape a chestplate "
-                + "without losing the training you have invested.");
+        this.pageText("Drop a [#](8B0000)Sentient Armor[#]() piece into the 5x2x5 area above the stone. The ritual removes its upgrades and downgrades as individual Upgrade Tomes and preserves their accumulated experience. Use the tomes when you want that training back.");
 
         this.page("usage", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));

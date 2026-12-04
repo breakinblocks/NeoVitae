@@ -20,32 +20,24 @@ public class SentientEquipmentEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Sentient Equipment");
-        this.pageText("To create [#](8B0000)Sentient Equipment[#](), you require [#](8B0000)Iron Armor[#](), "
-                + "the [#](8B0000)Arcane Scribe Tool[#](), a [#](8B0000)Binding Reagent[#](), and at least a "
-                + "[#](8B0000)Common Spiritus Gem[#]() charged with sufficient [#](4A0080)Spiritus[#](). "
-                + "What emerges is no longer mere metal; it is alive, and it learns from you.");
+        this.pageText("You'll need an [#](8B0000)Arcane Scribe Tool[#](), one Reagent Binding for each piece and the iron armor "
+                + "you want to convert.");
 
         this.page("reagent", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("The [#](8B0000)Binding Reagent[#]() is forged in the [#](8B0000)Tabula Vitae[#]().\\\n\\\n"
-                + "[#](8B0000)Sentient Equipment[#]() rivals [#](B8860B)Diamond[#]() in resilience and can be "
-                + "repaired in an [#](8B0000)Anvil[#]() with additional [#](8B0000)Binding Reagent[#]().");
+        this.pageText("Make Reagent Binding in the [#](8B0000)Tabula Vitae[#](). Keep spare reagent if you plan to repair the "
+                + "armor in an anvil.");
 
         this.page("crafting", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("Inscribe an [#](8B0000)Alchemy Array[#](), then apply the [#](8B0000)Binding Reagent[#]() "
-                + "as base. Place your [#](8B0000)Iron Helmet[#](), [#](8B0000)Iron Chestplate[#](), "
-                + "[#](8B0000)Iron Leggings[#](), or [#](8B0000)Iron Boots[#]() as catalyst, and step back.\\\n\\\n"
-                + "The armor begins equivalent to iron, but possesses 100 [#](B8860B)Upgrade Points[#]() "
-                + "that it will spend as it grows alongside you. There may be ways to surpass this "
-                + "limitation...");
+        this.pageText("Draw an array, place Reagent Binding first, then add an [#](8B0000)Iron Helmet[#](), Chestplate, Leggings"
+                + " or Boots. Repeat for each piece. Your new Sentient Plate starts with 100 [#](B8860B)Upgrade "
+                + "Points[#]().");
 
         this.page("binding", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("The [#](8B0000)Ritual of Binding[#](): [#](8B0000)Binding Reagent[#]() as base, an iron "
-                + "armor piece as catalyst.\\\n\\\n"
-                + "The armor is alive, and it watches everything you do. Be deliberate in what you teach "
-                + "it. [#](2E8B57)Hold sneak while examining a piece to see what it has learned so far.[#]()");
+        this.pageText("Wear the set as you train. The chestplate stores the upgrades, so you can keep a second chestplate for a "
+                + "different set of skills.");
     }
 
     @Override
@@ -55,7 +47,7 @@ public class SentientEquipmentEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Armor that breathes, learns, and grows alongside its wearer.";
+        return "Bind iron armor and train upgrades on your chestplate.";
     }
 
     @Override

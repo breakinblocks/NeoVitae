@@ -21,9 +21,9 @@ public class BowPowerAnointmentEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Iron Tip");
-        this.pageText("[#](8B0000)Iron Tip[#]() weights each arrow with an alchemical density, increasing its damage "
-                + "by 25%%. The effect stacks with existing enchantments."
-                + "\\\n\\\nValid items: anything in [#](8B0000)#neovitae:anointable/bows[#]().\\\n\\\nApplies: Heavy Shot (256 shots)");
+        this.pageText("[#](8B0000)Iron Tip[#](). Heavy Shot I sets an arrow's base damage to three. Arrow speed still "
+                + "affects the hit.\\\n\\\n"
+                + "Applies to [#](8B0000)#neovitae:anointable/bows[#](). A basic vial gives 256 uses.");
 
         this.page("recipe1", () -> BookTabulaVitaeRecipePageModel.create()
                 .withRecipeId1("neovitae:alchemytable/bow_power_anointment")
@@ -42,7 +42,7 @@ public class BowPowerAnointmentEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Weights arrows with alchemical density.";
+        return "Raises base arrow damage.";
     }
 
     @Override

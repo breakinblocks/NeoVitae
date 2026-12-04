@@ -20,20 +20,12 @@ public class SpiritSiphonArrayEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Spirit Siphon Array");
-        this.pageText("This array combines the cruelty of the Spike Array with a deeper purpose. "
-                + "When a non-player creature steps onto it, the array inflicts a full heart of damage "
-                + "and extracts a fragment of raw [#](8B0000)Spiritus[#]() from the act of suffering, "
-                + "releasing it into the surrounding chunk.\\\n\\\n"
-                + "The array has a brief cooldown between activations to prevent overwhelming the local "
-                + "aura with too much spiritus at once.");
+        this.pageText("When a mob steps on a Spirit Siphon Array, the trap deals one heart of damage and adds 0.5 Raw "
+                + "[#](8B0000)Spiritus[#]() to the chunk. It can trigger once per second. Ignores players.");
 
         this.page("details", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("Requires a [#](8B0000)Tabula Animata[#]() to inscribe, reflecting the deeper understanding "
-                + "of spiritual energy needed to harness it.\\\n\\\n"
-                + "Each activation releases 0.5 units of raw (default) spiritus into the chunk. Players are "
-                + "immune to its effects.\\\n\\\n"
-                + "[#](4A0080)Every creature carries a spark of will. This array simply... liberates it.[#]()");
+        this.pageText("Use a [#](8B0000)Tabula Animata[#]() as the base and Corrupted Dust as the catalyst.");
     }
 
     @Override
@@ -43,7 +35,7 @@ public class SpiritSiphonArrayEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "A trap that damages mobs and harvests raw spiritus.";
+        return "Add Raw Spiritus to a chunk when a mob steps on the glyph.";
     }
 
     @Override

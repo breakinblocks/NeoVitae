@@ -20,17 +20,13 @@ public class SuppressionSigilEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Sigil of Suppression");
-        this.pageText("The [#](8B0000)Sigil of Suppression[#]() exerts your will upon the elements themselves, "
-                + "temporarily banishing all fluids within roughly six blocks of you. The liquid vanishes as "
-                + "though it never existed, returning only after you move away.\\\n\\\n"
-                + "[#](2E8B57)A powerful tool for traversing Nether lava oceans. But be wary of deep "
-                + "water; deactivating above a chasm invites a swift end.[#]()");
+        this.pageText("The active sigil temporarily replaces suppressible fluid blocks up to ten blocks away. They return after "
+                + "you move out of range. The base upkeep is 400 EV every five seconds.");
 
         this.page("recipe", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("Forge the [#](8B0000)Suppression Reagent[#]() in the [#](8B0000)Tabula Vitae[#](), then inscribe "
-                + "an [#](8B0000)Alchemy Array[#]() with the reagent as base and a slate as catalyst.\\\n\\\n"
-                + "[#](4A0080)The elements themselves bow before sufficient will.[#]()");
+        this.pageText("Make Reagent Suppression in the [#](8B0000)Tabula Vitae[#](). Place it on an [#](8B0000)Alchemy "
+                + "Array[#]() first, then add a Tabula Spiritus.");
     }
 
     @Override
@@ -40,7 +36,7 @@ public class SuppressionSigilEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Command the elements to part; fluid yields to your presence.";
+        return "Hold back fluid while crossing it.";
     }
 
     @Override

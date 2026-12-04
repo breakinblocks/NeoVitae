@@ -23,17 +23,14 @@ public class ImprisonmentArrayEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Array of Imprisonment");
-        this.pageText("The [#](8B0000)Array of Imprisonment[#]() binds a wandering soul into stone. Inscribe it "
-                + "directly atop a [#](8B0000)Monster Spawner[#](), then slay a creature within an "
-                + "[#](8B0000)11x11x11[#]() region centered on the array.\\\n\\\nThe spawner forgets its old charge and "
-                + "takes on the dying creature's nature instead. The glyph, its purpose fulfilled, crumbles to nothing.");
+        this.pageText("Draw the [#](8B0000)Array of Imprisonment[#]() on top of a [#](8B0000)Monster Spawner[#](). Use a Blood "
+                + "Pearl and then a Lead. Kill an eligible mob in the 11 × 11 × 11 area around the glyph to change what the "
+                + "spawner produces.");
 
         this.page("usage", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("Pair it with a [#](4A0080)Torment Nexus[#]() to grow a captive harvest of whatever quarry you "
-                + "choose. Reconfiguring a spawner is a one-time rite: to change it again, inscribe a fresh array.\\\n\\\n"
-                + "A few mighty creatures are too willful to be bound and the array ignores their passing.\\\n\\\n"
-                + "[#](4A0080)What dies near the cage becomes the cage.[#]()");
+        this.pageText("The array disappears after it changes the spawner. To change the mob again, draw another array. "
+                + "Blacklisted mobs can't be captured.");
 
         this.page("recipe", () -> BookAlchemyArrayRecipePageModel.create()
                 .withRecipeId1(ResourceLocation.fromNamespaceAndPath(NeoVitae.MODID, "array/imprisonment")));
@@ -46,7 +43,7 @@ public class ImprisonmentArrayEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Rebinds a monster spawner to a creature slain beside it.";
+        return "Set a spawner to the type of a nearby slain mob.";
     }
 
     @Override

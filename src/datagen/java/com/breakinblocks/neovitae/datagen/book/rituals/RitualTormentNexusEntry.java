@@ -35,35 +35,24 @@ public class RitualTormentNexusEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Why It Exists");
-        this.pageText("On a populated server, [#](8B0000)the Well of Suffering[#]() strains under the weight"
-                + " of every player's mob farm. Dozens or hundreds of mobs spawned, killed, and dropped at once,"
-                + " each dragging the tick rate down a little further.\\\n\\\n"
-                + "[#](4A0080)The Torment Nexus[#]() exists so endgame practitioners can extract the same EV"
-                + " stream without spawning a single mob. The kills are simulated. The chunks stay quiet. The"
-                + " server stays playable.");
+        this.pageText("The [#](8B0000)Torment Nexus[#]() puts nearby spawners to work for your altar. It simulates their kills, drawing EV from your Anima and producing sacrifice EV and loot without filling the room with mobs.");
 
         this.page("operation", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("How It Operates");
-        this.pageText("On activation the ritual binds every [#](8B0000)mob spawner[#]() and"
-                + " [#](8B0000)trial spawner[#]() inside its working area (default 11x11x11, configurable). For"
-                + " each bound spawner it reads the cadence and mob roster the spawner already has, then"
-                + " every second it [#](4A0080)imagines[#]() the mobs the spawner would have spawned and processes"
-                + " each as a kill:\\\n\\\n"
-                + "Real spawning is [#](2E8B57)suppressed[#]() entirely.\\\n"
-                + "EV is paid out of the network and deposited into the nearest Ara Vitae.\\\n"
-                + "Loot tables are rolled and inserted into a chest atop the Master Ritual Stone.\\\n"
-                + "XP from each kill is fed into an [#](8B0000)Experience Tome[#]() in that same chest, if one is present.");
+        this.pageText("Place ordinary or trial spawners in the ritual's working area, an 11x11x11 cube by default. Bound spawners stop spawning real mobs. The Nexus uses their mob types and timing to calculate kills.\\\n"
+                + "\\\n"
+                + "A nearby Ara Vitae receives the sacrifice EV. Place a chest above the Master Ritual Stone for loot and put a [#](8B0000)Tome of Peritia[#]() inside it to collect experience.");
 
         this.page("roster", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Choosing the Quarry");
-        this.pageText("The Nexus harvests whatever the bound spawners are set to spawn, so the roster is yours to"
-                + " decide. To retune a spawner, inscribe an [#](8B0000)Array of Imprisonment[#]() atop it and slay the"
-                + " creature you want within an [#](8B0000)11x11x11[#]() region of the array; the spawner takes on that"
-                + " creature and the array is spent.\\\n\\\n"
+        this.pageText("The Nexus harvests whatever the bound spawners are set to spawn, so the mob roster is up to"
+                + " decide and curate. To retune a spawner, inscribe an [#](8B0000)Array of Imprisonment[#]() on top of it and slay the"
+                + " creature you want within an [#](8B0000)11x11x11[#]() region of the array. The spawner then takes on that"
+                + " creature and the array is used up.\\\n\\\n"
                 + "Stock a ring of spawners around the Nexus this way to farm exactly the drops you need without a"
                 + " single mob ever drawing breath.");
 
@@ -94,13 +83,9 @@ public class RitualTormentNexusEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Pack Tuning");
-        this.pageText("Two server-config knobs balance the ritual:\\\n\\\n"
-                + "[#](8B0000)ev_per_kill[#](): EV deducted from your network per simulated kill"
-                + " (default 75).\\\n"
-                + "[#](8B0000)ev_modifier_percent[#](): scales the EV deposited per kill from 1 (1%%) to 1000"
-                + " (10x). Pack authors can crank this down to make the ritual a quality-of-life replacement"
-                + " for old farms, or up to make it a true endgame multiplier.\\\n\\\n"
-                + "Range can be tuned with the [#](2E8B57)Ritual Configurator[#]() per ritual stone.");
+        this.pageText("The server setting [#](8B0000)ev_per_kill[#]() sets the normal Nexus's charge per simulated kill (75 EV by default). The [#](8B0000)ev_modifier_percent[#]() setting scales its altar output from 1%% to 1,000%%, with 100%% as the default.\\\n"
+                + "\\\n"
+                + "Use a Ritual Configurator on the stone to adjust the area it watches.");
     }
 
     @Override
@@ -110,7 +95,7 @@ public class RitualTormentNexusEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Server-friendly endgame EV: simulate spawner kills without spawning anything.";
+        return "Harvest sacrifice EV and loot from bound spawners.";
     }
 
     @Override

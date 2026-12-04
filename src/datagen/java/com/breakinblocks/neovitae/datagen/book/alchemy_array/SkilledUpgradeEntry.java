@@ -21,16 +21,13 @@ public class SkilledUpgradeEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Skilled");
-        this.pageText("The armor sharpens your fortune, tilting fate itself in your favor. Grants "
-                + "+2 [#](4A0080)Luck[#]() per level, up to +10, improving the loot you pull from "
-                + "chests and the fish you draw from the water.");
+        this.pageText("Each level adds 2 [#](4A0080)Luck[#](), up to 10. The bonus affects loot that uses [#](4A0080)Luck[#]().");
 
         this.page("details", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("[#](B8860B)Trained by[#](): Never taught through deeds. Apply a [#](8B0000)Skilled "
-                + "Tome[#]() directly to your worn Sentient set; find them in the loot of "
-                + "[#](8B0000)The Mines[#]() or extract them from another chestplate.\\\n\\\n"
-                + "[#](B8860B)Maximum level[#](): 5");
+        this.pageText("Look for a [#](8B0000)Skilled Tome[#]() in [#](8B0000)The Mines[#](), or use Sentient Extraction on a "
+                + "chestplate that already has the upgrade. Apply the tome to your worn set.\\\n\\\n[#](B8860B)Maximum "
+                + "level[#](): 5");
     }
 
     @Override
@@ -40,7 +37,7 @@ public class SkilledUpgradeEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Fortune bends toward the armor's chosen bearer.";
+        return "Raise your Luck attribute.";
     }
 
     @Override

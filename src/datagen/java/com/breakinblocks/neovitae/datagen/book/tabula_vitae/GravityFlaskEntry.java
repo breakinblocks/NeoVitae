@@ -26,11 +26,9 @@ public class GravityFlaskEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Gravity");
-        this.pageText("The [#](8B0000)Gravity[#]() elixir intensifies the earth's pull upon the drinker, "
-                + "causing them to plummet faster and suffer greater harm on impact. Jump height "
-                + "remains unchanged, small comfort on the way down.\\\n\\\n"
-                + "To synthesize it, brew both [#](8B0000)Grounded[#]() and [#](8B0000)Slow Falling[#]() into a single flask, "
-                + "then fuse them with a [#](8B0000)Combinational Catalyst[#]() at the Tabula Vitae.");
+        this.pageText("[#](8B0000)Gravity[#]() increases your gravity by 50%% per level. Combine "
+                + "[#](8B0000)Grounded[#]() and [#](8B0000)Slow Falling[#]() in one flask with a Combinational "
+                + "Catalyst.");
 
         this.page("recipe1", () -> BookFlaskRecipePageModel.create()
                 .withRecipeId1("neovitae:flask/gravity")
@@ -49,7 +47,7 @@ public class GravityFlaskEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Intensifies the earth's pull to crushing force.";
+        return "Makes you fall faster.";
     }
 
     @Override

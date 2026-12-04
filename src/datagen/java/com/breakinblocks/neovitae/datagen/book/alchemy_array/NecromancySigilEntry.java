@@ -20,31 +20,23 @@ public class NecromancySigilEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Sigil of Necromancy");
-        this.pageText("The [#](8B0000)Sigil of Necromancy[#]() calls upon the latent death in the world "
-                + "to raise an [#](4A0080)Undead Servant[#]() at the location you are aiming. Each use costs "
-                + "[#](4A0080)2,000 EV[#]() and summons one of four undead variants at random: a zombie, husk, "
-                + "skeleton, or stray.\\\n\\\n"
-                + "Servants last for 5 minutes before crumbling to dust, and will disappear if they stray "
-                + "too far from their master.");
+        this.pageText("Aim and use the sigil to raise a zombie, husk, skeleton or stray. Each summon costs [#](4A0080)2,000 "
+                + "EV[#](). A servant disappears after five minutes or when it gets more than 32 blocks away from you.");
 
         this.page("behavior", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Servant Behavior");
-        this.pageText("Summoned undead are loyal to their creator. They will follow you when idle and "
-                + "automatically attack whatever target you last struck. They cannot harm their master, "
-                + "drop no loot or experience, and are immune to sunlight.\\\n\\\n"
-                + "To dismiss a servant early, [#](8B0000)shift right-click[#]() it while holding the sigil.");
+        this.pageText("Your servant fights your attacker or the last mob you struck and follows you when idle. Sneak-right-click"
+                + " your own servant with the sigil to dismiss it early.");
 
         this.page("crafting", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Crafting");
-        this.pageText("Unlike most sigils, the [#](8B0000)Sigil of Necromancy[#]() is forged in the "
-                + "[#](8B0000)Athanor[#]() rather than inscribed via alchemy array. Place a "
-                + "[#](4A0080)Tabula Robur[#](), [#](4A0080)Rotten Flesh[#](), and [#](4A0080)Bone[#]() "
-                + "in the input slots with a [#](8B0000)Resonator[#]() tool. Supply [#](4A0080)1,000 mB of "
-                + "Essentia Vitae[#]() and a minimum of [#](8B0000)20 Raw Spiritus[#]().");
+        this.pageText("Use the [#](8B0000)Athanor[#]() with a [#](8B0000)Resonator[#](), [#](4A0080)Tabula Robur[#](), "
+                + "[#](4A0080)Rotten Flesh[#]() and [#](4A0080)Bone[#](). The recipe consumes [#](4A0080)1,000 mB of "
+                + "Essentia Vitae[#]() and [#](8B0000)20 Raw Spiritus[#]().");
     }
 
     @Override
@@ -54,7 +46,7 @@ public class NecromancySigilEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Raise undead servants to fight alongside you.";
+        return "Summon an undead fighter for up to five minutes.";
     }
 
     @Override

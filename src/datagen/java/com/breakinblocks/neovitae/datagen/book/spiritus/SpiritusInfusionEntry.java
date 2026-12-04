@@ -20,24 +20,17 @@ public class SpiritusInfusionEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Spiritus Infusion");
-        this.pageText("Through the [#](8B0000)Hellfire Forge[#](), a practitioner can bind a "
-                + "[#](8B0000)Spiritus Gem[#]() directly into a piece of equipment, granting it the ability "
-                + "to store [#](4A0080)Spiritus[#]() internally. The storage capacity matches the gem tier used: "
-                + "a Petty Gem grants 64, Lesser 256, Common 1,024, Greater 4,096, and Grand 16,384.\\\n\\\n"
-                + "Place a piece of wearable armor or a shield alongside a Spiritus Gem in the "
-                + "[#](8B0000)Hellfire Forge[#]() to infuse it. The gem is consumed in the process. "
-                + "Tools and weapons cannot hold an infusion, and an item can only be infused once.");
+        this.pageText("Place a [#](8B0000)Spiritus Gem[#]() and eligible armor or a Shield in the [#](8B0000)Hellfire "
+                + "Forge[#](). The result starts empty and inherits the gem's capacity. Petty holds 64, Lesser 256, Common "
+                + "1,024, Greater 4,096 and Grand 16,384. You can't infuse the same piece twice.");
 
         this.page("usage", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Using Infused Equipment");
-        this.pageText("Infused equipment stores [#](4A0080)Spiritus[#]() directly, eliminating the need to carry "
-                + "separate gems. The stored spiritus is drawn upon by [#](8B0000)Sentient Tools[#]() and other spiritus-consuming "
-                + "effects just as it would be from a gem in your inventory.\\\n\\\n"
-                + "A colored bar at the top of the item icon indicates the current charge level. "
-                + "The bar color reflects the spiritus type stored. Equipment can be recharged via a "
-                + "[#](8B0000)Spiritus Crucible[#]() or by absorbing monster souls.");
+        this.pageText("Charge the infused piece in a powered [#](8B0000)Spiritus Crucible[#](). The colored bar on the item "
+                + "shows its Aspect and charge. Its stored [#](4A0080)Spiritus[#]() is available to effects that draw from "
+                + "the equipment you carry.");
     }
 
     @Override
@@ -47,7 +40,7 @@ public class SpiritusInfusionEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Bind spiritus storage directly into your equipment.";
+        return "Use a Spiritus Gem to give equipment its own storage.";
     }
 
     @Override

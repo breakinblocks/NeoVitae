@@ -20,24 +20,16 @@ public class DowngradesEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Downgrades");
-        this.pageText("The armor can be taught weakness as deliberately as strength. A "
-                + "[#](8B0000)Downgrade[#]() is a curse inscribed onto your Sentient chestplate: it "
-                + "hobbles you in one respect, and in exchange carries a [#](4A0080)negative point "
-                + "cost[#](), freeing Upgrade Points to spend on the abilities you actually want.\\\n\\\n"
-                + "A chestplate burdened with the right curses can hold upgrades well beyond its "
-                + "normal capacity.");
+        this.pageText("A downgrade frees points for another skill on the same chestplate. Check the penalty before choosing a "
+                + "catalyst.");
 
         this.page("applying", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Taking On a Curse");
-        this.pageText("Each downgrade is invoked through a mundane [#](8B0000)catalyst[#]() item, "
-                + "listed on the pages that follow. Build the [#](8B0000)Ritual of Sentient "
-                + "Penance[#]() (see the Rituals chapter), stand on the Master Ritual Stone wearing "
-                + "your Sentient set, and throw the catalyst onto the stone. Each catalyst consumed "
-                + "inscribes one level of its curse.\\\n\\\n"
-                + "To lift a curse, run the chestplate through the [#](8B0000)Sentient "
-                + "Extraction[#]() ritual; the downgrade returns as a tome alongside your upgrades.");
+        this.pageText("Stand at the Master Ritual Stone of an active [#](8B0000)Ritual of Sentient Penance[#]() wearing your "
+                + "Sentient Armor. Drop the matching [#](8B0000)catalyst[#]() on the stone to apply a level. "
+                + "[#](8B0000)Sentient Extraction[#]() can take the downgrade back off with the other upgrades.");
     }
 
     @Override
@@ -47,7 +39,7 @@ public class DowngradesEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Trade deliberate weakness for room to grow.";
+        return "Free Upgrade Points by taking a penalty.";
     }
 
     @Override

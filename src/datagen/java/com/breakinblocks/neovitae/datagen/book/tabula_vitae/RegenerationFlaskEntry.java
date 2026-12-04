@@ -26,9 +26,8 @@ public class RegenerationFlaskEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Regeneration");
-        this.pageText("The [#](8B0000)Regeneration[#]() elixir knits torn flesh and mends broken bone, restoring health "
-                + "steadily over time. Higher levels hasten the mending; wounds close almost as fast as "
-                + "they are inflicted.");
+        this.pageText("[#](8B0000)Regeneration I[#]() restores half a heart every 50 ticks while you're injured. Higher "
+                + "levels heal more often.");
 
         this.page("recipe1", () -> BookFlaskRecipePageModel.create()
                 .withRecipeId1("neovitae:flask/regen")
@@ -47,7 +46,7 @@ public class RegenerationFlaskEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Knits wounds closed over time.";
+        return "Restores health over time.";
     }
 
     @Override

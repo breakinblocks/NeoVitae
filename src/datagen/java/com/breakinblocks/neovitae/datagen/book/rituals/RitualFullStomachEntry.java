@@ -24,7 +24,7 @@ public class RitualFullStomachEntry extends EntryProvider {
                 .withMultiblockId(Identifier.fromNamespaceAndPath(NeoVitae.MODID, "ritual/full_stomach"))
                 .withMultiblockName("Ritual of the Satiated Stomach")
                 .withText(this.context().pageText()));
-        this.pageText("[#](2E8B57)Use a Ritual Diviner for easier construction.[#]()");
+        this.pageText("[#](2E8B57)Use your Diviner on the Master Ritual Stone to lay out this circle.[#]()");
 
         this.page("stats", () -> BookRitualInfoPageModel.create()
                 .withText(RitualStatsHelper.generateStats("full_stomach")));
@@ -33,7 +33,7 @@ public class RitualFullStomachEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("The Inexhaustible Feast");
-        this.pageText("This ritual draws sustenance from a nearby chest and feeds it to every practitioner within its reach, restoring hunger and saturation without pause. A blood mage who never hungers is one who never falters; keep the larder stocked, and the circle will handle the rest.");
+        this.pageText("The circle feeds hungry players within reach. Put food in a chest above the Master Ritual Stone to supply its usual nutrition and saturation. If the chest is empty or missing, the circle restores up to four hunger points per player instead. Both draw EV from your Anima Network.");
     }
 
     @Override

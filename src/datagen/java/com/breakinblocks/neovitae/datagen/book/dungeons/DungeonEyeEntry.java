@@ -19,13 +19,7 @@ public class DungeonEyeEntry extends EntryProvider {
     protected void generatePages() {
         this.page("recipe", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("Set into the walls of the [#](4A0080)Endless Realm[#](), the [#](8B0000)Dungeon Eye[#]() "
-                + "emits a pale, unwavering light. Whether these serve as sentinels or mere decoration "
-                + "is unclear; what is certain is that they illuminate the darkness with no fuel or flame.\\\n\\\n"
-                + "Variants exist tinted by [#](4A0080)Raw[#](), [#](4A0080)Ruina[#](), "
-                + "[#](4A0080)Nihilum[#](), [#](4A0080)Invictus[#](), and [#](4A0080)Vindicta[#]() Spiritus. "
-                + "Consult JEI for crafting recipes.\\\n\\\n"
-                + "Like a log, an eye turns to match the face you place it against.");
+        this.pageText("A [#](8B0000)Dungeon Eye[#]() shines without fuel. Place one against the side of a block to turn its axis horizontally, or against the top to stand it upright. Raw, Ruina, Nihilum, Invictus and Vindicta variants give you different colors.");
     }
 
     @Override

@@ -33,7 +33,7 @@ public class RitualSentientArmourEvolveEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("The Crucible of Becoming");
-        this.pageText("Stand upon the [#](8B0000)Master Ritual Stone[#]() while clad in [#](8B0000)Sentient Armor[#](), and the circle will pour its power into the symbiotic plates. The armor evolves; its capacity for upgrades deepens, its potential expands. This is the crucible through which your armor transcends its former limits.");
+        this.pageText("Stand on the Master Ritual Stone wearing the [#](8B0000)Sentient chestplate[#]() you want to evolve. The ritual raises its Upgrade Point capacity and then shuts down. You keep the upgrades you've trained.");
 
         this.page("capacity", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())

@@ -26,25 +26,19 @@ public class UnboundedFlightUpgradeEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Unbounded Flight");
-        this.pageText("The armor no longer glides on borrowed wings. It lifts its wearer freely, rising, hovering and "
-                + "turning at will. This upgrade cannot be trained; it must be inscribed via "
-                + "[#](8B0000)Tome of Unbounded Flight[#]().");
+        this.pageText("Apply a [#](8B0000)Tome of Unbounded Flight[#]() to a fully evolved set to fly and hover. This upgrade "
+                + "costs 20 Upgrade Points.");
 
         this.page("details", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("[#](B8860B)Requires[#](): Sentient Armor that has completed both the [#](8B0000)Ritual of "
-                + "Sentient Evolution[#]() and the [#](8B0000)Deus Sentient Evolution[#](). Less evolved armor "
-                + "rejects the tome.\\\n\\\n"
-                + "Costs [#](4A0080)20 Upgrade Points[#](). While you are in the air, the armor draws "
-                + "[#](4A0080)5 EV per tick[#]() from your soul network. Nothing is drawn on the ground or in "
-                + "water. When the network runs dry, you fall.");
+        this.pageText("Use Sentient Evolution and [#](8B0000)Deus Sentient Evolution[#]() before applying the tome. Flight costs"
+                + " [#](4A0080)5 EV per tick[#]() by default while you're airborne. If your network runs dry, you'll fall.");
 
         this.page("deus_shard", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("The tome is bound around a [#](8B0000)Deus Shard[#](). Wrap eight [#](8B0000)Revenant Plates[#]() "
-                + "around [#](8B0000)Hellforged Parts[#]() to make [#](8B0000)Revenant Plating[#](), then lay four of them "
-                + "and a Nether Star in an [#](8B0000)Athanor[#]() guided by a Divinus Orb of Vitae. The work drinks "
-                + "10,000 mB of Essentia Vitae and [#](4A0080)20 of every Spiritus[#]() from the chunk.");
+        this.pageText("To make the tome, combine Elytra, a [#](8B0000)Deus Shard[#]() and a Prismatic Spiritus Gem in the Tabula"
+                + " Vitae for 100,000 EV. To make the shard, put four [#](8B0000)Revenant Plating[#]() and a Nether Star in "
+                + "the [#](8B0000)Athanor[#]() with an orb, 10,000 mB of Essentia Vitae and 20 of each of the five Aspects.");
 
         this.page("plating_recipe", () -> BookCraftingRecipePageModel.create()
                 .withRecipeId1(Identifier.fromNamespaceAndPath(NeoVitae.MODID, "revenant_plating")));
@@ -63,7 +57,7 @@ public class UnboundedFlightUpgradeEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Fully evolved armor that carries its wearer through the sky.";
+        return "Fly and hover in evolved Sentient Armor.";
     }
 
     @Override

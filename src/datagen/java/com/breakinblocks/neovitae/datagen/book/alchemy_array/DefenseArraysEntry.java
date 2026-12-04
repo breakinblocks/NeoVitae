@@ -20,21 +20,14 @@ public class DefenseArraysEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Defensive Arrays");
-        this.pageText("Where the Spike Array punishes intruders with pain, these arrays offer more "
-                + "sophisticated defenses.\\\n\\\n"
-                + "The [#](8B0000)Repulsion Array[#]() creates an invisible ward that pushes hostile "
-                + "creatures away in a 5-block radius. Anything that means you harm will find itself "
-                + "unable to approach.\\\n\\\n"
-                + "The [#](8B0000)Deflection Array[#]() projects a column of protective force above it, "
-                + "reflecting any projectile that passes through back the way it came.");
+        this.pageText("The [#](8B0000)Repulsion Array[#]() pushes nearby hostile mobs away. The [#](8B0000)Deflection Array[#]()"
+                + " reverses a projectile's horizontal motion and sends it upward when it enters the column above the glyph.");
 
         this.page("details", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("The Deflection Array requires a [#](8B0000)Tabula Animata[#]() and a diamond to inscribe, "
-                + "reflecting its advanced nature. It protects a column roughly 6 blocks tall and 3 blocks wide.\\\n\\\n"
-                + "The Repulsion Array needs only iron and lapis, making it accessible "
-                + "even to apprentice vitaemancers.\\\n\\\n"
-                + "[#](4A0080)The best defense is one your enemy never sees.[#]()");
+        this.pageText("For Repulsion, use an Iron Ingot followed by Lapis Lazuli. It reaches five blocks around the glyph. For "
+                + "Deflection, use a [#](8B0000)Tabula Animata[#]() followed by a Diamond. Its column is three blocks wide "
+                + "and six blocks high.");
     }
 
     @Override
@@ -44,7 +37,7 @@ public class DefenseArraysEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Wards that repel foes and deflect projectiles.";
+        return "Push hostile mobs away or turn incoming projectiles aside.";
     }
 
     @Override

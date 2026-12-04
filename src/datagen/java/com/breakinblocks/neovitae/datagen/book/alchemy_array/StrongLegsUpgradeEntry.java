@@ -21,14 +21,12 @@ public class StrongLegsUpgradeEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Strong Legs");
-        this.pageText("The armor amplifies the power of your legs, propelling you higher with each leap. "
-                + "Grants up to 7.5 additional blocks of jump height and 83%% fall resistance.");
+        this.pageText("At level 1 your jump strength increases by 10%% and you take 33%% less fall damage. At level 10 you gain "
+                + "130%% jump strength and take 95%% less fall damage.");
 
         this.page("details", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("[#](2E8B57)Hold sneak while jumping to suppress the boost.[#]()\\\n\\\n"
-                + "[#](B8860B)Trained by[#](): Jumping.\\\n\\\n"
-                + "[#](B8860B)Maximum level[#](): 10");
+        this.pageText("[#](B8860B)Trained by[#](): Gaining height as you move.\\\n\\\n[#](B8860B)Maximum level[#](): 10");
     }
 
     @Override
@@ -38,7 +36,7 @@ public class StrongLegsUpgradeEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "The armor coils like a spring beneath you, launching you skyward.";
+        return "Jump higher and take less fall damage.";
     }
 
     @Override

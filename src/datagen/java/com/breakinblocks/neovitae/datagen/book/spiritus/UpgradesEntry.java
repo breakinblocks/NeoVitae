@@ -20,30 +20,27 @@ public class UpgradesEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Routing Upgrades");
-        this.pageText("Two enhancements are currently available for the [#](4A0080)Routing Network[#]().\\\n\\\n"
-                + "The [#](8B0000)Routing Stack Upgrade[#]() increases the volume of resources moved per "
-                + "operation. By default, the network transfers [#](B8860B)16 items[#](), [#](B8860B)1,000 mB of fluid[#](), "
-                + "and [#](B8860B)10,000 FE[#]() per cycle. Each upgrade raises all three caps simultaneously.");
+        this.pageText("A Master Routing Node starts with caps of [#](B8860B)16 items[#](), 1,000 mB and [#](B8860B)10,000 "
+                + "FE[#]() per operation. Each [#](8B0000)Routing Stack Upgrade[#]() adds those amounts to the caps.");
 
         this.page("logic_recipe", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Routing Stack Upgrade");
-        this.pageText("Stacks to 64. The increased throughput is distributed across all active transfers "
-                + "in the network.");
+        this.pageText("You can install up to 64 Stack Upgrades by default. Set the FE limit in the Master's menu if the network "
+                + "should move less energy.");
 
         this.page("speed_intro", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("The second enhancement is the [#](8B0000)Routing Speed Upgrade[#](), which quickens the "
-                + "network's pulse. The default rate is one operation every [#](B8860B)20 ticks[#]() (one second). "
-                + "Each upgrade reduces this by one tick, to a minimum of every single tick with 19 upgrades.");
+        this.pageText("A Master starts with one operation every [#](B8860B)20 ticks[#](). Each [#](8B0000)Routing Speed "
+                + "Upgrade[#]() removes one tick from the interval.");
 
         this.page("speed_recipe", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Routing Speed Upgrade");
-        this.pageText("Stacks to 19, one for each tick that can be shaved from the cycle. "
-                + "A peculiar limit, perhaps, but the fabric of reality can only be bent so far.");
+        this.pageText("At 19 Speed Upgrades, the Master operates every tick. Add Stack Upgrades if you need to move more on each"
+                + " operation.");
     }
 
     @Override
@@ -53,7 +50,7 @@ public class UpgradesEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Enhancing the throughput and tempo of your arcane logistics.";
+        return "Set how much a routing network moves and how often it runs.";
     }
 
     @Override

@@ -20,11 +20,10 @@ public class WeaponRepairAnointmentEntry extends EntryProvider {
         this.page("intro", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
-        this.pageTitle("Repairing Salve");
-        this.pageText("[#](8B0000)Repairing Salve[#]() mends as it works. Each swing of the coated weapon "
-                + "restores a sliver of its condition, allowing favoured instruments to endure far longer "
-                + "than nature intended.\\\n\\\n"
-                + "Can be applied to any weapon or bow.");
+        this.pageTitle("Mending Balm");
+        this.pageText("[#](8B0000)Mending Balm[#](). The salve can restore durability to a damaged weapon when you "
+                + "hit a creature. A swing that misses doesn't mend it.\\\n\\\n"
+                + "Applies to [#](8B0000)#neovitae:anointable/weapons[#](). A basic vial gives 256 uses.");
 
         this.page("recipe1", () -> BookTabulaVitaeRecipePageModel.create()
                 .withRecipeId1("neovitae:alchemytable/weapon_repair_anointment")
@@ -38,12 +37,12 @@ public class WeaponRepairAnointmentEntry extends EntryProvider {
 
     @Override
     protected String entryName() {
-        return "Repairing Salve";
+        return "Mending Balm";
     }
 
     @Override
     protected String entryDescription() {
-        return "Mends the tool with every stroke.";
+        return "Repairs damaged weapons on use.";
     }
 
     @Override

@@ -20,17 +20,13 @@ public class AirSigilEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Air Sigil");
-        this.pageText("The [#](8B0000)Air Sigil[#]() hurls you through the sky in whatever direction you face, "
-                + "trading 50 [#](4A0080)Essentia Vitae[#]() for each burst of momentum. The wind obeys, but gravity does "
-                + "not; this sigil offers no protection from the landing.\\\n\\\n"
-                + "[#](2E8B57)More than one overconfident apprentice has drained their [#](8B0000)Anima[#]() mid-flight. "
-                + "Know your reserves before you leap.[#]()");
+        this.pageText("Aim where you want to go and use the [#](8B0000)Air Sigil[#](). Each burst costs 50 EV. Plan your landing"
+                + " before you launch because the sigil doesn't protect you from fall damage.");
 
         this.page("recipe", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("Forge the [#](8B0000)Air Reagent[#]() in the [#](8B0000)Tabula Vitae[#](), then inscribe "
-                + "an [#](8B0000)Alchemy Array[#]() with the reagent as base and a slate as catalyst.\\\n\\\n"
-                + "[#](4A0080)The sky remembers every mage who forgot to look down.[#]()");
+        this.pageText("Make Reagent Air in the [#](8B0000)Tabula Vitae[#](). Place it on an [#](8B0000)Alchemy Array[#]() first,"
+                + " then add a Tabula Robur.");
     }
 
     @Override
@@ -40,7 +36,7 @@ public class AirSigilEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Command the wind to hurl you skyward, at your own peril.";
+        return "Launch yourself in the direction you're looking.";
     }
 
     @Override

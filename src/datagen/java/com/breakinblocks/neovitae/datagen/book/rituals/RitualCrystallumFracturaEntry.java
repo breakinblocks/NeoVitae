@@ -34,7 +34,7 @@ public class RitualCrystallumFracturaEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Crystallum Fractura");
-        this.pageText("A unified harvest engine that gathers fully-grown [#](8B0000)Spiritus Crystals[#]() along with amethyst and other geode crystal clusters once they mature. Within its aura, Spiritus Crystal growth doubles, nearby [#](2E8B57)budding blocks[#]() are coaxed to grow far faster so their geodes keep yielding, and any spiritus injected into a chunk is amplified by [#](B8860B)+25%%[#]().");
+        this.pageText("Harvest mature Spiritus Crystals and geode clusters inside the circle. Spiritus Crystals grow twice as fast here, and the ritual also encourages budding geode blocks to grow. A chunk in its aura receives 25%% more Spiritus from injections.");
 
         this.page("how_to_generate", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())

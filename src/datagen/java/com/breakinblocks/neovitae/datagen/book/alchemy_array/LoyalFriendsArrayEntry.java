@@ -20,20 +20,16 @@ public class LoyalFriendsArrayEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Array of Loyal Friends");
-        this.pageText("The [#](8B0000)Array of Loyal Friends[#]() is a powerful restorative circle that "
-                + "calls all of your tamed companions to your side. Any living pet within range will be "
-                + "teleported to the array and ordered to follow you.\\\n\\\n"
-                + "More remarkably, the array reaches beyond death itself. Fallen pets are restored to "
-                + "full health at the array's location, though they lose any items they were carrying. "
-                + "The array costs [#](4A0080)5,000 EV[#]() from your soul network.");
+        this.pageText("The array searches up to 256 blocks along each axis for your loaded, tamed animals and brings them to the"
+                + " glyph. It also restores eligible pets recorded when they died. Revived pets return at full health "
+                + "without their stored inventory.");
 
         this.page("crafting", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Inscribing the Array");
-        this.pageText("Inscribe an [#](8B0000)Alchemy Array[#]() using a [#](4A0080)Lead[#]() as the base "
-                + "reagent and a [#](4A0080)Tabula Robur[#]() as the catalyst. Step near the active array "
-                + "to trigger the summoning. The nearest player within 8 blocks will be treated as the owner.");
+        this.pageText("Use a [#](4A0080)Lead[#]() followed by a [#](4A0080)Tabula Robur[#](). Stay within eight blocks while the"
+                + " array works. It picks the nearest player and spends 2,500 EV from that player's Anima.");
     }
 
     @Override
@@ -43,7 +39,7 @@ public class LoyalFriendsArrayEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Summon and revive your tamed companions.";
+        return "Bring living pets home and revive eligible fallen pets.";
     }
 
     @Override

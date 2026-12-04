@@ -26,9 +26,8 @@ public class GroundedFlaskEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Grounded");
-        this.pageText("The [#](8B0000)Grounded[#]() elixir anchors the body to the earth, utterly suppressing the "
-                + "ability to jump. Swimming remains unaffected; the binding is to stone, not water.\\\n\\\n"
-                + "Derived from a flask of [#](8B0000)Jump Boost[#]().");
+        this.pageText("[#](8B0000)Grounded[#]() reduces the target's jump strength to zero. Brew it by adding a cobweb "
+                + "to a flask of [#](8B0000)Jump Boost[#]().");
 
         this.page("recipe1", () -> BookFlaskRecipePageModel.create()
                 .withRecipeId1("neovitae:flask/jump_to_grounded")
@@ -44,7 +43,7 @@ public class GroundedFlaskEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Anchors the body, suppressing all jumping.";
+        return "Reduces jump strength to zero.";
     }
 
     @Override

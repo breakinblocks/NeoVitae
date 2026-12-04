@@ -21,9 +21,9 @@ public class HolyWaterAnointmentEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Holy Water");
-        this.pageText("[#](8B0000)Holy Water[#]() sears the profane. Blades anointed with it strike the undead with an "
-                + "additional 5 points of searing damage, a purifying flame they cannot endure."
-                + "\\\n\\\nValid items: anything in [#](8B0000)#neovitae:anointable/melee[#]().\\\n\\\nApplies: Holy Light (256 hits)");
+        this.pageText("[#](8B0000)Holy Water[#](). Holy Light I adds four attack damage against undead targets. This "
+                + "coating and Honing Oil can't share the same weapon.\\\n\\\n"
+                + "Applies to [#](8B0000)#neovitae:anointable/melee[#](). A basic vial gives 256 uses.");
 
         this.page("recipe1", () -> BookTabulaVitaeRecipePageModel.create()
                 .withRecipeId1("neovitae:alchemytable/holy_water_anointment")
@@ -42,7 +42,7 @@ public class HolyWaterAnointmentEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Sears the undead with purifying radiance.";
+        return "Adds damage against undead creatures.";
     }
 
     @Override

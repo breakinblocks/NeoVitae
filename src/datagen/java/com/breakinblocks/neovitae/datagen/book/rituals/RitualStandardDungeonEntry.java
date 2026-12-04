@@ -24,7 +24,7 @@ public class RitualStandardDungeonEntry extends EntryProvider {
                 .withMultiblockId(Identifier.fromNamespaceAndPath(NeoVitae.MODID, "ritual/standard_dungeon"))
                 .withMultiblockName("Highway to Hell")
                 .withText(this.context().pageText()));
-        this.pageText("[#](2E8B57)Use a Ritual Diviner for easier construction.[#]()");
+        this.pageText("[#](2E8B57)Use your Diviner on the Master Ritual Stone to lay out this circle.[#]()");
 
         this.page("stats", () -> BookRitualInfoPageModel.create()
                 .withText(RitualStatsHelper.generateStats("standard_dungeon")));
@@ -33,14 +33,7 @@ public class RitualStandardDungeonEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Beyond the Threshold");
-        this.pageText("This rite forges a [#](8B0000)permanent gateway[#]() to the [#](8B0000)Endless tier "
-                + "dungeon[#](), a vast procedural realm complete with [#](8B0000)The Mines[#](), the Foreman "
-                + "fight, and aspected loot. Unlike the lesser breach, the Endless dungeon [#](8B0000)goes on "
-                + "forever[#](); you may return to it as often as you wish, and the deeper you delve, the more "
-                + "the realm reveals.\\\n\\\n"
-                + "The ritual consumes a tremendous pool of [#](8B0000)EV[#]() to tear and stabilise the "
-                + "gateway. Arm yourself well, apprentice; what waits within rewards the prepared and ruins "
-                + "the rest.");
+        this.pageText("The [#](8B0000)Inversion Pillar[#]() at the completed ritual takes you into an Endless dungeon. Beyond its sealed rooms lie the Foreman's chamber and the Mines. The pillar inside brings you back, so you can return with more keys and supplies.");
     }
 
     @Override

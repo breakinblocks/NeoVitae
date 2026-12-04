@@ -21,13 +21,12 @@ public class ToughUpgradeEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Tough");
-        this.pageText("The armor hardens against melee strikes, explosions, and all forms of close-range "
-                + "violence. Protection against non-projectile harm increases with each wound endured.");
+        this.pageText("Tough reduces most direct hits by 10%% at level 1 and 80%% at level 10. Fire, explosions, falls and "
+                + "projectiles bypass it.");
 
         this.page("details", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("[#](B8860B)Trained by[#](): Taking damage from sources other than projectiles.\\\n\\\n"
-                + "[#](B8860B)Maximum level[#](): 10");
+        this.pageText("[#](B8860B)Trained by[#](): Taking damage that Tough can reduce.\\\n\\\n[#](B8860B)Maximum level[#](): 10");
     }
 
     @Override
@@ -37,7 +36,7 @@ public class ToughUpgradeEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Pain is the teacher; each blow hardens the armor's resolve.";
+        return "Reduce ordinary incoming damage.";
     }
 
     @Override

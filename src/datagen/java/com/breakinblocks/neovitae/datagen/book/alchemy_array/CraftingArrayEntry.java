@@ -20,17 +20,13 @@ public class CraftingArrayEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Crafting with Arrays");
-        this.pageText("[#](8B0000)Crafting Arrays[#]() are among the simplest expressions of the art. The array "
-                + "inscribes the essence of the [#](8B0000)base[#]() onto the [#](8B0000)catalyst[#](), transmuting "
-                + "both into something new. A brief, elegant animation accompanies the transformation.");
+        this.pageText("Place the [#](8B0000)base[#]() on a freshly drawn array, then add the [#](8B0000)catalyst[#](). When the "
+                + "animation finishes the crafted item should drop where you drew the circle.");
 
         this.page("details", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("Some crafting arrays require only common materials. Others demand reagents forged "
-                + "through more advanced means; the complexity of the product mirrors the complexity of "
-                + "the path to reach it.\\\n\\\n"
-                + "[#](2E8B57)Most sigils, reagents, and bindings begin their existence within a crafting "
-                + "array. Master this foundation well.[#]()");
+        this.pageText("For a Divination Sigil, start with Redstone Dust and add a Tabula Rasa. For a piece of Sentient Armor, "
+                + "start with Reagent Binding and add the matching piece of iron armor.");
     }
 
     @Override
@@ -40,7 +36,7 @@ public class CraftingArrayEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "The simplest array, inscribe essence onto matter and reshape it.";
+        return "Craft with a base ingredient and a catalyst.";
     }
 
     @Override

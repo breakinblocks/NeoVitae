@@ -15,16 +15,18 @@ Customize the tier, capacity, and fill rate of blood orbs. See [Blood Orbs and A
 | Field | Type | Description |
 |-------|------|-------------|
 | `tier` | Integer | Orb tier (0-5). Determines recipe requirements. |
-| `capacity` | Integer | Maximum EV the orb can store in the anima |
-| `fillRate` | Integer | EV gained per tick when draining health |
+| `animaCapacity` | Integer | Base EV the orb can store in its owner's Anima |
+| `fluidCapacity` | Integer | Capacity of the orb's own fluid tank, in mB |
+| `fillRate` | Integer | Base EV transferred per tick at the altar |
 
 **Example, Make Weak Orb hold more EV:**
 
 ```json
 {
   "values": {
-    "neovitae:weak_blood_orb": {
-      "capacity": 10000,
+    "neovitae:blood_orb_weak": {
+      "fluidCapacity": 4000,
+      "animaCapacity": 10000,
       "fillRate": 3,
       "tier": 0
     }
@@ -34,23 +36,21 @@ Customize the tier, capacity, and fill rate of blood orbs. See [Blood Orbs and A
 
 **Default values:**
 
-| Orb | Tier | Capacity | Fill Rate |
+| Orb of Vitae (item ID suffix) | Tier | Anima capacity (EV) | Fill rate |
 |-----|------|----------|-----------|
-| Weak | 0 | 5,000 | 2 |
-| Apprentice | 1 | 25,000 | 5 |
-| Magician | 2 | 150,000 | 15 |
-| Master | 3 | 1,000,000 | 25 |
-| Archmage | 4 | 5,000,000 | 50 |
-| Transcendent | 5 | 10,000,000 | 160 |
+| Novicius (`weak`) | 0 | 5,000 | 2 |
+| Discipulus (`apprentice`) | 1 | 25,000 | 5 |
+| Veneficus (`magician`) | 2 | 150,000 | 15 |
+| Magus (`master`) | 3 | 1,000,000 | 25 |
+| Dominus (`archmage`) | 4 | 5,000,000 | 50 |
+| Divinus (`transcendent`) | 5 | 10,000,000 | 160 |
 
 #### Blood Orb Internal Fluid Tank
 
-Each Blood Orb has an internal fluid reservoir that stores Essentia Vitae. The capacity is computed as `4000 + (tier * 2000)` mB. When the altar fills the player's Anima, it also fills the orb's internal tank with the same amount.
+Set `fluidCapacity` independently of `animaCapacity`. The shipped Weak Orb holds 4,000 mB, and each successive tier holds another 2,000 mB.
 
-**Dual-mode altar behavior:**
-
-- **Orb has fluid (draining mode):** the altar drains the orb's internal tank at 10x the orb's normal fill rate. If the altar basin has at least 1,000 mB of room, the drained fluid goes into the altar. If the altar is nearly full (less than 1,000 mB of room), the drained fluid is channeled into the player's Anima instead.
-- **Orb is empty (normal mode):** the altar operates normally, draining its own EV into the player's Anima at the orb's standard fill rate.
+- Insert a **filled, bound orb** to drain its tank. With at least 1,000 mB free in the basin, the altar draws up to ten times its adjusted fill rate into the basin. With less room, it directs fluid to the owner's Anima at the adjusted fill rate.
+- Insert an **empty, bound orb** to transfer EV from the altar to the owner's Anima. If the altar has just drained an orb dry, remove it and put it back to switch modes.
 
 Players can pre-fill orbs with EV (for example, from fluid pipes or the [Athanor](Athanor-and-Materials)) and then use those orbs to rapidly refill an altar or top off their network. Debug with `/neovitae setorbfill <amount>`.
 
@@ -60,56 +60,7 @@ Players can pre-fill orbs with EV (for example, from fluid pipes or the [Athanor
 
 **Location:** `data/neovitae/data_maps/item/sigil_stats.json`
 
-Customize EV costs and effect parameters for all sigils. See [Sigils](Sigils) for the player-facing system.
-
-| Field | Type | Description |
-|-------|------|-------------|
-| `lp_cost` | Integer | EV cost per activation |
-| `drain_interval` | Integer | Ticks between drains for toggleable sigils (default: 100 = 5s) |
-| `range` | Integer | Horizontal radius for area effects (optional) |
-| `vertical_range` | Integer | Vertical range for area effects (optional) |
-| `effect_duration` | Integer | Duration in ticks for potion effects (optional) |
-| `effect_level` | Integer | Potion effect amplifier level (optional) |
-
-**Example, Reduce Air Sigil cost and make Fast Miner cheaper:**
-
-```json
-{
-  "values": {
-    "neovitae:air_sigil": {
-      "lp_cost": 25
-    },
-    "neovitae:fast_miner_sigil": {
-      "lp_cost": 50,
-      "drain_interval": 200,
-      "range": 15,
-      "effect_duration": 1200,
-      "effect_level": 3
-    }
-  }
-}
-```
-
-**Default sigil costs:**
-
-| Sigil | EV Cost | Notes |
-|-------|---------|-------|
-| Air | 50 | Per use |
-| Water | 100 | Per use |
-| Lava | 1,000 | Per use |
-| Void | 50 | Per use |
-| Blood Light | 10 | Per use |
-| Teleposition | 1,000 | Per use |
-| Divination | 0 | Free |
-| Seer | 0 | Free |
-| Fast Miner | 100 | Toggleable, range: 10 |
-| Green Grove | 150 | Toggleable, range: 3 |
-| Magnetism | 50 | Toggleable, range: 5 |
-| Frost | 100 | Toggleable, range: 2 |
-| Suppression | 400 | Toggleable, range: 5 |
-| Phantom Bridge | 100 | Toggleable |
-
----
+For the sigils listed in [Sigils](Sigils), edit the corresponding [sigil type](#sigil-types-effect-definitions). The shipped `sigil_stats.json` also contains item data for the older `ItemSigil` implementation. Its range and cost values can differ from the registered sigil type a player actually uses.
 
 ### Ritual Stats
 
@@ -125,19 +76,19 @@ Customize activation costs, refresh costs, and range limits for rituals. See [Ri
 | `crystal_level` | Integer | Required activation crystal (0=weak, 1=awakened, 2=creative) |
 | `range_limits` | Object | Map of range names to limit objects |
 
-> **Ritual of the Mason:** its `placerRange` limits are normally derived from the Raw Spiritus in the chunk (5,000 blocks at reach 15, rising to 20,000 at reach 24 and 80,000 at reach 40). Supplying an explicit `range_limits.placerRange` entry replaces that with a fixed cap and disables the Spiritus scaling entirely. Note the all-or-nothing behaviour above applies: setting only `max_volume` also accepts the codec defaults of 256 for both radii.
+> **Ritual of the Mason:** its `placerRange` limits are normally derived from the Raw Spiritus in the chunk (5,000 blocks at reach 15, rising to 20,000 at reach 24 and 80,000 at reach 40). Supplying an explicit `range_limits.placerRange` entry replaces that with a fixed cap and disables the Spiritus scaling entirely. Note the all-or-nothing behavior above applies: setting only `max_volume` also accepts the codec defaults of 256 for both radii.
 
 | `enabled` | Boolean | Whether the ritual is enabled (default: true). Disabled rituals cannot be activated and are hidden from JEI. |
-| `per_operation` | Boolean | Whether `refresh_cost` is charged once per completed operation rather than continuously (default: false). Affects how the cost is worded in the guide book; it does not change what the ritual charges. Set it on rituals that only draw EV when they actually process something, such as Sentient Extraction. |
+| `per_operation` | Boolean | Label a refresh cost as a charge per operation (default: false). The guidebook uses this flag to label the cost. The ritual implementation determines when it charges EV. Set it on rituals that only draw EV when they actually process something, such as Sentient Extraction. |
 | `consume_books` | Boolean | Ritual of Enchanted Vitae only. When true the rite consumes one of each enchanted book that actually contributed an enchantment to the item (default: false, books are returned unspent). Books that offered nothing the item could take are never consumed. The in-game guide notes that packs may change this. |
 
 **Range limit object:**
 
 ```json
 {
-  "maxVolume": 1000,
-  "maxHorizontalRadius": 10,
-  "maxVerticalRadius": 10
+  "max_volume": 1000,
+  "max_horizontal_radius": 10,
+  "max_vertical_radius": 10
 }
 ```
 
@@ -167,10 +118,10 @@ Customize activation costs, refresh costs, and range limits for rituals. See [Ri
       "refresh_time": 25,
       "crystal_level": 0,
       "range_limits": {
-        "damage": {
-          "maxVolume": 2000,
-          "maxHorizontalRadius": 15,
-          "maxVerticalRadius": 15
+        "damageRange": {
+          "max_volume": 2000,
+          "max_horizontal_radius": 15,
+          "max_vertical_radius": 15
         }
       }
     }
@@ -229,11 +180,11 @@ Customize how much [Spiritus](Spiritus-Aspects-and-Crystals) each soul gem tier 
 ```json
 {
   "values": {
-    "neovitae:soul_gem_petty": 128,
-    "neovitae:soul_gem_lesser": 512,
-    "neovitae:soul_gem_common": 2048,
-    "neovitae:soul_gem_greater": 8192,
-    "neovitae:soul_gem_grand": 32768
+    "neovitae:spiritus_gem_petty": 128,
+    "neovitae:spiritus_gem_lesser": 512,
+    "neovitae:spiritus_gem_common": 2048,
+    "neovitae:spiritus_gem_greater": 8192,
+    "neovitae:spiritus_gem_grand": 32768
   }
 }
 ```
@@ -254,45 +205,46 @@ Customize how much [Spiritus](Spiritus-Aspects-and-Crystals) each soul gem tier 
 
 **Location:** `data/neovitae/neovitae/sigil_type/`
 
-Sigil types define the behavior of sigils using a codec-based effect system. Each sigil has a JSON file defining its effect type and parameters.
+To make the Air Sigil cost 25 EV, put this in `data/neovitae/neovitae/sigil_type/air.json`.
 
 ```json
 {
   "effect": {
-    "type": "neovitae:effect_type"
+    "type": "neovitae:air"
   },
-  "lp_cost_air": 50,
-  "lp_cost_block": 50,
-  "toggleable": false,
-  "drain_interval": 100
+  "lp_cost_air": 25,
+  "lp_cost_block": 25
 }
 ```
 
-**Built-in effect types:**
+A sigil type can set separate costs for air, block, entity and active use. The effect determines whether a sigil can toggle. `drain_interval` sets how many ticks pass between upkeep payments. Parameters inside `effect` depend on the effect's codec. For instance, Water and Lava both use `neovitae:place_fluid` with a different `fluid` value.
 
-- `neovitae:air`, launch player into air
-- `neovitae:water`, place water source
-- `neovitae:lava`, place lava source
-- `neovitae:void`, remove fluids
-- `neovitae:blood_light`, create light source
-- `neovitae:divination`, show altar/network info
-- `neovitae:teleposition`, teleport to bound location
-- `neovitae:fast_miner`, haste effect
-- `neovitae:green_grove`, accelerate growth
-- `neovitae:magnetism`, pull items
-- `neovitae:frost`, freeze water
-- `neovitae:suppression`, push away fluids
-- `neovitae:phantom_bridge`, create phantom blocks
-
----
+| Sigil type | Effect ID | Configured air / block / active costs (EV) |
+| --- | --- | --- |
+| `air` | `neovitae:air` | 50 / 50 / 0 |
+| `blood_light` | `neovitae:blood_light` | 10 / 10 / 0 |
+| `bound_treasures` | `neovitae:bound_treasures` | 200 / 200 / 0 |
+| `divination` | `neovitae:divination` | 0 / 0 / 0 |
+| `fast_miner` | `neovitae:fast_miner` | 0 / 0 / 100 |
+| `frost` | `neovitae:frost` | 0 / 0 / 100 |
+| `green_grove` | `neovitae:green_grove` | 0 / 0 / 150 |
+| `lava` | `neovitae:place_fluid` | 1000 / 1000 / 0 |
+| `magnetism` | `neovitae:magnetism` | 0 / 0 / 50 |
+| `necromancy` | `neovitae:necromancy` | 2000 / 2000 / 0 |
+| `phantom_bridge` | `neovitae:phantom_bridge` | 0 / 0 / 100 |
+| `seer` | `neovitae:divination` | 0 / 0 / 0 |
+| `suppression` | `neovitae:suppression` | 0 / 0 / 400 |
+| `teleposition` | `neovitae:teleposition` | 1000 / 1000 / 0 |
+| `void` | `neovitae:void` | 50 / 50 / 0 |
+| `water` | `neovitae:place_fluid` | 100 / 100 / 0 |
 
 ## Altar Tier Customization
 
 **Location:** `data/neovitae/neovitae/altar_tier/`
 
-Each altar tier (Weak through Transcendent) is a JSON entry in the `neovitae:altar_tier` datapack registry. Pack authors can re-shape the multiblock geometry **and** the visual effects each tier emits without touching code; the validator, the Modonomicon multiblock preview, and the in-world particle / render code all read from the same files. See [Ara Vitae and Runes](Ara-Vitae-and-Runes) for the player-facing tier ladder.
+Edit a tier's JSON to change the required blocks, their positions and the effects the altar displays. See [Ara Vitae and Runes](Ara-Vitae-and-Runes) for the player-facing tier ladder.
 
-A bundled example datapack at `examples/datapacks/neovitae_classic_altar/` ships a complete square-layout altar definition and is the easiest starting point.
+A bundled example datapack at `examples/datapacks/neovitae_classic_altar/` contains a square altar layout.
 
 ### File Structure
 
@@ -345,10 +297,10 @@ Effects are **cumulative**; a tier 5 altar plays its own effects plus every lowe
 | Type | What it does |
 |------|--------------|
 | `cap_orbit_life_pulse` | All origins synchronously orbit a particle ring, then fire a life-pulse stream into the altar core. Best for cap rings on the lowest active tier. |
-| `cap_orbit_spiral_staggered` | Each origin orbits independently with staggered phase offsets, ending in a spiralling stream. Slower, more chaotic. |
+| `cap_orbit_spiral_staggered` | Each origin orbits independently with staggered phase offsets, ending in a spiraling stream. Slower, more chaotic. |
 | `cap_burst` | Low-rate ambient particle bursts at each origin (1 particle per ~5 ticks). Good for "the cap is awake" ambiance. |
 | `cap_crystal_cascade` | Downward cascading particle column above each origin. Visually expensive on large rings. |
-| `cap_render_hover_array` | **Client-side only.** Hovers a rotating alchemy-array texture above each origin and emits matching cascade particles. Use to call out the highest-prestige caps. |
+| `cap_render_hover_array` | **Client-side only.** Hovers a rotating alchemy-array texture above each origin and emits matching cascade particles.  |
 
 ### Default Tiers
 
@@ -363,7 +315,7 @@ The bundled circular layout fires these effects (cumulative):
 
 ### Authoring Tips
 
-- **Origins do not have to coincide with `components` positions.** The effect engine reads offsets; anchor visuals on empty air inside the multiblock if that reads better.
+- **You can place an origin between components.** The effect engine reads offsets; anchor visuals on empty air inside the multiblock if that reads better.
 - **Omit `effects` entirely** for a quiet tier (this is what Weak and Apprentice do by default).
 - **Tag changes propagate automatically.** Retag what counts as a pillar or capstone via the existing `altar/*` tags and validation/preview update without altering the tier JSON.
 - **Multiblock preview stays in sync.** NeoVitae builds the in-book Scriptura Vitae diagram from the loaded altar tier data at server start. To override the preview cosmetically without changing validation, drop a Modonomicon multiblock JSON at `data/neovitae/modonomicon/multiblocks/altar_<one|two|three|four|five|six>.json` and the runtime will leave it untouched.
@@ -376,11 +328,7 @@ NeoVitae adds several recipe types that can be customized via datapacks.
 
 ### Ingredient Syntax Across Minecraft Versions
 
-Minecraft 1.21.2 changed how vanilla spells ingredients: `{ "item": "minecraft:sand" }`
-became `"minecraft:sand"`, and `{ "tag": "c:sands" }` became `"#c:sands"`.
-
-Every NeoVitae recipe type accepts **both** spellings on **both** the 1.21.1 and the
-26.1 build, so a single set of recipe files works on either version with no edits:
+NeoVitae's ingredient codecs accept the 1.21.1 object form and the 26.1.2 string form for plain items, fluids and tags. When copying a recipe with components or a custom ingredient, start from the example shipped for your Minecraft version.
 
 | Meaning | 1.21.1 style | 26.1 style |
 |---------|--------------|------------|
@@ -390,7 +338,7 @@ Every NeoVitae recipe type accepts **both** spellings on **both** the 1.21.1 and
 | One fluid | `{ "fluid": "minecraft:water" }` | `"minecraft:water"` |
 | A fluid tag | `{ "tag": "c:water" }` | `"#c:water"` |
 
-Pick one style per field; the two cannot be mixed inside a single list. Item results
+Use one spelling per list. Item results
 (`{ "id": "...", "count": 1 }`) and fluid amounts (`{ "id": "...", "amount": 50 }`)
 already use the same shape on both versions.
 
@@ -403,32 +351,33 @@ build, so the files shipped inside the jar will not always match the style you a
 
 ### Ara Vitae Recipes
 
-**Location:** `data/neovitae/recipe/altar/`
+**Location:** `data/neovitae/recipe/ara_vitae/`
 
 ```json
 {
-  "type": "neovitae:ara_vitae",
-  "ingredient": {
-    "item": "minecraft:diamond"
+  "type": "neovitae:ara_vitae_recipe",
+  "bloodNeeded": 2000,
+  "craftSpeed": 10,
+  "drainSpeed": 0,
+  "input": {
+    "tag": "c:gems/diamond"
   },
-  "result": {
-    "id": "neovitae:weak_blood_shard"
-  },
-  "minTier": 3,
-  "totalBlood": 10000,
-  "craftSpeed": 100,
-  "drainSpeed": 50
+  "minTier": 0,
+  "output": {
+    "count": 1,
+    "id": "neovitae:blood_orb_weak"
+  }
 }
 ```
 
 | Field | Description |
 |-------|-------------|
-| `ingredient` | Input item (standard ingredient format) |
-| `result` | Output item stack |
+| `input` | Input ingredient |
+| `output` | Output item stack |
 | `minTier` | Minimum altar tier required (0-5) |
-| `totalBlood` | Total EV required for crafting |
+| `bloodNeeded` | Total EV required for crafting |
 | `craftSpeed` | EV consumed per craft tick |
-| `drainSpeed` | Max EV drained from altar per tick |
+| `drainSpeed` | Progress lost per tick when the altar runs short of EV |
 
 ### Hellfire Forge Recipes
 
@@ -437,36 +386,48 @@ build, so the files shipped inside the jar will not always match the style you a
 ```json
 {
   "type": "neovitae:hellfire_forge",
-  "ingredients": [
-    { "item": "minecraft:iron_ingot" },
-    { "item": "minecraft:redstone" }
+  "drain": 16.0,
+  "inputs": [
+    {
+      "tag": "c:ingots/iron"
+    },
+    {
+      "item": "minecraft:smooth_stone"
+    },
+    {
+      "tag": "c:dusts/redstone"
+    },
+    {
+      "item": "neovitae:tabula_rasa"
+    }
   ],
-  "result": {
-    "id": "neovitae:soul_snare",
-    "count": 4
-  },
-  "minimumSouls": 64,
-  "soulDrain": 16
+  "minDrain": 16.0,
+  "output": {
+    "count": 1,
+    "id": "neovitae:alternator"
+  }
 }
 ```
 
 ### Tabula Vitae Recipes
 
-**Location:** `data/neovitae/recipe/tabula_vitae/`
+**Location:** `data/neovitae/recipe/alchemytable/`
 
 ```json
 {
-  "type": "neovitae:tabula_vitae",
-  "ingredients": [
-    { "item": "minecraft:glass_bottle" },
-    { "item": "neovitae:reagent_water" }
+  "type": "neovitae:alchemytable",
+  "input": [
+    {
+      "item": "minecraft:nether_wart_block"
+    }
   ],
-  "result": {
-    "id": "minecraft:potion",
-    "components": { "potion": "minecraft:water" }
+  "output": {
+    "count": 1,
+    "id": "minecraft:nether_wart"
   },
-  "minTier": 1,
-  "lpDrained": 100
+  "syphon": 50,
+  "ticks": 40,
+  "upgradeLevel": 1
 }
 ```
 
@@ -506,8 +467,8 @@ build, so the files shipped inside the jar will not always match the style you a
 
 | Field | Required | Description |
 |-------|----------|-------------|
-| `tool` | yes | The Athanor tool the recipe runs on, normally an `athanor_tool/*` tag |
-| `inputs` | yes | Up to six ingredients, matched against the input slots in any order |
+| `tool` | no | Required tool or tool tag for this recipe. Omit the field to require an empty tool slot. |
+| `inputs` | yes | Ingredients matched across six inventory slots in any order. A stack can supply more than one matching ingredient. |
 | `guaranteed_outputs` | no | Item stacks produced on every craft. Defaults to none |
 | `chance_outputs` | no | Item stacks produced per the given `chance`. Defaults to none |
 | `input_fluid` | no | Fluid consumed per craft, as `{ "ingredient": ..., "amount": N }` |
@@ -517,7 +478,7 @@ build, so the files shipped inside the jar will not always match the style you a
 
 Both output lists are optional and default to empty, so a recipe that only produces a
 fluid may omit them entirely. Omit a list rather than writing an entry for `minecraft:air`;
-air is not a valid item stack and will fail to load.
+an output stack containing air fails to load.
 
 A `chance` above `1.0` always produces at least one copy and rolls the remainder for a
 second, so `2.5` yields two copies plus a 50% chance of a third.
@@ -528,10 +489,18 @@ second, so `2.5` yields two copies plus a 50% chance of a third.
 
 ```json
 {
-  "type": "neovitae:alchemy_array",
-  "base_input": { "item": "neovitae:arcane_ash" },
-  "added_input": { "item": "minecraft:feather" },
-  "result": { "id": "neovitae:air_sigil" }
+  "type": "neovitae:array",
+  "addedinput": {
+    "item": "neovitae:tabula_robur"
+  },
+  "baseinput": {
+    "item": "neovitae:reagent_air"
+  },
+  "output": {
+    "count": 1,
+    "id": "neovitae:sigil_air"
+  },
+  "texture": "neovitae:textures/models/alchemyarrays/airsigil.png"
 }
 ```
 
@@ -558,7 +527,9 @@ Type `neovitae:sentient_downgrade`. Each recipe maps a catalyst `input` ingredie
 ```json
 {
   "type": "neovitae:sentient_downgrade",
-  "input": { "item": "minecraft:glass_bottle" },
+  "input": {
+    "item": "minecraft:glass_bottle"
+  },
   "sentient_upgrade": "neovitae:quenched"
 }
 ```
@@ -626,7 +597,7 @@ All paths are relative to `data/neovitae/tags/` unless a different namespace is 
 | `spiritus_capable` | Empty | Items that can receive spiritus storage through Hellfire Forge infusion. |
 | `crystals/demon` | All five Spiritus Crystal items | Spiritus crystal items. Used as a recipe ingredient. |
 | `charges` | Every explosive charge (shaped, deforester, veinmine, fungal and their upgrades) | Explosive charge items. Anointments are not consumed when a charge is used, and the Smelting and Voiding loot modifiers skip charge drops. |
-| `blood_mending_blacklist` | Empty | Items the Blood Mending upgrade will not repair. |
+| `blood_mending_blacklist` | Empty | Items Blood Mending won't repair. |
 | `nexus_loot_blacklist` | Empty | Items the Torment Nexus and Deus Torment Nexus never put in their output chest, from simulated mob kills or Trial Spawner rewards. |
 | `sentient_repair` | Binding Reagent | Repair material for Sentient tools, Sentient armor and the Lex Vitae in an anvil. |
 | `vitae_stone` | Deepslate | Stone-type ingredient used by a large number of early recipes (component frames, Tabula Rasa, and others). Retag this to change the base stone of the mod. |
@@ -812,7 +783,7 @@ NeoVitae includes loot modifiers for anointments:
 | `smelting.json` | Auto-smelts drops (Smelting anointment) |
 | `voiding.json` | Voids mundane blocks (Voiding anointment) |
 
-**Note:** Silk Touch, Fortune, and Looting anointments are handled via NeoForge's `GetEnchantmentLevelEvent`, making them behave like real enchantments. This ensures proper compatibility with shulker boxes and other containers, and allows Fortune/Looting to stack with existing enchantments.
+**Note:** Silk Touch, Fortune, and Looting anointments are handled via NeoForge's `GetEnchantmentLevelEvent`, making them behave like real enchantments. Silk Touch supplies level 1 if the tool lacks it. Fortune and Looting add their levels to the tool's existing enchantments.
 
 ### Dungeon Loot Tables
 
@@ -832,7 +803,7 @@ Customize dungeon chest contents:
 
 Sentient armor upgrades are defined via datapack registries. See [Sentient Armor](Sentient-Armor) for the player-facing system. Each upgrade has levels with XP requirements and effects.
 
-**Location:** `data/neovitae/living_upgrade/`
+**Location:** `data/neovitae/neovitae/sentient_upgrades/`
 
 Upgrades use effect components:
 
@@ -846,28 +817,21 @@ Control upgrade behavior with tags in `data/neovitae/tags/neovitae/sentient_upgr
 
 | Tag | Purpose |
 |-----|---------|
-| `trainer` | Upgrades that gain XP through activity |
+| `trainer` | Training entries included in the shipped `sentient_start` tag |
 | `sentient_start` | Upgrades present on freshly bound armor |
 | `is_downgrade` | Negative upgrades (red tooltip; applied via the Sentient Penance ritual) |
 | `is_scrappable` | Can be removed individually |
 | `tooltip_order` | Display order of upgrades in the armor tooltip |
 | `tooltip_hide` | Hidden from tooltips |
-| `sentient_blacklist` | Upgrades that cannot be applied to Sentient Armor |
+| `trainable` | Upgrades eligible for training |
 
-**Example, blacklist an upgrade from Sentient Armor:**
-
-Useful for preventing overpowered custom upgrades or upgrades that conflict with other mods. Create `data/neovitae/tags/neovitae/sentient_upgrades/sentient_blacklist.json`:
+For example, the shipped `sentient_start.json` includes the trainer entries by tag:
 
 ```json
 {
-  "replace": false,
-  "values": [
-    "neovitae:some_upgrade_id"
-  ]
+  "values": ["#neovitae:trainer"]
 }
 ```
-
----
 
 ## Curios Integration
 
@@ -904,10 +868,10 @@ NeoVitae registers several custom player attributes that can be modified via equ
 When a player with Blood Siphon deals damage:
 
 - **EV gained** = damage_dealt × (min(blood_siphon_value, siphon_cap) / 100) × multiplier
-- **vs Players (PvP):** the same EV is drained from the target's network, and the target is struck with **Anima Severance** for 10 seconds: their network gains no EV and every EV cost it pays is doubled. Nothing cures it, milk and Totems of Undying included. Multiplier = configurable (default: 250).
-- **vs Mobs (PvE):** EV is generated from nothing and added to the attacker's network. Multiplier = configurable (default: 50).
+- **Against players.** The default multiplier is 250. The attacker gains the calculated EV even if the target has less to lose. The target loses up to that amount and gets Anima Severance for 10 seconds.
+- **vs Mobs (PvE):** the attacker gains EV in their network. Multiplier = configurable (default: 50).
 - Example (PvE): Blood Siphon 25 (Sigil of the Damned), deal 10 damage to a mob = 10 × 0.25 × 50 = 125 EV gained.
-- Example (PvP): Blood Siphon 25, deal 10 damage to a player = 10 × 0.25 × 250 = 625 EV stolen from their network.
+- Example (PvP): Blood Siphon 25, deal 10 damage to a player = 10 × 0.25 × 250 = 625 EV for the attacker. A target with only 100 EV loses those 100.
 
 ### Blood Shield Details
 
@@ -968,20 +932,21 @@ The Ritual of Hellforging's EV costs are in the `ritual_stats` data map under `n
 
 ### Applying Attributes via Data Packs
 
-Use standard NeoForge attribute modifier syntax on items or equipment:
+Set the item's `minecraft:attribute_modifiers` component. On 1.21.1, the component map looks like this.
 
 ```json
 {
-  "type": "minecraft:attribute_modifiers",
-  "modifiers": [
-    {
-      "type": "neovitae:blood_siphon",
-      "id": "mypack:blood_siphon_bonus",
-      "amount": 2.0,
-      "operation": "add_value",
-      "slot": "mainhand"
-    }
-  ]
+  "minecraft:attribute_modifiers": {
+    "modifiers": [
+      {
+        "type": "neovitae:blood_siphon",
+        "id": "mypack:blood_siphon_bonus",
+        "amount": 2.0,
+        "operation": "add_value",
+        "slot": "mainhand"
+      }
+    ]
+  }
 }
 ```
 
@@ -996,13 +961,15 @@ Use standard NeoForge attribute modifier syntax on items or equipment:
 ```json
 {
   "values": {
-    "neovitae:weak_blood_orb": {
-      "capacity": 15000,
+    "neovitae:blood_orb_weak": {
+      "fluidCapacity": 4000,
+      "animaCapacity": 15000,
       "fillRate": 5,
       "tier": 0
     },
-    "neovitae:apprentice_blood_orb": {
-      "capacity": 50000,
+    "neovitae:blood_orb_apprentice": {
+      "fluidCapacity": 6000,
+      "animaCapacity": 50000,
       "fillRate": 10,
       "tier": 1
     }
@@ -1010,17 +977,7 @@ Use standard NeoForge attribute modifier syntax on items or equipment:
 }
 ```
 
-`data/neovitae/data_maps/item/sigil_stats.json`:
-
-```json
-{
-  "values": {
-    "neovitae:air_sigil": { "lp_cost": 25 },
-    "neovitae:water_sigil": { "lp_cost": 50 },
-    "neovitae:divination_sigil": { "lp_cost": 0 }
-  }
-}
-```
+To reduce a sigil's cost, override its [sigil type](#sigil-types-effect-definitions).
 
 ### Harder Rituals
 
@@ -1091,7 +1048,7 @@ For imperfect rituals, `data/neovitae/data_maps/neovitae/imperfect_ritual/imperf
   "replace": false,
   "values": [
     "minecraft:crying_obsidian",
-    "#forge:storage_blocks/amethyst"
+    "#c:storage_blocks/amethyst"
   ]
 }
 ```

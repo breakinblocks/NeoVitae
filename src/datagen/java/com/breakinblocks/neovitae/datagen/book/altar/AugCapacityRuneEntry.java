@@ -22,27 +22,24 @@ public class AugCapacityRuneEntry extends EntryProvider {
         this.page("intro", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
-        this.pageTitle("Rune of Aug. Capacity");
-        this.pageText("Where the standard [#](8B0000)Rune of Capacity[#]() widens the basin, the "
-                + "[#](8B0000)Rune of Augmented Capacity[#]() reshapes the altar's very nature. Each rune "
-                + "multiplies the total reservoir by [#](8B0000)+7.5%%[#](), applied after all additive Capacity "
-                + "Runes have taken effect. The difference between the two is subtle at first, but "
-                + "devastating at scale.");
+        this.pageTitle("Augmented Capacity Rune");
+        this.pageText("Each [#](8B0000)Augmented Capacity Rune[#]() multiplies the basin's capacity by "
+                + "[#](8B0000)1.075[#]() after the ordinary Capacity Runes have added their bonuses.");
 
         this.page("recipe", () -> BookCraftingRecipePageModel.create()
                 .withRecipeId1(Identifier.fromNamespaceAndPath(NeoVitae.MODID, "rune_capacity_augmented"))
-                .withTitle1("Rune of Aug. Capacity"));
+                .withTitle1("Augmented Capacity Rune"));
 
     }
 
     @Override
     protected String entryName() {
-        return "Rune of Aug. Capacity";
+        return "Augmented Capacity Rune";
     }
 
     @Override
     protected String entryDescription() {
-        return "Multiplicatively expands the altar's reservoir beyond what additive runes can achieve.";
+        return "Multiplies the basin's capacity by 1.075.";
     }
 
     @Override

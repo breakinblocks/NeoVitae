@@ -23,21 +23,15 @@ public class AuraGaugeEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Aura Gauge");
-        this.pageText("The [#](4A0080)Aura[#]() is invisible to the naked eye, but the trained practitioner need not "
-                + "rely on guesswork. While the [#](8B0000)Spiritus Aura Gauge[#]() rests in your inventory, it projects "
-                + "a spectral reading onto your vision.\\\n\\\n"
-                + "From top to bottom, the bars measure:\n\n"
-                + "- Raw\n\n"
-                + "- Ruina\n\n"
-                + "- Invictus\n\n"
-                + "- Nihilum\n\n"
-                + "- Vindicta");
+        this.pageText("Carry a [#](8B0000)Spiritus Aura Gauge[#]() to see a bar for each Aspect. From the top down, they show "
+                + "Raw, Ruina, Invictus, Nihilum and Vindicta.");
 
         this.page("recipe", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Aura Gauge");
-        this.pageText("See overleaf for an image of the gauge's spectral overlay.");
+        this.pageText("The bars show the Aura in the chunk where you're standing. Cross a chunk boundary to compare neighboring "
+                + "readings.");
 
         this.page("hud_image", () -> BookImagePageModel.create()
                 .withImages(Identifier.fromNamespaceAndPath(NeoVitae.MODID, "images/entries/spiritus/spiritus_aura_gauge.png"))
@@ -46,10 +40,8 @@ public class AuraGaugeEntry extends EntryProvider {
 
         this.page("details", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("The overlay appears at the top-left of your vision. The colored bars offer a quick "
-                + "estimate of each [#](4A0080)Aspect's[#]() concentration in the current chunk.\\\n\\\n"
-                + "[#](2E8B57)Hold sneak for a precise numerical reading; values range from 0 to 100 for each "
-                + "Aspect. 100 is the maximum a single chunk can contain.[#]()");
+        this.pageText("Sneak to see numerical values. Each Aspect has a separate limit of 100 by default. Move the display with "
+                + "the Edit HUD Layout key if it covers another readout.");
     }
 
     @Override
@@ -59,7 +51,7 @@ public class AuraGaugeEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "A spectral instrument for reading the Aura's hidden currents.";
+        return "Read the five Aspects in your current chunk.";
     }
 
     @Override

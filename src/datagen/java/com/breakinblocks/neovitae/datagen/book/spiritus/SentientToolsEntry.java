@@ -20,71 +20,58 @@ public class SentientToolsEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Sentient Tools");
-        this.pageText("The success of the [#](8B0000)Sentient Sword[#]() has inspired further experimentation. If a blade "
-                + "can be imbued with [#](4A0080)demonic spiritus[#](), why not a pickaxe? An axe? A shovel?\\\n\\\n"
-                + "[#](2E8B57)All Sentient equipment can be repaired with a Binding Reagent in an Anvil, and all are "
-                + "highly receptive to enchantment.[#]()");
+        this.pageText("Carry a charged Spiritus Gem with your Sentient Tools. Their mining and combat bonuses use the amount and"
+                + " Aspect you carry. Repair a damaged tool in an anvil with Reagent Binding.");
 
         this.page("pickaxe", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Sentient Pickaxe");
-        this.pageText("Without Spiritus to sustain it, this pick is scarcely better than the [#](8B0000)Iron Pickaxe[#]() "
-                + "from which it was wrought. Feed it, however, fill your [#](8B0000)Spiritus Gem[#]() to the brim, "
-                + "and it shall surpass even [#](8B0000)Netherite[#](), cleaving through stone as though it were clay.");
+        this.pageText("The Sentient Pickaxe gains mining speed as your Spiritus rises. A larger-capacity gem lets you carry more"
+                + " charge.");
 
         this.page("scythe_intro", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("The [#](8B0000)Sentient Scythe[#]() is a beast of a different nature. The infusion of Spiritus has "
-                + "transmuted it from a humble farming tool into a fearsome weapon. Though slower and less "
-                + "devastating per blow than the sword, its sweeping arc delivers full damage to every creature "
-                + "caught within its reach, ideal for carving through hordes.");
+        this.pageText("The [#](8B0000)Sentient Scythe[#]() can hit nearby enemies with a sweeping attack. Its sweep grows "
+                + "stronger as you carry more Spiritus.");
 
         this.page("scythe", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Sentient Scythe");
-        this.pageText("Starved of Spiritus, the scythe is blunt and unwieldy. Fed generously from a full "
-                + "[#](8B0000)Spiritus Gem[#](), it becomes a devastating instrument of reaping.\\\n\\\n"
-                + "[#](2E8B57)It still functions as a hoe, for the practical-minded.[#]()");
+        this.pageText("Use the scythe on suitable soil to till it. You can keep it in hand when mobs approach the field.");
 
         this.page("spear_intro", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("The [#](8B0000)Sentient Spear[#]() is the hunter's answer to the sword. Every jab and every charge "
-                + "falls just short of a [#](8B0000)Netherite Spear[#](), before the Spiritus you carry is counted.");
+        this.pageText("The [#](8B0000)Sentient Spear[#]() can jab or charge. Its bonuses also use your stored Spiritus.");
 
         this.page("spear", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Sentient Spear");
-        this.pageText("Jab with it, or hold it ready and charge, mounted or on foot. Its damage, its Aspect effects and "
-                + "the Spiritus it reaps from the slain grow with your reserves, just as the sword's do.\\\n\\\n"
-                + "[#](2E8B57)Forge it from an Iron Spear and a Petty Spiritus Gem in the Hellfire Forge.[#]()");
+        this.pageText("Make the spear from an Iron Spear and a Petty Spiritus Gem in the Hellfire Forge. Carry a charged gem "
+                + "when you go hunting to improve its damage and harvest.");
 
         this.page("axe_intro", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("Much like the pickaxe, the [#](8B0000)Sentient Axe[#]() scales dramatically with the Spiritus you carry. "
-                + "It also receives a significant boost to its damage, making it a formidable weapon for those who "
-                + "do not mind its heft.");
+        this.pageText("The [#](8B0000)Sentient Axe[#]() gains mining speed for chopping and attack damage for fighting.");
 
         this.page("axe", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Sentient Axe");
-        this.pageText("Without Spiritus, merely a step above its [#](8B0000)Iron[#]() ancestor. With a brimming "
-                + "[#](8B0000)Spiritus Gem[#](), it rivals, and surpasses, [#](8B0000)Netherite[#]().");
+        this.pageText("Keep a charged gem with the axe if you use it for both jobs. As your reserves fall, so do its bonuses.");
 
         this.page("shovel_intro", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("The [#](8B0000)Sentient Shovel[#]() follows the same pattern as its kin, a noticeable "
-                + "improvement over iron even without additional [#](8B0000)Spiritus[#]() to empower it.");
+        this.pageText("Use the [#](8B0000)Sentient Shovel[#]() on dirt, sand and other blocks a shovel handles.");
 
         this.page("shovel", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Sentient Shovel");
-        this.pageText("Humble in its unpowered state, transcendent when gorged on Spiritus. With a full "
-                + "[#](8B0000)Spiritus Gem[#](), earth and gravel part before it like water.");
+        this.pageText("The shovel gains digging speed from your stored Spiritus. Refill your gem when digging begins to slow "
+                + "down.");
     }
 
     @Override
@@ -94,7 +81,7 @@ public class SentientToolsEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Spiritus-hungry implements that grow stronger as your reserves deepen.";
+        return "Use stored Spiritus to improve your mining and combat tools.";
     }
 
     @Override

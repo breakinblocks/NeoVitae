@@ -25,7 +25,7 @@ public class RitualGroundingEntry extends EntryProvider {
                 .withMultiblockId(Identifier.fromNamespaceAndPath(NeoVitae.MODID, "ritual/grounding"))
                 .withMultiblockName("The Sinner's Burden")
                 .withText(this.context().pageText()));
-        this.pageText("[#](2E8B57)Use a Ritual Diviner for easier construction.[#]()");
+        this.pageText("[#](2E8B57)Use your Diviner on the Master Ritual Stone to lay out this circle.[#]()");
 
         this.page("stats", () -> BookRitualInfoPageModel.create()
                 .withText(RitualStatsHelper.generateStats("grounding")));
@@ -34,7 +34,7 @@ public class RitualGroundingEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("The Weight of Guilt");
-        this.pageText("This circle enforces a cruel gravity upon all within its domain. Wings fail. Enchantments falter. Any entity that dares take flight is dragged back to the earth, as though the world itself refuses to release them.");
+        this.pageText("The circle pulls airborne creatures down. Spiritus in the chunk changes what happens to them, from suspending them in place to forcing a dragon to perch.");
 
         this.page("spiritus_effects", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())

@@ -24,7 +24,7 @@ public class RitualPumpEntry extends EntryProvider {
                 .withMultiblockId(Identifier.fromNamespaceAndPath(NeoVitae.MODID, "ritual/pump"))
                 .withMultiblockName("Hymn of Siphoning")
                 .withText(this.context().pageText()));
-        this.pageText("[#](2E8B57)Use a Ritual Diviner for easier construction.[#]()");
+        this.pageText("[#](2E8B57)Use your Diviner on the Master Ritual Stone to lay out this circle.[#]()");
 
         this.page("stats", () -> BookRitualInfoPageModel.create()
                 .withText(RitualStatsHelper.generateStats("pump")));
@@ -33,7 +33,7 @@ public class RitualPumpEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("The Thirsting Stone");
-        this.pageText("This ritual draws fluid source blocks from the surrounding terrain and channels them into a tank placed directly above the [#](8B0000)Master Ritual Stone[#](). Water, lava, or stranger liquids; it drinks them all with equal thirst. Each source block extracted costs [#](8B0000)Essentia Vitae[#]().");
+        this.pageText("Place a tank above the Master Ritual Stone. As long as it can accept the fluid, the ritual collects nearby source blocks and spends EV on each one it removes.");
     }
 
     @Override

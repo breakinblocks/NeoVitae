@@ -21,9 +21,9 @@ public class DwarvenMightUpgradeEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Dwarven Might");
-        this.pageText("The armor recognizes the rhythm of the pick. Mining identical blocks in succession "
-                + "accelerates your speed, and at higher levels a surge of [#](4A0080)Haste[#]() follows each "
-                + "broken block.");
+        this.pageText("Dwarven Might increases mining efficiency. From level 2, breaking a block also gives you "
+                + "[#](4A0080)Haste[#]() for a short time. You can move on to a different kind of block and still trigger "
+                + "it.");
 
         this.page("details", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
@@ -38,7 +38,7 @@ public class DwarvenMightUpgradeEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "The deeper you dig, the faster the armor drives your arms.";
+        return "Mine faster and gain Haste as you work.";
     }
 
     @Override

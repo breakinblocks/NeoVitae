@@ -20,19 +20,12 @@ public class TimeArraysEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Day/Night Arrays");
-        this.pageText("Among the most audacious workings in [#](4A0080)Vitaemancy[#]() are these arrays that "
-                + "bend the passage of time itself. Once activated, the inscribed components are consumed "
-                + "as the sky obeys.\\\n\\\n"
-                + "The [#](8B0000)Day[#]() array advances the world to the next sunrise. "
-                + "The [#](8B0000)Night[#]() array draws it forward to the next sunset.");
+        this.pageText("New Dawn advances the world clock toward morning. True Twilight advances it toward night. Both arrays are consumed after use.");
 
         this.page("recipes", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("[#](8B0000)New Dawn[#](): Inscribed via [#](8B0000)Alchemy Array[#](). Commands the sun "
-                + "to rise.\\\n\\\n"
-                + "[#](8B0000)True Twilight[#](): Inscribed via [#](8B0000)Alchemy Array[#](). Beckons the fall "
-                + "of night.\\\n\\\n"
-                + "[#](4A0080)Time is not yours to own, only to borrow.[#]()");
+        this.pageText("For [#](8B0000)New Dawn[#](), use one Coal as the base and a second Coal as the catalyst. For "
+                + "[#](8B0000)True Twilight[#](), use Lapis Lazuli in both slots.");
     }
 
     @Override
@@ -42,7 +35,7 @@ public class TimeArraysEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Bend the sky's clock, summon dawn or hasten dusk.";
+        return "Set the world clock to day or night.";
     }
 
     @Override

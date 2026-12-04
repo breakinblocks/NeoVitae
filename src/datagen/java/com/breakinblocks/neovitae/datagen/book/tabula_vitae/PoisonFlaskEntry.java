@@ -26,9 +26,8 @@ public class PoisonFlaskEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Poison");
-        this.pageText("The [#](8B0000)Poison[#]() elixir introduces a wasting venom that gnaws at the target's vitality. "
-                + "It cannot kill on its own; the victim will linger at death's threshold, weakened "
-                + "and vulnerable. Higher levels hasten the decay.");
+        this.pageText("[#](8B0000)Poison[#]() deals damage over time until the target has half a heart left. Higher "
+                + "levels shorten the time between hits.");
 
         this.page("recipe1", () -> BookFlaskRecipePageModel.create()
                 .withRecipeId1("neovitae:flask/poison")
@@ -47,7 +46,7 @@ public class PoisonFlaskEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "A wasting venom that gnaws but does not kill.";
+        return "Wears the target down to half a heart.";
     }
 
     @Override

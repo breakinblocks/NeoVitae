@@ -34,36 +34,33 @@ public class RitualEnchantedVitaeEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Enchanted Vitae");
-        this.pageText("Throw a single item onto the master stone along with as many [#](8B0000)enchanted books[#]() as you care to offer. The rite reads each book in turn and binds every enchantment the item is able to carry, then hands the books back untouched, unless the pack you are playing has set them to be spent."
-                + "\n\nOnly [#](B8860B)one[#]() item may lie in the zone at a time. Books stack freely beside it.");
+        this.pageText("Drop one item onto the Master Ritual Stone with the [#](8B0000)enchanted books[#]() you want to apply. You can offer several books at once. By default you get the books back. Your pack can set the rite to consume them.");
 
         this.page("rules", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("What Binds");
-        this.pageText("An enchantment is bound when the item can carry it and the offered level beats what the item already holds. The rite keeps no ceiling of its own: whatever level a book names is the level it binds, however far past the ordinary limit that reaches."
-                + "\n\nWhere two books offer the same enchantment, the higher level wins. An enchantment the item cannot carry at all is simply passed over.");
+        this.pageText("The rite applies enchantments the item can carry and skips any that wouldn't raise its existing level. If two books offer the same enchantment, it takes the higher level. An enchanted book above the usual level limit keeps that level.");
 
         this.page("conflict", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
-        this.pageTitle("What Refuses");
-        this.pageText("Two enchantments that cannot share an item will not be reconciled for you. The pentacle stops, a word of warning names the offending pair, and the books that carry them [#](B8860B)shine for ten seconds[#]() so you can pick them out of the pile. A book may also quarrel with something already inscribed on the item itself."
-                + "\n\nA halted rite will not start again on its own, however many books you take away. Lift the [#](B8860B)item[#]() from the stone and offer it once more; only then does the pentacle turn, and it names what it is about to bind before it does, so a book swept up by mistake is caught before anything is spent.");
+        this.pageTitle("What will not");
+        this.pageText("If two offered enchantments conflict, or one conflicts with the item, the rite stops. It names the pair and makes the offending books glow for ten seconds.\\\n"
+                + "\\\n"
+                + "Pick up the item, remove the unwanted book and drop the item back onto the stone. Check the list of enchantments as the rite begins charging.");
 
         this.page("cost", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("The Toll");
-        this.pageText("Each bound level draws [#](4A0080)2,000 Essentia Vitae[#](), multiplied by how scarce the enchantment is in the world; the rarest command five times the toll."
-                + "\n\nThe whole sum is taken at once when the rite completes. If your [#](8B0000)Anima[#]() cannot cover it the pentacle stalls and nothing is bound.");
+        this.pageText("Charging takes five seconds. Each enchantment costs [#](4A0080)2,000 EV[#]() times the level you're applying, with a rarity multiplier of up to five. The rite draws the total when it finishes. If your Anima runs short, the item stays as it was.");
 
         this.page("closes", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("The Rite Closes");
-        this.pageText("The pentacle goes dark of its own accord once the binding is done. It is no standing work; it turns once, spends itself, and stops."
-                + "\n\nTo enchant a second item, activate the rite afresh with an [#](8B0000)Activation Crystal[#](). Its [#](4A0080)10,000 Essentia Vitae[#]() of activation is paid again every turning, on top of the toll for the levels bound.");
+        this.pageText("After a successful binding the ritual shuts down. To enchant a second item, use your Activation Crystal on the Master Ritual Stone again.");
     }
 
     @Override

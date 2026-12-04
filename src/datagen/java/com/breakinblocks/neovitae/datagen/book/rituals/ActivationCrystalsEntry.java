@@ -24,7 +24,7 @@ public class ActivationCrystalsEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Activation Crystals");
-        this.pageText("A properly inscribed circle is inert without the spark of will to awaken it. The [#](8B0000)Activation Crystal[#]() serves as that spark, a focus through which you open a conduit between your [#](4A0080)Anima[#]() and the waiting runes, breathing purpose into stone.");
+        this.pageText("Bind an [#](8B0000)Activation Crystal[#]() to your Anima Network by right clicking with it in your hand, then use it on the Master Ritual Stone of a completed circle. The crystal's tier determines which rituals it can activate.");
 
         this.page("weak_recipe", () -> BookAraVitaeRecipePageModel.create()
                 .withRecipeId1(Identifier.fromNamespaceAndPath(NeoVitae.MODID, "ara_vitae/weak_activation_crystal"))
@@ -39,7 +39,7 @@ public class ActivationCrystalsEntry extends EntryProvider {
         this.page("divinus_recipe", () -> BookHellfireForgeRecipePageModel.create()
                 .withRecipeId1(Identifier.fromNamespaceAndPath(NeoVitae.MODID, "hellfire_forge/divinus_activation_crystal"))
                 .withText(this.context().pageText()));
-        this.pageText("The [#](8B0000)Divinus Activation Crystal[#]() alone can wake the [#](B8860B)Deus rituals[#](), circles laid with Deus Ritual Stones. It is forged from an Awakened Crystal and a [#](8B0000)Prismatic Spiritus Gem[#](), powered by a Grand Spiritus Gem holding at least 5,000 Spiritus.");
+        this.pageText("The [#](8B0000)Divinus Activation Crystal[#]() alone can activate the [#](B8860B)Deus rituals[#](), circles built with Deus Ritual Stones. It is forged from an Awakened Crystal and a [#](8B0000)Prismatic Spiritus Gem[#](), powered by a Grand Spiritus Gem holding at least 5,000 Spiritus.");
     }
 
     @Override

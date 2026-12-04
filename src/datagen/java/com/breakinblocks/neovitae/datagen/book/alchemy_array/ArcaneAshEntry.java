@@ -23,10 +23,8 @@ public class ArcaneAshEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("The Alchemy Array");
-        this.pageText("Before sigils, before rituals, before the great workings of [#](4A0080)Vitaemancy[#]() "
-                + "were ever conceived, there was the [#](8B0000)Alchemy Array[#](). Inscribed with the [#](8B0000)Arcane Scribe Tool[#]() "
-                + "upon bare stone or earth, the array is the most fundamental expression of the art: "
-                + "a circle of intent, waiting to be given purpose.");
+        this.pageText("Use the [#](8B0000)Arcane Scribe Tool[#]() on a solid surface to draw an [#](8B0000)Alchemy Array[#](). "
+                + "You can also use it in a water source, which is handy when placing an Undertow Array in a pool.");
 
         this.page("intro_image", () -> BookImagePageModel.create()
                 .withImages(Identifier.fromNamespaceAndPath(NeoVitae.MODID, "images/entries/alchemy_array/alchemy_array.png"))
@@ -37,25 +35,18 @@ public class ArcaneAshEntry extends EntryProvider {
 
         this.page("usage", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("To inscribe an array, hold the [#](8B0000)Arcane Scribe Tool[#]() and press [Use] upon a solid surface. "
-                + "Each inscription consumes one charge; the tool holds twenty uses before wearing out."
-                + "\\\n\\\n"
-                + "The empty array is inert. Click it with an item to place the [#](8B0000)base[#]() component. "
-                + "The design shifts if the base is recognized.");
+        this.pageText("A fresh tool has twenty uses. Make it in the Tabula Vitae with a tier 1 orb or better. Right-click the "
+                + "array with the [#](8B0000)base[#]() ingredient. If it recognizes the item, the glyph changes shape.");
 
         this.page("inputs", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("A second item placed becomes the [#](8B0000)catalyst[#](). If both are valid, "
-                + "the array awakens and its working begins. Both components are [#](8B0000)consumed[#]() "
-                + "as the array activates; nothing remains but the result of the working.\\\n\\\n"
-                + "[#](2E8B57)Watch the pattern carefully when you place the base. If the glyph changes form, "
-                + "you are on the right path.[#]()");
+        this.pageText("Add the [#](8B0000)catalyst[#]() with a second right-click. A crafting recipe produces an item. Other "
+                + "recipes may leave the array where you drew it if it has a persistent effect.");
 
         this.page("arrays", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("The arrays catalogd in this chapter range from simple [#](8B0000)crafting arrays[#]() that reshape "
-                + "matter, to complex inscriptions that forge [#](4A0080)sigils[#](), bind [#](4A0080)sentient armor[#](), "
-                + "and even bend the passage of time. Master the fundamentals, and the rest shall follow.");
+        this.pageText("To change the color of new arrays, craft your Arcane Scribe Tool with a dye. The color has no effect on "
+                + "which recipes the array accepts.");
     }
 
     @Override
@@ -65,7 +56,7 @@ public class ArcaneAshEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "The foundation of all vitaemantic craft, circles inscribed by the scribe's hand.";
+        return "Draw a circle for crafting or a lasting effect.";
     }
 
     @Override

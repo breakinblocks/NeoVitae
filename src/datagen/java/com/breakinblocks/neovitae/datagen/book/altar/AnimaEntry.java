@@ -20,32 +20,22 @@ public class AnimaEntry extends EntryProvider {
         this.page("intro", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
-        this.pageTitle("The Anima");
-        this.pageText("Beneath the surface of the world lies an invisible lattice of living energy, your "
-                + "[#](4A0080)Anima[#](). This is the network that binds your soul to every sigil you wield, every "
-                + "ritual you ignite, every vitaemantic instrument you have ever touched. Think of it as a vast, "
-                + "hidden reservoir of [#](8B0000)Essentia Vitae[#](), life-force refined and stored beyond the physical realm, "
-                + "unique to you alone.");
+        this.pageTitle("The Anima Network");
+        this.pageText("Your [#](4A0080)Anima Network[#]() holds [#](8B0000)Essentia Vitae[#]() beyond the reach of a bucket. A "
+                + "bound orb allows this reserve to be filled by the altar or an orb link.");
 
         this.page("binding", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("When you first grip a bindable item and will it to life, it imprints upon your "
-                + "[#](4A0080)Anima[#](). From that moment forward, any [#](8B0000)Essentia Vitae[#]() cost the item demands is drawn "
-                + "from your network. Should the [#](4A0080)Anima[#]() run dry, some items will take payment directly "
-                + "from your flesh instead.\\\n\\\nOther workings, such as a hungry [#](8B0000)Ritual[#]() that has "
-                + "drained you completely, inflict unceasing nausea until the ritual is silenced or your "
-                + "[#](4A0080)Anima[#]() is replenished.");
+        this.pageText("Use a new [#](8B0000)Orb of Vitae[#]() once to bind it to yourself. An orb on the altar or orb link fills "
+                + "the Anima Network of the person it's bound to.");
 
         this.page("filling", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("To fill your [#](4A0080)Anima[#](), you require an [#](8B0000)Orb of Vitae[#](), a crystallized anchor "
-                + "between your soul and the altar's power."
-                + "\n\n- Right-click with the orb in hand to sacrifice one heart for [#](8B0000)200 EV[#](). "
-                + "Near an [#](8B0000)Ara Vitae[#]() the blood flows into its basin; away from one it is kept in the "
-                + "orb's own reservoir."
-                + "\n\n- Place the orb within an [#](8B0000)Ara Vitae[#]() brimming with [#](4A0080)Essentia Vitae[#](). "
-                + "The altar pours it through the orb into your [#](4A0080)Anima[#](), limited only by your altar's "
-                + "[#](8B0000)Speed Runes[#]().");
+        this.pageText("Use a bound orb in your main hand to offer one heart. With default settings, that's "
+                + "[#](8B0000)200 EV[#]() before bonuses. If a basin within five blocks has room, the offering goes "
+                + "there. Otherwise the orb stores as much as its own tank can hold.\\\n\\\n"
+                + "To fill your [#](4A0080)Anima Network[#](), place the empty bound orb on an altar or Orb Link that has EV in its "
+                + "basin.");
 
         this.page("orb_tiers", () -> BookBloodOrbStatsPageModel.create()
                 .withTitle(this.context().pageTitle()));
@@ -55,58 +45,41 @@ public class AnimaEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("The Orb's Inner Reservoir");
-        this.pageText("Each [#](8B0000)Orb of Vitae[#]() harbors a hidden internal reservoir of "
-                + "[#](4A0080)Essentia Vitae[#](). It fills when you bleed into the orb away from an altar, "
-                + "and when you slay a creature with the orb in your off-hand."
-                + "\\\n\\\nWhen you place an orb containing stored fluid upon an "
-                + "[#](8B0000)Ara Vitae[#](), the altar drains the orb's "
-                + "reservoir at [#](B8860B)10 times[#]() the normal fill rate, rapidly refilling "
-                + "the basin. If the altar is nearly full, overflow is channeled "
-                + "into your [#](4A0080)Anima[#]() instead. Once the reservoir is empty the orb rests; "
-                + "lift it out and set it back, and the altar fills your Anima as usual.");
+        this.pageText("Place an orb carrying EV on the altar to empty it. With at least [#](8B0000)1,000 EV[#]() of "
+                + "free space in the basin, it empties at ten times the orb's normal fill rate. With less room, the "
+                + "orb directs EV to your [#](4A0080)Anima[#]() at its normal rate.\\\n\\\n"
+                + "Once the orb's tank is empty, lift it out and put it back to start drawing from the basin.");
 
         this.page("orb_harvest", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Harvest of the Slain");
-        this.pageText("Slay any creature while an [#](8B0000)Orb of Vitae[#]() rests in your off-hand, "
-                + "and the orb drinks deeply of the fallen. The victim's life force is converted into "
-                + "[#](4A0080)Essentia Vitae[#]() and drawn directly into the orb's internal reservoir "
-                + "- [#](8B0000)10 EV per point of maximum health[#]()."
-                + "\\\n\\\nA slain zombie (20 HP) yields [#](8B0000)200 EV[#](). "
-                + "An Ender Dragon (200 HP) yields [#](8B0000)2,000 EV[#](). "
-                + "The [#](B8860B)Bonus Sacrifice[#]() attribute further multiplies this harvest."
-                + "\\\n\\\n[#](2E8B57)Combine this with the orb's altar-drain behavior: "
-                + "fill the orb through combat, then place it upon the Ara Vitae to rapidly "
-                + "replenish the basin at 10x speed.[#]()");
+        this.pageText("Carry an [#](8B0000)Orb of Vitae[#]() in your off hand when you kill a creature. Each point of "
+                + "the creature's maximum health gives your orb [#](8B0000)10 EV[#](), up to the space left in its "
+                + "tank. A creature with 20 health gives 200 EV before your [#](B8860B)Bonus Sacrifice[#]() "
+                + "modifier.");
 
 
         this.page("blood_shield", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Sanguine Ward");
-        this.pageText("Any [#](8B0000)Orb of Vitae[#]() held in the off-hand may be raised as a ward. "
-                + "Hold the [#](8B0000)Blood Shield[#]() key (right-click by default, rebindable in Controls) to conjure a "
-                + "translucent barrier of crystallised [#](4A0080)Essentia Vitae[#]() before you. The ward persists for "
-                + "as long as you hold the key and vanishes the instant you release it."
-                + "\\\n\\\nWhile active, the ward turns aside [#](8B0000)ranged attacks[#]() from your front arc: "
-                + "arrows, tridents, fireballs, and all else that flies. Common shot is unmade against it, but "
-                + "a [#](8B0000)trident[#]() or [#](8B0000)Throwing Dagger[#]() is laid down at the ward's face "
-                + "to be taken up again. "
-                + "Holding it drains [#](8B0000)50 EV per second[#]() from your [#](4A0080)Anima[#](), "
-                + "and it cannot be raised at all below [#](8B0000)200 EV[#]()."
-                + "\\\n\\\n[#](2E8B57)It is a ward against arrows, not against axes. A blade will find you "
-                + "through it, as will anything striking from behind or the sides.[#]()");
+        this.pageText("Hold the [#](8B0000)Blood Shield[#]() key with an orb in your off hand to raise the "
+                + "[#](4A0080)Sanguine Ward[#](). Face incoming projectiles to block them. Tridents and Throwing "
+                + "Daggers stop at the ward where you can recover them. Melee attacks and projectiles from behind "
+                + "can still hit you.\\\n\\\n"
+                + "By default, you need [#](8B0000)200 EV[#]() in your Anima to raise the ward. Keeping it up costs "
+                + "[#](8B0000)50 EV per second[#](). Release the key to lower it.");
     }
 
     @Override
     protected String entryName() {
-        return "The Anima";
+        return "The Anima Network";
     }
 
     @Override
     protected String entryDescription() {
-        return "The invisible reservoir of EV that binds your soul to all vitaemantic works.";
+        return "Binding an orb, storing EV and raising the Sanguine Ward.";
     }
 
     @Override

@@ -21,8 +21,8 @@ public class ExperiencedUpgradeEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Experienced");
-        this.pageText("The armor learns to amplify the resonance of slain creatures, drawing forth "
-                + "greater experience from each kill. Increases XP drops up to 150%%.");
+        this.pageText("Experience orbs give you 15%% more XP at level 1. At level 10, picking up an orb is worth 150%% more than"
+                + " usual.");
 
         this.page("details", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
@@ -37,7 +37,7 @@ public class ExperiencedUpgradeEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "The armor draws deeper knowledge from each fallen foe.";
+        return "Collect more XP from experience orbs.";
     }
 
     @Override

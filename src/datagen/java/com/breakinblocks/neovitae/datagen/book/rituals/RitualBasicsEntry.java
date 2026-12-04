@@ -20,26 +20,19 @@ public class RitualBasicsEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("The Art of Ritual");
-        this.pageText("When your [#](8B0000)Ara Vitae[#]() reaches [#](B8860B)Tier 2[#](), the boundaries of [#](4A0080)Vitaemancy[#]() expand dramatically. You gain access to [#](4A0080)Rituals[#](), vast sigil-circles that channel your [#](4A0080)Anima[#]() into sustained, powerful effects upon the world itself."
-                + "\\\n\\\nTo perform a ritual, you require:"
-                + "\n\n- An [#](8B0000)Activation Crystal[#](). At [#](B8860B)Tier 2[#](), only the [#](8B0000)Weak Crystal[#]() is available."
-                + "\n\n- A [#](8B0000)Master Ritual Stone[#](). Every ritual demands exactly one at its heart.");
+        this.pageText("With a Tier 2 [#](8B0000)Ara Vitae[#](), you can make the tools for your first ritual. Start with a [#](8B0000)Master Ritual Stone[#]() and a bound [#](8B0000)Weak Activation Crystal[#](). The ritual draws its EV from the crystal owner's Anima.");
 
         this.page("requirements", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("- Sufficient [#](8B0000)Ritual Stones[#]() to form the pattern."
-                + "\n\n- A [#](8B0000)Ritual Diviner[#]() (strongly recommended). While not strictly necessary, it simplifies construction immensely."
-                + "\\\n\\\n[#](2E8B57)Press Sneak + Use with the Diviner in hand to cycle through available rituals. Check rune requirements by hovering over it in your inventory while sneaking.[#]()");
+        this.pageText("Take a [#](8B0000)Ritual Diviner[#]() and enough blank Ritual Stones for your circle. Use the Diviner in the air to choose a pattern. Sneak and use it in the air to rotate the pattern, or sneak and use it on the Master Ritual Stone to preview it.");
 
         this.page("building", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("Place a [#](8B0000)Master Ritual Stone[#](), then hold Use with the Diviner aimed at it until every stone has been placed and inscribed with the correct element.\\\n\\\n"
-                + "Finally, press Use on the [#](8B0000)Master Ritual Stone[#]() with your [#](8B0000)Activation Crystal[#]() in hand. If the circle is complete, you will feel a rush of energy; the ritual awakens.");
+        this.pageText("Use the Diviner once on the Master Ritual Stone. It'll place and inscribe the stones from your inventory. When the circle is complete, use your bound [#](8B0000)Activation Crystal[#]() on the Master Ritual Stone.");
 
         this.page("troubleshooting", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("If instead you feel a push but are too weak, your [#](4A0080)Anima[#]() lacks the [#](8B0000)Essentia Vitae[#]() needed for activation. Fill your reserves and try again."
-                + "\\\n\\\nIf the runes feel misconfigured, something obstructs or misaligns the pattern. Clear the area of blockages and reassemble the circle with care.");
+        this.pageText("If you're too weak to activate the circle, refill the crystal owner's Anima. If the runes are misconfigured, check the pattern above and below the Master Ritual Stone for a missing stone or a block in the way.");
 
         this.page("binding", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
@@ -48,7 +41,7 @@ public class RitualBasicsEntry extends EntryProvider {
 
         this.page("redstone", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("One final note: all rituals respond to a [#](8B0000)redstone[#]() signal. A lever on the [#](8B0000)Master Ritual Stone[#]() provides a simple means of silencing it. Combine this with redstone automation to ensure your rituals shut down before your [#](4A0080)Anima[#]() runs dry.");
+        this.pageText("Power a regular Master Ritual Stone with redstone to pause it. An [#](8B0000)Inverted Master Ritual Stone[#]() runs while it's powered, so you can use a button to trigger a short burst.");
     }
 
     @Override

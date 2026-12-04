@@ -20,12 +20,8 @@ public class BoundTreasuresSigilEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Sigil of Bound Treasures");
-        this.pageText("The [#](8B0000)Sigil of Bound Treasures[#]() links to a container and allows "
-                + "you to access its contents from anywhere. [#](8B0000)Shift right-click[#]() a chest, barrel, "
-                + "or any other container to bind it to the sigil. Then [#](8B0000)right-click[#]() in the air "
-                + "to open the linked container remotely at a cost of [#](4A0080)200 EV[#]().\\\n\\\n"
-                + "The linked container must be in a loaded chunk to be accessed. If the container is "
-                + "destroyed, the link is broken.");
+        this.pageText("Sneak-[#](8B0000)right-click[#]() a supported container to bind it. Use the sigil in open air to open the"
+                + " container for [#](4A0080)200 EV[#](). The target must still be there and its chunk must be loaded.");
 
         this.page("crafting", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
@@ -42,7 +38,7 @@ public class BoundTreasuresSigilEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Access a linked container from anywhere in the world.";
+        return "Open a bound container remotely.";
     }
 
     @Override

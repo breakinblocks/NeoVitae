@@ -22,33 +22,29 @@ public class DeusSanguinisUpgradeEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Deus Sanguinis");
-        this.pageText("The armor learns to live on your blood. Every blow you land feeds your soul network, and every "
-                + "blow you take is paid for from it instead of your flesh. It begins with the "
-                + "[#](8B0000)Tome of Deus Sanguinis[#]() and grows from there.");
+        this.pageText("Apply the [#](8B0000)Tome of Deus Sanguinis[#]() to a Hellforged chestplate. When you land a damaging "
+                + "hit, Blood Siphon adds EV to your network. Blood Shield spends EV from that network to absorb incoming "
+                + "damage.");
 
         this.page("effect", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("Each level grants [#](8B0000)10 Blood Siphon[#]() and [#](8B0000)10 Blood Shield[#](), to "
-                + "100 of each at level 10.\\\n\\\n"
-                + "[#](8B0000)Blood Siphon[#]() turns that percentage of the damage you deal into Essentia Vitae. "
-                + "[#](8B0000)Blood Shield[#]() prevents that percentage of the damage you take and draws "
-                + "[#](4A0080)100 EV[#]() for each point prevented. Neither goes past [#](B8860B)95%%[#]().");
+        this.pageText("Each level adds [#](8B0000)10 Blood Siphon[#]() and [#](8B0000)10 Blood Shield[#](). Both attributes "
+                + "reach 100 at level 10, but their effective percentages are capped at [#](B8860B)95%%[#]() by default. "
+                + "[#](8B0000)Blood Shield[#]() spends [#](4A0080)100 EV[#]() per point of damage it absorbs.");
 
         this.page("severance", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Anima Severance");
-        this.pageText("Blood Siphon turned on another Vitaemancer drains their soul network as well, and leaves them "
-                + "[#](8B0000)Severed[#]() for ten seconds: their network takes in no Essentia Vitae, and every cost it "
-                + "pays is doubled. No milk or totem lifts it; it must simply run its course.");
+        this.pageText("Siphoning another player also drains their network and leaves them [#](8B0000)Severed[#]() for ten "
+                + "seconds. While they're [#](8B0000)Severed[#](), they can't gain EV and their network pays double for each"
+                + " use.");
 
         this.page("training", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("[#](B8860B)Requires[#](): a [#](8B0000)Hellforged[#]() chestplate holding "
-                + "[#](B8860B)700 Upgrade Points[#](). Lesser armor rejects the tome and will not train it.\\\n\\\n"
-                + "Costs up to [#](4A0080)200 Upgrade Points[#](). It trains as your network spends Essentia "
-                + "Vitae, earning at most one lesson every ten seconds, so a flood of rituals teaches it no faster "
-                + "than steady use.");
+        this.pageText("The chestplate needs [#](B8860B)700 Upgrade Points[#]() of capacity. After you apply the tome, spending "
+                + "EV trains the upgrade. The default cooldown between training credits is ten seconds. The last level costs"
+                + " [#](4A0080)200 Upgrade Points[#]().");
 
         this.page("recipe", () -> BookTabulaVitaeRecipePageModel.create()
                 .withRecipeId1("neovitae:alchemytable/deus_sanguinis_tome"));
@@ -61,7 +57,7 @@ public class DeusSanguinisUpgradeEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Hellforged armor that feeds on the blood it spills.";
+        return "Gain EV when you hurt an enemy and spend it to absorb damage.";
     }
 
     @Override

@@ -23,7 +23,7 @@ public class RitualTinkererEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Ritual Configurator");
-        this.pageText("The [#](8B0000)Ritual Configurator[#]() is an essential instrument for the practitioner who demands mastery over their [#](4A0080)ritual circles[#](). Right-click a [#](8B0000)Master Ritual Stone[#]() with it to open its panel, which names the ritual and lists every zone it uses with that zone's current size. Hover a zone to see how far it can reach.");
+        this.pageText("Right-click the Master Ritual Stone with a [#](8B0000)Ritual Configurator[#]() to see the ritual and its zones. Hover over a zone for its maximum reach.");
 
         this.page("crafting", () -> BookCraftingRecipePageModel.create()
                 .withRecipeId1(Identifier.fromNamespaceAndPath(NeoVitae.MODID, "ritual_reader")));
@@ -35,9 +35,9 @@ public class RitualTinkererEntry extends EntryProvider {
 
         this.page("define_area", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("Rituals that draw from or deposit into a container list their [#](8B0000)chest[#](), [#](8B0000)tank[#](), or input/output zone in the panel too, so you can place that container wherever you like instead of directly atop the [#](8B0000)Master Ritual Stone[#]()."
-                + "\\\n\\\nThe Configurator also links a ritual to a [#](8B0000)Ritual Anchor[#](): right-click the anchor, then the Master Ritual Stone."
-                + "\\\n\\\n[#](2E8B57)Some rituals can be expanded far beyond their default range, but the EV cost scales to match. Tread carefully with your reserves.[#]()");
+        this.pageText("For rituals with a chest, tank or input/output zone, use the panel to move that zone to your container. Stay within the range shown for the zone.\\\n"
+                + "\\\n"
+                + "To give the whole ritual a new center, right-click a Ritual Anchor with the Configurator, then right-click the Master Ritual Stone.");
     }
 
     @Override

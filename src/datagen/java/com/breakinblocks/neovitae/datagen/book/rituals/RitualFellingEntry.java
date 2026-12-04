@@ -25,7 +25,7 @@ public class RitualFellingEntry extends EntryProvider {
                 .withMultiblockId(Identifier.fromNamespaceAndPath(NeoVitae.MODID, "ritual/felling"))
                 .withMultiblockName("Ritual of Fallen Trees")
                 .withText(this.context().pageText()));
-        this.pageText("[#](2E8B57)Use a Ritual Diviner for easier construction.[#]()");
+        this.pageText("[#](2E8B57)Use your Diviner on the Master Ritual Stone to lay out this circle.[#]()");
 
         this.page("stats", () -> BookRitualInfoPageModel.create()
                 .withText(RitualStatsHelper.generateStats("felling")));
@@ -34,7 +34,7 @@ public class RitualFellingEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("The Silent Axe");
-        this.pageText("An invisible lumberjack stalks the ritual's domain, felling every tree it finds; logs shatter, leaves scatter, and the timber is gathered into a nearby chest if one is available. Pair this with a grove ritual and saplings for an endless supply of wood.");
+        this.pageText("The circle cuts logs and leaves and collects the drops in a chest if there's one in its chest zone. Keep saplings available for replanting. A nearby [#](8B0000)Ritual of Overgrowth[#]() helps them grow.");
     }
 
     @Override

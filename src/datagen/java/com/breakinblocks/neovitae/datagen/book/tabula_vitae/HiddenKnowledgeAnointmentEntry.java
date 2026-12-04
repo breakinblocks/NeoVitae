@@ -21,10 +21,9 @@ public class HiddenKnowledgeAnointmentEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Miner's Secrets");
-        this.pageText("[#](8B0000)Miner's Secrets[#]() draws forth hidden knowledge from the stone. Blocks that normally "
-                + "release experience yield an additional 2 points per harvest. The coating is consumed only "
-                + "when this bonus experience is actually extracted."
-                + "\\\n\\\nValid items: anything in [#](8B0000)#neovitae:anointable/mining[#]().\\\n\\\nApplies: Miner's Secrets (256 exp-dropping blocks)");
+        this.pageText("[#](8B0000)Miner's Secrets[#](). Breaking a block uses a charge, even on stone. The coating "
+                + "currently spends charges without awarding bonus XP.\\\n\\\n"
+                + "Applies to [#](8B0000)#neovitae:anointable/mining[#](). A basic vial gives 256 uses.");
 
         this.page("recipe1", () -> BookTabulaVitaeRecipePageModel.create()
                 .withRecipeId1("neovitae:alchemytable/hidden_knowledge_anointment")
@@ -43,7 +42,7 @@ public class HiddenKnowledgeAnointmentEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Draws hidden experience from the earth.";
+        return "A coating for mining tools.";
     }
 
     @Override

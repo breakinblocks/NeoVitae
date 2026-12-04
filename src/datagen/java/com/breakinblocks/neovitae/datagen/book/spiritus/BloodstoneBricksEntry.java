@@ -22,11 +22,9 @@ public class BloodstoneBricksEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Bloodstone Bricks");
-        this.pageText("[#](8B0000)Bloodstone Bricks[#]() are stone saturated with crystallized life force, "
-                + "dark and warm to the touch. Beyond their unsettling beauty, they serve as the "
-                + "[#](B8860B)capstones for the Tier III Ara Vitae[#]().\\\n\\\n"
-                + "Their creation requires [#](8B0000)Weak Blood Shards[#](), obtained by placing "
-                + "[#](8B0000)Saturated Tau[#]() into the Athanor with a Sanguine Reverter.");
+        this.pageText("Combine one Weak Blood Shard with three pieces of Vitae Stone to make four [#](8B0000)Bloodstone "
+                + "Bricks[#](). To get the shard, put [#](8B0000)Strong Tau[#]() in an Athanor with a Hydration Cell and "
+                + "3,200 mB of Essentia Vitae.");
 
         this.page("recipe", () -> BookCraftingRecipePageModel.create()
                 .withRecipeId1(Identifier.fromNamespaceAndPath("neovitae", "bloodstone_brick")));
@@ -39,7 +37,7 @@ public class BloodstoneBricksEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Stone steeped in life force - decorative, and essential for the fourth Ara Vitae tier.";
+        return "Craft the capstones for the Tier III Ara Vitae.";
     }
 
     @Override

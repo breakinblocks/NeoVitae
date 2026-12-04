@@ -2,15 +2,12 @@
 
 > *Know your enemy. Then harvest it.*
 
-The corridors of the [Endless Dungeon](The-Endless-Dungeon) are patrolled by a roster of ten custom demons, collectively the **Daemonium**. They appear from trial spawners scaled by player count and drop unique trophy materials.
+Ten species of **Daemonium** inhabit the [Endless Dungeon](The-Endless-Dungeon). Their trophies go into [Hellfire Forge](Hellfire-Forge-and-Sentient-Equipment) recipes.
 
 ## Shared Behaviors
 
-Every Daemonium shares a handful of mechanical tells.
-
-- **Spawn invulnerability.** For the first 50 ticks (2.5 seconds) after spawning, a Daemonium plays a spawn animation and cannot be damaged. Trial spawners drop their occupants directly on top of you; do not waste your first sigil charge.
-- **Attack self-stun.** Heavy attacks freeze the demon's movement for the duration of the animation. This is your tell and your window.
-- **Layered sound design.** Spawn, attack, hurt, and death events stack several vanilla sounds at once. The audio is the cleanest indicator of which attack is incoming.
+- **Spawn animation**. Wait until a demon finishes emerging before you spend a charge on it. Several species are invulnerable during their first 50 ticks (2.5 seconds).
+- **Attack animations**. Watch what the demon's doing. A claw windup can hold it still, while a leaping attack carries it toward you.
 
 ## Threat Tiers
 
@@ -25,8 +22,8 @@ Every Daemonium shares a handful of mechanical tells.
 
 | Drop | Source | Use |
 | --- | --- | --- |
-| **Tainted Flesh** | All Daemonium | Risk food / crafting base |
-| **Unique trophy** | Per species (see entries below) | Locked recipes in the [Hellfire Forge](Hellfire-Forge-and-Sentient-Equipment) |
+| **Tainted Flesh** | All listed Daemonium except Animaris and Glaciaris | Food and an ingredient in Vitae Morsels |
+| **Trophy** | See each species below. Some trophies also drop from another demon. | Ingredient in [Hellfire Forge](Hellfire-Forge-and-Sentient-Equipment) recipes |
 
 See [Dungeon Mechanics](Dungeon-Mechanics) for what Tainted Flesh does and how to refine it into something less hostile to your liver.
 
@@ -36,21 +33,19 @@ See [Dungeon Mechanics](Dungeon-Mechanics) for what Tainted Flesh does and how t
 
 ### Daemonium Cruoris, The Blood Demon
 
-30 HP, 5 damage. Three attacks: **left claw**, **right claw**, and a **leap attack** that closes a 3 to 10 block gap at 1.5× damage. The leap fires roughly 40% of the time at edge-of-melee range; bait it, sidestep it, and the demon eats 75 ticks of self-stun. Its walk/run stance shifts visibly when committing to a charge.
+30 HP, 5 damage and 4 armor. Cruoris swipes with either claw. When it's running and its leap is ready, it can jump at you from over three to ten blocks away. Move aside before it lands.
 
 **Drops:** Gore-Clotted Fang, Tainted Flesh, Rotten Flesh.
 
 ### Daemonium Pestis, The Pestilence Spider
 
-30 HP, 6 damage, negligible armor. Two attacks: a **fang bite** and a **shadow lunge** that dashes through the gap and bites again at the far end. Both inflict **Poison II for 5 seconds**. Individually fragile, but they swarm; the poison stack will kill you faster than the bites do. Bring milk or a [flask](Tabula-Vitae-Flasks-and-Anointments).
+30 HP, 6 damage and 2 armor. Its fang bite and shadow lunge both inflict **Poison II for five seconds**. The lunge closes the distance, so give yourself room to sidestep.
 
 **Drops:** Venomgland Sac, Tainted Flesh, Spider Eye, String.
 
 ### Daemonium Rancoris, The Spite Phantom
 
-The dungeon's common ranged threat. Most archery-flavoured trial spawns produce Rancoris; roughly one in ten produces a Slime of Vitae instead.
-
-Spectral ranged attacker, 45 HP, 6 damage. Two attacks: a **spectral bolt** (single tracking projectile, Slowness I for 3s) and an **ectoplasmic burst** (AoE at the target's feet, 1.5× damage, Slowness II for 5s). Will kite across the room; close the gap or you take the burst point-blank.
+45 HP, 6 damage and 4 armor. A spectral bolt gives you Slowness I for three seconds. An ectoplasmic burst hits around its target for 1.5× damage and gives Slowness II for five seconds.
 
 **Drops:** Ectoplasmic Residue, Tainted Flesh, Arrows, Bone.
 
@@ -62,9 +57,9 @@ Flying, partly-phasing, 30 HP, 7 damage. Drifts through walls and through your g
 
 ### Slime of Vitae
 
-Sometimes summoned in place of Rancoris from the same trial spawners.
+Some dungeon trial spawners release Slimes of Vitae in groups of up to three.
 
-A blood-red slime of coagulated [Essentia Vitae](Blood-Orbs-and-Anima). Touch slows; **death detonation deals raw magic damage in an AoE**. Magic-immune; bring physical attacks. If **four small slimes gather**, they merge into a larger variant. Kill them faster than they clump.
+A blood-red slime of coagulated [Essentia Vitae](Blood-Orbs-and-Anima). Its touch slows you. When it dies, nearby creatures other than Slimes of Vitae receive **Instant Damage II**. Bring a physical weapon. Four small slimes near one another can merge into a larger one.
 
 ---
 
@@ -72,7 +67,7 @@ A blood-red slime of coagulated [Essentia Vitae](Blood-Orbs-and-Anima). Touch sl
 
 ### Daemonium Voraxis, The Voracious Oni
 
-60 HP, 8 damage, 6 armor, 0.28 movement. The first demon that genuinely tanks. Two attacks: **left slash** and **right slash**, both apply **Hunger II for 5 seconds**. Extended Voraxis fights force you to eat mid-combat, which is exactly when their friends close in.
+60 HP, 8 damage and 6 armor. Its left and right slashes both inflict **Hunger II for five seconds**.
 
 **Drops:** Hollow Gut, Tainted Flesh, Leather, Raw Demonite (rare).
 
@@ -82,13 +77,13 @@ A blood-red slime of coagulated [Essentia Vitae](Blood-Orbs-and-Anima). Touch sl
 
 ### Daemonium Corrodis, The Wither Knight
 
-100 HP, 8 damage, **15 armor**, 0.28 movement. Three attacks: a **sweep**, a **double sweep**, and a two-phase **slam** with wider arc. **Every hit applies Wither**, and the slam adds Weakness for 5 seconds. Armor-piercing weapons or anointments are the cleanest counter.
+100 HP, 8 damage and 15 armor. Watch for the sweep, double sweep and wider slam. All three can inflict Wither. The slam can also give you Weakness for five seconds.
 
 **Drops:** Blight Marrow, Raw Demonite, Tainted Flesh, Bone, Wither Skeleton Skull (rare).
 
 ### Daemonium Fervidis, The Undying Brute
 
-150 HP, 12 damage, 10 armor. Three modes: **decay swing** (basic melee), **revenant smash** (leap slam at 1.5× damage), and the **bear stance**, a defensive posture granting **Resistance II for 2.5s and near-invulnerability**. Wait the stance out; do not waste cooldowns into it.
+150 HP, 12 damage and 10 armor. Fervidis can follow its melee swing with a leaping smash. Watch for the **bear stance** after a hit. For 2.5 seconds it gains **Resistance III** and heals 5 HP when it takes damage. Save your next swing until the stance ends.
 
 **Drops:** Revenant Plate, Gore-Clotted Fang (rare), Raw Demonite, Tainted Flesh, Gold Ingot.
 
@@ -108,8 +103,6 @@ The Foreman is a unique Daemonium Doloris variant that spawns once per dungeon, 
 - Hosts a vanilla **boss bar** while alive.
 - On death, drops a clutch of **Mine Dungeon Keys**, which open the deeper sealed doors inside the Mines. The trial spawners inside the Mines can drop them too.
 
-Treat it as a boss fight, not an elite encounter. Bring [sigils](Sigils) and [sentient weaponry](Hellfire-Forge-and-Sentient-Equipment); attempt it under-equipped at your peril.
-
 ---
 
 ## Apex Tier
@@ -120,25 +113,21 @@ Treat it as a boss fight, not an elite encounter. Bring [sigils](Sigils) and [se
 
 - **Fireball** at long range: Large Fireball at 1.5× velocity.
 - **Ground Slam** when in front and within 4.2 blocks: AoE at your feet, ignites for 5s.
-- **Sword Slash** at other ranges below 25 blocks: **Slowness IV for 3s**, then **four hits over 16 ticks**, each resetting your i-frames and refreshing fire. The slowness locks you in the multi-hit.
+- **Sword Slash** slows you with **Slowness V for three seconds**. The follow-up hits reset your damage immunity and renew the fire.
 
-Stay off-arc when close. Stay behind cover when far. Anywhere in between is the kill zone.
-
-**Drops:** Cinder Heart Fragment, Tainted Flesh, Blaze Rod (rare).
+**Drops:** Cinder Heart Fragment, Tainted Flesh, Raw Demonite and Blaze Rod.
 
 ### Daemonium Glaciaris, The Ice Colossus
-
-The single most dangerous creature in the dungeon.
 
 250 HP, 10 base damage, 8 armor, 0.2 movement. Six attacks:
 
 - **Basic ice projectile**: 10 damage, Slowness II for 2s.
-- **Ice Beam**: channelled ~5s, 0.25 damage/tick + Slowness III refresh. Locks disengagement.
+- **Ice Beam** lasts 45 ticks (2.25 seconds). Every fourth tick it attempts 0.25 damage and refreshes Slowness III.
 - **Rose Toss**: thrown ice rose, 10 damage, Slowness III for 3s.
 - **Shards Burst**: close-range AoE, 15 damage, Slowness IV for 3s.
-- **Wall Summon**: temporary ice wall and ice golem as area denial.
-- **Mist Phase**: 20 seconds of full invulnerability while repositioning.
+- **Wall Summon** heals Glaciaris for 20 HP. Look for the burst of snow and sparks.
+- **Mist Phase** protects Glaciaris from ordinary damage for 396 ticks (19.8 seconds).
 
-Drops the rare **Permafrost Core** required for the most powerful [Hellfire Forge](Hellfire-Forge-and-Sentient-Equipment) recipes, including the **Sigil of the Damned**. Plan the fight around the mist phase.
+Its **Permafrost Core** goes into the **Sigil of the Damned** and the **Grand Spiritus Gem** at the [Hellfire Forge](Hellfire-Forge-and-Sentient-Equipment).
 
 **Drops:** Permafrost Core, Frozen Marrow Shard (rare), Raw Demonite, Blue Ice.

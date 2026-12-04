@@ -20,10 +20,10 @@ public class VoidingAnointmentEntry extends EntryProvider {
         this.page("intro", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
-        this.pageTitle("Void Essence");
-        this.pageText("[#](8B0000)Void Essence[#]() consigns worthless materials to oblivion the instant they are broken, "
-                + "stone, dirt, netherrack, and other mundane refuse simply cease to exist.\\\n\\\n"
-                + "Valid items: anything in [#](8B0000)#neovitae:anointable/mining[#]().\\\n\\\nApplies: Voiding I (256 blocks)");
+        this.pageTitle("Voiding Essence");
+        this.pageText("[#](8B0000)Voiding Essence[#](). Voiding discards drops from blocks tagged as mundane. Check which "
+                + "blocks qualify before mining materials you want to keep.\\\n\\\n"
+                + "Applies to [#](8B0000)#neovitae:anointable/mining[#](). A basic vial gives 256 uses.");
 
         this.page("recipe1", () -> BookTabulaVitaeRecipePageModel.create()
                 .withRecipeId1("neovitae:alchemytable/voiding_anointment")
@@ -34,12 +34,12 @@ public class VoidingAnointmentEntry extends EntryProvider {
 
     @Override
     protected String entryName() {
-        return "Void Essence";
+        return "Voiding Essence";
     }
 
     @Override
     protected String entryDescription() {
-        return "Consigns worthless blocks to oblivion.";
+        return "Discards drops from mundane blocks.";
     }
 
     @Override

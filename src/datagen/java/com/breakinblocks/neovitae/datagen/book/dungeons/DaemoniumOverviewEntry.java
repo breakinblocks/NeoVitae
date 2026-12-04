@@ -20,11 +20,7 @@ public class DaemoniumOverviewEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("The Daemonium");
-        this.pageText("The [#](4A0080)Demon Realm[#]() is home to creatures unlike anything found on the surface. "
-                + "Practitioners call them [#](8B0000)Daemonium[#](); twisted entities of malice that guard "
-                + "the halls and mines of the endless depths.\\\n\\\n"
-                + "They come in many forms, from shambling fodder to towering brutes, and each carries "
-                + "within it fragments of power that a resourceful vitaemancer can harvest.");
+        this.pageText("The [#](8B0000)Daemonium[#]() haunt the rooms and mines of the Demon Realm. Watch how each one moves. A clawed Cruoris can leap the gap between you, while a Rancoris can hit you from across the room.");
 
         this.page("tiers", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
@@ -40,9 +36,7 @@ public class DaemoniumOverviewEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Spoils of the Damned");
-        this.pageText("Every Daemonium drops [#](8B0000)Tainted Flesh[#](), an edible but risky food source.\\\n\\\n"
-                + "More importantly, each species carries a [#](8B0000)unique trophy material[#]() that serves "
-                + "as a crafting component for powerful items unavailable through any other means.");
+        this.pageText("Most Daemonium can drop [#](8B0000)Tainted Flesh[#](). Animaris and Glaciaris have different drops. Each species also has a characteristic trophy, such as Animus Motes from Animaris or Permafrost Cores from Glaciaris.");
     }
 
     @Override

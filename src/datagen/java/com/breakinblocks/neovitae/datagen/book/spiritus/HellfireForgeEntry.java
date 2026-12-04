@@ -24,11 +24,9 @@ public class HellfireForgeEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Hellfire Forge");
-        this.pageText("The [#](8B0000)Hellfire Forge[#]() stands as a second pillar of the art, twin to the "
-                + "[#](8B0000)Ara Vitae[#]() itself. Where the altar works with [#](4A0080)Essentia Vitae[#](), the Forge "
-                + "consumes [#](8B0000)Spiritus[#](), reshaping raw malice into [#](8B0000)Sentient Tools[#](), "
-                + "[#](8B0000)Spiritus Gems[#](), [#](8B0000)Arcane Ash[#](), reagents, and many things besides.\\\n\\\n"
-                + "No practitioner of [#](4A0080)Vitaemancy[#]() can progress far without one.");
+        this.pageText("Put the ingredients in the [#](8B0000)Hellfire Forge[#]() and a spiritus gem with spiritus in it inside its fuel slot. Check both "
+                + "numbers on the recipe. The forge may need more [#](8B0000)Spiritus[#]() to start than it actually spends as each "
+                + "recipe has a minimum required amount and a consumed amount.");
 
         this.page("crafting", () -> BookCraftingRecipePageModel.create()
                 .withRecipeId1(Identifier.fromNamespaceAndPath(NeoVitae.MODID, "hellfire_forge")));
@@ -44,22 +42,16 @@ public class HellfireForgeEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Drawing from the Aura");
-        this.pageText("Crafting in the Forge spends the [#](8B0000)Spiritus[#]() held in its [#](8B0000)Spiritus Gem[#](). "
-                + "Left to itself that reserve would soon run dry, so the Forge draws upon its surroundings: a gem "
-                + "seated in the Forge steadily drinks [#](8B0000)Spiritus[#]() from the chunk's [#](4A0080)Aura[#](), at "
-                + "the same pace a [#](8B0000)Spiritus Crucible[#]() would fill it.\\\n\\\n"
-                + "[#](2E8B57)Feed the local Aura with a Crystallum Fractura farm and the Forge can craft "
-                + "unattended, its gem refilling as quickly as it is spent.[#]()");
+        this.pageText("A gem in the fuel slot also draws compatible [#](8B0000)Spiritus[#]() from the chunk. If your forge keeps"
+                + " stopping, check the local [#](4A0080)Aura[#]() and the recipe's minimum before replacing the gem.");
 
         this.page("automation", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Automating the Forge");
-        this.pageText("Every slot of the Forge, the gem slot included, can be opened to any side for hoppers and pipes. "
-                + "Click an empty slot, then toggle the side buttons that appear: green sides reach that slot, red "
-                + "sides do not. By default each ingredient slot takes its own side, the gem the top, and the output "
-                + "the bottom. With the output slot chosen, right-click a side to push finished items out of it.\\\n\\\n"
-                + "[#](2E8B57)The Sanguine Crafter can also work Forge recipes, many at a time.[#]()");
+        this.pageText("Click an empty slot in the menu to configure its sides. Green allows hopper or pipe access and red blocks"
+                + " it. By default the gem uses the top face and output uses the bottom. Select the output slot and "
+                + "right-click a side to push finished items that way.");
     }
 
     @Override
@@ -69,7 +61,7 @@ public class HellfireForgeEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "The infernal anvil where Spiritus is shaped into power.";
+        return "Craft with Spiritus and refill a gem from the Aura.";
     }
 
     @Override

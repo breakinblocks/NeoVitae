@@ -24,7 +24,7 @@ public class RitualSimpleDungeonEntry extends EntryProvider {
                 .withMultiblockId(Identifier.fromNamespaceAndPath(NeoVitae.MODID, "ritual/simple_dungeon"))
                 .withMultiblockName("Breaching the Edge of Demon Realm")
                 .withText(this.context().pageText()));
-        this.pageText("[#](2E8B57)Use a Ritual Diviner for easier construction.[#]()");
+        this.pageText("[#](2E8B57)Use your Diviner on the Master Ritual Stone to lay out this circle.[#]()");
 
         this.page("stats", () -> BookRitualInfoPageModel.create()
                 .withText(RitualStatsHelper.generateStats("simple_dungeon")));
@@ -33,11 +33,7 @@ public class RitualSimpleDungeonEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("A Crack in the Veil");
-        this.pageText("A [#](2E8B57)one-shot[#]() rite. It consumes a large pool of [#](8B0000)EV[#]() and "
-                + "assembles a complete [#](8B0000)Starter tier dungeon[#]() structure at the Master Ritual Stone, "
-                + "the entry tier of the Demon Realm experience.\\\n\\\n"
-                + "Choose your spot carefully; the dungeon is placed in the world, not opened as a portal. "
-                + "Once assembled, the ritual ends and the Master Ritual Stone deactivates.");
+        this.pageText("Clear space around the Master Ritual Stone for the entrance. The rite leaves an [#](8B0000)Inversion Pillar[#]() here and builds the Antechamber in the dungeon dimension. Right-click the pillar to enter. There's another on the far side to bring you back.");
     }
 
     @Override
@@ -47,7 +43,7 @@ public class RitualSimpleDungeonEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Generates a Starter tier dungeon at the ritual stone.";
+        return "Builds the entrance to the Antechamber.";
     }
 
     @Override

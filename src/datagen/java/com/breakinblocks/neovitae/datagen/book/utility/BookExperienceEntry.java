@@ -23,10 +23,7 @@ public class BookExperienceEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Tome of Peritia");
-        this.pageText("The [#](8B0000)Tome of Peritia[#]() is a vessel for captured wisdom. Within its pages, "
-                + "your accumulated experience crystallizes into a form that cannot be lost to death.\\\n\\\n"
-                + "[#](2E8B57)Use the Tome to open it. Store or withdraw one, five, ten, fifty or a hundred "
-                + "levels at a stroke, or empty yourself into it entirely.[#]()");
+        this.pageText("Use the [#](8B0000)Tome of Peritia[#]() to put experience into the book or take it back. Transfer 1, 5, 10, 50 or 100 levels at a time, or choose the button for all of them. Stored experience stays with the tome. Keep the tome somewhere you can recover it.");
 
         this.page("recipe", () -> BookCraftingRecipePageModel.create()
                 .withRecipeId1(Identifier.fromNamespaceAndPath(NeoVitae.MODID, "experience_tome"))
@@ -37,10 +34,7 @@ public class BookExperienceEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Wearing the Tome");
-        this.pageText("With the Curios API present, you may equip the Tome as a charm upon your person, "
-                + "freeing your hands for more pressing matters.\\\n\\\n"
-                + "[#](2E8B57)If you find yourself wanting more charm slots, the Sigil of Holding "
-                + "or the Socketed Upgrade for Sentient Armor may serve you well.[#]()");
+        this.pageText("With Curios installed, you can wear the [#](8B0000)Tome of Peritia[#]() in a charm slot.");
     }
 
     @Override
@@ -50,7 +44,7 @@ public class BookExperienceEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "A repository for experience, safe from the grasp of death.";
+        return "Store your experience in a book.";
     }
 
     @Override

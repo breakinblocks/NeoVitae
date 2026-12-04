@@ -22,29 +22,26 @@ public class ReinforcedSelfSacrificeRuneEntry extends EntryProvider {
         this.page("intro", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
-        this.pageTitle("Reinforced Rune of Self-Sacrifice");
-        this.pageText("Strengthened with [#](8B0000)Netherite Scrap[#]() and [#](8B0000)Intricate Hellforged Parts[#]() "
-                + "from the [#](4A0080)Demon Realm[#](), this rune doubles the reward for your own blood, "
-                + "[#](8B0000)+20%%[#]() per rune, additively. Each wound you inflict upon yourself yields twice "
-                + "the [#](4A0080)Essentia Vitae[#]() of the lesser inscription.");
+        this.pageTitle("Reinforced Rune of Self Sacrifice");
+        this.pageText("Each reinforced rune adds [#](8B0000)20%%[#]() of the base EV when this altar receives your "
+                + "blood.");
 
         this.page("recipe", () -> BookCraftingRecipePageModel.create()
                 .withRecipeId1(Identifier.fromNamespaceAndPath(NeoVitae.MODID, "rune_2_sacrifice_self")));
 
         this.page("reversion", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("[#](2E8B57)Should you have need of the base rune again, the Athanor can strip the "
-                + "reinforcement and return it to its original form.[#]()");
+        this.pageText("[#](2E8B57)Use a Sanguine Reverter in the Athanor to recover the base rune.[#]()");
     }
 
     @Override
     protected String entryName() {
-        return "Reinforced Rune of Self-Sacrifice";
+        return "Reinforced Rune of Self Sacrifice";
     }
 
     @Override
     protected String entryDescription() {
-        return "A rune tempered in hellfire, doubling the yield of your own spilled blood.";
+        return "Adds 20%% to the base yield of your own blood.";
     }
 
     @Override

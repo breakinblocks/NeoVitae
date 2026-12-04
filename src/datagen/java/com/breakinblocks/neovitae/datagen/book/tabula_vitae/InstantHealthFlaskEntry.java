@@ -26,9 +26,9 @@ public class InstantHealthFlaskEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Instant Health");
-        this.pageText("The [#](8B0000)Instant Health[#]() elixir is no gentle salve; it floods the body with raw "
-                + "vitality, restoring 4 health per level in an instant. Against the [#](8B0000)undead[#](), "
-                + "this same vitality becomes anathema, dealing 4 points of harm per level instead.");
+        this.pageText("A full dose of [#](8B0000)Instant Health I[#]() restores four health points, or two hearts. "
+                + "Against undead creatures it deals six magic damage instead. Each higher level doubles those "
+                + "amounts.");
 
         this.page("recipe1", () -> BookFlaskRecipePageModel.create()
                 .withRecipeId1("neovitae:flask/health")
@@ -44,7 +44,7 @@ public class InstantHealthFlaskEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "A surge of raw vitality, instant and potent.";
+        return "Heals the living and harms the undead.";
     }
 
     @Override

@@ -22,10 +22,7 @@ public class DemonLanternEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Demon Lantern");
-        this.pageText("Take a [#](8B0000)Blood Lantern[#]() back to the [#](8B0000)Hellfire Forge[#]() "
-                + "and let the demonic fires work it over, and its crimson flame curdles into the same "
-                + "restless hue worn by [#](8B0000)Sentient Armor[#](). The [#](8B0000)Demon Lantern[#]() "
-                + "still wards away timid life, but it no longer merely quiets a place. It [#](8B0000)stirs[#]() it.");
+        this.pageText("Reforge a Blood Lantern in the [#](8B0000)Hellfire Forge[#]() and its crimson flame takes on the shifting colors of Sentient Armor. The Demon Lantern keeps the passive-spawn ward and draws hostile creatures to nearby floors.");
 
         this.page("recipe", () -> BookHellfireForgeRecipePageModel.create()
                 .withRecipeId1(Identifier.fromNamespaceAndPath("neovitae", "hellfire_forge/demon_lantern"))
@@ -38,27 +35,13 @@ public class DemonLanternEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("A Hungry Glow");
-        this.pageText("Within sixteen blocks the lantern still smothers [#](8B0000)passive and ambient[#]() "
-                + "spawns, but it now forces [#](8B0000)hostile[#]() ones into being across the same span, "
-                + "wringing extra births from every surface around it. [#](2E8B57)It pays no mind to the "
-                + "light[#](); a brightly lit hall will seethe with monsters all the same.\\\n\\\n"
-                + "It feeds on the [#](4A0080)Spiritus[#]() steeped into the surrounding land, of any aspect: "
-                + "barren ground stirs only once every few seconds, while a chunk saturated to five hundred motes "
-                + "seethes anew every tick. From time to time it draws a "
-                + "single mote of a random aspect down into itself as payment. Though it shines like a lantern, "
-                + "it casts [#](2E8B57)no true light[#]() - the glow will neither brighten your halls nor "
-                + "calm the dark it stirs.");
+        this.pageText("With EV to burn, the lantern looks for solid floors up to eight blocks away horizontally, from its own height to four blocks below. Leave two spaces clear above each floor. It chooses monsters from the local biome. It stops adding them when 40 monsters fill the nearby area and won't summon any on Peaceful.");
 
         this.page("upkeep", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("A Steady Toll");
-        this.pageText("The lantern [#](2E8B57)binds to whoever sets it down[#]() (or right-click it in hand "
-                + "beforehand to bind it for another), drawing thereafter on that soul's "
-                + "[#](4A0080)Soul Network[#](): a steady toll of [#](4A0080)Essentia Vitae[#]() each second it "
-                + "runs, falling dormant the moment the well runs dry.\\\n\\\n"
-                + "Feed it a [#](8B0000)redstone[#]() signal and it falls still; while powered it neither wards "
-                + "nor stirs nor feeds.");
+        this.pageText("The lantern consumes [#](8B0000)20 EV per second[#]() by default from its bound owner's Anima network. Applying a redstone signal will pause it. Spiritus in the chunk shortens the interval from 100 ticks with none to one tick with 500 total. Each activation has a 0.05%% chance to spend one point of an available aspect.");
     }
 
     @Override
@@ -68,7 +51,7 @@ public class DemonLanternEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "A Blood Lantern reforged to seethe with hostile life and feed on spiritus.";
+        return "A Blood Lantern reforged to bring forth hostile life and runs on spiritus.";
     }
 
     @Override

@@ -20,62 +20,47 @@ public class ExplosiveChargesEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Explosive Charges");
-        this.pageText("Mining by hand and felling trees one swing at a time; such drudgery is beneath a "
-                + "practitioner of [#](4A0080)Vitaemancy[#](). You have devised something far more elegant: compact "
-                + "charges of compressed Spiritus that detonate on contact. Hurl them at offending stone, timber, "
-                + "or anything else you wish unmade, and wait for the satisfying ignition.");
+        this.pageText("Throw a charge at the face you want to work. Shaped charges excavate an area, while the specialized "
+                + "charges follow matching blocks.");
 
         this.page("anointments", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("Each charge can be further enhanced by [#](8B0000)Anointing[#]() it with certain reagents and "
-                + "a measure of Spiritus:\n\n"
-                + "- [#](B8860B)Fortunate[#](): broken blocks yield Fortune loot.\n\n"
-                + "- [#](B8860B)Heated Tool[#](): broken blocks are smelted on the spot.\n\n"
-                + "- [#](B8860B)Soft Touch[#](): broken blocks are affected by Silk Touch.\n\n"
-                + "- [#](B8860B)Voiding[#](): worthless debris is annihilated rather than dropped.");
+        this.pageText("Anoint a charge for Fortune drops, automatic smelting, Silk Touch or voiding unwanted drops. Check the "
+                + "recipe for the charge you plan to use.");
 
         this.page("shaped_charge", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Shaped Charge");
-        this.pageText("Obliterates a [#](B8860B)7x7x7[#]() cube on the face it strikes, dropping all blocks as though "
-                + "mined with a pickaxe. It cuts through Obsidian with ease and provides a most gratifying "
-                + "concussion.\\\n\\\n"
-                + "Anointable: Voiding, Heated Tool, Soft Touch, Fortunate.");
+        this.pageText("A Shaped Charge works a seven-block-wide cube from the face it hits. It supports Voiding, Heated Tool, "
+                + "Soft Touch and Fortunate.");
 
         this.page("aug_shaped_charge", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Augmented Shaped Charge");
-        this.pageText("A direct improvement. Destroys an [#](B8860B)11x11x11[#]() cube on the impacted face, and may "
-                + "be anointed with [#](B8860B)Fortune II[#]() as well.\\\n\\\n"
-                + "Anointable: Voiding, Heated Tool, Soft Touch, Fortunate, Fortunate II.");
+        this.pageText("The Augmented Shaped Charge works an eleven-block-wide cube. It also accepts Fortunate II.");
 
         this.page("deforester", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Deforester Charge");
-        this.pageText("Purpose-built for timber. Strike a log or leaf block, and up to [#](B8860B)four stacks[#]() of wood "
-                + "come crashing down, with leaves stripped away in the process. Even the mightiest jungle "
-                + "giants fall in moments.\\\n\\\n"
-                + "Anointable: Voiding, Heated Tool, Soft Touch, Fortunate, Fortunate II.");
+        this.pageText("A Deforester Charge targets timber and foliage when it strikes a log or leaves. Use it to clear a stand "
+                + "of trees.");
 
         this.page("controlled", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Controlled Charge");
-        this.pageText("Destroys only blocks [#](B8860B)identical to the block it strikes[#](), seeking outward from "
-                + "the point of impact. Consumes up to [#](B8860B)four stacks[#]() of matching blocks.\\\n\\\n"
-                + "Anointable: Voiding, Heated Tool, Soft Touch, Fortunate, Fortunate II.");
+        this.pageText("Use a Controlled Charge on a vein. It follows connected blocks matching the one you hit, up to 256 "
+                + "blocks.");
 
         this.page("fungal", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Fungal Charge");
-        this.pageText("Designed for the great mushrooms of the Overworld and the Nether. Capable of consuming "
-                + "up to [#](B8860B)four stacks[#]() of fungal material, though you would be hard-pressed to find a "
-                + "specimen that large.\\\n\\\n"
-                + "Anointable: Voiding, Heated Tool, Soft Touch, Fortunate, Fortunate II.");
+        this.pageText("Use a Fungal Charge on a giant mushroom or compatible fungus to harvest connected fungal blocks. Its "
+                + "limit is 256 blocks.");
     }
 
     @Override
@@ -85,7 +70,7 @@ public class ExplosiveChargesEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Compact demolition devices fueled by Spiritus and enhanced by anointment.";
+        return "Choose a charge for the blocks you want to harvest.";
     }
 
     @Override

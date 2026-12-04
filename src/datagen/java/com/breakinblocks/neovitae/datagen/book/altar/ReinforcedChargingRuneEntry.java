@@ -23,18 +23,15 @@ public class ReinforcedChargingRuneEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Reinforced Charging Rune");
-        this.pageText("Hardened with [#](8B0000)Netherite Scrap[#]() and [#](8B0000)Intricate Hellforged Parts[#]() from "
-                + "the [#](4A0080)Demon Realm[#](), this rune doubles the Charging Rune's potency in every regard "
-                + ", both the rate at which [#](4A0080)Essentia Vitae[#]() is stored during idle moments and the "
-                + "maximum charge the rune can hold.");
+        this.pageText("Each reinforced rune stores [#](8B0000)20 EV per pulse[#]() before Speed bonuses. It contributes "
+                + "the same storage capacity as an ordinary Charging Rune.");
 
         this.page("recipe", () -> BookCraftingRecipePageModel.create()
                 .withRecipeId1(Identifier.fromNamespaceAndPath(NeoVitae.MODID, "rune_2_charging")));
 
         this.page("reversion", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("[#](2E8B57)Should you have need of the base rune again, the Athanor can strip the "
-                + "reinforcement and return it to its original form.[#]()");
+        this.pageText("[#](2E8B57)Use a Sanguine Reverter in the Athanor to recover the base rune.[#]()");
     }
 
     @Override
@@ -44,7 +41,7 @@ public class ReinforcedChargingRuneEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "A rune tempered in hellfire, doubling both charge rate and storage.";
+        return "Doubles the charging rate per slot.";
     }
 
     @Override

@@ -24,7 +24,7 @@ public class RitualZephyrEntry extends EntryProvider {
                 .withMultiblockId(Identifier.fromNamespaceAndPath(NeoVitae.MODID, "ritual/zephyr"))
                 .withMultiblockName("The Gathering")
                 .withText(this.context().pageText()));
-        this.pageText("[#](2E8B57)Use a Ritual Diviner for easier construction.[#]()");
+        this.pageText("[#](2E8B57)Use your Diviner on the Master Ritual Stone to lay out this circle.[#]()");
 
         this.page("stats", () -> BookRitualInfoPageModel.create()
                 .withText(RitualStatsHelper.generateStats("zephyr")));
@@ -33,7 +33,7 @@ public class RitualZephyrEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("The Hoarder's Breeze");
-        this.pageText("A gentle but persistent wind sweeps through the ritual's domain, gathering every loose item it finds. With a [#](8B0000)chest[#]() atop the Master Ritual Stone, items anywhere in range are drawn straight into it the moment they appear, even from behind walls. Once the chest is full, the wind drops whatever no longer fits on top of it. Without a chest, the wind carries everything to you. No dropped treasure escapes its notice, an invaluable companion to mob farms, tree felling rituals, or any operation that scatters its bounty across the ground.");
+        this.pageText("With a chest on the Master Ritual Stone, the wind gathers loose items throughout the ritual's reach, even through walls. Anything that won't fit lands on the chest. Without a chest, the wind draws items toward the ritual's owner if they're present. Put a [#](8B0000)Tome of Peritia[#]() in the chest's first slot to collect nearby experience orbs.");
     }
 
     @Override

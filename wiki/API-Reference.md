@@ -1,8 +1,8 @@
 # API Reference
 
-Full per-system reference for the Neo Vitae addon API on NeoForge 1.21.1. For setup, packaging notes, and quick examples see [API Overview](API-Overview). For the player-facing side of these systems see [Rituals](Rituals), [Sigils](Sigils), and [Sentient Armor](Sentient-Armor).
+The signatures below use the NeoForge 1.21.1 API. For setup, packaging notes, and quick examples see [API Overview](API-Overview). For the player-facing side of these systems see [Rituals](Rituals), [Sigils](Sigils), and [Sentient Armor](Sentient-Armor).
 
-The main entry point is `NeoVitaeAPI.getInstance()`, which returns an `INeoVitaeAPI` once Neo Vitae has finished common setup. Its top-level surface is:
+Call `NeoVitaeAPI.getInstance()` after NeoVitae initializes its API. An earlier call throws `IllegalStateException`. Use these accessors to reach each system.
 
 | Method | Return Type | Description |
 |--------|-------------|-------------|
@@ -11,7 +11,7 @@ The main entry point is `NeoVitaeAPI.getInstance()`, which returns an `INeoVitae
 | `getRuneRegistry()` | `IAltarRuneRegistry` | Altar rune registry |
 | `getTranquilityHandler()` | `ITranquilityHandler` | Tranquility lookup |
 | `getSpiritusHandler()` | `ISpiritusHandler` | Chunk-based spiritus handler |
-| `getPlayerWillHandler()` | `IPlayerSpiritusHandler` | Inventory-level spiritus handler |
+| `getPlayerSpiritusHandler()` | `IPlayerSpiritusHandler` | Inventory-level spiritus handler |
 | `getApiVersion()` | `String` | API version string |
 
 ```java
@@ -64,7 +64,7 @@ int added = anima.add(AnimaTicket.create(500), 10000);
 
 **Package** `com.breakinblocks.neovitae.api.soul`
 
-Tracks the EV amount for a transaction. The type is retained for future logging hooks.
+An `AnimaTicket` carries the amount of EV to add, set or drain.
 
 | Method | Return Type | Description |
 |--------|-------------|-------------|
@@ -100,11 +100,11 @@ Spiritus is a per-chunk aura with five aspects. The aspect enum `SpiritusType` i
 
 **Package** `com.breakinblocks.neovitae.api.spiritus`
 
-All mutating methods are server-side only and no-op on the client.
+Make changes on the server so the chunk's stored Spiritus updates.
 
 | Method | Return Type | Description |
 |--------|-------------|-------------|
-| `getCurrentWill(Level, BlockPos, SpiritusType)` | `double` | Current aspect amount |
+| `getCurrentSpiritus(Level, BlockPos, SpiritusType)` | `double` | Current aspect amount |
 | `getTotalSpiritus(Level, BlockPos)` | `double` | Sum across aspects |
 | `getMaxSpiritus(Level, BlockPos, SpiritusType)` | `double` | Effective maximum |
 | `getBaseMaxSpiritus(SpiritusType)` | `double` | Base maximum from config |
@@ -113,12 +113,12 @@ All mutating methods are server-side only and no-op on the client.
 | `addMaxBonus(Level, BlockPos, SpiritusType, double)` | `double` | Adjusts per-chunk bonus; returns new value |
 | `addSpiritus(Level, BlockPos, SpiritusType, double)` | `double` | Adds aspect to the chunk |
 | `drainSpiritus(Level, BlockPos, SpiritusType, double)` | `double` | Drains aspect from the chunk |
-| `fillWillToAmount(Level, BlockPos, SpiritusType, double)` | `double` | Fills aspect up to a target |
-| `getDominantWillType(Level, BlockPos)` | `SpiritusType` | Aspect with the highest amount |
+| `fillSpiritusToAmount(Level, BlockPos, SpiritusType, double)` | `double` | Fills aspect up to a target |
+| `getDominantSpiritusType(Level, BlockPos)` | `SpiritusType` | Aspect with the highest amount |
 | `hasSpiritus(Level, BlockPos)` | `boolean` | Whether the chunk has any aspect |
 | `getFillRatio(Level, BlockPos, SpiritusType)` | `double` | `current / max` |
-| `queryWill(Level, BlockPos, double threshold)` | `SpiritusState` | Snapshot with batched usage tracking |
-| `transferWill(Level, ChunkPos, ChunkPos, SpiritusType, double)` | `double` | Moves aspect between chunks |
+| `querySpiritus(Level, BlockPos, double threshold)` | `SpiritusState` | Snapshot with batched usage tracking |
+| `transferSpiritus(Level, ChunkPos, ChunkPos, SpiritusType, double)` | `double` | Moves aspect between chunks |
 
 ### SpiritusHandler
 
@@ -130,7 +130,7 @@ Default implementation; available as `SpiritusHandler.INSTANCE`. Addons should u
 
 **Package** `com.breakinblocks.neovitae.api.spiritus`
 
-Per-aspect snapshot with batch draining; produced by `ISpiritusHandler.queryWill`.
+Per-aspect snapshot with batch draining; produced by `ISpiritusHandler.querySpiritus`.
 
 | Method | Return Type | Description |
 |--------|-------------|-------------|
@@ -145,7 +145,7 @@ Per-aspect snapshot with batch draining; produced by `ISpiritusHandler.queryWill
 ```java
 ISpiritusHandler spiritus = NeoVitaeAPI.getInstance().getSpiritusHandler();
 SpiritusState state = spiritus.querySpiritus(level, pos, 0.5);
-if (state.hasDefault()) {
+if (state.hasRaw()) {
     state.use(SpiritusType.RAW, 0.1);
 }
 state.drain(level, pos);
@@ -235,7 +235,7 @@ if (altar != null) {
 
 | Method | Return Type | Description |
 |--------|-------------|-------------|
-| `getFluidHandler()` | `IFluidHandler` | Fluid handler |
+| `getFluidHandler()` | `IFluidHandler` | Fluid handler on 1.21.1. The 26.1.2 return type is `ResourceHandler<FluidResource>`. |
 | `checkTier()` | `void` | Forces a structure rescan |
 
 ### AraVitaeRecipe
@@ -274,18 +274,22 @@ AraVitaeRecipe(Ingredient input, ItemStack result,
 | `getSerializer()` | `RecipeSerializer<?>` | Abstract; supplied by subclasses |
 | `getType()` | `RecipeType<?>` | Abstract; supplied by subclasses |
 
-JSON:
+On 26.1.2, `assemble` takes the recipe input alone and `getResultTemplate()` exposes the output template. The example below is the shipped 1.21.1 Weak Orb recipe.
 
 ```json
 {
   "type": "neovitae:ara_vitae_recipe",
-  "input": {"item": "minecraft:diamond"},
-  "output": {"id": "neovitae:weak_blood_orb"},
-  "minTier": 1,
   "bloodNeeded": 2000,
-  "craftSpeed": 5,
-  "drainSpeed": 1,
-  "copyInputComponents": false
+  "craftSpeed": 10,
+  "drainSpeed": 0,
+  "input": {
+    "tag": "c:gems/diamond"
+  },
+  "minTier": 0,
+  "output": {
+    "count": 1,
+    "id": "neovitae:blood_orb_weak"
+  }
 }
 ```
 
@@ -330,7 +334,7 @@ Altar runes grant the Ara Vitae stat bonuses. Built-in types are `EnumAltarRuneT
 | `DISPLACEMENT` | Multiplies fluid I/O rate |
 | `CAPACITY` | Increases blood capacity |
 | `AUGMENTED_CAPACITY` | Multiplies capacity bonus (compounds) |
-| `ORB` | Increases soul network fill rate |
+| `ORB` | Raises the Anima capacity limit while a bound orb fills at this altar |
 | `ACCELERATION` | Reduces tick rate for altar operations |
 | `CHARGING` | Enables and increases stored charge |
 
@@ -396,6 +400,8 @@ public record RuneInstance(BlockPos pos, Block block, @Nullable BlockEntity bloc
 ```
 
 ### Worked example: dynamic mana rune
+
+For the shipped altar layouts, add the custom rune block to `data/neovitae/tags/block/altar/runes.json`. The layout must accept the block before the altar can count its contribution.
 
 ```java
 @SubscribeEvent
@@ -543,7 +549,7 @@ For player-facing mechanics see [Sigils](Sigils).
 | `isToggleable()` | `boolean` (default `false`) | Whether the effect can be toggled |
 | `onPlayerLogout(UUID, MinecraftServer)` | `void` (default no-op) | Per-effect logout cleanup |
 
-`ISigilEffect.DISPATCH_CODEC` is the dispatch-codec holder; addons normally do not touch it directly.
+Register your effect's codec with the effect type registry. NeoVitae handles dispatch through `ISigilEffect.DISPATCH_CODEC`.
 
 ### SigilEffect
 
@@ -576,7 +582,7 @@ Instance methods: `isToggleable()`, `getCostForContext(UseContext)`; the `UseCon
 
 | Effect type | Toggleable | Behavior |
 |-------------|------------|----------|
-| `neovitae:air` | Yes | Creative flight |
+| `neovitae:air` | No | Launches the player in the direction they're looking |
 | `neovitae:place_fluid` | No | Places water or lava |
 | `neovitae:void` | No | Voids fluids |
 | `neovitae:fast_miner` | Yes | Haste |
@@ -587,9 +593,9 @@ Instance methods: `isToggleable()`, `getCostForContext(UseContext)`; the `UseCon
 | `neovitae:phantom_bridge` | Yes | Phantom blocks below the player |
 | `neovitae:divination` | No | Shows anima info |
 | `neovitae:blood_light` | No | Places light blocks |
-| `neovitae:teleposition` | No | Teleports to a bound teleposer |
-| `neovitae:necromancy` | No | Necromancy effect |
-| `neovitae:bound_treasures` | No | Bound-treasures effect |
+| `neovitae:teleposition` | No | Teleports the player to the bound destination |
+| `neovitae:necromancy` | No | Summons a creature for the player |
+| `neovitae:bound_treasures` | No | Opens the bound storage remotely |
 
 ### Creating a custom sigil effect
 
@@ -620,7 +626,7 @@ public static final Supplier<MapCodec<MyCustomEffect>> MY_CUSTOM_EFFECT =
     SIGIL_EFFECTS.register("my_custom_effect", () -> MyCustomEffect.CODEC);
 ```
 
-`data/mymod/neovitae/sigil_type/my_custom_sigil.json`
+The following file defines the sigil type at `data/mymod/neovitae/sigil_type/my_custom_sigil.json`. To give players a usable item on 1.21.1, register a `SigilItem` constructed with `SigilTypeRegistry.key(ResourceLocation.fromNamespaceAndPath("mymod", "my_custom_sigil"))`.
 
 ```json
 {
@@ -648,7 +654,7 @@ public static final Supplier<MapCodec<MyCustomEffect>> MY_CUSTOM_EFFECT =
 
 ## Sentient Armor System
 
-For player-facing mechanics see [Sentient Armor](Sentient-Armor). Sentient Armor (formerly Sentient Armor) gains experience and levels up upgrades as the wearer performs actions.
+For player-facing mechanics see [Sentient Armor](Sentient-Armor). Each upgrade trains when its wearer performs the action it tracks.
 
 ### ISentientArmorManager
 
@@ -663,7 +669,7 @@ For player-facing mechanics see [Sentient Armor](Sentient-Armor). Sentient Armor
 | `grantUpgradeExperience(Player, ResourceLocation, float)` | `boolean` | Grants XP to an upgrade |
 | `getUpgradeExperience(Player, ResourceLocation)` | `float` | Current XP on an upgrade |
 | `getUsedUpgradePoints(Player)` | `int` | Points in use |
-| `getMaxUpgradePoints()` | `int` | Default maximum (typically 100) |
+| `getMaxUpgradePoints()` | `int` | Base maximum from the server configuration |
 | `getMaxUpgradePoints(Player)` | `int` | Effective max for the player's current armor |
 | `getAvailableUpgradePoints(Player)` | `int` | Remaining points |
 
@@ -730,7 +736,7 @@ Tranquility powers the Incense Altar's bonus multiplier during self-sacrifice.
 
 **Package** `com.breakinblocks.neovitae.api.incense`
 
-Default implementation; `TranquilityHandler.INSTANCE`. Addons normally use the API accessor.
+Use `NeoVitaeAPI.getInstance().getTranquilityHandler()` to access the default implementation.
 
 ### Datapack format
 
@@ -743,7 +749,7 @@ Default implementation; `TranquilityHandler.INSTANCE`. Addons normally use the A
 }
 ```
 
-When a block matches multiple entries the highest value wins.
+The handler reads the resolved data-map entry for the block.
 
 ---
 
@@ -909,8 +915,8 @@ player.getAttribute(NVAttributes.BONUS_SACRIFICE).addTransientModifier(
 ### Blood Siphon
 
 Each point converts 1% of damage dealt, capped by `siphon_cap` (default 95). EV gained = damage_dealt × percent × multiplier.
-- vs Players, multiplier defaults to 250, drains from the target's anima and applies Anima Severance (no EV gain, doubled EV costs, 10 seconds, incurable).
-- vs Mobs, multiplier defaults to 50 and EV is generated from nothing.
+- Against players the default multiplier is 250. The target loses up to the calculated EV and gets Anima Severance for 10 seconds. The amount credited to the attacker is calculated from the hit, even if the target has less EV.
+- vs Mobs, multiplier defaults to 50 and the attacker gains EV.
 
 ### Blood Shield
 
@@ -1012,10 +1018,10 @@ IAraVitae altar = level.getCapability(NVCapabilities.ARA_VITAE, pos, null);
 > The sigil **type** datapack registry key is `SigilTypeRegistry.SIGIL_TYPE_KEY` in `com.breakinblocks.neovitae.registry`.
 
 ```java
-public static final DeferredRegister<Ritual> RITUALS =
+public static final DeferredRegister<IRitual> RITUALS =
     DeferredRegister.create(NeoVitaeRegistries.RITUAL_KEY, "yourmodid");
 
-public static final DeferredHolder<Ritual, MyCustomRitual> MY_RITUAL =
+public static final DeferredHolder<IRitual, MyCustomRitual> MY_RITUAL =
     RITUALS.register("my_ritual", MyCustomRitual::new);
 
 public YourMod(IEventBus modBus) {
@@ -1024,10 +1030,10 @@ public YourMod(IEventBus modBus) {
 ```
 
 ```java
-public static final DeferredRegister<ImperfectRitual> IMPERFECT_RITUALS =
+public static final DeferredRegister<IImperfectRitual> IMPERFECT_RITUALS =
     DeferredRegister.create(NeoVitaeRegistries.IMPERFECT_RITUAL_KEY, "yourmodid");
 
-public static final DeferredHolder<ImperfectRitual, MyImperfectRitual> MY_RITUAL =
+public static final DeferredHolder<IImperfectRitual, MyImperfectRitual> MY_RITUAL =
     IMPERFECT_RITUALS.register("my_ritual", MyImperfectRitual::new);
 ```
 

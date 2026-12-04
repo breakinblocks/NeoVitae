@@ -24,7 +24,7 @@ public class RitualWaterEntry extends EntryProvider {
                 .withMultiblockId(Identifier.fromNamespaceAndPath(NeoVitae.MODID, "ritual/water"))
                 .withMultiblockName("Ritual of the Full Spring")
                 .withText(this.context().pageText()));
-        this.pageText("[#](2E8B57)Use a Ritual Diviner for easier construction.[#]()");
+        this.pageText("[#](2E8B57)Use your Diviner on the Master Ritual Stone to lay out this circle.[#]()");
 
         this.page("stats", () -> BookRitualInfoPageModel.create()
                 .withText(RitualStatsHelper.generateStats("water")));
@@ -33,20 +33,15 @@ public class RitualWaterEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("The Spring Eternal");
-        this.pageText("Among the first rituals a young Vitaemancer learns, this circle conjures water from nothing, placing source blocks above the [#](8B0000)Master Ritual Stone[#](). Though humble in its purpose, a spring that never runs dry is a gift not to be underestimated.");
+        this.pageText("Leave the space above the [#](8B0000)Master Ritual Stone[#]() empty. The spring replaces the water source there whenever you take it.");
 
         this.page("tank_fill", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Tank Filling");
-        this.pageText("While the chunk holds [#](8B0000)Raw Spiritus[#](), the ritual also fills "
-                + "any [#](8B0000)fluid tank[#]() placed directly above the Master Ritual Stone with water. The aura is "
-                + "[#](2E8B57)never consumed[#](); it simply widens the flow. A bare trace moves "
-                + "[#](8B0000)1,000 mB per refresh[#](), and every point of Raw in the chunk adds another "
-                + "[#](8B0000)100 mB[#](), so a well-saturated chunk fills far larger tanks in a single pulse.\\\n\\\n"
-                + "Note that a tank above the stone takes the place of the water source, so the circle does one or the "
-                + "other. A small expansion that turns the spring from a decoration into a quiet supply line for "
-                + "alchemy, brewing, or anything else that drinks water.");
+        this.pageText("Set a water tank above the Master Ritual Stone. With at least [#](8B0000)1 Raw Spiritus[#]() in the chunk, each pulse offers the tank 1,000 mB plus 100 mB per point of Raw Spiritus. Filling the tank doesn't spend the aura.\\\n"
+                + "\\\n"
+                + "Both water and tank zones start above the stone. Use a Ritual Configurator to move one if you want the spring to supply both.");
     }
 
     @Override

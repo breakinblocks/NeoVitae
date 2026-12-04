@@ -24,7 +24,7 @@ public class RitualGreenGroveEntry extends EntryProvider {
                 .withMultiblockId(Identifier.fromNamespaceAndPath(NeoVitae.MODID, "ritual/green_grove"))
                 .withMultiblockName("Ritual of Overgrowth")
                 .withText(this.context().pageText()));
-        this.pageText("[#](2E8B57)Use a Ritual Diviner for easier construction.[#]()");
+        this.pageText("[#](2E8B57)Use your Diviner on the Master Ritual Stone to lay out this circle.[#]()");
 
         this.page("stats", () -> BookRitualInfoPageModel.create()
                 .withText(RitualStatsHelper.generateStats("green_grove")));
@@ -33,7 +33,7 @@ public class RitualGreenGroveEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Verdant Awakening");
-        this.pageText("Blood is the wellspring of all life, and this ritual proves it. The circle suffuses a 9-by-9-by-9 column of air above the master stone with [#](4A0080)Essentia Vitae[#](), accelerating the growth of crops, saplings, and plants within its reach as though seasons passed in moments. Even budding stone heeds the pulse: amethyst geodes and [#](8B0000)Spiritus Crystals[#]() ripen as readily as a seedling. Should the chosen garden lie off-center, a [#](2E8B57)Ritual Configurator[#]() may relocate the working volume.");
+        this.pageText("Plant crops or saplings in the 9x9x9 area above the Master Ritual Stone. The ritual speeds their growth and helps budding blocks produce mature crystal clusters. Use a [#](8B0000)Ritual Configurator[#]() to move the growing area over your garden.");
 
         this.page("spiritus_effects", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
@@ -44,7 +44,7 @@ public class RitualGreenGroveEntry extends EntryProvider {
                 + "\n\n- [#](8B0000)Spiritus Ruina[#](): Afflicts nearby mobs with Plant Leech."
                 + "\n\n- [#](8B0000)Spiritus Vindicta[#](): Raises the chance that each plant is grown."
                 + "\n\n- [#](8B0000)Spiritus Nihilum[#](): Feeds [#](8B0000)Tau[#]() in range, so it ripens as "
-                + "Saturated Tau with no creature standing on it.");
+                + "Strong Tau with no creature standing on it.");
     }
 
     @Override

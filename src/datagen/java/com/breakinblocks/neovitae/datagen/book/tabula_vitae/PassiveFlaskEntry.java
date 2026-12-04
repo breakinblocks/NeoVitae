@@ -25,10 +25,9 @@ public class PassiveFlaskEntry extends EntryProvider {
         this.page("intro", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
-        this.pageTitle("Passive");
-        this.pageText("The [#](8B0000)Passive[#]() elixir extinguishes aggression from a creature's mind, rendering it "
-                + "docile and harmless. Even the most savage beast becomes as meek as a lamb.\\\n\\\n"
-                + "[#](2E8B57)This effect does not work on players; their will is too strong to be so easily quelled.[#]()");
+        this.pageTitle("Passivity");
+        this.pageText("Brew [#](8B0000)Passivity[#]() with honeycomb and a Simple Catalyst. The flask applies Passivity. A mob under its"
+                + " effect forgets whatever it was hunting and will not choose a new target until the effect wears off");
 
         this.page("recipe1", () -> BookFlaskRecipePageModel.create()
                 .withRecipeId1("neovitae:flask/passivity")
@@ -39,12 +38,12 @@ public class PassiveFlaskEntry extends EntryProvider {
 
     @Override
     protected String entryName() {
-        return "Passive";
+        return "Passivity";
     }
 
     @Override
     protected String entryDescription() {
-        return "Extinguishes aggression, rendering creatures docile.";
+        return "A honeycomb brew that applies Passivity.";
     }
 
     @Override

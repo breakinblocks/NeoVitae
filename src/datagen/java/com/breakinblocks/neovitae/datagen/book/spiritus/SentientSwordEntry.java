@@ -20,19 +20,16 @@ public class SentientSwordEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Sentient Sword");
-        this.pageText("The [#](8B0000)Sentient Sword[#]() is a far more elegant instrument of Spiritus collection than the "
-                + "[#](8B0000)Throwing Dagger[#]() could ever aspire to be. It may feel sluggish when first drawn; the blade "
-                + "feeds on the Spiritus you carry, growing sharper with every fragment. A [#](8B0000)Spiritus Gem[#]() brimming "
-                + "with Spiritus is essential to unlocking its true potential.\\\n\\\n"
-                + "[#](2E8B57)As with all Sentient equipment, the sword may be repaired with a Binding Reagent in an Anvil.[#]()");
+        this.pageText("Make a [#](8B0000)Sentient Sword[#]() from an Iron Sword and a Petty [#](8B0000)Spiritus Gem[#]() in the "
+                + "Hellfire Forge. Carry Spiritus stored in a spiritus gem to increase its damage and yield when you kill a mob. It "
+                + "scales off of how much spiritus you have stored.");
 
         this.page("recipe", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Forging the Blade");
-        this.pageText("This weapon shall serve you well in the hunts to come.\\\n\\\n"
-                + "[#](2E8B57)Right-click to recalibrate the blade's attunement. Do this after acquiring a large quantity "
-                + "of Spiritus, or when experimenting with a new Aspect for the first time.[#]()");
+        this.pageText("Use the sword after changing gems to update its attunement. To repair the blade, combine it with Reagent "
+                + "Binding in an anvil.");
     }
 
     @Override
@@ -42,7 +39,7 @@ public class SentientSwordEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "A Spiritus-devouring blade that reaps essence from the slain.";
+        return "Harvest Spiritus with a sword that draws on your reserves.";
     }
 
     @Override

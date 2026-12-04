@@ -23,20 +23,16 @@ public class CrystallizedSpiritusEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Crystallized Spiritus");
-        this.pageText("Now that your [#](8B0000)Spiritus Gem[#]() brims with [#](8B0000)Spiritus[#](), you may wonder what happens "
-                + "when that malice is unleashed upon the world itself. The answer begins with saturating "
-                + "the [#](8B0000)Aura[#](), and continues with the [#](8B0000)Crystallarium Maleficum[#]().");
+        this.pageText("Place a [#](8B0000)Crystallarium Maleficum[#]() in the chunk where you've been feeding "
+                + "[#](8B0000)Spiritus[#]() into the [#](8B0000)Aura[#](). Leave the block above it empty.");
 
         this.page("crystallizer", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Crystallarium Maleficum");
-        this.pageText("Place it with open air above, and the Crystallarium [#](2E8B57)seeds the first spire[#]() of a "
-                + "[#](8B0000)Spiritus Crystal[#]() cluster once the chunk's Aura holds at least [#](B8860B)99 Spiritus[#]() "
-                + "of any single Aspect. The spire formed will be the chunk's [#](2E8B57)dominant Aspect[#](). After "
-                + "the first spire stands, the [#](8B0000)Spiritus Crystal[#]() grows under its own power; the "
-                + "Crystallarium has done its work.\\\n\\\n"
-                + "A cluster may grow up to [#](B8860B)7 spires[#]() tall.");
+        this.pageText("By default the chunk needs at least 99 of its strongest Aspect. After 1,000 ticks of qualifying growth "
+                + "(50 seconds), the Crystallarium spends 99 to form the first spire. The cluster can then grow to seven "
+                + "spires.");
 
         this.page("farm_image", () -> BookImagePageModel.create()
                 .withImages(Identifier.fromNamespaceAndPath(NeoVitae.MODID, "images/entries/spiritus/crystal_farm.png"))
@@ -49,14 +45,9 @@ public class CrystallizedSpiritusEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Spire Growth");
-        this.pageText("Spires grow whenever the chunk holds at least a trace of the cluster's Aspect; growth "
-                + "scales with saturation, accelerating as the Aura fills. A chunk's natural cap is "
-                + "[#](B8860B)100[#]() per Aspect, though certain Rituals can raise it.\\\n\\\n"
-                + "Each new spire costs [#](B8860B)45 Spiritus[#]() when the chunk's dominant Aspect matches the "
-                + "cluster, and yields 50 when burned in a Spiritus Crucible, a net gain of 5 per spire. If the "
-                + "chunk's dominant Aspect [#](2E8B57)does not match[#]() the cluster (for instance, a Raw chunk "
-                + "feeding a Ruina cluster), the cost rises to [#](B8860B)90 Spiritus[#]() per spire and growth "
-                + "runs at [#](B8860B)60%% speed[#](). Keep the chunk biased toward the Aspect you want to farm.");
+        this.pageText("A cluster grows from its own Aspect when at least 0.5 is available, even if another Aspect is more "
+                + "abundant. A new spire costs 45 by default. If its own Aspect is scarce, it can use Raw Spiritus instead "
+                + "at 90 per spire and 60%% growth speed.");
 
         this.page("farm_side_image", () -> BookImagePageModel.create()
                 .withImages(Identifier.fromNamespaceAndPath(NeoVitae.MODID, "images/entries/spiritus/crystal_farm_side.png"))
@@ -67,21 +58,15 @@ public class CrystallizedSpiritusEntry extends EntryProvider {
 
         this.page("harvesting", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("If you carry more than [#](B8860B)512 Spiritus of a single Aspect[#]() (summed across every "
-                + "[#](8B0000)Spiritus Gem[#]() you hold), you may harvest a cluster by right-clicking it with an "
-                + "empty hand. Each click takes one spire and leaves the cluster standing to regrow.\\\n\\\n"
-                + "[#](2E8B57)Mining a cluster does not yield shards; it returns the cluster block itself, which "
-                + "replants at a single spire.[#]()");
+        this.pageText("Carry more than [#](B8860B)512 Spiritus of a single Aspect[#](). Right-click a cluster with an empty hand"
+                + " to harvest one crystal, leaving at least one spire to regrow. To relocate a cluster, mine the block and "
+                + "replant it.");
 
         this.page("related", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("Each harvested shard is worth [#](B8860B)50 Spiritus[#]() in a Spiritus Crucible against the "
-                + "[#](B8860B)45[#]() it cost to grow, a net gain of five per spire. To industrialise crystal "
-                + "production, build the [#](8B0000)Crystallum Fractura[#]() ritual: it auto-harvests every fully-grown "
-                + "cluster in range, doubles crystal growth speed, and amplifies any Spiritus injection by +25%%. "
-                + "To bootstrap aspected lineages, apply a [#](8B0000)Spiritus Catalyst[#]() (one per aspect) to a "
-                + "fully-grown Raw cluster; the catalyst consumes one [#](8B0000)Animus Mote[#]() and transmutes the "
-                + "cluster into its target Aspect. See the Spiritus Catalysts entry for the full loop.");
+        this.pageText("One harvested crystal returns [#](B8860B)50 Spiritus[#]() to a crucible. A spire grown for "
+                + "[#](B8860B)45[#]() of its own Aspect therefore yields 5 more than it cost. A [#](8B0000)Crystallum "
+                + "Fractura[#]() ritual harvests mature clusters and can send their drops into storage.");
     }
 
     @Override
@@ -91,7 +76,7 @@ public class CrystallizedSpiritusEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Condensing raw malice from the Aura into physical crystal.";
+        return "Grow and harvest Spiritus Crystal clusters.";
     }
 
     @Override

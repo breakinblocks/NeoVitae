@@ -22,36 +22,30 @@ public class SlatesEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("The Slates");
-        this.pageText("The [#](8B0000)Ara Vitae[#]() does more than fill orbs; it is a crucible for forging "
-                + "[#](8B0000)Slates[#](), the inscribed stone tablets that serve as the foundation for nearly every "
-                + "vitaemantic creation. Each successive tier of slate demands a more powerful altar and a "
-                + "steeper offering of [#](4A0080)Essentia Vitae[#]().");
+        this.pageText("An [#](8B0000)Ara Vitae[#]() etches deepslate into [#](8B0000)Tabula Rasa[#](). Each higher tier "
+                + "can refine the previous tablet. Take the one you need before the altar starts another craft.");
 
         this.page("blank_reinforced", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("[#](B8860B)Tabula Rasa[#](): Lay deepslate upon a [#](B8860B)Tier 0[#]() altar. The basin drinks "
-                + "[#](8B0000)1,000 EV[#]() and etches the first sigils into the stone."
-                + "\\\n\\\n[#](B8860B)Tabula Robur[#](): Feed a Tabula Rasa to a [#](B8860B)Tier 1[#]() altar. "
-                + "Cost: [#](8B0000)2,000 EV[#](). The sigils deepen, the stone hardens with purpose.");
+        this.pageText("For [#](B8860B)Tabula Rasa[#](), offer deepslate and [#](8B0000)1,000 EV[#]() at tier 0. At tier "
+                + "1, another [#](8B0000)2,000 EV[#]() turns that tablet into [#](B8860B)Tabula Robur[#]().");
 
         this.page("cobbled_deepslate", () -> BookAraVitaeRecipePageModel.create()
                 .withRecipeId1(Identifier.fromNamespaceAndPath("neovitae", "ara_vitae/cobbled_deepslate"))
                 .withText(this.context().pageText()));
-        this.pageText("Short of deepslate? Lay [#](8B0000)cobblestone[#]() upon a [#](B8860B)Tier 0[#]() altar and, for "
-                + "[#](8B0000)50 EV[#](), it sinks into [#](8B0000)cobbled deepslate[#](). Smelt that into deepslate.");
+        this.pageText("If you're short of deepslate, a tier 0 altar turns cobblestone into [#](8B0000)Cobbled "
+                + "Deepslate[#]() for 50 EV. Smelt it into deepslate.");
 
         this.page("imbued_demonic", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("[#](B8860B)Tabula Animata[#](): A Tabula Robur offered to a [#](B8860B)Tier 2[#]() altar. "
-                + "Cost: [#](8B0000)5,000 EV[#](). The stone now pulses with a faint, living warmth."
-                + "\\\n\\\n[#](B8860B)Tabula Spiritus[#](): A Tabula Animata consumed by a [#](B8860B)Tier 3[#]() altar. "
-                + "Cost: [#](8B0000)15,000 EV[#](). Dark veins thread through the tablet like frozen lightning.");
+        this.pageText("A tier 2 altar turns Tabula Robur into [#](B8860B)Tabula Animata[#]() for [#](8B0000)5,000 "
+                + "EV[#](). At tier 3, it costs another [#](8B0000)15,000 EV[#]() to etch [#](B8860B)Tabula "
+                + "Spiritus[#](). Dark veins thread the finished stone.");
 
         this.page("ethereal", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("[#](B8860B)Tabula Aetherea[#](): A Tabula Spiritus surrendered to a [#](B8860B)Tier 4[#]() altar. "
-                + "Cost: [#](8B0000)30,000 EV[#](). The slate becomes almost translucent, hovering at the edge "
-                + "between the material and the [#](4A0080)beyond[#]().");
+        this.pageText("Offer Tabula Spiritus and [#](8B0000)30,000 EV[#]() at tier 4 for [#](B8860B)Tabula "
+                + "Aetherea[#](), the last tablet in the chain.");
     }
 
     @Override
@@ -61,7 +55,7 @@ public class SlatesEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Inscribed stone tablets forged in the Ara Vitae, each tier more potent than the last.";
+        return "The five tablets and what it costs to inscribe each one.";
     }
 
     @Override

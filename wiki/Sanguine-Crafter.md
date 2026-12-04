@@ -36,6 +36,8 @@ Lay a 3x3 floor of casings and build a ring of eight on top of it. The **Sanguin
 | **Crafting** | The template's crafting table recipe | Required |
 | **Tabula** | The template's Tabula Vitae recipe | Required |
 | **Forge** | The template's Hellfire Forge recipe | Required |
+| **Packing** | Packs nine or four identical inputs into one item using a reversible 3x3 or 2x2 crafting recipe | Not used |
+| **Unpacking** | Splits one item into nine or four when crafting those items back together would return the exact original | Not used |
 
 The template pulls the exact items shown in it from the buffer, so put the same items in the buffer that you put in the template. Pressing **+** in JEI sets both the template and the matching mode. Clicking an item into the template while in Auto switches the crafter to Crafting. Tabula Vitae flask recipes are not supported.
 
@@ -43,7 +45,7 @@ The template pulls the exact items shown in it from the buffer, so put the same 
 
 | Recipe | Needs | Pays |
 | --- | --- | --- |
-| Crafting table | Nothing extra | 20 EV from the owner's network |
+| Crafting table, Packing or Unpacking | Nothing extra | 20 EV from the owner's network by default |
 | Tabula Vitae | A bound Blood Orb of the recipe's tier in the orb slot | 20 EV from the owner, plus the recipe's EV from the orb's network |
 | Hellfire Forge | A Spiritus Gem holding the recipe's minimum in the gem slot (or a gem among the ingredients, as in the forge) | 20 EV from the owner, plus the recipe's drain from the gem |
 
@@ -56,7 +58,7 @@ The gem in the gem slot refills from the chunk's Aura at the same rate as the He
 | Hellforged Sanguine Casing | +1 craft at a time, up to 16 |
 | Swift Sanguine Casing | +25% crafting speed |
 
-At the default base speed of 5x, a crafting table recipe takes 4 ticks, a Hellfire Forge recipe 20 ticks, and a Tabula Vitae recipe a fifth of its own crafting time. Swift casings speed it up from there, and a **[Ritual of Celerity](Rituals#automation-and-resources)** nearby doubles the result (ten times with Deus Celerity). When a craft takes less than a tick, the crafter finishes several in the same tick.
+With the default 5× base speed, a crafting table, Packing or Unpacking recipe takes four ticks, and a Hellfire Forge recipe takes 20. Divide a Tabula recipe's time by five and round to the nearest tick, with a minimum of one. Swift casings increase that base speed. A [Ritual of Celerity](Rituals#automation-and-resources) gives two ticks of progress per game tick, or ten for Deus Celerity. If one pulse covers several complete crafts, the crafter can finish a batch together.
 
 ## Automation
 
@@ -82,11 +84,11 @@ The crafter works as an ordinary machine behind a pattern provider:
 3. Turn on **blocking mode** on the provider. Recipes only match their exact ingredients, so two patterns pushed at once would stall the crafter.
 4. Push results out of the provider's face. An AE2 pattern provider takes them straight back into the network.
 
-Crafting table patterns are better left to AE2 and Refined Storage, which assemble them themselves.
+For a crafting table pattern the crafter needs **Crafting** mode and a template. Auto mode only matches Tabula Vitae and Hellfire Forge recipes.
 
 ## Chunk Loading
 
-While the structure is complete and running, the crafter keeps the chunks it stands in loaded, so crafting continues after you leave. By default this only happens while its owner is online, and each player can have up to 10 crafters loading chunks at once. Hover over the arrow to see whether a crafter is loading its chunks. To stop one crafter from loading chunks, click the Ender Eye button to the right of its input buffer; it turns into an Ender Pearl while chunk loading is off.
+A formed crafter can keep its structure's chunks loaded even between jobs. It must have an owner and its redstone setting must allow it to run. By default the owner must be online, and each player can have up to ten chunk-loading crafters. Hover over the arrow to check its status. Click the Ender Eye beside the input buffer to turn loading off for this crafter. It'll change into an Ender Pearl.
 
 ## Server Config
 

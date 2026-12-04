@@ -20,23 +20,19 @@ public class GreenGroveSigilEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Sigil of the Green Grove");
-        this.pageText("The [#](8B0000)Sigil of the Green Grove[#]() channels [#](4A0080)Essentia Vitae[#]() into the "
-                + "living earth, coaxing plants to grow with unnatural speed. A marriage of blood and botany "
-                + "that any practitioner with a garden will find indispensable.");
+        this.pageText("Use the sigil on a plant that accepts bone meal to attempt growth. For a whole field, sneak and use it in"
+                + " open air to switch on its area effect.");
 
         this.page("recipe", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("Forge the [#](8B0000)Growth Reagent[#]() in the [#](8B0000)Tabula Vitae[#](), then inscribe "
-                + "an [#](8B0000)Alchemy Array[#]() with the reagent as base and a [#](8B0000)Tabula Robur[#]() "
-                + "as catalyst.");
+        this.pageText("Make Reagent Growth in the [#](8B0000)Tabula Vitae[#](). Place it on an [#](8B0000)Alchemy Array[#]() "
+                + "first, then add a [#](8B0000)Tabula Robur[#]().");
 
         this.page("usage", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("Aim at a growable block and press [Use] to apply a burst of growth for 150 "
-                + "[#](4A0080)Essentia Vitae[#]().\\\n\\\n"
-                + "Alternatively, hold sneak and press [Use] to toggle a persistent aura. While active, "
-                + "every block within a 7x7x5 volume centered on you receives a growth pulse every 5 seconds, "
-                + "at a cost of 150 [#](4A0080)Essentia Vitae[#]() per cycle.");
+        this.pageText("The active sigil checks up to 15 blocks horizontally and four vertically from you. Each eligible plant "
+                + "has a 1-in-50 chance per tick of a bone-meal attempt. Grass blocks are skipped. You pay 150 EV every five"
+                + " seconds while it's on.");
     }
 
     @Override
@@ -46,7 +42,7 @@ public class GreenGroveSigilEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Feed life into the soil and watch the world bloom around you.";
+        return "Grow plants by hand or tend a large planted area.";
     }
 
     @Override

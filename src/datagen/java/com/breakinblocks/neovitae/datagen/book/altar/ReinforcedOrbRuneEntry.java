@@ -23,18 +23,15 @@ public class ReinforcedOrbRuneEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Reinforced Rune of the Orb");
-        this.pageText("Augmented with [#](8B0000)Netherite Scrap[#]() and [#](8B0000)Intricate Hellforged Parts[#]() from "
-                + "the [#](4A0080)Demon Realm[#](), this rune resonates more deeply with the Orb of Vitae within. "
-                + "Each rune expands the orb's capacity by [#](8B0000)+4%%[#]() additively, twice the reach of "
-                + "the lesser inscription, stretching your [#](4A0080)Anima[#]() further.");
+        this.pageText("Each reinforced rune adds [#](8B0000)40%%[#]() of the orb's base limit when the altar charges "
+                + "your [#](4A0080)Anima[#](). A Novicius Orb can fill 7,000 EV with one of these runes.");
 
         this.page("recipe", () -> BookCraftingRecipePageModel.create()
                 .withRecipeId1(Identifier.fromNamespaceAndPath(NeoVitae.MODID, "rune_2_orb")));
 
         this.page("reversion", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("[#](2E8B57)Should you have need of the base rune again, the Athanor can strip the "
-                + "reinforcement and return it to its original form.[#]()");
+        this.pageText("[#](2E8B57)Use a Sanguine Reverter in the Athanor to recover the base rune.[#]()");
     }
 
     @Override
@@ -44,7 +41,7 @@ public class ReinforcedOrbRuneEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "A rune tempered in hellfire, doubling the orb's capacity expansion.";
+        return "Adds 40%% of an orb's base Anima limit.";
     }
 
     @Override

@@ -23,18 +23,16 @@ public class ChargingRuneEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Charging Rune");
-        this.pageText("The [#](8B0000)Charging Rune[#]() inscribes a pattern of [#](4A0080)anticipation[#]() into the altar. "
-                + "When the [#](8B0000)Ara Vitae[#]() lies idle, neither crafting nor filling an Orb of Vitae, "
-                + "it siphons [#](4A0080)Essentia Vitae[#]() into a hidden reserve within the rune itself. The moment an "
-                + "item is placed upon the altar, this stored charge floods into the transmutation instantly, "
-                + "at a perfect 1:1 ratio.");
+        this.pageText("An idle altar moves [#](4A0080)Essentia Vitae[#]() from its basin into a charge reserve. As soon "
+                + "as it starts a recipe, it spends stored charge toward the recipe's cost. A bound orb in the "
+                + "basin keeps the altar busy.");
 
         this.page("formula", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("The altar pulses once every 20 ticks, reduced by 1 per [#](8B0000)Acceleration Rune[#]()."
-                + "\\\n\\\nEach pulse stores: [[#](8B0000)10 EV[#]() x [#](8B0000)Charging Runes[#]() x (1 + [#](8B0000)Speed Runes[#]()/10)]"
-                + "\\\n\\\nMaximum stored charge: [#](8B0000)1,000 EV[#]() per [#](8B0000)Charging Rune[#](), multiplied by "
-                + "[altar capacity / 20,000] if that ratio exceeds 1.");
+        this.pageText("A base Charging Rune stores [#](8B0000)10 EV per pulse[#](). Each ordinary Speed Rune increases "
+                + "that rate by 10%% and each reinforced Speed Rune by 20%%.\\\n\\\n"
+                + "Each Charging Rune holds [#](8B0000)1,000 EV[#](). Above 20,000 EV of basin capacity, multiply "
+                + "that storage by the basin capacity divided by 20,000.");
 
         this.page("recipe", () -> BookCraftingRecipePageModel.create()
                 .withRecipeId1(Identifier.fromNamespaceAndPath(NeoVitae.MODID, "rune_charging")));
@@ -48,7 +46,7 @@ public class ChargingRuneEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Stores Essentia Vitae during idle moments for instant transmutation.";
+        return "Banks EV while the altar is idle.";
     }
 
     @Override

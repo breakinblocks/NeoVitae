@@ -33,27 +33,21 @@ public class RitualSpeedEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Quickened Blood");
-        this.pageText("Every non-sneaking creature in the area is hurled in the [#](8B0000)Master Ritual Stone's facing direction[#](). "
-                + "Approach the circle while [#](2E8B57)sneaking[#]() and the ritual instead grants you [#](8B0000)Speed II for 30 minutes[#](). "
-                + "Spectators are ignored. Use the [#](8B0000)Ritual Configurator[#]() to rotate the master stone's facing if the launch direction is wrong.");
+        this.pageText("Step into the circle and it launches you in the direction the Master Ritual Stone faces. Sneak instead and you'll get Speed II for 30 minutes. Spectators are ignored. Use the Diviner's facing control before laying out the circle.");
 
         this.page("activation_tip", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Pulse Activation");
-        this.pageText("Because the launcher fires every tick, standing on a permanently-active circle will pin you in place. "
-                + "Mount the rite on an [#](8B0000)Inverted Master Ritual Stone[#]() and wire a [#](2E8B57)pressure plate, button, or redstone pulse[#]() to it. "
-                + "The ritual then runs only while the signal is active, letting you trigger a single launch as you walk over the plate without being held in the field afterwards.");
+        this.pageText("If you want one launch at a time, use an [#](8B0000)Inverted Master Ritual Stone[#]() with a button or a pressure plate. While a regular circle stays active, it keeps setting your velocity each tick.");
 
         this.page("spiritus_effects", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Spiritus Resonance");
-        this.pageText("- [#](8B0000)Raw Spiritus[#](): Scales launch velocity with chunk saturation."
-                + "\n\n- [#](8B0000)Spiritus Ruina[#](): Adds further horizontal speed."
-                + "\n\n- [#](8B0000)Spiritus Nihilum[#](): Only baby creatures (and players) are launched."
-                + "\n\n- [#](8B0000)Spiritus Vindicta[#](): Only adult creatures are launched."
-                + "\n\n- [#](8B0000)Spiritus Invictus[#](): Launched targets receive Soft Fall.");
+        this.pageText("Raw Spiritus increases launch speed. [#](8B0000)Ruina[#]() adds horizontal speed, and [#](8B0000)Invictus[#]() gives launched targets Soft Fall.\\\n"
+                + "\\\n"
+                + "[#](8B0000)Nihilum[#]() launches players and baby creatures. [#](8B0000)Vindicta[#]() launches players and adults. With both aspects present, only players launch. Sneaking still gives the speed effect.");
     }
 
     @Override

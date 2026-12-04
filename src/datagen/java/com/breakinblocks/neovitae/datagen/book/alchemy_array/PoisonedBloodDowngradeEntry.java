@@ -21,11 +21,8 @@ public class PoisonedBloodDowngradeEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Poisoned Blood");
-        this.pageText("The armor's living tissue turns venomous, periodically flooding your veins "
-                + "with poison. Higher levels shorten the reprieve between doses and worsen the "
-                + "venom itself.\\\n\\\n"
-                + "[#](B8860B)Maximum level[#](): 3\\\n\\\n"
-                + "[#](4A0080)Your blood is no longer entirely your own.[#]()");
+        this.pageText("At level 1 you'll get Poison I for four seconds every 30 seconds. At level 3 it's Poison II for eight "
+                + "seconds every 20 seconds.");
 
         this.page("recipe", () -> BookSentientDowngradeRecipePageModel.create()
                 .withRecipeId1("neovitae:downgrade/poisoned_blood"));
@@ -38,7 +35,7 @@ public class PoisonedBloodDowngradeEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "The armor's tissue turns venomous; poison courses on its schedule.";
+        return "Suffer recurring bouts of Poison.";
     }
 
     @Override

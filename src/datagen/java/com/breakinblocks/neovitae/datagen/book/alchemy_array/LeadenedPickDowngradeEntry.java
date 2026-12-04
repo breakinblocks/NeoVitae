@@ -21,9 +21,7 @@ public class LeadenedPickDowngradeEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Leadened Pick");
-        this.pageText("The armor weighs upon your arms, making every swing of the pick feel like moving "
-                + "through tar. Reduces dig speed by up to 80%%.\\\n\\\n"
-                + "[#](4A0080)The stone mocks your feeble blows.[#]()");
+        this.pageText("The first level reduces your block-breaking speed by 10%%. At the tenth level you mine 80%% more slowly.");
 
         this.page("recipe", () -> BookSentientDowngradeRecipePageModel.create()
                 .withRecipeId1("neovitae:downgrade/dig_slowdown"));
@@ -36,7 +34,7 @@ public class LeadenedPickDowngradeEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "The armor drags at your arms; mining becomes a crawl.";
+        return "Break blocks more slowly.";
     }
 
     @Override

@@ -23,10 +23,8 @@ public class SacrificeRuneEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Rune of Sacrifice");
-        this.pageText("The [#](8B0000)Rune of Sacrifice[#]() deepens the altar's thirst for the blood of others. "
-                + "When a creature is slain near the [#](8B0000)Ara Vitae[#](), "
-                + "each rune amplifies the [#](4A0080)Essentia Vitae[#]() harvested by [#](8B0000)+10%%[#](), "
-                + "stacking additively. The altar remembers every offering.");
+        this.pageText("Each [#](8B0000)Rune of Sacrifice[#]() adds [#](8B0000)10%%[#]() to EV from creature sacrifices "
+                + "delivered to this altar. Kills harvested by an off-hand orb go into the orb's own tank.");
 
         this.page("recipe", () -> BookCraftingRecipePageModel.create()
                 .withRecipeId1(Identifier.fromNamespaceAndPath(NeoVitae.MODID, "rune_sacrifice")));
@@ -40,7 +38,7 @@ public class SacrificeRuneEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Amplifies the Essentia Vitae harvested from sacrificed creatures.";
+        return "Increases the altar's yield from creature sacrifices.";
     }
 
     @Override

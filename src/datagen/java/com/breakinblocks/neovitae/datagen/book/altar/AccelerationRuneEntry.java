@@ -23,10 +23,8 @@ public class AccelerationRuneEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Acceleration Rune");
-        this.pageText("The [#](8B0000)Acceleration Rune[#]() collapses time around certain altar operations. "
-                + "The [#](8B0000)Charging Rune[#]() and [#](8B0000)Displacement Rune[#]() normally pulse once every 20 ticks; "
-                + "each Acceleration Rune shaves one tick from that delay, down to a minimum of a single tick "
-                + "between pulses. The altar's secondary rhythms become a frantic heartbeat.");
+        this.pageText("Charging and fluid transfer normally pulse every [#](8B0000)20 ticks[#](). Each Acceleration "
+                + "Rune shortens the interval by one tick, down to one pulse per tick.");
 
         this.page("recipe", () -> BookCraftingRecipePageModel.create()
                 .withRecipeId1(Identifier.fromNamespaceAndPath(NeoVitae.MODID, "rune_acceleration")));
@@ -40,7 +38,7 @@ public class AccelerationRuneEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Collapses the interval between Charging and Displacement pulses.";
+        return "Shortens the altar's pulse interval.";
     }
 
     @Override

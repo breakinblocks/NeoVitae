@@ -26,9 +26,7 @@ public class BounceFlaskEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Bounce");
-        this.pageText("The [#](8B0000)Bounce[#]() elixir transforms the body into a living spring. Where you would "
-                + "shatter against stone, you instead rebound skyward, unharmed and exhilarated.\\\n\\\n"
-                + "[#](2E8B57)Crouch before impact to suppress the bounce and land normally.[#]()");
+        this.pageText("Land from a fall to rebound without taking fall damage. Sneak as you land to keep your footing.");
 
         this.page("recipe1", () -> BookFlaskRecipePageModel.create()
                 .withRecipeId1("neovitae:flask/bounce")
@@ -44,7 +42,7 @@ public class BounceFlaskEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Transforms falls into harmless rebounds.";
+        return "Bounce on landing, or sneak to stop.";
     }
 
     @Override

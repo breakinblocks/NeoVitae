@@ -21,54 +21,42 @@ public class ThrowingDaggersEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Throwing Daggers");
-        this.pageText("Bows and crossbows serve their purpose well enough, but sifting through gravel for flint "
-                + "and plucking chickens for feathers is, frankly, beneath a Vitaemancer of your caliber. "
-                + "These razor-edged [#](8B0000)Throwing Daggers[#]() require no ammunition and carry some rather "
-                + "devious secondary effects.\\\n\\\n"
-                + "The basic Iron variant is forged at the [#](8B0000)Tabula Vitae[#]() with a [#](8B0000)Novicius Orb[#]() "
-                + "and a handful of materials.");
+        this.pageText("Use a Throwing Dagger to mark a hostile mob with Soul Snare. At the [#](8B0000)Tabula Vitae[#](), use a "
+                + "tier 1 orb or better, two Iron Ingots and String to make 16 daggers for 500 EV.");
 
         this.page("iron_dagger", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
-        this.pageTitle("Iron Throwing Dagger");
-        this.pageText("A swift, precise strike dealing [#](B8860B)10 damage[#]() with a moderate cooldown.\\\n\\\n"
-                + "Every wound it inflicts upon a [#](8B0000)hostile creature[#]() binds spectral motes to its form. "
-                + "Slay the marked quarry and it yields [#](8B0000)Raw Spiritus[#](); the only path to your first "
-                + "harvest before a [#](8B0000)Sentient Sword[#]() is at hand.\\\n\\\n"
-                + "[#](2E8B57)The Looting enchantment increases the Spiritus dropped.[#]()");
+        this.pageTitle("Throwing Dagger");
+        this.pageText("The dagger deals 10 damage and marks hostile mobs for one minute. Kill the mob while Soul Snare is active"
+                + " to harvest [#](8B0000)Raw Spiritus[#](). You can throw another dagger after one second.");
 
         this.page("syringe_dagger", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Syringe Throwing Dagger");
-        this.pageText("For the practitioner more interested in [#](4A0080)Essentia Vitae[#]() than Spiritus. Slightly less "
-                + "damaging and noticeably cheaper to forge, creatures slain by this weapon have a chance of "
-                + "yielding a [#](8B0000)Tabula Ampoule[#](), or more, if the quarry is sufficiently hearty.");
+        this.pageText("A Syringe Throwing Dagger can drop Tabula Ampoules when its hit kills the target. The amount depends on "
+                + "the mob's maximum health.");
 
         this.page("slate_ampoule", () -> BookSpotlightPageModel.create()
                 .withItem(NVItems.TABULA_AMPOULE.get())
                 .withTitle("Tabula Ampoule")
                 .withText(this.context().pageText()));
-        this.pageText("Crush these delicate vials near an [#](8B0000)Ara Vitae[#]() to transfer [#](B8860B)500 EV[#]() "
-                + "directly into the altar, destroying the ampoule in the process. "
-                + "[#](2E8B57)This infusion is unaffected by Runes.[#]()");
+        this.pageText("Use a Tabula Ampoule near an [#](8B0000)Ara Vitae[#]() to add [#](B8860B)500 EV[#]() to the altar. Each "
+                + "use consumes the ampoule.");
 
         this.page("amethyst_dagger", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Amethyst Throwing Dagger");
-        this.pageText("Matches the Iron dagger in damage but yields no Spiritus from kills. Its true purpose lies "
-                + "elsewhere: eight Amethyst daggers combined with a [#](8B0000)Lingering Alchemy Flask[#]() in the "
-                + "[#](8B0000)Athanor[#]() produce [#](8B0000)Tipped Amethyst Throwing Daggers[#]().");
+        this.pageText("Amethyst Throwing Daggers can carry flask effects. Combine eight with a [#](8B0000)Lingering Alchemy "
+                + "Flask[#]() in the [#](8B0000)Athanor[#]() to make tipped daggers.");
 
         this.page("tipped_dagger", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Tipped Throwing Dagger");
-        this.pageText("Each strike delivers the flask's effect to the target, as though it had walked through "
-                + "a lingering cloud. Experiment with combined alchemical effects to craft the most debilitating "
-                + "projectiles your ingenuity allows.");
+        this.pageText("Hit a mob with a tipped dagger to apply the effects from the flask used to make it.");
     }
 
     @Override
@@ -78,7 +66,7 @@ public class ThrowingDaggersEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Razor-edged projectiles that harvest Spiritus, Essence, or deliver alchemical ruin.";
+        return "Mark mobs for Spiritus or collect EV in ampoules.";
     }
 
     @Override

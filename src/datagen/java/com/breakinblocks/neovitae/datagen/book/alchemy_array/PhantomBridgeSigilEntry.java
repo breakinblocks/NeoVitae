@@ -20,17 +20,13 @@ public class PhantomBridgeSigilEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Sigil of the Phantom Bridge");
-        this.pageText("The [#](8B0000)Sigil of the Phantom Bridge[#]() crystallizes [#](4A0080)Essentia Vitae[#]() into "
-                + "temporary platforms beneath your feet as you walk. These spectral surfaces allow you to "
-                + "traverse chasms, voids, and open sky with the confidence of solid ground.\\\n\\\n"
-                + "The phantom blocks dissolve shortly after you leave them behind. "
-                + "[#](2E8B57)Keep moving; hesitation over the abyss is unwise.[#]()");
+        this.pageText("Sneak and use the sigil in open air. It places a temporary platform beneath you over gaps. Keep an eye on"
+                + " your Anima while crossing: the base cost is 100 EV per tick.");
 
         this.page("recipe", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("Forge the [#](8B0000)Phantom Bridge Reagent[#]() in the [#](8B0000)Tabula Vitae[#](), then inscribe "
-                + "an [#](8B0000)Alchemy Array[#]() with the reagent as base and a slate as catalyst.\\\n\\\n"
-                + "[#](4A0080)Between you and the void, blood is the only bridge you need.[#]()");
+        this.pageText("Make Reagent Phantom Bridge in the [#](8B0000)Tabula Vitae[#](). Place it on an [#](8B0000)Alchemy "
+                + "Array[#]() first, then add a Tabula Animata.");
     }
 
     @Override
@@ -40,7 +36,7 @@ public class PhantomBridgeSigilEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Walk upon crystallized EV, a bridge born of blood beneath your feet.";
+        return "Cross gaps on temporary platforms.";
     }
 
     @Override

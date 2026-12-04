@@ -151,7 +151,7 @@ public class AltarCategory extends CategoryProvider {
 
     @Override
     protected String categoryName() {
-        return "Ara Vitaes";
+        return "Ara Vitae";
     }
 
     @Override

@@ -26,10 +26,8 @@ public class LevitationFlaskEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Levitation");
-        this.pageText("The [#](8B0000)Levitation[#]() elixir reverses the pull of the earth, causing the drinker "
-                + "to rise helplessly skyward. Higher levels accelerate the ascent. Use with care; what "
-                + "goes up must eventually come down.\\\n\\\n"
-                + "Derived from a flask of [#](8B0000)Slow Falling[#]().");
+        this.pageText("[#](8B0000)Levitation[#]() lifts you into the air. Watch where you'll land when the effect wears "
+                + "off. To brew it, add a fermented spider eye to a [#](8B0000)Slow Falling[#]() flask.");
 
         this.page("recipe1", () -> BookFlaskRecipePageModel.create()
                 .withRecipeId1("neovitae:flask/fall_to_levitation")
@@ -48,7 +46,7 @@ public class LevitationFlaskEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Reverses gravity's pull, sending the body skyward.";
+        return "Lifts the drinker into the air.";
     }
 
     @Override

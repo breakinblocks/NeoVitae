@@ -21,12 +21,11 @@ public class SoulSnareFlaskEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Soul Snare");
-        this.pageText("The [#](8B0000)Soul Snare[#]() elixir binds a hostile creature's spirit to its body. "
-                + "If a snared monster dies by your hand, or soon after you have struck it, its spirit is torn free "
-                + "as [#](4A0080)Spiritus Essence[#](), more from creatures with greater health.\\\n\\\n"
-                + "Thrown as a splash or lingering flask, it snares a whole group at once, which you may then "
-                + "cut down with any weapon.\\\n\\\n"
-                + "[#](2E8B57)A monster that dies without you, to a trap or a fall, gives up nothing.[#]()");
+        this.pageText("[#](8B0000)Soul Snare[#]() marks hostile creatures. A marked enemy drops [#](4A0080)Raw "
+                + "Spiritus[#]() when a player kills it or still has credit for the kill. The amount scales with "
+                + "the enemy's maximum health.\\\n\\\n"
+                + "Use a splash or lingering flask to mark a group before attacking. A trap alone won't earn you "
+                + "Spiritus.");
 
         this.page("recipe1", () -> BookFlaskRecipePageModel.create()
                 .withRecipeId1("neovitae:flask/spiritus_snare")
@@ -42,7 +41,7 @@ public class SoulSnareFlaskEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Snares hostile creatures so they give up Spiritus Essence when slain.";
+        return "Collect Raw Spiritus from marked enemies.";
     }
 
     @Override

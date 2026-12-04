@@ -26,10 +26,9 @@ public class InvisibilityFlaskEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Invisibility");
-        this.pageText("The [#](8B0000)Invisibility[#]() elixir bends light around the drinker's flesh, rendering them "
-                + "unseen. Be warned: armor and held items remain stubbornly visible. A floating sword "
-                + "is hardly subtle.\\\n\\\n"
-                + "Derived from a flask of [#](8B0000)Night Vision[#]().");
+        this.pageText("[#](8B0000)Invisibility[#]() hides the drinker's body. Armor and held items still give you away. "
+                + "A floating sword is hardly subtle.\\\n\\\n"
+                + "Add a fermented spider eye to a flask of [#](8B0000)Night Vision[#]().");
 
         this.page("recipe1", () -> BookFlaskRecipePageModel.create()
                 .withRecipeId1("neovitae:flask/night_to_invis")
@@ -45,7 +44,7 @@ public class InvisibilityFlaskEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Bends light to conceal the flesh from sight.";
+        return "Conceals the drinker while equipment stays visible.";
     }
 
     @Override

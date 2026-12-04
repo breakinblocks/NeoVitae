@@ -20,54 +20,38 @@ public class LexVitaeEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Lex Vitae");
-        this.pageText("The [#](8B0000)Lex Vitae[#]() is a sentient multitool that chops, mines, digs, and tills, drawing on "
-                + "the [#](8B0000)Spiritus[#]() you carry to do its work. Like other Sentient equipment it grows stronger as "
-                + "you feed it Spiritus, and may be repaired with a Binding Reagent in an Anvil. While active it takes "
-                + "the shape the work calls for: a pickaxe for stone, an axe for wood, a shovel for earth, a hoe for crops "
-                + "and a blade for anything living, glowing in the hue of your Spiritus."
-                + "\\\n\\\n[#](2E8B57)Sneak + right-click to toggle the Lex Vitae between dormant and active. It only works "
-                + "while active.[#]()");
+        this.pageText("Sneak-right-click the [#](8B0000)Lex Vitae[#]() to activate it. It changes form to suit the target, "
+                + "including a pickaxe for stone and a hoe for tilling. It draws on the [#](8B0000)Spiritus[#]() you carry. "
+                + "Repair it in an anvil with Reagent Binding.");
 
         this.page("beam", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("The Beam");
-        this.pageText("While active, hold the [#](8B0000)Fire Beam[#]() key to project a lance of will from your hand that "
-                + "reaches far beyond your normal grasp. Whatever it mines is sent straight into your inventory, so nothing is "
-                + "lost across the distance."
-                + "\\\n\\\nSneak + scroll to widen the beam's [#](8B0000)mining radius[#](), carving out a larger area with "
-                + "each strike."
-                + "\\\n\\\n[#](B8860B)The Fire Beam key is unbound by default; assign it in Controls under the Neo Vitae "
-                + "category.[#]()");
+        this.pageText("Assign the [#](8B0000)Fire Beam[#]() key in Controls. Hold it while the Lex Vitae is active to mine at "
+                + "range. Drops go to your inventory. Sneak-scroll to adjust the [#](8B0000)mining radius[#]().");
 
         this.page("modes", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Beam Modes");
-        this.pageText("Press the [#](8B0000)Cycle Mode[#]() key (L by default) to change what the beam affects:"
-                + "\\\n\\\n- [#](8B0000)Mining & Damage[#](): mines blocks and strikes creatures. The default."
-                + "\n\n- [#](8B0000)Mining[#](): only mines blocks; the beam passes harmlessly through creatures."
-                + "\n\n- [#](8B0000)Damage[#](): only strikes creatures; the beam ignores blocks."
-                + "\\\n\\\nThe current mode is shown in the Lex Vitae's tooltip.");
+        this.pageText("Press [#](8B0000)Cycle Mode[#]() to choose [#](8B0000)Mining & Damage[#](), [#](8B0000)Mining[#]() or "
+                + "[#](8B0000)Damage[#](). Check the tooltip before using the beam near a mob you want to keep.");
 
         this.page("felling", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Felling");
-        this.pageText("Strike a log with the active Lex Vitae, by hand or with the beam, and it brings down every "
-                + "connected log of the tree with it, up to ninety-six at once."
-                + "\\\n\\\nIt only fells trees that still wear their [#](2E8B57)natural leaves[#](), so your log "
-                + "walls are safe. [#](B8860B)Sneak while chopping to take a single log.[#]()");
+        this.pageText("Chop a naturally leafed tree with the active Lex Vitae to fell up to 96 connected logs. The beam can cut down "
+                + "trees as well. Sneak to chop one log.");
 
         this.page("growth", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("A Living Blade");
-        this.pageText("The Lex Vitae [#](8B0000)learns[#]() from everything it breaks and slays, and its "
-                + "[#](8B0000)Growth Level[#]() rises without end, though each level asks more than the last."
-                + "\\\n\\\nEvery level adds [#](2E8B57)Mining Efficiency[#]() and lets it shrug off more wear, "
-                + "sparing your Spiritus. Every fifteenth level adds a level of [#](2E8B57)Fortune[#]()."
-                + "\\\n\\\nHold Shift over it to see what it has learned.");
+        this.pageText("Breaking blocks and killing enemies give the Lex Vitae growth XP. Levels improve mining efficiency and "
+                + "reduce wear. Every fifteenth level adds [#](2E8B57)Fortune[#](). Hold Shift over the tool to check its "
+                + "progress.");
     }
 
     @Override
@@ -77,7 +61,7 @@ public class LexVitaeEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "A sentient multitool whose ranged beam mines straight to your inventory.";
+        return "Use one tool for digging, chopping, fighting and ranged mining.";
     }
 
     @Override

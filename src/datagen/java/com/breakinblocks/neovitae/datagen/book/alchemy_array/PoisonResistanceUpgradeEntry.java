@@ -21,8 +21,8 @@ public class PoisonResistanceUpgradeEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Poison Resistance");
-        this.pageText("The armor develops an antivenom response, automatically purging Poison from your "
-                + "blood. Higher levels shorten the cooldown between cures.");
+        this.pageText("The first level cures Poison I and needs a minute to recharge. The fifth level can cure Poison IV or "
+                + "weaker every five seconds.");
 
         this.page("details", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
@@ -37,7 +37,7 @@ public class PoisonResistanceUpgradeEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "The armor learns to purge venom from your blood.";
+        return "Cure Poison when the armor is ready.";
     }
 
     @Override

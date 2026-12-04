@@ -23,20 +23,15 @@ public class SpiritusEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Spiritus");
-        this.pageText("Every creature that walks, crawls, or slithers through the dark carries within it a shard of "
-                + "[#](4A0080)demonic intent[#](), a residue left when entities of the lower planes imbue their malice "
-                + "into mortal flesh. This essence is known as [#](8B0000)Spiritus[#](), and it is yours to harvest.\\\n\\\n"
-                + "There are two methods of extraction:\n\n"
-                + "- Strike a hostile creature with a [#](8B0000)Throwing Dagger[#](); the wound binds spectral motes to its form, and slaying it while marked yields its Spiritus.\n\n"
-                + "- Fell it outright with a [#](8B0000)Sentient Sword[#]().");
+        this.pageText("Hit a hostile mob with a [#](8B0000)Throwing Dagger[#]() to apply Soul Snare. Kill it while the mark "
+                + "lasts to collect Raw [#](8B0000)Spiritus[#](). Once you have a [#](8B0000)Sentient Sword[#](), you can "
+                + "harvest [#](8B0000)Spiritus[#]() with the sword itself.");
 
         this.page("usage", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("As a fledgling Vitaemancer, you will not yet possess a [#](8B0000)Sentient Sword[#](), so the "
-                + "[#](8B0000)Throwing Dagger[#]() shall serve as your first instrument of collection.\\\n\\\n"
-                + "[#](8B0000)Spiritus[#]() is a cornerstone of [#](4A0080)Vitaemancy[#](), fueling the [#](8B0000)Hellfire Forge[#]() "
-                + "and the creation of ever more potent artifacts. Where [#](4A0080)Essentia Vitae[#]() is the currency "
-                + "of the blood, [#](4A0080)Spiritus[#]() is the currency of the soul.");
+        this.pageText("Bring loose [#](4A0080)Spiritus[#]() to the [#](8B0000)Hellfire Forge[#]() to make a Petty "
+                + "[#](4A0080)Spiritus[#]() Gem. Its recipe needs only one [#](4A0080)Spiritus[#](), along with Glass, a "
+                + "Gold Ingot, Redstone Dust and Lapis Lazuli.");
 
         this.page("image", () -> BookImagePageModel.create()
                 .withImages(Identifier.fromNamespaceAndPath(NeoVitae.MODID, "images/entries/spiritus/spiritus.png"))
@@ -45,9 +40,8 @@ public class SpiritusEntry extends EntryProvider {
 
         this.page("next_steps", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("Once you have gathered some Spiritus, the [#](8B0000)Hellfire Forge[#]() awaits, eager to transmute "
-                + "this raw malice into instruments of power. Should loose fragments begin to clutter your person, "
-                + "a [#](8B0000)Spiritus Gem[#]() will serve as a most convenient receptacle.");
+        this.pageText("Carry the gem when you collect more Spiritus. Put the charged gem in the forge's fuel slot when a recipe "
+                + "needs it.");
     }
 
     @Override
@@ -57,7 +51,7 @@ public class SpiritusEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "The malevolent essence bound within all mortal creatures.";
+        return "Gather Spiritus for your first Hellfire Forge recipe.";
     }
 
     @Override

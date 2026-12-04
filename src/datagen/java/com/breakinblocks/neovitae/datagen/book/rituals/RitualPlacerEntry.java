@@ -24,7 +24,7 @@ public class RitualPlacerEntry extends EntryProvider {
                 .withMultiblockId(Identifier.fromNamespaceAndPath(NeoVitae.MODID, "ritual/placer"))
                 .withMultiblockName("Ritual of the Mason")
                 .withText(this.context().pageText()));
-        this.pageText("[#](2E8B57)Use a Ritual Diviner for easier construction.[#]()");
+        this.pageText("[#](2E8B57)Use your Diviner on the Master Ritual Stone to lay out this circle.[#]()");
 
         this.page("stats", () -> BookRitualInfoPageModel.create()
                 .withText(RitualStatsHelper.generateStats("placer")));
@@ -33,7 +33,7 @@ public class RitualPlacerEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("The Mason's Spiritus");
-        this.pageText("This ritual draws blocks from a nearby chest and places them into empty spaces within its domain, filling voids, building foundations, and shaping terrain with tireless precision. Where the [#](8B0000)Yawning of the Void[#]() devours, this circle creates.");
+        this.pageText("Put building blocks in the Mason's input chest. The ritual takes them from the chest and places them in empty spaces inside the shape you've marked out.");
 
         this.page("shapes", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())

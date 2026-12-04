@@ -26,9 +26,8 @@ public class NightVisionFlaskEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Night Vision");
-        this.pageText("The [#](8B0000)Night Vision[#]() elixir attunes the eyes to the faintest glimmers of light, "
-                + "rendering darkness and murky water as clear as a sunlit meadow. An indispensable "
-                + "companion for the practitioner who ventures deep.");
+        this.pageText("Drink [#](8B0000)Night Vision[#]() to see in dark spaces without placing a light. Brew it with a "
+                + "golden carrot and a Simple Catalyst.");
 
         this.page("recipe1", () -> BookFlaskRecipePageModel.create()
                 .withRecipeId1("neovitae:flask/night_vision")
@@ -44,7 +43,7 @@ public class NightVisionFlaskEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Attunes the eyes to pierce any darkness.";
+        return "Brightens your view in the dark.";
     }
 
     @Override

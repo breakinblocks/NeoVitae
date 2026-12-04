@@ -21,49 +21,38 @@ public class PotionCraftingEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("The Alchemist's Craft");
-        this.pageText("Potion-brewing is a pedestrian art. Any hedge-witch with a cauldron can boil nether wart "
-                + "into a serviceable tincture. But a [#](4A0080)Vitaemancer[#]() does not settle for serviceable.\\\n\\\n"
-                + "By weaving [#](4A0080)Essentia Vitae[#]() into the brewing process, you transcend the crude limitations "
-                + "of conventional alchemy entirely.");
+        this.pageText("A hedge-witch may be content with a single potion. At the [#](8B0000)Tabula Vitae[#](), you can "
+                + "put several effects in the same flask and take them together in one dose.");
 
         this.page("intro2", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("Through ingenious [#](4A0080)Vitaemancy[#](), you have learned to imbue common glass with far greater "
-                + "capacity than any bottle should rightly hold. More remarkable still, the use of specialized "
-                + "[#](8B0000)Catalysts[#]() allows you to layer multiple effects within a single flask without them "
-                + "muddying together or cancelling one another out.\\\n\\\n"
-                + "The result is an elixir worthy of the name.");
+        this.pageText("Before you start, seat a bound orb in the table and fill its owner's [#](4A0080)Anima[#](). The "
+                + "table draws EV from the owner's Anima Network as it brews. Each recipe specifies the orb tier it needs.");
 
         this.page("flask", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Alchemy Flask");
-        this.pageText("The [#](8B0000)Alchemy Flask[#]() is forged upon the [#](8B0000)Ara Vitae[#]() (recipe: neovitae:ara_vitae/alchemy_flask). "
-                + "Far sturdier and more capacious than any common bottle, it holds eight doses of whatever "
-                + "elixir you fill it with, a vessel truly befitting the art.");
+        this.pageText("Offer a glass bottle and [#](8B0000)4,000 EV[#]() at a tier 1 [#](8B0000)Ara Vitae[#]() to make "
+                + "an [#](8B0000)Alchemy Flask[#](). A full flask holds eight doses.");
 
         this.page("effects", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("A vessel, however fine, is nothing without something to fill it.\\\n\\\n"
-                + "Beyond the familiar elixirs, [#](8B0000)Water Breathing[#](), [#](8B0000)Regeneration[#](), [#](8B0000)Night Vision[#]() "
-                + ", the discipline offers far stranger brews: [#](8B0000)Flight[#](), [#](8B0000)Obsidian Cloak[#](), even "
-                + "[#](8B0000)Passive[#](). Each is documented in the pages that follow.");
+        this.pageText("A golden carrot makes [#](8B0000)Night Vision[#](), a ghast tear makes "
+                + "[#](8B0000)Regeneration[#](), and a pufferfish makes [#](8B0000)Water Breathing[#](). Each of "
+                + "these brews also needs a Simple Catalyst.");
 
         this.page("refill", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("Once you have drained a flask to its dregs, rinse it with water to prepare a fresh vessel: "
-                + "right-click a water source, a water cauldron, or a sink or tank that holds water. Crafting the "
-                + "flask with a [#](8B0000)Water Bucket[#]() serves just as well.\\\n\\\n"
-                + "[#](2E8B57)A flask with doses remaining is only rinsed while you sneak.[#]()");
+        this.pageText("Use a spent flask on a water source, water cauldron or tank that supplies water to rinse away "
+                + "the old effects. Sneak if there are still doses inside. You can also craft the flask with a "
+                + "water bucket.");
 
         this.page("splash_linger", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("Not every elixir need be sipped. Flasks may be transmuted into projectile forms:\\\n\\\n"
-                + "[#](8B0000)Splash Alchemy Flask[#]() (recipe: neovitae:flask/flask_splash)\n"
-                + "[#](8B0000)Lingering Alchemy Flask[#]() (recipe: neovitae:flask/flask_lingering)\\\n\\\n"
-                + "A [#](8B0000)Lingering Flask[#]() may be combined with 8 [#](8B0000)Amethyst Throwing Daggers[#]() in the "
-                + "[#](8B0000)Athanor[#]() to forge [#](8B0000)Tipped Amethyst Throwing Daggers[#](). "
-                + "Any creature struck by such a dagger suffers the flask's effects on impact.");
+        this.pageText("Add a Simple Catalyst and gunpowder to make a [#](8B0000)Throwable Alchemy Flask[#](). For a "
+                + "[#](8B0000)Lingering Alchemy Flask[#](), use a Simple Catalyst and dragon's breath. Throw the "
+                + "splash flask to affect nearby targets at once, or use a lingering flask to leave a cloud.");
 
         this.page("splash_linger_recipes", () -> BookFlaskRecipePageModel.create()
                 .withRecipeId1("neovitae:flask/flask_splash")
@@ -71,107 +60,84 @@ public class PotionCraftingEntry extends EntryProvider {
 
         this.page("multi_effects", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("Layering multiple effects within a single flask is elegantly simple. Brew your first "
-                + "elixir, then use the resulting flask in place of an empty one for the second brewing.\\\n\\\n"
-                + "For example, brew a flask of [#](8B0000)Bounce[#](), then use that same flask as the base for a "
-                + "[#](8B0000)Night Vision[#]() recipe. The result: an 8-dose flask bestowing both "
-                + "[#](8B0000)Bounce[#]() and [#](8B0000)Night Vision[#]() with every sip.");
+        this.pageText("To carry two effects together, brew the second into the flask that already holds the first. For "
+                + "example, add a Simple Catalyst and a golden carrot to a [#](8B0000)Bounce[#]() flask. Each dose "
+                + "then gives you Bounce and Night Vision.");
 
         this.page("catalysts_intro", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("Central to the art of flask-brewing are [#](8B0000)Catalysts[#](), reagents that shape and "
-                + "amplify your elixirs. Begin with these three: the [#](8B0000)Simple Catalyst[#](), the "
-                + "[#](8B0000)Small Power Catalyst[#](), and the [#](8B0000)Small Lengthening Catalyst[#](). The first serves "
-                + "as the foundation for nearly every alchemical brew, much as [#](8B0000)Nether Wart[#]() anchors "
-                + "lesser potions.");
+        this.pageText("Choose a catalyst for the change you want. A [#](8B0000)Simple Catalyst[#]() adds a new effect "
+                + "with its ingredient. Power and Lengthening Catalysts modify effects already in the flask.");
 
         this.page("simple_catalyst", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Simple Catalyst");
-        this.pageText("The [#](8B0000)Simple Catalyst[#]() is brewed at the Tabula Vitae (recipe: neovitae:alchemytable/simple_catalyst). "
-                + "It forms the alchemical bedrock of nearly every flask recipe. "
-                + "[#](2E8B57)Prepare these in quantity; you will consume them ceaselessly.[#]()");
+        this.pageText("Pair a [#](8B0000)Simple Catalyst[#]() with sugar for a Speed flask or obsidian for Hard Cloak.");
 
         this.page("power_catalyst", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
-        this.pageTitle("Small Power Catalyst");
-        this.pageText("The [#](8B0000)Small Power Catalyst[#]() is brewed at the Tabula Vitae (recipe: neovitae:alchemytable/mundane_power). "
-                + "It intensifies the topmost effect within a flask at the cost of shortened duration, "
-                + "analogous to what [#](8B0000)Glowstone[#]() achieves in cruder potions.\\\n\\\n"
-                + "If the topmost effect cannot accept further potency, the catalyst reaches deeper, "
-                + "boosting the next eligible effect in sequence.");
+        this.pageTitle("Mundane Power Catalyst");
+        this.pageText("A [#](8B0000)Mundane Power Catalyst[#]() raises an eligible effect to level II. On a basic Speed "
+                + "flask that halves the duration from three minutes to 90 seconds.");
 
         this.page("lengthening_catalyst", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
-        this.pageTitle("Small Lengthening Catalyst");
-        this.pageText("The [#](8B0000)Small Lengthening Catalyst[#]() is brewed at the Tabula Vitae (recipe: neovitae:alchemytable/mundane_lengthening). "
-                + "It stretches the duration of the topmost effect within a flask, much as [#](8B0000)Redstone[#]() "
-                + "prolongs a common potion.\\\n\\\n"
-                + "As with Power Catalysts, if the topmost effect cannot be further extended, the catalyst "
-                + "seeks the next eligible effect below it.");
+        this.pageTitle("Mundane Lengthening Catalyst");
+        this.pageText("A [#](8B0000)Mundane Lengthening Catalyst[#]() extends an eligible effect. For basic Speed, each "
+                + "dose goes from three minutes to eight.");
 
         this.page("combinational_catalyst", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Combinational Catalyst");
-        this.pageText("The [#](8B0000)Combinational Catalyst[#]() is brewed at the Tabula Vitae (recipe: neovitae:alchemytable/combinational). "
-                + "This is the reagent of [#](4A0080)synthesis[#](); it fuses two existing effects within a flask into "
-                + "an entirely new one. A flask bearing both [#](8B0000)Suspended[#]() and [#](8B0000)Levitation[#](), when treated "
-                + "with this catalyst, yields the coveted elixir of [#](8B0000)Flight[#]().");
+        this.pageText("Use a [#](8B0000)Combinational Catalyst[#]() when the flask contains both effects a recipe calls "
+                + "for. For example, Suspended and Levitation combine into [#](8B0000)Flight[#]().");
 
         this.page("filling_agent", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Weak Filling Agent");
-        this.pageText("The [#](8B0000)Weak Filling Agent[#]() is brewed at the Tabula Vitae (recipe: neovitae:alchemytable/weak_filling). "
-                + "It replenishes a partially drained flask, though at a cost; only the topmost effect survives "
-                + "the restoration. All others are lost.\\\n\\\n"
-                + "[#](2E8B57)If you wish to preserve a deeper effect, first reorder the flask with a "
-                + "Simple Cycling Catalyst.[#]()");
+        this.pageText("A [#](8B0000)Weak Filling Agent[#]() restores all eight doses but keeps only the first effect in "
+                + "the flask's list. Check the order before refilling a mixture.");
 
         this.page("cycling_catalyst", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
-        this.pageTitle("Simple Cycling Catalyst");
-        this.pageText("The [#](8B0000)Simple Cycling Catalyst[#]() is brewed at the Tabula Vitae (recipe: neovitae:alchemytable/cycling_catalyst). "
-                + "It rotates the order of effects layered within a flask, bringing a different effect to the "
-                + "top position, and thus changing which effect is targeted by subsequent catalysts or agents.");
+        this.pageTitle("Cycling Catalyst");
+        this.pageText("A [#](8B0000)Cycling Catalyst[#]() rotates the order of the flask's effects. Use it "
+                + "before modifying a flask with several eligible effects.");
 
         this.page("advanced_intro", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Advanced Catalysis");
-        this.pageText("Should your current brews prove insufficient, the answer lies in deeper materials. "
-                + "With [#](8B0000)Glow Berries[#](), [#](8B0000)Cobbled Deepslate[#](), and a measure of "
-                + "[#](8B0000)Hellforged Sand[#](), you may forge catalysts of considerably greater potency, "
-                + "pushing both duration and power well beyond their former limits.");
+        this.pageText("A tier 4 orb unlocks the [#](8B0000)Strengthened Catalyst[#]() recipe. This is the base for "
+                + "Average Power and Lengthening Catalysts.");
 
         this.page("strengthened_catalyst", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Strengthened Catalyst");
-        this.pageText("The [#](8B0000)Strengthened Catalyst[#]() is brewed at the Tabula Vitae (recipe: neovitae:alchemytable/strengthened_catalyst). "
-                + "A refined alchemical substrate that serves as the foundation for all advanced-tier catalysts.");
+        this.pageText("Brew a Simple Catalyst with copper dust, glow berries and cobbled deepslate to make a "
+                + "[#](8B0000)Strengthened Catalyst[#](). The recipe costs [#](8B0000)1,000 EV[#]().");
 
         this.page("avg_lengthening", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
-        this.pageTitle("Standard Lengthening");
-        this.pageText("The [#](8B0000)Standard Lengthening Catalyst[#]() is brewed at the Tabula Vitae (recipe: neovitae:alchemytable/average_lengthening). "
-                + "It extends the topmost effect's duration from a mere 3:00 to a formidable 21:20. "
-                + "Across eight doses, that is a truly staggering span of sustained power.");
+        this.pageTitle("Average Lengthening");
+        this.pageText("With a [#](8B0000)Average Lengthening Catalyst[#](), a basic three-minute Speed effect lasts 21 "
+                + "minutes and 20 seconds per dose. Effects with a different starting duration give different "
+                + "times.");
 
         this.page("avg_power", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
-        this.pageTitle("Standard Power Catalyst");
-        this.pageText("The [#](8B0000)Standard Power Catalyst[#]() is brewed at the Tabula Vitae (recipe: neovitae:alchemytable/average_power). "
-                + "A concentrated refinement of its lesser counterpart, it drives effects to [#](B8860B)level III[#]() "
-                + "potency, though the duration contracts to a brief 45 seconds per dose. "
-                + "Devastating, but fleeting.");
+        this.pageTitle("Average Power Catalyst");
+        this.pageText("Use a [#](8B0000)Average Power Catalyst[#]() to brew [#](8B0000)Speed III[#](). From an "
+                + "unmodified Speed flask, each dose lasts 45 seconds.");
     }
 
     @Override

@@ -26,11 +26,9 @@ public class FlightFlaskEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Flight");
-        this.pageText("The [#](8B0000)Flight[#]() elixir is the crowning achievement of [#](4A0080)gravitational alchemy[#](), "
-                + "true, unfettered flight, as free as the wind itself. Higher levels grant greater speed "
-                + "through the air.\\\n\\\n"
-                + "To synthesize it, brew both [#](8B0000)Suspended[#]() and [#](8B0000)Levitation[#]() into a single flask, "
-                + "then fuse them with a [#](8B0000)Combinational Catalyst[#]() at the Tabula Vitae.");
+        this.pageText("For [#](8B0000)Flight[#](), brew [#](8B0000)Suspended[#]() and [#](8B0000)Levitation[#]() into "
+                + "the same flask, then add a Combinational Catalyst. You can fly while the effect lasts. Higher "
+                + "levels increase your flying speed.");
 
         this.page("recipe1", () -> BookFlaskRecipePageModel.create()
                 .withRecipeId1("neovitae:flask/suspended_to_flight")
@@ -49,7 +47,7 @@ public class FlightFlaskEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "The pinnacle of gravitational alchemy, true flight.";
+        return "Grants flight for the duration of the dose.";
     }
 
     @Override

@@ -23,20 +23,13 @@ public class EnderSeverArrayEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Ender Sever Array");
-        this.pageText("The [#](8B0000)Ender Sever Array[#]() cuts the threads an enderman pulls on when it blinks "
-                + "away. While the glyph holds, no enderman can teleport out of, or into, the space within "
-                + "[#](8B0000)16 blocks[#]() of it.\\n\\n"
-                + "[#](8B0000)Shulkers[#]() are held just as firmly, as is any other creature that slips through "
-                + "space the way endermen do.");
+        this.pageText("Endermen and shulkers can't teleport into or out of the protected area within [#](8B0000)16 blocks[#]() "
+                + "of the glyph. It also catches other mobs that use the same teleport event.");
 
         this.page("usage", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("Only creatures are bound. Your own [#](8B0000)Ender Pearls[#]() and "
-                + "[#](8B0000)Chorus Fruit[#]() carry you as they always have.\\n\\n"
-                + "The array asks nothing of your Anima once inscribed. Set one beside an enderman farm, or "
-                + "wherever you would rather a struck enderman stand and fight.\\n\\n"
-                + "Inscribed from a [#](8B0000)Tabula Robur[#]() and an [#](8B0000)Eye of Ender[#]() upon a "
-                + "layer of Arcane Ash.");
+        this.pageText("Use a [#](8B0000)Tabula Robur[#]() followed by an [#](8B0000)Eye of Ender[#](). The array needs no "
+                + "upkeep. You can still use [#](8B0000)Ender Pearls[#]() and [#](8B0000)Chorus Fruit[#]() inside its range.");
 
         this.page("recipe", () -> BookAlchemyArrayRecipePageModel.create()
                 .withRecipeId1(Identifier.fromNamespaceAndPath(NeoVitae.MODID, "array/ender_sever")));
@@ -49,7 +42,7 @@ public class EnderSeverArrayEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Stops endermen and their kin from teleporting nearby.";
+        return "Keep endermen and shulkers from teleporting nearby.";
     }
 
     @Override

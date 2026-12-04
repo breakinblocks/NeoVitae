@@ -33,14 +33,13 @@ public class RitualButcheringEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("The Culling");
-        this.pageText("The circle reaps the grown beasts within its bounds and gathers their spoils into a chest set above the Master Ritual Stone. It is no wanton slaughter, however: it counts the herd by species and stays its hand while too few of a kind remain, so a breeding stock always survives.\\\n\\\n"
-                + "Set how many of each species to spare with the [#](8B0000)Ritual Configurator[#](); right-click the stone and adjust the [#](8B0000)Keep per species[#]() dial.");
+        this.pageText("Place a chest above the Master Ritual Stone to collect drops from the adult animals the circle culls. Right-click the stone with a [#](8B0000)Ritual Configurator[#]() and set [#](8B0000)Keep per species[#]() to the number you want to spare. The ritual counts each species separately.");
 
         this.page("synergy", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("A Tended Harvest");
-        this.pageText("Lay this circle over the same ground as a [#](8B0000)Ritual of the Shepherd[#]() and the two sustain one another endlessly. The Shepherd grows the young and breeds the grown; the Butchering reaps the surplus and spares your chosen breeding stock. Stock the chest, walk away, and return to a full larder of meat, leather, and more, with the flock none the smaller for it.");
+        this.pageText("Let a [#](8B0000)Ritual of the Shepherd[#]() reach the same pen. It'll breed the adults and help the young grow. Leave enough of each species for pairs to breed.");
     }
 
     @Override

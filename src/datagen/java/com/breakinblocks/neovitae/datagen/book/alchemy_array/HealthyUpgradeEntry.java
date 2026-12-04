@@ -21,14 +21,12 @@ public class HealthyUpgradeEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Healthy");
-        this.pageText("The armor learns from each wound mended and expands your vitality in turn, greatly "
-                + "increasing the amount of punishment your body can endure.");
+        this.pageText("Healthy adds two hearts at level 1. A fully trained chestplate gives you 25 extra hearts.");
 
         this.page("details", () -> BookTextPageModel.create()
                 .withText(this.context().pageText()));
-        this.pageText("[#](B8860B)Trained by[#](): Restoring health through any means, natural regeneration, "
-                + "potions, or vitaemantic healing.\\\n\\\n"
-                + "[#](B8860B)Maximum level[#](): 10");
+        this.pageText("[#](B8860B)Trained by[#](): Restoring health. More healing gives more training XP.\\\n\\\n[#](B8860B)Maximum "
+                + "level[#](): 10");
     }
 
     @Override
@@ -38,7 +36,7 @@ public class HealthyUpgradeEntry extends EntryProvider {
 
     @Override
     protected String entryDescription() {
-        return "Every wound healed teaches the armor to strengthen your life force.";
+        return "Raise your maximum health.";
     }
 
     @Override

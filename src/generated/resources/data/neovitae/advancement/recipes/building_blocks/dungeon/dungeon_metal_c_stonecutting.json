@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:dungeon/dungeon_metal_c_stonecutting"
+        "recipes": "neovitae:dungeon/dungeon_metal_c_stonecutting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

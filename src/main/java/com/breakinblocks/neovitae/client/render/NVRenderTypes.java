@@ -1,11 +1,10 @@
 package com.breakinblocks.neovitae.client.render;
 
-import com.mojang.blaze3d.pipeline.DepthStencilState;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
-import com.mojang.blaze3d.platform.CompareOp;
+import com.mojang.renderpearl.api.pipeline.DepthStencilState;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.mojang.renderpearl.api.pipeline.CompareOp;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.rendertype.LayeringTransform;
-import net.minecraft.client.renderer.rendertype.OutputTarget;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.resources.Identifier;
@@ -30,12 +29,12 @@ public final class NVRenderTypes {
             "neovitae_lines_see_through",
             RenderSetup.builder(LINES_SEE_THROUGH_PIPELINE)
                     .setLayeringTransform(LayeringTransform.VIEW_OFFSET_Z_LAYERING)
-                    .setOutputTarget(OutputTarget.ITEM_ENTITY_TARGET)
                     .createRenderSetup());
 
     private static final Function<Identifier, RenderType> EMISSIVE_OVERLAY = Util.memoize(texture -> RenderType.create(
             "neovitae_emissive_overlay",
             RenderSetup.builder(RenderPipelines.ENTITY_TRANSLUCENT_EMISSIVE)
+                    .setOitPipelines(RenderPipelines.OIT_ENTITY_EMISSIVE)
                     .withTexture("Sampler0", texture)
                     .useOverlay()
                     .sortOnUpload()

@@ -23,6 +23,9 @@
     "id": "neovitae:upgrade_tome"
   },
   "id": "neovitae:rituals/ritual_upgrade_remove",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.rituals.ritual_upgrade_remove.name",
   "parents": [
     {

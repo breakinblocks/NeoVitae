@@ -1,5 +1,6 @@
 package com.breakinblocks.neovitae.client.hud;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.platform.Window;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -69,7 +70,7 @@ public class GuiEditHUD extends Screen {
 
     @Override
     public void onClose() {
-        minecraft.setScreen(parent);
+        minecraft.gui.setScreen(parent);
     }
 
     @Override
@@ -79,7 +80,7 @@ public class GuiEditHUD extends Screen {
 
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean dragging) {
-        if (event.button() == 0 && dragged == null) {
+        if (event.button() == InputConstants.MOUSE_BUTTON_LEFT && dragged == null) {
             HUDElement element = getHoveredElement(event.x(), event.y());
             if (element != null) {
                 dragged = element;

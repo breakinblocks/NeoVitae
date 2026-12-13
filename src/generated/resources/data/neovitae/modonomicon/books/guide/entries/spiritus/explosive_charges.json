@@ -23,6 +23,9 @@
     "id": "neovitae:shaped_charge"
   },
   "id": "neovitae:spiritus/explosive_charges",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.spiritus.explosive_charges.name",
   "parents": [
     {

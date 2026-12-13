@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:dungeon/dungeon_polished_slab_v"
+        "recipes": "neovitae:dungeon/dungeon_polished_slab_v"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

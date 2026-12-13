@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:dungeon/dungeon_stone_wall"
+        "recipes": "neovitae:dungeon/dungeon_stone_wall"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

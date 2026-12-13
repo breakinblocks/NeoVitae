@@ -23,6 +23,9 @@
     "id": "neovitae:simple_key"
   },
   "id": "neovitae:rituals/ritual_simple_dungeon",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.rituals.ritual_simple_dungeon.name",
   "parents": [
     {

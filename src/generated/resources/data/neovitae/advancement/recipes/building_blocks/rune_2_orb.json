@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:rune_2_orb"
+        "recipes": "neovitae:rune_2_orb"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

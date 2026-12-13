@@ -23,6 +23,9 @@
     "id": "neovitae:master_routing_node"
   },
   "id": "neovitae:spiritus/routing_nodes",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.spiritus.routing_nodes.name",
   "parents": [
     {

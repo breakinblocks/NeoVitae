@@ -14,6 +14,9 @@
     "id": "neovitae:reagent_binding"
   },
   "id": "neovitae:alchemy_arrays/sentient_equipment",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.alchemy_arrays.sentient_equipment.name",
   "sort_number": 21,
   "x": 0,

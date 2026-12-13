@@ -23,6 +23,9 @@
     "id": "neovitae:sigil_phantom_bridge"
   },
   "id": "neovitae:alchemy_arrays/sigil_phantom_bridge",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.alchemy_arrays.sigil_phantom_bridge.name",
   "parents": [
     {

@@ -91,7 +91,7 @@ public class AltarRecipeBuilder extends BaseRecipeBuilder {
         if (totalBlood <= 0) {
             throw new IllegalStateException("AltarRecipe requires bloodNeeded > 0");
         }
-        Advancement.Builder advBuilder = getBuilder(output, id);
+        Advancement.Builder advBuilder = getBuilder(output, ResourceKey.create(Registries.RECIPE, id.identifier().withPrefix("ara_vitae/")));
         AraVitaeRecipe recipe = new AraVitaeRecipe(input, resultTemplate(), minTier, totalBlood, craftingSpeed, drainSpeed, copyInputComponents);
         output.accept(ResourceKey.create(Registries.RECIPE, id.identifier().withPrefix("ara_vitae/")), recipe, advBuilder.build(advancementId(id, "ara_vitae")));
     }

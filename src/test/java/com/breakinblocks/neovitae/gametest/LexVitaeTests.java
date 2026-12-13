@@ -6,7 +6,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -164,7 +164,7 @@ public final class LexVitaeTests {
 
         r.add("lex_vitae/mining_blocks_attack", 60, helper -> {
             Player player = armedPlayer(helper, 0);
-            var target = helper.spawn(EntityType.PIG, new BlockPos(2, 1, 2));
+            var target = helper.spawn(EntityTypes.PIG, new BlockPos(2, 1, 2));
 
             helper.runAfterDelay(1, () -> {
                 ItemStack stack = player.getMainHandItem();

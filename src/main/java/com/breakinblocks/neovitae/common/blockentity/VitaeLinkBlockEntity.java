@@ -5,6 +5,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -350,7 +351,7 @@ public class VitaeLinkBlockEntity extends BaseBlockEntity {
     public boolean cancelCraft(Player player) {
         ItemStack input = inv.getStackInSlot(INPUT_SLOT);
         if (input.isEmpty()) return false;
-        player.getInventory().placeItemBackInInventory(input.copy());
+        player.getInventory().placeItemBackInInventory(input.copy(), Prediction.SERVER_ONLY);
         inv.setStackInSlot(INPUT_SLOT, ItemStack.EMPTY);
         return true;
     }

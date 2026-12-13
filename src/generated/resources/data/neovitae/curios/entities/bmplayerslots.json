@@ -1,0 +1,11 @@
+{
+  "entities": [
+    "minecraft:player"
+  ],
+  "slots": [
+    "charm",
+    "necklace",
+    "bracelet",
+    "sentient_armour_socket"
+  ]
+}

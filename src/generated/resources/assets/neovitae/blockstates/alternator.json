@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "running=false": {
+      "model": "neovitae:block/alternator"
+    },
+    "running=true": {
+      "model": "neovitae:block/alternator_active"
+    }
+  }
+}

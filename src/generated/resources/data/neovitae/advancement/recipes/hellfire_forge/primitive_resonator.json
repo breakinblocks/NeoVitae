@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:primitive_resonator"
+        "recipes": "neovitae:hellfire_forge/primitive_resonator"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "neovitae:primitive_resonator"
+      "neovitae:hellfire_forge/primitive_resonator"
     ]
   }
 }

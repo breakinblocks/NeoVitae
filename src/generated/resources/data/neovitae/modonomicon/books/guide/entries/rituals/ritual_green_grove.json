@@ -23,6 +23,9 @@
     "id": "minecraft:bone_meal"
   },
   "id": "neovitae:rituals/ritual_green_grove",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.rituals.ritual_green_grove.name",
   "parents": [
     {

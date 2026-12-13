@@ -2,7 +2,7 @@ package com.breakinblocks.neovitae.gametest;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
@@ -65,7 +65,7 @@ public final class BurdenGroundingTests {
 
     private static Mob spawnHoveringFlyer(GameTestHelper helper) {
         helper.setBlock(FLOOR, Blocks.STONE.defaultBlockState());
-        Mob flyer = helper.spawn(EntityType.ALLAY, HOVER);
+        Mob flyer = helper.spawn(EntityTypes.ALLAY, HOVER);
         flyer.setNoAi(true);
         flyer.setNoGravity(true);
         flyer.setDeltaMovement(Vec3.ZERO);

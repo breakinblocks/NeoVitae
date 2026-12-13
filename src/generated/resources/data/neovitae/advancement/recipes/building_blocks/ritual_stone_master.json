@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:ritual_stone_master"
+        "recipes": "neovitae:ritual_stone_master"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

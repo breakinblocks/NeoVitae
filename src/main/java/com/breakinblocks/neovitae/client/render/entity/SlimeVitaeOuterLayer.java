@@ -39,8 +39,7 @@ public class SlimeVitaeOuterLayer extends RenderLayer<SlimeRenderState, SlimeMod
                             overlay,
                             -1,
                             null,
-                            state.outlineColor,
-                            null
+                            state.outlineColor
                     );
         }
     }

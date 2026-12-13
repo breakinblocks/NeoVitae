@@ -129,7 +129,7 @@ public class EntityPotionFlask extends ThrowableItemProjectile implements ItemSu
             }
 
             int color = contents.getColor();
-            boolean hasInstant = effects.stream().anyMatch(e -> e.getEffect().value().isInstantenous());
+            boolean hasInstant = effects.stream().anyMatch(e -> e.getEffect().value().isInstantaneous());
             this.level().levelEvent(hasInstant ? 2007 : 2002, this.blockPosition(), color);
 
             if (this.level() instanceof ServerLevel serverLevel) {
@@ -174,9 +174,9 @@ public class EntityPotionFlask extends ThrowableItemProjectile implements ItemSu
 
                     for (MobEffectInstance effect : effects) {
                         MobEffect mobEffect = effect.getEffect().value();
-                        if (mobEffect.isInstantenous()) {
+                        if (mobEffect.isInstantaneous()) {
                             if (this.level() instanceof ServerLevel sl) {
-                                mobEffect.applyInstantenousEffect(sl, this, this.getOwner(), entity,
+                                mobEffect.applyInstantaneousEffect(sl, this, this.getOwner(), entity,
                                         effect.getAmplifier(), intensity);
                             }
                         } else {
@@ -214,7 +214,7 @@ public class EntityPotionFlask extends ThrowableItemProjectile implements ItemSu
             this.level().removeBlock(pos, false);
         } else if (CampfireBlock.isLitCampfire(blockstate)) {
             this.level().levelEvent((Player) null, 1009, pos, 0);
-            CampfireBlock.dowse(null, this.level(), pos, blockstate);
+            CampfireBlock.douse(null, this.level(), pos, blockstate);
             this.level().setBlockAndUpdate(pos, blockstate.setValue(CampfireBlock.LIT, Boolean.FALSE));
         }
     }

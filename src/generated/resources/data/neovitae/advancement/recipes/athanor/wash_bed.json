@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:wash_bed"
+        "recipes": "neovitae:athanor/hydration/wash_bed"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -15,7 +15,7 @@
   ],
   "rewards": {
     "recipes": [
-      "neovitae:wash_bed"
+      "neovitae:athanor/hydration/wash_bed"
     ]
   }
 }

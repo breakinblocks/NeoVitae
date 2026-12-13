@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shapeless",
-  "category": "misc",
   "ingredients": [
     "neovitae:vitae_link",
     "minecraft:iron_ingot",

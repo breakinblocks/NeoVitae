@@ -23,6 +23,9 @@
     "id": "neovitae:sigil_void"
   },
   "id": "neovitae:alchemy_arrays/sigil_void",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.alchemy_arrays.sigil_void.name",
   "parents": [
     {

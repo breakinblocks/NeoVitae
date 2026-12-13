@@ -64,7 +64,7 @@ public class EntityShapedChargeRenderer extends EntityRenderer<EntityShapedCharg
         if (state.block != null) {
             poseStack.pushPose();
             poseStack.translate(-0.5, 0.0, -0.5);
-            collector.submitMovingBlock(poseStack, state.block);
+            collector.submitMovingBlock(poseStack, state.block, state.outlineColor);
             poseStack.popPose();
         }
         super.submit(state, poseStack, collector, camera);

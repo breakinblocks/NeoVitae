@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:sigil_necromancy"
+        "recipes": "neovitae:athanor/resonator/sigil_necromancy"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -15,7 +15,7 @@
   ],
   "rewards": {
     "recipes": [
-      "neovitae:sigil_necromancy"
+      "neovitae:athanor/resonator/sigil_necromancy"
     ]
   }
 }

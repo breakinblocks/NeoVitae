@@ -23,6 +23,9 @@
     "id": "neovitae:sigil_lava"
   },
   "id": "neovitae:alchemy_arrays/sigil_lava",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.alchemy_arrays.sigil_lava.name",
   "parents": [
     {

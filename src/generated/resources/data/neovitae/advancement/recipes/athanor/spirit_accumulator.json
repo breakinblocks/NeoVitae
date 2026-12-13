@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:spirit_accumulator"
+        "recipes": "neovitae:athanor/resonator/spirit_accumulator"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "neovitae:spirit_accumulator"
+      "neovitae:athanor/resonator/spirit_accumulator"
     ]
   }
 }

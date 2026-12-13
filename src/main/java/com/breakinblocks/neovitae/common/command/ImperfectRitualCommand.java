@@ -26,7 +26,7 @@ import com.breakinblocks.neovitae.common.datamap.ImperfectRitualStats;
 import com.breakinblocks.neovitae.ritual.ImperfectRitual;
 import com.breakinblocks.neovitae.ritual.RitualRegistry;
 import net.minecraft.world.entity.EntitySpawnReason;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 
 /**
  * Admin command for managing imperfect rituals.
@@ -119,7 +119,7 @@ public class ImperfectRitualCommand {
         if (success) {
             boolean showLightning = stats != null ? stats.lightningEffect() : ritual.isLightShow();
             if (showLightning) {
-                EntityType.LIGHTNING_BOLT.spawn(level, abovePos.above(),
+                EntityTypes.LIGHTNING_BOLT.spawn(level, abovePos.above(),
                         EntitySpawnReason.TRIGGERED);
             }
         }

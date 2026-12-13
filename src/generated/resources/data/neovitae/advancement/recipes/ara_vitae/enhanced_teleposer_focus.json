@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:enhanced_teleposer_focus"
+        "recipes": "neovitae:ara_vitae/enhanced_teleposer_focus"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "neovitae:enhanced_teleposer_focus"
+      "neovitae:ara_vitae/enhanced_teleposer_focus"
     ]
   }
 }

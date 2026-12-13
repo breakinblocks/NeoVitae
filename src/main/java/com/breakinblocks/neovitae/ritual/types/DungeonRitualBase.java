@@ -5,12 +5,13 @@
 
 package com.breakinblocks.neovitae.ritual.types;
 
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.player.Player;
@@ -26,6 +27,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.BlockIgnoreProcessor;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import com.breakinblocks.neovitae.common.block.BlockMasterRitualStone;
 import com.breakinblocks.neovitae.common.block.NVBlocks;
@@ -111,7 +113,7 @@ public abstract class DungeonRitualBase extends Ritual {
 
     @Nullable
     protected BoundingBox getStructureBounds(IMasterRitualStone masterRitualStone, ServerLevel level) {
-        Optional<StructureTemplate> templateOpt = level.getStructureManager().get(getStructureId());
+        Optional<StructureTemplate> templateOpt = level.getStructureTemplateManager().get(getStructureId());
         if (templateOpt.isEmpty()) {
             return null;
         }
@@ -162,18 +164,24 @@ public abstract class DungeonRitualBase extends Ritual {
                 .setMirror(Mirror.NONE)
                 .setIgnoreEntities(true)
                 .setRotationPivot(ALTERNATOR_LOCAL)
-                .addProcessor(new BlockIgnoreProcessor(List.of(Blocks.AIR)) {
+                .addProcessor(new StructureProcessor() {
                     @Nullable
                     @Override
-                    public StructureTemplate.StructureBlockInfo processBlock(LevelReader level, BlockPos origin,
+                    public StructureTemplate.StructureBlockInfo process(LevelReader level, BlockPos origin,
                             BlockPos pivot, StructureTemplate.StructureBlockInfo original,
-                            StructureTemplate.StructureBlockInfo current, StructurePlaceSettings settings) {
+                            StructureTemplate.StructureBlockInfo current, StructurePlaceSettings settings,
+                            @Nullable StructureTemplate template) {
                         // Preserve the floor in template air cells, but still consume the ritual's runes.
                         if (current.pos().getY() == masterRitualStone.getMasterBlockPos().getY()
                                 && !isRitualStone(level, current.pos(), ritualPositions)) {
-                            return super.processBlock(level, origin, pivot, original, current, settings);
+                            return BlockIgnoreProcessor.AIR.process(level, origin, pivot, original, current, settings, template);
                         }
                         return current;
+                    }
+
+                    @Override
+                    public MapCodec<? extends StructureProcessor> codec() {
+                        return BlockIgnoreProcessor.MAP_CODEC;
                     }
                 });
     }
@@ -199,7 +207,7 @@ public abstract class DungeonRitualBase extends Ritual {
     protected boolean applyRitualStructure(IMasterRitualStone masterRitualStone, ServerLevel level) {
         BlockPos masterPos = masterRitualStone.getMasterBlockPos();
 
-        Optional<StructureTemplate> templateOpt = level.getStructureManager().get(getStructureId());
+        Optional<StructureTemplate> templateOpt = level.getStructureTemplateManager().get(getStructureId());
         if (templateOpt.isEmpty()) {
             return false;
         }
@@ -235,7 +243,7 @@ public abstract class DungeonRitualBase extends Ritual {
     }
 
     protected void spawnLightningEffect(Level world, BlockPos pos) {
-        LightningBolt lightning = EntityType.LIGHTNING_BOLT.create(world, EntitySpawnReason.TRIGGERED);
+        LightningBolt lightning = EntityTypes.LIGHTNING_BOLT.create(world, EntitySpawnReason.TRIGGERED);
         if (lightning != null) {
             lightning.setPos(pos.getX(), pos.getY() + 1, pos.getZ());
             lightning.setVisualOnly(true);

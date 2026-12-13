@@ -65,7 +65,7 @@ public record FastMinerSigilEffect(int amplifier) implements SigilEffect {
                             player.getEffect(MobEffects.HASTE).getAmplifier() < potionPotency)) {
                 player.addEffect(new MobEffectInstance(MobEffects.HASTE, ticks, potionPotency));
                 if (!player.isCreative()) {
-                    player.invulnerableTime = 0;
+                    player.setInvulnerableTime(0);
                     player.hurtServer((ServerLevel) player.level(), level.damageSources().source(NVDamageSources.SACRIFICE), 1.0F);
                 }
             }

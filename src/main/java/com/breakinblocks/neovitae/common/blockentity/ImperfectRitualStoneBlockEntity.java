@@ -3,7 +3,7 @@ package com.breakinblocks.neovitae.common.blockentity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -85,7 +85,7 @@ public class ImperfectRitualStoneBlockEntity extends BlockEntity implements IImp
             if (world instanceof ServerLevel serverLevel) {
                 boolean showLightning = stats != null ? stats.lightningEffect() : imperfectRitual.isLightShow();
                 if (showLightning) {
-                    LightningBolt lightning = EntityType.LIGHTNING_BOLT.create(serverLevel, EntitySpawnReason.TRIGGERED);
+                    LightningBolt lightning = EntityTypes.LIGHTNING_BOLT.create(serverLevel, EntitySpawnReason.TRIGGERED);
                     if (lightning != null) {
                         lightning.setPos(pos.getX() + 0.5, pos.getY() + 2, pos.getZ() + 0.5);
                         lightning.setVisualOnly(true);

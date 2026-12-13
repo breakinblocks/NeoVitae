@@ -7,6 +7,7 @@ package com.breakinblocks.neovitae.ritual.types;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -66,13 +67,13 @@ public class RitualForsakenSoul extends Ritual {
 
     private double getSpiritusForEntity(LivingEntity entity) {
         EntityType<?> type = entity.getType();
-        if (type == EntityType.WITHER) return 100.0;
-        if (type == EntityType.ENDER_DRAGON) return 500.0;
-        if (type == EntityType.ELDER_GUARDIAN) return 50.0;
-        if (type == EntityType.WARDEN) return 200.0;
-        if (type == EntityType.ZOMBIE || type == EntityType.SKELETON) return 5.0;
-        if (type == EntityType.CREEPER) return 10.0;
-        if (type == EntityType.ENDERMAN) return 15.0;
+        if (type == EntityTypes.WITHER) return 100.0;
+        if (type == EntityTypes.ENDER_DRAGON) return 500.0;
+        if (type == EntityTypes.ELDER_GUARDIAN) return 50.0;
+        if (type == EntityTypes.WARDEN) return 200.0;
+        if (type == EntityTypes.ZOMBIE || type == EntityTypes.SKELETON) return 5.0;
+        if (type == EntityTypes.CREEPER) return 10.0;
+        if (type == EntityTypes.ENDERMAN) return 15.0;
         return 3.0;
     }
 

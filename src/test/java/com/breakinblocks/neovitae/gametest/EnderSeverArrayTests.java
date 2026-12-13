@@ -2,8 +2,8 @@ package com.breakinblocks.neovitae.gametest;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.monster.EnderMan;
+import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.monster.Enderman;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.Vec3;
@@ -63,7 +63,7 @@ public final class EnderSeverArrayTests {
     }
 
     private static boolean teleportCanceled(GameTestHelper helper, Vec3 from, Vec3 to) {
-        EnderMan enderman = new EnderMan(EntityType.ENDERMAN, helper.getLevel());
+        Enderman enderman = new Enderman(EntityTypes.ENDERMAN, helper.getLevel());
         enderman.setPos(from);
         EntityTeleportEvent.EnderEntity event = new EntityTeleportEvent.EnderEntity(enderman, to.x, to.y, to.z);
         return NeoForge.EVENT_BUS.post(event).isCanceled();

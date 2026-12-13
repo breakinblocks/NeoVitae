@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:reversion/orb_rune"
+        "recipes": "neovitae:athanor/reverter/reversion/orb_rune"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -15,7 +15,7 @@
   ],
   "rewards": {
     "recipes": [
-      "neovitae:reversion/orb_rune"
+      "neovitae:athanor/reverter/reversion/orb_rune"
     ]
   }
 }

@@ -1,0 +1,33 @@
+{
+  "parent": "neovitae:neovitae/root",
+  "criteria": {
+    "get_soul": {
+      "conditions": {
+        "items": [
+          {
+            "items": "neovitae:base_spiritus_soul_raw"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.neovitae.spiritus.description"
+    },
+    "icon": {
+      "id": "neovitae:base_spiritus_soul_raw"
+    },
+    "title": {
+      "translate": "advancements.neovitae.spiritus.title"
+    }
+  },
+  "requirements": [
+    [
+      "get_soul"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

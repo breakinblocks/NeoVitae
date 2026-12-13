@@ -23,6 +23,9 @@
     "id": "minecraft:cake"
   },
   "id": "neovitae:rituals/ritual_full_stomach",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.rituals.ritual_full_stomach.name",
   "parents": [
     {

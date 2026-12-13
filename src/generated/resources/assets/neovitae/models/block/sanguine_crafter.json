@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "neovitae:block/sanguine_crafter_front",
+    "side": "neovitae:block/sanguine_casing",
+    "top": "neovitae:block/sanguine_casing"
+  }
+}

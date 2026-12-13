@@ -23,6 +23,9 @@
     "id": "neovitae:sanguine_crafter"
   },
   "id": "neovitae:spiritus/sanguine_crafter",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.spiritus.sanguine_crafter.name",
   "parents": [
     {

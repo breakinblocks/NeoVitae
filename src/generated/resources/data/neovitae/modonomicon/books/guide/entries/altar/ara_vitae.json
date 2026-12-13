@@ -14,6 +14,9 @@
     "id": "neovitae:ara_vitae"
   },
   "id": "neovitae:altar/ara_vitae",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.altar.ara_vitae.name",
   "sort_number": 0,
   "x": -3,

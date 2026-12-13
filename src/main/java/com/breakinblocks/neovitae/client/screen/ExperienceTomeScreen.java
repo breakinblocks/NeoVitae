@@ -4,6 +4,7 @@ import com.breakinblocks.neovitae.NeoVitae;
 import com.breakinblocks.neovitae.common.item.ExperienceTomeItem;
 import com.breakinblocks.neovitae.common.menu.ExperienceTomeMenu;
 import com.breakinblocks.neovitae.common.network.ExperienceTomeTransferPayload;
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -104,7 +105,7 @@ public class ExperienceTomeScreen extends AbstractContainerScreen<ExperienceTome
 
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean dragging) {
-        if (event.button() == 0) {
+        if (event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
             for (int row = 0; row < 2; row++) {
                 int rowY = topPos + (row == 0 ? DEPOSIT_Y : WITHDRAW_Y);
                 for (int i = 0; i < AMOUNTS.length; i++) {

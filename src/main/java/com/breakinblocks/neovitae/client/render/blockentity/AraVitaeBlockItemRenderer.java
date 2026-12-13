@@ -39,8 +39,8 @@ public class AraVitaeBlockItemRenderer extends GeoItemRenderer<AraVitaeBlockItem
         switch (perspective) {
             case GUI -> {
                 poseStack.translate(-0.4f, 0.0f, 0f);
-                poseStack.mulPose(Axis.XP.rotationDegrees(30f));
-                poseStack.mulPose(Axis.YP.rotationDegrees(225f));
+                poseStack.rotate(Axis.XP.rotationDegrees(30f));
+                poseStack.rotate(Axis.YP.rotationDegrees(225f));
                 poseStack.scale(0.625f, 0.625f, 0.625f);
             }
             case GROUND -> {
@@ -49,18 +49,18 @@ public class AraVitaeBlockItemRenderer extends GeoItemRenderer<AraVitaeBlockItem
             }
             case FIXED -> poseStack.scale(0.5f, 0.5f, 0.5f);
             case THIRD_PERSON_LEFT_HAND, THIRD_PERSON_RIGHT_HAND -> {
-                poseStack.mulPose(Axis.XP.rotationDegrees(75f));
-                poseStack.mulPose(Axis.YP.rotationDegrees(45f));
+                poseStack.rotate(Axis.XP.rotationDegrees(75f));
+                poseStack.rotate(Axis.YP.rotationDegrees(45f));
                 poseStack.translate(0f, 2.5f / 16f, 0f);
                 poseStack.scale(1.0f, 1.0f, 1.0f);
             }
 
             case FIRST_PERSON_RIGHT_HAND -> {
-                poseStack.mulPose(Axis.YP.rotationDegrees(45f));
+                poseStack.rotate(Axis.YP.rotationDegrees(45f));
                 poseStack.scale(0.75f, 0.75f, 0.75f);
             }
             case FIRST_PERSON_LEFT_HAND -> {
-                poseStack.mulPose(Axis.YP.rotationDegrees(225f));
+                poseStack.rotate(Axis.YP.rotationDegrees(225f));
                 poseStack.scale(0.75f, 0.75f, 0.75f);
             }
             default -> {

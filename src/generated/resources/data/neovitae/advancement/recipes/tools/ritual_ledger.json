@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:ritual_ledger"
+        "recipes": "neovitae:ritual_ledger"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

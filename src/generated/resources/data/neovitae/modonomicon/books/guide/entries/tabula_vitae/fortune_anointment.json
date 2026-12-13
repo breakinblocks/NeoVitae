@@ -23,6 +23,9 @@
     "id": "neovitae:fortune_anointment"
   },
   "id": "neovitae:tabula_vitae/fortune_anointment",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.tabula_vitae.fortune_anointment.name",
   "parents": [
     {

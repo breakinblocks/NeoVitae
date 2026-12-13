@@ -161,7 +161,7 @@ public class DaemoniumPestisEntity extends Monster implements GeoEntity, IDaemon
                 getBoundingBox().inflate(2.0), e -> e != this && e instanceof Player)) {
             if (entity.distanceToSqr(forward.x, forward.y, forward.z) <= 2.0 * 2.0) {
                 entity.hurtServer((ServerLevel) entity.level(), damageSources().mobAttack(this), damage);
-                entity.invulnerableTime = 0;
+                entity.setInvulnerableTime(0);
                 entity.addEffect(new MobEffectInstance(MobEffects.POISON, 100, 1));
                 Vec3 kb = entity.position().subtract(position()).normalize().scale(0.4);
                 entity.setDeltaMovement(entity.getDeltaMovement().add(kb));
@@ -186,7 +186,7 @@ public class DaemoniumPestisEntity extends Monster implements GeoEntity, IDaemon
         for (LivingEntity entity : level().getEntitiesOfClass(LivingEntity.class,
                 getBoundingBox().inflate(2.0), e -> e != this && e instanceof Player)) {
             entity.hurtServer((ServerLevel) entity.level(), damageSources().mobAttack(this), damage);
-            entity.invulnerableTime = 0;
+            entity.setInvulnerableTime(0);
             entity.addEffect(new MobEffectInstance(MobEffects.POISON, 100, 1));
             Vec3 kb = entity.position().subtract(position()).normalize().scale(0.5);
             entity.setDeltaMovement(entity.getDeltaMovement().add(kb));

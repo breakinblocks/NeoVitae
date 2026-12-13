@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:dungeon/spike_trap"
+        "recipes": "neovitae:dungeon/spike_trap"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

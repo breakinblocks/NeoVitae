@@ -3,7 +3,7 @@ package com.breakinblocks.neovitae.gametest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.EntitySpawnReason;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.animal.chicken.Chicken;
 import net.minecraft.world.entity.animal.cow.Cow;
 import net.minecraft.world.level.block.Blocks;
@@ -167,7 +167,7 @@ public final class SacrificeTests {
 
             helper.runAfterDelay(3, () -> {
                 BlockPos absPos = helper.absolutePos(pos);
-                Cow cow = EntityType.COW.create(helper.getLevel(), EntitySpawnReason.TRIGGERED);
+                Cow cow = EntityTypes.COW.create(helper.getLevel(), EntitySpawnReason.TRIGGERED);
                 if (cow == null) {
                     helper.fail("Failed to create cow");
                     return;
@@ -191,7 +191,7 @@ public final class SacrificeTests {
 
             helper.runAfterDelay(3, () -> {
                 BlockPos absPos = helper.absolutePos(pos);
-                Chicken chicken = EntityType.CHICKEN.create(helper.getLevel(), EntitySpawnReason.TRIGGERED);
+                Chicken chicken = EntityTypes.CHICKEN.create(helper.getLevel(), EntitySpawnReason.TRIGGERED);
                 if (chicken == null) {
                     helper.fail("Failed to create chicken");
                     return;

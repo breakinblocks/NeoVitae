@@ -1,6 +1,5 @@
 package com.breakinblocks.neovitae.common.block.dungeon;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.block.Block;
@@ -13,17 +12,11 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 
 public class BlockPillarCap extends Block {
 
-    public static final MapCodec<BlockPillarCap> CODEC = simpleCodec(BlockPillarCap::new);
     public static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;
 
     public BlockPillarCap(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.UP));
-    }
-
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
     }
 
     @Override

@@ -12,6 +12,7 @@ import net.minecraft.world.item.ItemStack;
 import com.breakinblocks.neovitae.common.item.ItemRitualDiviner;
 import com.breakinblocks.neovitae.ritual.Ritual;
 import com.breakinblocks.neovitae.ritual.RitualRegistry;
+import com.breakinblocks.neovitae.util.BufCollections;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -24,7 +25,7 @@ public class RitualDivinerMenu extends AbstractContainerMenu {
     public RitualDivinerMenu(int containerId, Inventory playerInv, FriendlyByteBuf buf) {
         super(NVMenus.RITUAL_DIVINER.get(), containerId);
         this.hand = buf.readEnum(InteractionHand.class);
-        this.ritualIds = buf.readList(b -> Identifier.parse(b.readUtf()));
+        this.ritualIds = BufCollections.read(buf, b -> Identifier.parse(b.readUtf()));
     }
 
     public RitualDivinerMenu(int containerId, Inventory playerInv, InteractionHand hand, List<Identifier> ritualIds) {

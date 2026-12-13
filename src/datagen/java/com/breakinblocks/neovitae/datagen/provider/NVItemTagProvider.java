@@ -1,6 +1,8 @@
 package com.breakinblocks.neovitae.datagen.provider;
 
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.common.data.ItemTagsProvider;
 import net.minecraft.tags.ItemTags;
@@ -16,6 +18,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.data.tags.TagsProvider;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -27,6 +30,11 @@ public class NVItemTagProvider extends ItemTagsProvider {
     public NVItemTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider,
                              CompletableFuture<TagsProvider.TagLookup<Block>> blockTags) {
         super(output, lookupProvider, NeoVitae.MODID);
+    }
+
+    @Override
+    protected NVTagAppender<Item> tag(TagKey<Item> tag) {
+        return new NVTagAppender<>(super.tag(tag), BuiltInRegistries.ITEM);
     }
 
     @Override
@@ -292,6 +300,50 @@ public class NVItemTagProvider extends ItemTagsProvider {
                 .add(NVItems.THROWING_DAGGER_AMETHYST.get())
                 .add(NVItems.THROWING_DAGGER_SYRINGE.get())
                 .add(NVItems.THROWING_DAGGER_TIPPED.get());
+
+        tag(NVTags.Items.ANOINTABLE)
+                .addTag(ItemTags.SWORDS)
+                .addTag(ItemTags.AXES)
+                .addTag(ItemTags.PICKAXES)
+                .addTag(ItemTags.SHOVELS)
+                .addTag(ItemTags.HOES)
+                .add(Items.BOW, Items.CROSSBOW);
+
+        tag(NVTags.Items.BLOOD_MENDING_BLACKLIST);
+
+        tag(NVTags.Items.SPIRITUS_CAPABLE)
+                .addTag(ItemTags.TRIMMABLE_ARMOR)
+                .addTag(ItemTags.SWORDS)
+                .addTag(ItemTags.AXES)
+                .addTag(ItemTags.PICKAXES)
+                .addTag(ItemTags.SHOVELS)
+                .addTag(ItemTags.HOES)
+                .add(Items.SHIELD)
+                .addTag(NVTags.Items.SPIRITUS_GEM);
+
+        List<Item> sigilCurios = List.of(
+                NVItems.SIGIL_FAST_MINER.get(), NVItems.SIGIL_GREEN_GROVE.get(), NVItems.SIGIL_MAGNETISM.get(),
+                NVItems.SIGIL_FROST.get(), NVItems.SIGIL_HOLDING.get(), NVItems.SIGIL_DIVINATION.get(),
+                NVItems.SIGIL_SEER.get(), NVItems.SIGIL_SUPPRESSION.get(), NVItems.EXPERIENCE_TOME.get());
+        List<Item> spiritusGems = List.of(
+                NVItems.SPIRITUS_GEM_PETTY.get(), NVItems.SPIRITUS_GEM_LESSER.get(), NVItems.SPIRITUS_GEM_COMMON.get(),
+                NVItems.SPIRITUS_GEM_GREATER.get(), NVItems.SPIRITUS_GEM_GRAND.get());
+
+        tag(curios("bracelet"))
+                .add(NVItems.UPGRADE_TOME.get(), NVItems.TRAINING_BRACELET.get());
+        tag(curios("charm"))
+                .addAll(sigilCurios)
+                .add(NVItems.SPIRITUS_GAUGE.get());
+        tag(curios("necklace"))
+                .addAll(spiritusGems);
+        tag(curios("sentient_armour_socket"))
+                .addAll(sigilCurios)
+                .addAll(spiritusGems)
+                .add(NVItems.UPGRADE_TOME.get(), NVItems.SPIRITUS_GAUGE.get());
+    }
+
+    private static TagKey<Item> curios(String slot) {
+        return TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("curios", slot));
     }
 
     private void addBlockItems(TagKey<Item> itemTag, List<Block> blocks) {

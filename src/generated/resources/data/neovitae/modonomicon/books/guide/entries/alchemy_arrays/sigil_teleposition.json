@@ -23,6 +23,9 @@
     "id": "neovitae:sigil_teleposition"
   },
   "id": "neovitae:alchemy_arrays/sigil_teleposition",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.alchemy_arrays.sigil_teleposition.name",
   "parents": [
     {

@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:spiritus_vindicta_crystal"
+        "recipes": "neovitae:hellfire_forge/spiritus_vindicta_crystal"
       },
       "trigger": "minecraft:recipe_unlocked"
     },
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "neovitae:spiritus_vindicta_crystal"
+      "neovitae:hellfire_forge/spiritus_vindicta_crystal"
     ]
   }
 }

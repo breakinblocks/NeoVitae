@@ -14,6 +14,9 @@
     "id": "neovitae:incense_altar"
   },
   "id": "neovitae:utility/incense_altar",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.utility.incense_altar.name",
   "sort_number": 3,
   "x": 3,

@@ -14,6 +14,9 @@
     "id": "neovitae:base_spiritus_soul_raw"
   },
   "id": "neovitae:spiritus/spiritus",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.spiritus.spiritus.name",
   "sort_number": 0,
   "x": 0,

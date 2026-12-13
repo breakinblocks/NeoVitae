@@ -1,0 +1,33 @@
+{
+  "parent": "neovitae:neovitae/tabula_rasa",
+  "criteria": {
+    "get_slate": {
+      "conditions": {
+        "items": [
+          {
+            "items": "neovitae:tabula_robur"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.neovitae.tabula_robur.description"
+    },
+    "icon": {
+      "id": "neovitae:tabula_robur"
+    },
+    "title": {
+      "translate": "advancements.neovitae.tabula_robur.title"
+    }
+  },
+  "requirements": [
+    [
+      "get_slate"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

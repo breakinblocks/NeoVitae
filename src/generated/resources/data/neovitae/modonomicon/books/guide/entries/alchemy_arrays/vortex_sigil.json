@@ -23,6 +23,9 @@
     "id": "neovitae:blood_pearl"
   },
   "id": "neovitae:alchemy_arrays/vortex_sigil",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.alchemy_arrays.vortex_sigil.name",
   "parents": [
     {

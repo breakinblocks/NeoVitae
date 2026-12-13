@@ -145,7 +145,7 @@ public class RitualSpeed extends Ritual {
             }
 
             entity.setDeltaMovement(motionX, motionY, motionZ);
-            entity.hurtMarked = true;
+            entity.syncVelocity = true;
             entity.fallDistance = 0;
 
             RitualHelper.chanceStream(ctx.level(), 15, () ->

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:node_router"
+        "recipes": "neovitae:hellfire_forge/node_router"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "neovitae:node_router"
+      "neovitae:hellfire_forge/node_router"
     ]
   }
 }

@@ -275,7 +275,7 @@ public class TeleposerBlockEntity extends BaseBlockEntity implements MenuProvide
     }
 
     public CommandSourceStack getCommandSource(ServerLevel world) {
-        return new CommandSourceStack(this, new Vec3(worldPosition.getX(), worldPosition.getY(), worldPosition.getZ()), Vec2.ZERO, world, PermissionSet.ALL_PERMISSIONS, "Teleposer", Component.translatable("menu.neovitae.teleposer"), world.getServer(), null);
+        return new CommandSourceStack(this, new Vec3(worldPosition.getX(), worldPosition.getY(), worldPosition.getZ()), Vec2.ZERO, world, PermissionSet.ALL_PERMISSIONS, Component.translatable("menu.neovitae.teleposer"), world.getServer());
     }
 
     public void teleportPlayerToLocation(ServerLevel serverWorld, Player player, ResourceKey<Level> destination, double x, double y, double z) {

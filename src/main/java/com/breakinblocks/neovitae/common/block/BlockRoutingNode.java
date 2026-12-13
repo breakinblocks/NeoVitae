@@ -46,7 +46,7 @@ import net.minecraft.world.level.ScheduledTickAccess;
 /**
  * Shared base for all routing-node blocks (conduit, input, output, master).
  * Holds the multipart connection state and the graph-teardown hook; concrete
- * subclasses supply their own {@link #codec()} and {@link #newBlockEntity}.
+ * subclasses supply their own {@link #newBlockEntity}.
  */
 public abstract class BlockRoutingNode extends BaseEntityBlock implements IRoutingNodeHost {
 

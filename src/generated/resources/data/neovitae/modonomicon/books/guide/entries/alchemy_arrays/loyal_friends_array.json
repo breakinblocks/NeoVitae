@@ -23,6 +23,9 @@
     "id": "minecraft:lead"
   },
   "id": "neovitae:alchemy_arrays/loyal_friends_array",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.alchemy_arrays.loyal_friends_array.name",
   "parents": [
     {

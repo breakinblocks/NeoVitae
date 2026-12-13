@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:blood_sweat_and_tears_music"
+        "recipes": "neovitae:ara_vitae/blood_sweat_and_tears_music"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "neovitae:blood_sweat_and_tears_music"
+      "neovitae:ara_vitae/blood_sweat_and_tears_music"
     ]
   }
 }

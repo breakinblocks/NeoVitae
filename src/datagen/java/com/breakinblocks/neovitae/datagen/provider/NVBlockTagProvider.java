@@ -1,6 +1,7 @@
 package com.breakinblocks.neovitae.datagen.provider;
 
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.BlockTags;
@@ -17,10 +18,16 @@ import com.breakinblocks.neovitae.datagen.BlockGroups;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.block.Block;
 
 public class NVBlockTagProvider extends BlockTagsProvider {
     public NVBlockTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
         super(output, lookupProvider, NeoVitae.MODID);
+    }
+
+    @Override
+    protected NVTagAppender<Block> tag(TagKey<Block> tag) {
+        return new NVTagAppender<>(super.tag(tag), BuiltInRegistries.BLOCK);
     }
 
     @Override

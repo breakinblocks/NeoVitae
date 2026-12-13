@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:simple_key"
+        "recipes": "neovitae:hellfire_forge/simple_key"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "neovitae:simple_key"
+      "neovitae:hellfire_forge/simple_key"
     ]
   }
 }

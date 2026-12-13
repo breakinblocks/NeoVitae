@@ -23,6 +23,9 @@
     "id": "minecraft:white_wool"
   },
   "id": "neovitae:rituals/ritual_shepherd",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.rituals.ritual_shepherd.name",
   "parents": [
     {

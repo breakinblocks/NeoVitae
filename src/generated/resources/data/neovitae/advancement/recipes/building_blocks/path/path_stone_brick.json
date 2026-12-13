@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:path/path_stone_brick"
+        "recipes": "neovitae:path/path_stone_brick"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

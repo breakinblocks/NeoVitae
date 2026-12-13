@@ -1,5 +1,6 @@
 package com.breakinblocks.neovitae.client.screen;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -150,7 +151,7 @@ public class HellfireForgeScreen extends AbstractContainerScreen<HellfireForgeMe
         if (sidePanel.mouseClicked(event)) {
             return true;
         }
-        if (event.button() == 0 && isOverProgress(event.x(), event.y())) {
+        if (event.button() == InputConstants.MOUSE_BUTTON_LEFT && isOverProgress(event.x(), event.y())) {
             var runtime = NeoVitaeJEIPlugin.jeiRuntime;
             if (runtime != null) {
                 runtime.getRecipesGui().showTypes(List.of(HellfireForgeRecipeCategory.RECIPE_TYPE));

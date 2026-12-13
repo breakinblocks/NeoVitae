@@ -40,7 +40,7 @@ public final class PillarAccentTests {
         r.add("pillar/dye_colors_whole_column", 20, helper -> {
             buildColumn(helper);
             Player player = helper.makeMockPlayer(GameType.SURVIVAL);
-            ItemStack dye = new ItemStack(Items.RED_DYE, 2);
+            ItemStack dye = new ItemStack(Items.DYE.red(), 2);
 
             InteractionResult result = PillarAccent.dyeColumn(dye, helper.getLevel(), helper.absolutePos(new BlockPos(2, 3, 2)), player);
             helper.assertTrue(result != null && result.consumesAction(), "Dyeing a pillar should succeed, got " + result);

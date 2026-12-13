@@ -23,6 +23,9 @@
     "id": "minecraft:diamond_leggings"
   },
   "id": "neovitae:alchemy_arrays/upgrade_strong_legs",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.alchemy_arrays.upgrade_strong_legs.name",
   "parents": [
     {

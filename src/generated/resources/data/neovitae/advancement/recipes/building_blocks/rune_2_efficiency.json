@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:rune_2_efficiency"
+        "recipes": "neovitae:rune_2_efficiency"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

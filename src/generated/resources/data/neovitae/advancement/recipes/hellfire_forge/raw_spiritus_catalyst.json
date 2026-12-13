@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:raw_spiritus_catalyst"
+        "recipes": "neovitae:hellfire_forge/raw_spiritus_catalyst"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "neovitae:raw_spiritus_catalyst"
+      "neovitae:hellfire_forge/raw_spiritus_catalyst"
     ]
   }
 }

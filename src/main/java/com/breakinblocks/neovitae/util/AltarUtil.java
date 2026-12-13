@@ -69,7 +69,7 @@ public class AltarUtil {
         if (shield > 0) {
             player.setAbsorptionAmount(0);
         }
-        player.invulnerableTime = 0;
+        player.setInvulnerableTime(0);
         player.hurtServer(level, sacrificeDamage(player), amount);
         if (shield > 0) {
             player.setAbsorptionAmount(shield);

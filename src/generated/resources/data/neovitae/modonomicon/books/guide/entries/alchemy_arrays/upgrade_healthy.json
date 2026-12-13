@@ -23,6 +23,9 @@
     "id": "minecraft:golden_apple"
   },
   "id": "neovitae:alchemy_arrays/upgrade_healthy",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.alchemy_arrays.upgrade_healthy.name",
   "parents": [
     {

@@ -14,6 +14,9 @@
     "id": "neovitae:activation_crystal_creative"
   },
   "id": "neovitae:rituals/ritual_basics",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.rituals.ritual_basics.name",
   "sort_number": 0,
   "x": 0,

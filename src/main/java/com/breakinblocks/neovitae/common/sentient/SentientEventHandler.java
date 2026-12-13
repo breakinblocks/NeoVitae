@@ -105,6 +105,16 @@ public class SentientEventHandler {
     }
 
     @SubscribeEvent
+    public static void onBreathe(LivingBreatheEvent event) {
+        if (event.getEntity() instanceof Player player && player.isUnderWater()
+                && SentientHelper.hasFullSet(player)
+                && SentientHelper.has(player, SentientEffectComponents.GILLS.get())) {
+            event.setCanBreathe(true);
+            event.setRefillAirAmount(4);
+        }
+    }
+
+    @SubscribeEvent
     public static void onKnockback(LivingKnockBackEvent event) {
         if (event.getEntity().level().isClientSide()) {
             return;

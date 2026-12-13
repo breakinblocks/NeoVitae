@@ -6,7 +6,7 @@ import net.minecraft.core.component.DataComponentType;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.DataPackRegistryEvent;
+import net.neoforged.neoforge.registries.NewDatapackRegistryEvent;
 import com.breakinblocks.neovitae.NeoVitae;
 import com.breakinblocks.neovitae.common.sentient.SentientEffectComponents;
 import com.breakinblocks.neovitae.common.sentient.SentientEntityEffect;
@@ -27,25 +27,10 @@ public class NVRegistries {
         public static final ResourceKey<Registry<MapCodec<? extends SentientEntityEffect>>> ENTITY_EFFECT_TYPE = ResourceKey.createRegistryKey(bm("entity_effect_type"));
     }
 
-    private static void registerPack(DataPackRegistryEvent.NewRegistry event) {
-        event.dataPackRegistry(
-                Keys.ALTAR_TIER_KEY,
-                AltarTier.CODEC,
-                AltarTier.CODEC,
-                builder -> builder.sync(true)
-        );
-        event.dataPackRegistry(
-                Keys.RITUAL_LAYOUT_KEY,
-                RitualLayout.CODEC,
-                RitualLayout.CODEC,
-                builder -> builder.sync(true)
-        );
-        event.dataPackRegistry(
-                Keys.SENTIENT_UPGRADES,
-                SentientUpgrade.CODEC,
-                SentientUpgrade.CLIENT_CODEC,
-                builder -> builder.sync(true)
-        );
+    private static void registerPack(NewDatapackRegistryEvent event) {
+        event.worldRegistry(Keys.ALTAR_TIER_KEY, AltarTier.CODEC, AltarTier.CODEC);
+        event.worldRegistry(Keys.RITUAL_LAYOUT_KEY, RitualLayout.CODEC, RitualLayout.CODEC);
+        event.worldRegistry(Keys.SENTIENT_UPGRADES, SentientUpgrade.CODEC, SentientUpgrade.CLIENT_CODEC);
     }
 
     public static void register(IEventBus modBus) {

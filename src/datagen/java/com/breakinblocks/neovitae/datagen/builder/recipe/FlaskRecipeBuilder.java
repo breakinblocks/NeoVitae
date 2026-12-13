@@ -2,7 +2,7 @@ package com.breakinblocks.neovitae.datagen.builder.recipe;
 
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.advancements.Advancement;
-import net.minecraft.advancements.Criterion;
+import net.minecraft.advancements.triggers.Criterion;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.recipes.RecipeBuilder;

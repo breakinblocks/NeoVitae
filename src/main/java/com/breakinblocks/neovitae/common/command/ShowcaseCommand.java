@@ -40,6 +40,7 @@ import net.minecraft.world.level.block.StandingSignBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.minecraft.world.level.block.entity.SignText;
+import net.minecraft.world.level.block.entity.SignTextSlot;
 import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.ArrayList;
@@ -429,11 +430,11 @@ public class ShowcaseCommand {
                     .setValue(StandingSignBlock.ROTATION, rotation), 2);
             BlockEntity be = level.getBlockEntity(pos);
             if (be instanceof SignBlockEntity sign) {
-                SignText text = sign.getFrontText();
+                SignText.Mutable text = sign.getText(SignTextSlot.FRONT).asMutable();
                 for (int i = 0; i < lines.length && i < 4; i++) {
-                    text = text.setMessage(i, Component.literal(lines[i]));
+                    text.setLine(i, Component.literal(lines[i]));
                 }
-                sign.setText(text, true);
+                sign.setText(text.asImmutable(), SignTextSlot.FRONT);
                 sign.setChanged();
             }
         } catch (Exception e) {

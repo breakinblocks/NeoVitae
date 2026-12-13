@@ -76,7 +76,7 @@ public final class DungeonBlockRotationTests {
         });
 
         r.add("dungeon_blocks/dungeon_pillars_have_bottom_caps", 20, helper -> {
-            Optional<StructureTemplate> template = helper.getLevel().getStructureManager()
+            Optional<StructureTemplate> template = helper.getLevel().getStructureTemplateManager()
                     .get(NeoVitae.rl("standard/tall_spiral_staircase"));
             helper.assertTrue(template.isPresent(), "The spiral staircase structure should load");
             int down = 0;

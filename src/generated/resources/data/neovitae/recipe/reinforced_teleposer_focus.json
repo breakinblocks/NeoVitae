@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shapeless",
-  "category": "misc",
   "ingredients": [
     "neovitae:enhanced_teleposer_focus",
     "neovitae:weak_blood_shard"

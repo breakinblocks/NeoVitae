@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:reversion/efficiency"
+        "recipes": "neovitae:athanor/reverter/reversion/efficiency"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -15,7 +15,7 @@
   ],
   "rewards": {
     "recipes": [
-      "neovitae:reversion/efficiency"
+      "neovitae:athanor/reverter/reversion/efficiency"
     ]
   }
 }

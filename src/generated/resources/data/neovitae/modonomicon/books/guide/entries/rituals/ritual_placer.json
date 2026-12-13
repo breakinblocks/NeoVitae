@@ -23,6 +23,9 @@
     "id": "minecraft:dispenser"
   },
   "id": "neovitae:rituals/ritual_placer",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.rituals.ritual_placer.name",
   "parents": [
     {

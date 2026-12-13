@@ -23,6 +23,9 @@
     "id": "minecraft:bucket"
   },
   "id": "neovitae:rituals/ritual_pump",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.rituals.ritual_pump.name",
   "parents": [
     {

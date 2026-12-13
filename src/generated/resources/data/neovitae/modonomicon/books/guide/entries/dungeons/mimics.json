@@ -14,6 +14,9 @@
     "id": "neovitae:ethereal_mimic"
   },
   "id": "neovitae:dungeons/mimics",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.dungeons.mimics.name",
   "sort_number": 8,
   "x": -3,

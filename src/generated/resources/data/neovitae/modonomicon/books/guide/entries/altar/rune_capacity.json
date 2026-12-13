@@ -23,6 +23,9 @@
     "id": "neovitae:rune_capacity"
   },
   "id": "neovitae:altar/rune_capacity",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.altar.rune_capacity.name",
   "parents": [
     {

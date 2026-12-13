@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:path/path_obsidian_tile"
+        "recipes": "neovitae:path/path_obsidian_tile"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

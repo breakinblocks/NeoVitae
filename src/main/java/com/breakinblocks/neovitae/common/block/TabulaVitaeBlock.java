@@ -1,6 +1,5 @@
 package com.breakinblocks.neovitae.common.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.core.Direction;
@@ -36,23 +35,17 @@ import com.breakinblocks.neovitae.common.blockentity.TabulaVitaeBlockEntity;
 import com.breakinblocks.neovitae.common.blockentity.NVTiles;
 
 public class TabulaVitaeBlock extends BaseEntityBlock {
-    public static final MapCodec<TabulaVitaeBlock> CODEC = simpleCodec(TabulaVitaeBlock::new);
     public static final EnumProperty<Direction> DIRECTION = EnumProperty.create("direction", Direction.class, Direction.Plane.HORIZONTAL.stream().toArray(Direction[]::new));
     public static final BooleanProperty INVISIBLE = BooleanProperty.create("invisible");
     protected static final VoxelShape BODY = Block.box(0, 0, 0, 16, 15, 16);
 
     public TabulaVitaeBlock(BlockBehaviour.Properties properties) {
-        super(properties.mapColor(MapColor.STONE).strength(2.0F, 5.0F).noOcclusion().isRedstoneConductor(TabulaVitaeBlock::isntSolid).isViewBlocking(TabulaVitaeBlock::isntSolid).requiresCorrectToolForDrops());
+        super(properties.mapColor(MapColor.STONE).strength(2.0F, 5.0F).noOcclusion().isRedstoneConductor(TabulaVitaeBlock::isntSolid).isViewBlocking((state, level, pos, box) -> isntSolid(state, level, pos)).requiresCorrectToolForDrops());
         this.registerDefaultState(this.stateDefinition.any().setValue(DIRECTION, Direction.NORTH).setValue(INVISIBLE, false));
     }
 
     private static boolean isntSolid(BlockState state, BlockGetter reader, BlockPos pos) {
         return false;
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Override

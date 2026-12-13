@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:crystallarium_maleficum"
+        "recipes": "neovitae:hellfire_forge/crystallarium_maleficum"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "neovitae:crystallarium_maleficum"
+      "neovitae:hellfire_forge/crystallarium_maleficum"
     ]
   }
 }

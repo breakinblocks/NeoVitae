@@ -3,10 +3,14 @@ package com.breakinblocks.neovitae.common.item.soul;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
+import net.minecraft.core.component.BlockTransformer;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
@@ -28,6 +32,7 @@ import net.minecraft.world.item.ItemInstance;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemUseAnimation;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.BlockTransformers;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.component.Tool;
 import net.minecraft.world.item.component.TooltipDisplay;
@@ -43,6 +48,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.DataMapHooks;
 import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.common.ItemAbility;
 import com.breakinblocks.neovitae.NeoVitae;
@@ -61,6 +67,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -134,7 +141,7 @@ public class LexVitaeItem extends Item implements ISentientTool {
     }
 
     @Override
-    public <T extends LivingEntity> int damageItem(ItemStack stack, int amount, T entity, Consumer<Item> onBroken) {
+    public <T extends LivingEntity> int damageItem(ItemStack stack, int amount, T entity, Consumer<ItemStack> onBroken) {
         if (entity != null) {
             amount = LexVitaeGrowth.resistWear(amount, LexVitaeGrowth.getLevel(stack), entity.getRandom());
         }
@@ -152,12 +159,7 @@ public class LexVitaeItem extends Item implements ISentientTool {
     @Override
     public boolean canPerformAction(ItemInstance stack, ItemAbility ability) {
         if (!(stack instanceof ItemStack itemStack) || !isActive(itemStack)) return false;
-        return ability == ItemAbilities.SWORD_SWEEP
-                || ability == ItemAbilities.AXE_STRIP
-                || ability == ItemAbilities.AXE_SCRAPE
-                || ability == ItemAbilities.AXE_WAX_OFF
-                || ability == ItemAbilities.SHOVEL_FLATTEN
-                || ability == ItemAbilities.HOE_TILL;
+        return ability == ItemAbilities.SWORD_SWEEP;
     }
 
     private static Tool buildTool() {
@@ -511,12 +513,10 @@ public class LexVitaeItem extends Item implements ISentientTool {
         }
     }
 
-    private static final List<ItemAbility> ABILITIES = List.of(
-            ItemAbilities.AXE_STRIP,
-            ItemAbilities.AXE_SCRAPE,
-            ItemAbilities.AXE_WAX_OFF,
-            ItemAbilities.SHOVEL_FLATTEN,
-            ItemAbilities.HOE_TILL
+    private static final List<ResourceKey<BlockTransformer>> TRANSFORMERS = List.of(
+            BlockTransformers.AXE,
+            BlockTransformers.SHOVEL,
+            BlockTransformers.HOE
     );
 
     private static final double VANILLA_BLOCK_REACH = 4.5;
@@ -537,18 +537,21 @@ public class LexVitaeItem extends Item implements ISentientTool {
         BlockState state = level.getBlockState(pos);
 
         boolean topFace = context.getClickedFace() == Direction.UP;
-        ItemAbility chosen = null;
+        Holder<BlockTransformer> chosen = null;
         BlockState modified = null;
-        for (ItemAbility ability : ABILITIES) {
-            if (!topFace && (ability == ItemAbilities.HOE_TILL || ability == ItemAbilities.SHOVEL_FLATTEN)) continue;
-            BlockState m = state.getToolModifiedState(context, ability, false);
-            if (m != null) { chosen = ability; modified = m; break; }
+        for (ResourceKey<BlockTransformer> key : TRANSFORMERS) {
+            if (!topFace && key != BlockTransformers.AXE) continue;
+            Optional<Holder.Reference<BlockTransformer>> transformer =
+                    level.registryAccess().lookupOrThrow(Registries.BLOCK_TRANSFORMER).get(key);
+            if (transformer.isEmpty()) continue;
+            BlockState m = transformedState(level, pos, context.getClickedFace(), transformer.get());
+            if (m != null) { chosen = transformer.get(); modified = m; break; }
         }
         if (modified == null) return InteractionResult.PASS;
 
         if (!level.isClientSide()) {
             level.setBlock(pos, modified, 11);
-            level.playSound(null, pos, SoundEvents.AXE_STRIP, SoundSource.BLOCKS, 1.0F, 1.0F);
+            level.playSound(null, pos, SoundEvents.AXE_STRIP.value(), SoundSource.BLOCKS, 1.0F, 1.0F);
             if (ctxPlayer != null) {
                 stack.hurtAndBreak(1, ctxPlayer, context.getHand().asEquipmentSlot());
                 applyAbilityAoe(context, chosen, stack, ctxPlayer);
@@ -557,7 +560,18 @@ public class LexVitaeItem extends Item implements ISentientTool {
         return InteractionResult.SUCCESS;
     }
 
-    private static void applyAbilityAoe(UseOnContext context, ItemAbility ability, ItemStack stack, Player player) {
+    private static BlockState transformedState(Level level, BlockPos pos, Direction face, Holder<BlockTransformer> transformer) {
+        for (BlockTransformer.BlockTransformData data : DataMapHooks.getAllTransformers(transformer)) {
+            if (data.disallowedFaces().contains(face)) continue;
+            BlockState state = data.blockStateProvider().value().getOptionalState(level, level.getRandom(), pos);
+            if (state != null) {
+                return data.updateFromNeighbors() ? Block.updateFromNeighbourShapes(state, level, pos) : state;
+            }
+        }
+        return null;
+    }
+
+    private static void applyAbilityAoe(UseOnContext context, Holder<BlockTransformer> transformer, ItemStack stack, Player player) {
         int radius = stack.getOrDefault(NVDataComponents.LEX_RADIUS, 0);
         if (radius == 0) return;
         int half = radius == 1 ? 1 : 2;
@@ -575,12 +589,7 @@ public class LexVitaeItem extends Item implements ISentientTool {
                     case Z -> center.offset(u, v, 0);
                 };
                 if (!level.isLoaded(offset)) continue;
-                BlockState s = level.getBlockState(offset);
-                Vec3 hitLoc = Vec3.atCenterOf(offset).add(
-                        face.getStepX() * 0.5, face.getStepY() * 0.5, face.getStepZ() * 0.5);
-                BlockHitResult bhr = new BlockHitResult(hitLoc, face, offset, false);
-                UseOnContext aoeCtx = new UseOnContext(level, player, context.getHand(), stack, bhr);
-                BlockState m = s.getToolModifiedState(aoeCtx, ability, false);
+                BlockState m = transformedState(level, offset, face, transformer);
                 if (m == null) continue;
                 level.setBlock(offset, m, 11);
                 stack.hurtAndBreak(1, player, context.getHand().asEquipmentSlot());

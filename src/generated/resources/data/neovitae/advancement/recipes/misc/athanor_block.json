@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:athanor_block"
+        "recipes": "neovitae:athanor_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

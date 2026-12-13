@@ -121,11 +121,11 @@ public class AthanorPotionRecipeBuilder extends BaseRecipeBuilder {
         if (guaranteed.isEmpty() && chanced.isEmpty() && outputFluid == null) {
             throw new IllegalStateException("AthanorPotionRecipe must have at least one output (guaranteed, chanced, or fluid)");
         }
-        Advancement.Builder advBuilder = getBuilder(output, id);
+        ResourceKey<Recipe<?>> recipeId = ResourceKey.create(Registries.RECIPE, makeId(id.identifier(), toolTag.location()));
+        Advancement.Builder advBuilder = getBuilder(output, recipeId);
         AthanorPotionRecipe recipe = new AthanorPotionRecipe(ingredientOf(toolTag), input, guaranteed, chanced, Optional.ofNullable(inputFluid), Optional.ofNullable(outputFluid));
         output.accept(
-                ResourceKey.create(Registries.RECIPE,
-                        makeId(id.identifier(), toolTag.location())),
+                recipeId,
                 recipe,
                 advBuilder.build(advancementId(id, "athanor_potion")));
     }

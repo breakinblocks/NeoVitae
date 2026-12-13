@@ -1,9 +1,0 @@
-{
-  "multipart": [
-    {
-      "apply": {
-        "model": "neovitae:block/routing/omniroutingnodecore"
-      }
-    }
-  ]
-}

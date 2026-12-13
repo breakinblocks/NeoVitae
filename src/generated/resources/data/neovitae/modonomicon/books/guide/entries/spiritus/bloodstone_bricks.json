@@ -23,6 +23,9 @@
     "id": "neovitae:bloodstone_brick"
   },
   "id": "neovitae:spiritus/bloodstone_bricks",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.spiritus.bloodstone_bricks.name",
   "parents": [
     {

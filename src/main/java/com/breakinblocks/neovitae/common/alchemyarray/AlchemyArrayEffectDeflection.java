@@ -48,7 +48,7 @@ public class AlchemyArrayEffectDeflection extends AlchemyArrayEffect {
             Vec3 motion = proj.getDeltaMovement();
             proj.setDeltaMovement(-motion.x, Math.abs(motion.y) * 0.5 + 0.1, -motion.z);
             proj.setOwner(null);
-            proj.hurtMarked = true;
+            proj.syncVelocity = true;
             deflected.add(proj.getUUID());
 
             if (level instanceof ServerLevel serverLevel) {

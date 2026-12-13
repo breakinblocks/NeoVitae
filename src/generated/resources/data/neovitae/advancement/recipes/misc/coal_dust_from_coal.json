@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:coal_dust_from_coal"
+        "recipes": "neovitae:coal_dust_from_coal"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

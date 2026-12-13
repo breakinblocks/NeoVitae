@@ -1,6 +1,7 @@
 package com.breakinblocks.neovitae.client.screen;
 
-import com.mojang.blaze3d.pipeline.RenderPipeline;
+import com.mojang.blaze3d.platform.InputConstants;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -43,7 +44,7 @@ public class SigilHoldingScreen extends AbstractContainerScreen<SigilHoldingMenu
 
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean dragging) {
-        if (event.button() == 0) {
+        if (event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
             for (int i = 0; i < ItemSigilHolding.INVENTORY_SIZE; i++) {
                 if (isMouseOverSlot((int) event.x(), (int) event.y(), i)) {
                     selectSlot(i);

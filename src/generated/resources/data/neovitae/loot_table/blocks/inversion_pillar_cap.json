@@ -2,40 +2,33 @@
   "type": "minecraft:block",
   "pools": [
     {
-      "bonus_rolls": 0.0,
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ],
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
       "entries": [
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "block": "neovitae:inversion_pillar_cap",
-              "conditions": [
-                {
-                  "condition": "minecraft:inverted",
-                  "term": {
-                    "block": "neovitae:inversion_pillar_cap",
-                    "condition": "minecraft:block_state_property",
-                    "properties": {
-                      "accent": "default"
-                    }
-                  }
+          "modifier": {
+            "type": "minecraft:copy_state",
+            "block": "neovitae:inversion_pillar_cap",
+            "condition": {
+              "type": "minecraft:inverted",
+              "term": {
+                "type": "minecraft:match_block",
+                "blocks": "neovitae:inversion_pillar_cap",
+                "state": {
+                  "accent": "default"
                 }
-              ],
-              "function": "minecraft:copy_state",
-              "properties": [
-                "accent"
-              ]
-            }
-          ],
+              }
+            },
+            "properties": [
+              "accent"
+            ]
+          },
           "name": "neovitae:inversion_pillar_cap"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     }
   ],
   "random_sequence": "neovitae:blocks/inversion_pillar_cap"

@@ -7,6 +7,7 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import com.breakinblocks.neovitae.client.widgets.DigitEditBox;
 import com.breakinblocks.neovitae.common.block.dungeon.DungeonAlternatorBlockEntity;
 import com.breakinblocks.neovitae.common.menu.AlternatorMenu;
 import com.breakinblocks.neovitae.common.network.AlternatorConfigPayload;
@@ -28,10 +29,9 @@ public class AlternatorScreen extends AbstractContainerScreen<AlternatorMenu> {
     protected void init() {
         super.init();
 
-        delayBox = new EditBox(font, leftPos + 38, topPos + 36, 100, 16,
+        delayBox = new DigitEditBox(font, leftPos + 38, topPos + 36, 100, 16,
                 Component.translatable("gui.neovitae.alternator.delay"));
         delayBox.setMaxLength(5);
-        delayBox.setFilter(text -> text.isEmpty() || text.chars().allMatch(Character::isDigit));
         delayBox.setValue(String.valueOf(menu.getDelay()));
         delayBox.setResponder(this::onDelayChanged);
         addRenderableWidget(delayBox);

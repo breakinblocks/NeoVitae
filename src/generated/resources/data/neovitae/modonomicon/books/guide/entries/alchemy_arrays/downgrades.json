@@ -23,6 +23,9 @@
     "id": "minecraft:wither_rose"
   },
   "id": "neovitae:alchemy_arrays/downgrades",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.alchemy_arrays.downgrades.name",
   "parents": [
     {

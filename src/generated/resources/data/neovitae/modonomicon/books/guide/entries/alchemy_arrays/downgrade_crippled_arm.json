@@ -23,6 +23,9 @@
     "id": "minecraft:shield"
   },
   "id": "neovitae:alchemy_arrays/downgrade_crippled_arm",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.alchemy_arrays.downgrade_crippled_arm.name",
   "parents": [
     {

@@ -23,6 +23,9 @@
     "id": "neovitae:throwing_dagger"
   },
   "id": "neovitae:spiritus/throwing_daggers",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.spiritus.throwing_daggers.name",
   "parents": [
     {

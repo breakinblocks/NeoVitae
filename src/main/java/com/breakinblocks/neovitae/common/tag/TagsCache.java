@@ -43,7 +43,7 @@ public class TagsCache {
         if (!event.shouldUpdateStaticData()) {
             return;
         }
-        HolderLookup.Provider lookup = event.getLookupProvider();
+        HolderLookup.Provider lookup = event.getRegistries();
         lookupTag(lookup, NVTags.Sentient.TOOLTIP_ORDER)
                 .ifPresentOrElse(set -> TOOLTIP_ORDER = set,
                         () -> NeoVitae.LOGGER.error("TagsUpdatedEvent missing {}", NVTags.Sentient.TOOLTIP_ORDER.location()));

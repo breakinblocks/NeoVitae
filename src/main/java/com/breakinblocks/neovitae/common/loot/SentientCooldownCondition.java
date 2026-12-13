@@ -30,7 +30,7 @@ public record SentientCooldownCondition(Identifier id) implements LootItemCondit
 
     @Override
     public boolean test(LootContext context) {
-        Entity entity = context.getOptionalParameter(LootContextParams.THIS_ENTITY);
+        Entity entity = context.getOptional(LootContextParams.THIS_ENTITY);
         if (entity == null) return false;
         Map<Identifier, Double> data = entity.getData(NVDataAttachments.SENTIENT_ADDITIONAL.get());
         Double cooldown = data.get(id);

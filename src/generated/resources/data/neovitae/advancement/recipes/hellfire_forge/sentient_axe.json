@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:sentient_axe"
+        "recipes": "neovitae:hellfire_forge/sentient_axe"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "neovitae:sentient_axe"
+      "neovitae:hellfire_forge/sentient_axe"
     ]
   }
 }

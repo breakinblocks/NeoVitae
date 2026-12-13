@@ -223,7 +223,7 @@ public class DaemoniumCorrodisEntity extends Monster implements GeoEntity, IDaem
                 getBoundingBox().inflate(2.5), e -> e != this && e instanceof Player)) {
             if (entity.distanceToSqr(forward.x, forward.y, forward.z) <= 2.5 * 2.5) {
                 entity.hurtServer((ServerLevel) entity.level(), damageSources().mobAttack(this), damage);
-                entity.invulnerableTime = 0;
+                entity.setInvulnerableTime(0);
                 entity.addEffect(new MobEffectInstance(MobEffects.WITHER, WITHER_DURATION, WITHER_LEVEL));
                 applyCorrosiveChance(entity);
                 Vec3 knockback = entity.position().subtract(position()).normalize().scale(0.7).add(0, 0.3, 0);
@@ -254,7 +254,7 @@ public class DaemoniumCorrodisEntity extends Monster implements GeoEntity, IDaem
             boolean inZone2 = entity.distanceToSqr(forward2.x, forward2.y, forward2.z) <= 1.3 * 1.3;
             if (inZone1 || inZone2) {
                 entity.hurtServer((ServerLevel) entity.level(), damageSources().mobAttack(this), damage);
-                entity.invulnerableTime = 0;
+                entity.setInvulnerableTime(0);
                 entity.addEffect(new MobEffectInstance(MobEffects.WITHER, WITHER_DURATION, WITHER_LEVEL));
                 applyCorrosiveChance(entity);
                 Vec3 knockback = entity.position().subtract(position()).normalize().scale(0.7).add(0, 0.3, 0);
@@ -284,7 +284,7 @@ public class DaemoniumCorrodisEntity extends Monster implements GeoEntity, IDaem
                 getBoundingBox().inflate(2.5), e -> e != this)) {
             if (entity.distanceToSqr(forward.x, forward.y, forward.z) <= 2.5 * 2.5) {
                 entity.hurtServer((ServerLevel) entity.level(), damageSources().mobAttack(this), damage);
-                entity.invulnerableTime = 0;
+                entity.setInvulnerableTime(0);
                 entity.addEffect(new MobEffectInstance(MobEffects.WITHER, WITHER_DURATION, WITHER_LEVEL));
                 applyCorrosiveChance(entity);
             }
@@ -307,7 +307,7 @@ public class DaemoniumCorrodisEntity extends Monster implements GeoEntity, IDaem
                 getBoundingBox().inflate(2.75), e -> e != this && e instanceof Player)) {
             if (entity.distanceToSqr(slamOrigin.x, slamOrigin.y, slamOrigin.z) <= 2.75 * 2.75) {
                 entity.hurtServer((ServerLevel) entity.level(), damageSources().mobAttack(this), damage);
-                entity.invulnerableTime = 0;
+                entity.setInvulnerableTime(0);
                 entity.addEffect(new MobEffectInstance(MobEffects.WITHER, WITHER_DURATION, WITHER_LEVEL));
                 applyCorrosiveChance(entity);
                 Vec3 knockback = entity.position().subtract(position()).normalize().scale(0.7).add(0, 0.3, 0);

@@ -172,7 +172,7 @@ public class DaemoniumVoraxisEntity extends Monster implements GeoEntity, IDaemo
                 getBoundingBox().inflate(2.5), e -> e != this && e instanceof Player)) {
             if (entity.distanceToSqr(forward.x, forward.y, forward.z) <= 2.5 * 2.5) {
                 entity.hurtServer((ServerLevel) entity.level(), damageSources().mobAttack(this), damage);
-                entity.invulnerableTime = 0;
+                entity.setInvulnerableTime(0);
                 entity.addEffect(new MobEffectInstance(MobEffects.HUNGER, 100, 1));
                 Vec3 kb = entity.position().subtract(position()).normalize().scale(0.5).add(0, 0.2, 0);
                 entity.setDeltaMovement(entity.getDeltaMovement().add(kb));

@@ -23,6 +23,9 @@
     "id": "neovitae:athanor"
   },
   "id": "neovitae:spiritus/athanor",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.spiritus.athanor.name",
   "parents": [
     {

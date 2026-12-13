@@ -23,6 +23,9 @@
     "id": "neovitae:bow_power_anointment"
   },
   "id": "neovitae:tabula_vitae/bow_power_anointment",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.tabula_vitae.bow_power_anointment.name",
   "parents": [
     {

@@ -14,6 +14,9 @@
     "id": "neovitae:lava_crystal"
   },
   "id": "neovitae:utility/lava_crystal",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.utility.lava_crystal.name",
   "sort_number": 5,
   "x": -1,

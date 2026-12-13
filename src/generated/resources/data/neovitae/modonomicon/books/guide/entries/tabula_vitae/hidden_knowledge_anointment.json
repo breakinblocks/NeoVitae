@@ -23,6 +23,9 @@
     "id": "neovitae:hidden_knowledge_anointment"
   },
   "id": "neovitae:tabula_vitae/hidden_knowledge_anointment",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.tabula_vitae.hidden_knowledge_anointment.name",
   "parents": [
     {

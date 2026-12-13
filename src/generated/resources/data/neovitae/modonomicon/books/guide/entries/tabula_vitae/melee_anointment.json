@@ -23,6 +23,9 @@
     "id": "neovitae:melee_anointment"
   },
   "id": "neovitae:tabula_vitae/melee_anointment",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.tabula_vitae.melee_anointment.name",
   "parents": [
     {

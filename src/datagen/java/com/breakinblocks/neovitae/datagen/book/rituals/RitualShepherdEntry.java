@@ -53,7 +53,7 @@ public class RitualShepherdEntry extends EntryProvider {
 
     @Override
     protected BookIconModel entryIcon() {
-        return BookIconModel.create(Items.WHITE_WOOL);
+        return BookIconModel.create(Items.WOOL.white());
     }
 
     @Override

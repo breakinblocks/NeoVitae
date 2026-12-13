@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:smelting/blood_stained_glass"
+        "recipes": "neovitae:smelting/blood_stained_glass"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

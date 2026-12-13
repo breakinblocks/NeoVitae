@@ -58,7 +58,7 @@ public class ForgeTransformRecipeBuilder extends BaseRecipeBuilder {
 
     @Override
     public void save(RecipeOutput output, ResourceKey<Recipe<?>> id) {
-        Advancement.Builder advBuilder = getBuilder(output, id);
+        Advancement.Builder advBuilder = getBuilder(output, ResourceKey.create(Registries.RECIPE, id.identifier().withPrefix("hellfire_forge/")));
         ForgeTransformRecipe recipe = new ForgeTransformRecipe(minSpiritus, drainedSpiritus, catalysts, transformInput, resultTemplate());
         output.accept(ResourceKey.create(Registries.RECIPE, id.identifier().withPrefix("hellfire_forge/")), recipe, advBuilder.build(advancementId(id, "hellfire_forge")));
     }

@@ -14,7 +14,7 @@ public class BloodStainedGlassBlock extends HalfTransparentBlock {
                 .sound(SoundType.GLASS)
                 .noOcclusion()
                 .lightLevel(state -> 15)
-                .isViewBlocking((s, b, p) -> false)
+                .isViewBlocking((s, b, p, box) -> false)
                 .isSuffocating((s, b, p) -> false));
     }
 

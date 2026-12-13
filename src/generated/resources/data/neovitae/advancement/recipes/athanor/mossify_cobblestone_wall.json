@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:mossify_cobblestone_wall"
+        "recipes": "neovitae:athanor/hydration/mossify_cobblestone_wall"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -15,7 +15,7 @@
   ],
   "rewards": {
     "recipes": [
-      "neovitae:mossify_cobblestone_wall"
+      "neovitae:athanor/hydration/mossify_cobblestone_wall"
     ]
   }
 }

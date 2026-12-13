@@ -23,6 +23,9 @@
     "id": "neovitae:vas_maleficum"
   },
   "id": "neovitae:spiritus/aura",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.spiritus.aura.name",
   "parents": [
     {

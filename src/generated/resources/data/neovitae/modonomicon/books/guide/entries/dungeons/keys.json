@@ -14,6 +14,9 @@
     "id": "neovitae:simple_key"
   },
   "id": "neovitae:dungeons/keys",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.dungeons.keys.name",
   "sort_number": 2,
   "x": -7,

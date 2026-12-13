@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:dungeon/dungeon_stone_spread_st"
+        "recipes": "neovitae:dungeon/dungeon_stone_spread_st"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

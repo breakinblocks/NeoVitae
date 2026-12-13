@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:dungeon/hellforged_ingot_from_dungeon_metal"
+        "recipes": "neovitae:dungeon/hellforged_ingot_from_dungeon_metal"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -6,7 +6,7 @@
 package com.breakinblocks.neovitae.common.item.potion;
 
 import net.minecraft.ChatFormatting;
-import net.minecraft.advancements.CriteriaTriggers;
+import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
@@ -129,8 +129,8 @@ public class ItemAlchemyFlask extends Item {
             FlaskEffects flaskEffects = getFlaskEffects(stack);
             if (!flaskEffects.isEmpty()) {
                 for (MobEffectInstance effectInstance : flaskEffects.toEffectInstances(false, true)) {
-                    if (effectInstance.getEffect().value().isInstantenous()) {
-                        effectInstance.getEffect().value().applyInstantenousEffect(
+                    if (effectInstance.getEffect().value().isInstantaneous()) {
+                        effectInstance.getEffect().value().applyInstantaneousEffect(
                                 serverLevel, player, player, entityLiving, effectInstance.getAmplifier(), 1.0D);
                     } else {
                         entityLiving.addEffect(new MobEffectInstance(effectInstance));
@@ -141,8 +141,8 @@ public class ItemAlchemyFlask extends Item {
                 PotionContents contents = stack.get(DataComponents.POTION_CONTENTS);
                 if (contents != null) {
                     for (MobEffectInstance effectInstance : contents.getAllEffects()) {
-                        if (effectInstance.getEffect().value().isInstantenous()) {
-                            effectInstance.getEffect().value().applyInstantenousEffect(
+                        if (effectInstance.getEffect().value().isInstantaneous()) {
+                            effectInstance.getEffect().value().applyInstantaneousEffect(
                                     serverLevel, player, player, entityLiving, effectInstance.getAmplifier(), 1.0D);
                         } else {
                             entityLiving.addEffect(new MobEffectInstance(effectInstance));

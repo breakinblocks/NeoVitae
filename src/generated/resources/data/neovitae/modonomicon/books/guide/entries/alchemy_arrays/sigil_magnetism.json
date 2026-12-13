@@ -23,6 +23,9 @@
     "id": "neovitae:sigil_magnetism"
   },
   "id": "neovitae:alchemy_arrays/sigil_magnetism",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.alchemy_arrays.sigil_magnetism.name",
   "parents": [
     {

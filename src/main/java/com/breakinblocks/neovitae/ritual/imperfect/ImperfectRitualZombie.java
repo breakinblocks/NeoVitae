@@ -6,7 +6,7 @@
 package com.breakinblocks.neovitae.ritual.imperfect;
 
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.monster.zombie.Zombie;
@@ -35,7 +35,7 @@ public class ImperfectRitualZombie extends ImperfectRitual {
         if (level == null || level.isClientSide()) return false;
 
         if (level instanceof ServerLevel serverLevel) {
-            Zombie zombie = EntityType.ZOMBIE.spawn(serverLevel,
+            Zombie zombie = EntityTypes.ZOMBIE.spawn(serverLevel,
                     imperfectRitualStone.getRitualPos().above(2),
                     EntitySpawnReason.TRIGGERED);
 

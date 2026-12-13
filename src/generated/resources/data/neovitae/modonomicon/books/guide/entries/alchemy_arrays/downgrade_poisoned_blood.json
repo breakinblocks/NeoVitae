@@ -23,6 +23,9 @@
     "id": "neovitae:venomgland_sac"
   },
   "id": "neovitae:alchemy_arrays/downgrade_poisoned_blood",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.alchemy_arrays.downgrade_poisoned_blood.name",
   "parents": [
     {

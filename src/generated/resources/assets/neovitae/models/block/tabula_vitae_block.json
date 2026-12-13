@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/block",
+  "flip_v": true,
+  "loader": "neoforge:obj",
+  "model": "neovitae:models/block/model_tabula_vitae.obj",
+  "textures": {
+    "default": "neovitae:block/tabula_vitae",
+    "particle": "neovitae:block/tabula_vitae"
+  }
+}

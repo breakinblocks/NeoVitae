@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:spiritus_gem_lesser"
+        "recipes": "neovitae:hellfire_forge/spiritus_gem_lesser"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "neovitae:spiritus_gem_lesser"
+      "neovitae:hellfire_forge/spiritus_gem_lesser"
     ]
   }
 }

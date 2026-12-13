@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:sanguine_crafter"
+        "recipes": "neovitae:sanguine_crafter"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

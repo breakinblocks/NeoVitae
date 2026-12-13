@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:solidify_blue_concrete"
+        "recipes": "neovitae:athanor/hydration/solidify_blue_concrete"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -15,7 +15,7 @@
   ],
   "rewards": {
     "recipes": [
-      "neovitae:solidify_blue_concrete"
+      "neovitae:athanor/hydration/solidify_blue_concrete"
     ]
   }
 }

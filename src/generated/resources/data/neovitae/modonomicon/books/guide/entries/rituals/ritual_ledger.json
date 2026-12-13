@@ -23,6 +23,9 @@
     "id": "neovitae:ritual_ledger"
   },
   "id": "neovitae:rituals/ritual_ledger",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.rituals.ritual_ledger.name",
   "parents": [
     {

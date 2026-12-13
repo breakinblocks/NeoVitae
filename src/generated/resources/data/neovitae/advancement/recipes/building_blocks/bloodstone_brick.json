@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:bloodstone_brick"
+        "recipes": "neovitae:bloodstone_brick"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

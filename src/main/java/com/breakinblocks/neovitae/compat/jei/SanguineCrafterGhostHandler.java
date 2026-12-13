@@ -23,7 +23,7 @@ public class SanguineCrafterGhostHandler implements IGhostIngredientHandler<Sang
         for (int i = 0; i < SanguineCrafterBlockEntity.TEMPLATE_SIZE; i++) {
             final int templateSlot = i;
             Slot slot = menu.slots.get(SanguineCrafterMenu.TEMPLATE_START + i);
-            Rect2i area = new Rect2i(screen.getGuiLeft() + slot.x, screen.getGuiTop() + slot.y, 16, 16);
+            Rect2i area = new Rect2i(screen.getLeftPos() + slot.x, screen.getTopPos() + slot.y, 16, 16);
             targets.add(new Target<>() {
                 @Override
                 public Rect2i getArea() {

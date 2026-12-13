@@ -23,6 +23,9 @@
     "id": "minecraft:ender_pearl"
   },
   "id": "neovitae:alchemy_arrays/teleposition_array",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.alchemy_arrays.teleposition_array.name",
   "parents": [
     {

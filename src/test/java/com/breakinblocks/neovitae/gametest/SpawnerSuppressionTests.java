@@ -5,7 +5,7 @@ import com.breakinblocks.neovitae.gametest.base.NVTestRegistrar;
 import com.breakinblocks.neovitae.ritual.SpawnerSuppression;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.TrialSpawnerBlock;
 import net.minecraft.world.level.block.entity.TrialSpawnerBlockEntity;
@@ -29,7 +29,7 @@ public final class SpawnerSuppressionTests {
                 helper.fail("Trial spawner block entity was not created");
                 return;
             }
-            spawner.setEntityId(EntityType.ZOMBIE, level.getRandom());
+            spawner.setEntityId(EntityTypes.ZOMBIE, level.getRandom());
             SpawnerSuppression.add(level, abs, UNLOADED_MASTER);
 
             helper.runAfterDelay(10, () -> {

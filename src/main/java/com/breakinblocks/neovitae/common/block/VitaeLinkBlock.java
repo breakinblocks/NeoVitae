@@ -6,6 +6,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundSetActionBarTextPacket;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Prediction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -117,7 +118,7 @@ public class VitaeLinkBlock extends Block implements EntityBlock {
         if (!be.inv.getStackInSlot(VitaeLinkBlockEntity.OUTPUT_SLOT).isEmpty()) {
             if (!level.isClientSide()) {
                 ItemStack out = be.inv.getStackInSlot(VitaeLinkBlockEntity.OUTPUT_SLOT);
-                player.getInventory().placeItemBackInInventory(out.copy());
+                player.getInventory().placeItemBackInInventory(out.copy(), Prediction.SERVER_ONLY);
                 be.inv.setStackInSlot(VitaeLinkBlockEntity.OUTPUT_SLOT, ItemStack.EMPTY);
             }
             return InteractionResult.SUCCESS;
@@ -138,7 +139,7 @@ public class VitaeLinkBlock extends Block implements EntityBlock {
         if (!be.inv.getStackInSlot(VitaeLinkBlockEntity.INPUT_SLOT).isEmpty()) {
             if (!level.isClientSide()) {
                 ItemStack in = be.inv.getStackInSlot(VitaeLinkBlockEntity.INPUT_SLOT);
-                player.getInventory().placeItemBackInInventory(in.copy());
+                player.getInventory().placeItemBackInInventory(in.copy(), Prediction.SERVER_ONLY);
                 be.inv.setStackInSlot(VitaeLinkBlockEntity.INPUT_SLOT, ItemStack.EMPTY);
             }
             return InteractionResult.SUCCESS;

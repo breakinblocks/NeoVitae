@@ -23,6 +23,9 @@
     "id": "neovitae:ritual_diviner"
   },
   "id": "neovitae:rituals/ritual_diviner",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.rituals.ritual_diviner.name",
   "parents": [
     {

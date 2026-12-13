@@ -23,6 +23,9 @@
     "id": "neovitae:essentia_vitae_bucket"
   },
   "id": "neovitae:rituals/ritual_well_of_suffering",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.rituals.ritual_well_of_suffering.name",
   "parents": [
     {

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:deforester_charge_smelting"
+        "recipes": "neovitae:hellfire_forge/deforester_charge_smelting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "neovitae:deforester_charge_smelting"
+      "neovitae:hellfire_forge/deforester_charge_smelting"
     ]
   }
 }

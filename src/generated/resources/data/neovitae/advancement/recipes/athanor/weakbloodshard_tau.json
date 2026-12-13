@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:weakbloodshard_tau"
+        "recipes": "neovitae:athanor/hydration/weakbloodshard_tau"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -15,7 +15,7 @@
   ],
   "rewards": {
     "recipes": [
-      "neovitae:weakbloodshard_tau"
+      "neovitae:athanor/hydration/weakbloodshard_tau"
     ]
   }
 }

@@ -23,6 +23,9 @@
     "id": "minecraft:lava_bucket"
   },
   "id": "neovitae:rituals/ritual_lava",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.rituals.ritual_lava.name",
   "parents": [
     {

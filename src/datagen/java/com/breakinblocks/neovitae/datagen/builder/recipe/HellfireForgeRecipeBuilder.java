@@ -111,7 +111,7 @@ public class HellfireForgeRecipeBuilder extends BaseRecipeBuilder {
         if (ingredients.isEmpty()) {
             throw new IllegalStateException("ForgeRecipe must have at least one ingredient");
         }
-        Advancement.Builder advBuilder = getBuilder(output, id);
+        Advancement.Builder advBuilder = getBuilder(output, ResourceKey.create(Registries.RECIPE, id.identifier().withPrefix("hellfire_forge/")));
         DataComponentPatch patch = patchBuilder.build();
         ItemStackTemplate resultTpl = patch.isEmpty()
                 ? resultTemplate()

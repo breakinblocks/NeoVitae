@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:archmage_blood_orb"
+        "recipes": "neovitae:ara_vitae/archmage_blood_orb"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "neovitae:archmage_blood_orb"
+      "neovitae:ara_vitae/archmage_blood_orb"
     ]
   }
 }

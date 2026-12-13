@@ -198,6 +198,7 @@ public final class UnboundedFlightTests {
     private static void curiosSocketsSurviveReloadAndReequip(GameTestHelper helper) {
         Player player = fullSetWearer(helper, 1000, new Vec3(2, 1, 2));
         CuriosApi.getCuriosInventory(player).orElseThrow().loadDatapacks();
+        CuriosApi.getCuriosInventory(player).orElseThrow().loadDatapacks();
         Holder<SentientUpgrade> upgrade = helper.getLevel().registryAccess().lookupOrThrow(NVRegistries.Keys.SENTIENT_UPGRADES).getOrThrow(CuriosCompat.CURIOS_SOCKET_UPGRADE);
         SentientHelper.applyExpToCap(player, upgrade, 100000, true);
         helper.assertTrue(CuriosCompat.recalculateCuriosSlots(player) > 0, "Socket upgrade should grant slots: fullSet=" + SentientHelper.hasFullSet(player) + ", xp=" + upgradeExp(player, upgrade) + ", slots=" + CuriosApi.getCuriosInventory(player).map(inv -> inv.getCurios().keySet().toString()).orElse("no inventory"));

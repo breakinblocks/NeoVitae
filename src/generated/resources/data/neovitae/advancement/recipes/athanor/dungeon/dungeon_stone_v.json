@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:dungeon/dungeon_stone_v"
+        "recipes": "neovitae:athanor/resonator/dungeon/dungeon_stone_v"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -15,7 +15,7 @@
   ],
   "rewards": {
     "recipes": [
-      "neovitae:dungeon/dungeon_stone_v"
+      "neovitae:athanor/resonator/dungeon/dungeon_stone_v"
     ]
   }
 }

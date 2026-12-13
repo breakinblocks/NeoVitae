@@ -1,0 +1,123 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "cases": [
+      {
+        "model": {
+          "type": "minecraft:select",
+          "cases": [
+            {
+              "model": {
+                "type": "minecraft:select",
+                "cases": [
+                  {
+                    "model": {
+                      "type": "minecraft:model",
+                      "model": "neovitae:item/variant/sentient_spear_ruina"
+                    },
+                    "when": "ruina"
+                  },
+                  {
+                    "model": {
+                      "type": "minecraft:model",
+                      "model": "neovitae:item/variant/sentient_spear_nihilum"
+                    },
+                    "when": "nihilum"
+                  },
+                  {
+                    "model": {
+                      "type": "minecraft:model",
+                      "model": "neovitae:item/variant/sentient_spear_invictus"
+                    },
+                    "when": "invictus"
+                  },
+                  {
+                    "model": {
+                      "type": "minecraft:model",
+                      "model": "neovitae:item/variant/sentient_spear_vindicta"
+                    },
+                    "when": "vindicta"
+                  }
+                ],
+                "component": "neovitae:spiritus_type",
+                "fallback": {
+                  "type": "minecraft:model",
+                  "model": "neovitae:item/variant/sentient_spear_activated"
+                },
+                "property": "minecraft:component"
+              },
+              "when": true
+            }
+          ],
+          "component": "neovitae:sigil_activated",
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "neovitae:item/variant/sentient_spear_deactivated"
+          },
+          "property": "minecraft:component"
+        },
+        "when": [
+          "gui",
+          "ground",
+          "fixed",
+          "on_shelf"
+        ]
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:select",
+      "cases": [
+        {
+          "model": {
+            "type": "minecraft:select",
+            "cases": [
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "neovitae:item/variant/sentient_spear_ruina_in_hand"
+                },
+                "when": "ruina"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "neovitae:item/variant/sentient_spear_nihilum_in_hand"
+                },
+                "when": "nihilum"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "neovitae:item/variant/sentient_spear_invictus_in_hand"
+                },
+                "when": "invictus"
+              },
+              {
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "neovitae:item/variant/sentient_spear_vindicta_in_hand"
+                },
+                "when": "vindicta"
+              }
+            ],
+            "component": "neovitae:spiritus_type",
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "neovitae:item/variant/sentient_spear_activated_in_hand"
+            },
+            "property": "minecraft:component"
+          },
+          "when": true
+        }
+      ],
+      "component": "neovitae:sigil_activated",
+      "fallback": {
+        "type": "minecraft:model",
+        "model": "neovitae:item/variant/sentient_spear_deactivated_in_hand"
+      },
+      "property": "minecraft:component"
+    },
+    "property": "minecraft:display_context"
+  },
+  "swap_animation_scale": 1.95
+}

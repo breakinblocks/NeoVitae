@@ -14,7 +14,9 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModList;
-import net.neoforged.neoforge.items.IItemHandlerModifiable;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.item.ItemUtil;
 import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.SlotResult;
 import top.theillusivec4.curios.api.type.capability.ICuriosItemHandler;
@@ -64,7 +66,6 @@ public class CuriosCompat {
      * @param player The player to get curios from
      * @return A list of all equipped curios
      */
-    @SuppressWarnings("removal")
     public static NonNullList<ItemStack> getCuriosInventory(Player player) {
         if (!curiosLoaded) {
             return NonNullList.create();
@@ -75,10 +76,10 @@ public class CuriosCompat {
             return NonNullList.create();
         }
 
-        IItemHandlerModifiable itemHandler = curioInv.get().getEquippedCurios();
+        ResourceHandler<ItemResource> itemHandler = curioInv.get().getEquippedCurios();
         NonNullList<ItemStack> inventory = NonNullList.create();
-        for (int i = 0; i < itemHandler.getSlots(); i++) {
-            ItemStack stack = itemHandler.getStackInSlot(i);
+        for (int i = 0; i < itemHandler.size(); i++) {
+            ItemStack stack = ItemUtil.getStack(itemHandler, i);
             if (!stack.isEmpty()) {
                 inventory.add(stack);
             }

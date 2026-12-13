@@ -211,9 +211,7 @@ public class ItemSigilHolding extends ItemSigilBase implements ISigil.Holding {
         NonNullList<ItemStack> inv = NonNullList.withSize(INVENTORY_SIZE, ItemStack.EMPTY);
         ItemContainerContents contents = stack.get(DataComponents.CONTAINER);
         if (contents != null) {
-            for (int i = 0; i < Math.min(contents.getSlots(), INVENTORY_SIZE); i++) {
-                inv.set(i, contents.getStackInSlot(i));
-            }
+            contents.copyInto(inv);
         }
         return inv;
     }

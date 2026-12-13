@@ -23,6 +23,9 @@
     "id": "neovitae:sigil_fast_miner"
   },
   "id": "neovitae:alchemy_arrays/sigil_mining",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.alchemy_arrays.sigil_mining.name",
   "parents": [
     {

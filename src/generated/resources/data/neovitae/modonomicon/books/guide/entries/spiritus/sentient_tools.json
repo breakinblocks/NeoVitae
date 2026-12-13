@@ -23,6 +23,9 @@
     "id": "neovitae:sentient_pickaxe"
   },
   "id": "neovitae:spiritus/sentient_tools",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.spiritus.sentient_tools.name",
   "parents": [
     {

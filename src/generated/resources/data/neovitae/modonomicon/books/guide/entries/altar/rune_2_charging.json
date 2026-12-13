@@ -23,6 +23,9 @@
     "id": "neovitae:rune_2_charging"
   },
   "id": "neovitae:altar/rune_2_charging",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.altar.rune_2_charging.name",
   "parents": [
     {

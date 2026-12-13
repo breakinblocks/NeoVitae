@@ -41,7 +41,7 @@ public class AlchemyArrayEffectRepulsion extends AlchemyArrayEffect {
 
             Vec3 dir = mob.position().subtract(center).normalize();
             mob.setDeltaMovement(mob.getDeltaMovement().add(dir.scale(PUSH_STRENGTH)));
-            mob.hurtMarked = true;
+            mob.syncVelocity = true;
         }
 
         if (ticksActive % 20 == 0 && level instanceof ServerLevel serverLevel) {

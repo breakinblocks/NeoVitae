@@ -1,7 +1,6 @@
 package com.breakinblocks.neovitae.common.blockentity;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.util.RandomSource;
@@ -14,9 +13,10 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.attribute.EnvironmentAttributes;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.MobSpawnSettings;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -149,9 +149,9 @@ public class DemonLanternBlockEntity extends BaseBlockEntity {
     }
 
     private boolean trySpawnMonster(ServerLevel level, BlockPos spawnPos, RandomSource rand) {
-        Holder<Biome> biome = level.getBiome(spawnPos);
-        WeightedList<MobSpawnSettings.SpawnerData> mobs =
-                biome.value().getMobSettings().getMobs(MobCategory.MONSTER);
+        WeightedList<MobSpawnSettings.SpawnerData> mobs = level.environmentAttributes()
+                .getValue(EnvironmentAttributes.NATURAL_MOB_SPAWNS, spawnPos)
+                .getMobsToSpawn(MobCategory.MONSTER);
         Optional<MobSpawnSettings.SpawnerData> picked = mobs.getRandom(rand);
         if (picked.isEmpty()) return false;
 
@@ -192,9 +192,13 @@ public class DemonLanternBlockEntity extends BaseBlockEntity {
     }
 
     private boolean isSpawnable(ServerLevel level, BlockPos pos) {
-        if (level.getBlockState(pos).blocksMotion()) return false;
-        if (level.getBlockState(pos.above()).blocksMotion()) return false;
-        return level.getBlockState(pos.below()).blocksMotion();
+        if (blocksMotion(level.getBlockState(pos))) return false;
+        if (blocksMotion(level.getBlockState(pos.above()))) return false;
+        return blocksMotion(level.getBlockState(pos.below()));
+    }
+
+    private static boolean blocksMotion(BlockState state) {
+        return state.isSolid() && !state.is(Blocks.COBWEB) && !state.is(Blocks.BAMBOO_SAPLING);
     }
 
     @Override

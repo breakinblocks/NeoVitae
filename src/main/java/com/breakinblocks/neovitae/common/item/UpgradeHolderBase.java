@@ -2,9 +2,8 @@ package com.breakinblocks.neovitae.common.item;
 
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.monster.EnderMan;
+import net.minecraft.world.entity.monster.Enderman;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.neoforged.neoforge.common.extensions.IItemExtension;
@@ -28,7 +27,7 @@ import java.util.function.Consumer;
 public interface UpgradeHolderBase extends IItemExtension, IUpgradeHolder {
 
     @Override
-    default <T extends LivingEntity> int damageItem(ItemStack stack, int amount, @Nullable T entity, Consumer<Item> onBroken) {
+    default <T extends LivingEntity> int damageItem(ItemStack stack, int amount, @Nullable T entity, Consumer<ItemStack> onBroken) {
         if (SentientHelper.isNeverValid(stack)) {
             return IItemExtension.super.damageItem(stack, amount, entity, onBroken);
         }
@@ -81,7 +80,7 @@ public interface UpgradeHolderBase extends IItemExtension, IUpgradeHolder {
         return SentientHelper.hasFullSet(player) && SentientHelper.has(player, SentientEffectComponents.WALK_ON_POWDERED_SNOW.get());
     }
 
-    default boolean isEnderMask(ItemStack stack, Player player, EnderMan endermanEntity) {
+    default boolean isEnderMask(ItemStack stack, Player player, Enderman endermanEntity) {
         return SentientHelper.hasFullSet(player) && SentientHelper.has(player, SentientEffectComponents.IS_ENDER_MASK.get());
     }
 

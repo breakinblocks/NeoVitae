@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:hellfire_forge"
+        "recipes": "neovitae:hellfire_forge"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

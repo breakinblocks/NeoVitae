@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/block",
+  "flip_v": true,
+  "loader": "neoforge:obj",
+  "model": "neovitae:models/block/routing/modelmasterroutingnodebase.obj",
+  "textures": {
+    "default": "neovitae:block/modelmasterroutingnode",
+    "particle": "neovitae:block/modelmasterroutingnode"
+  }
+}

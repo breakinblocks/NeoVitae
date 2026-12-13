@@ -10,6 +10,7 @@ import mezz.jei.api.recipe.category.IRecipeCategory;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TextColor;
 import net.minecraft.world.item.ItemStack;
 import com.breakinblocks.neovitae.NeoVitae;
 import com.breakinblocks.neovitae.common.block.NVBlocks;
@@ -116,7 +117,8 @@ public class RitualRecipeCategory implements IRecipeCategory<RitualJEIRecipe> {
                 String runeName = capitalize(runeType.getSerializedName());
                 Component runeText = Component.translatable("jei.neovitae.ritual.rune_count", count, runeName)
                         .withStyle(runeType.colorCode);
-                int runeColor = (runeType.colorCode.getColor() != null ? runeType.colorCode.getColor() : 0x808080) | 0xFF000000;
+                TextColor textColor = TextColor.fromLegacyFormat(runeType.colorCode);
+                int runeColor = (textColor != null ? textColor.getValue() : 0x808080) | 0xFF000000;
                 guiGraphics.text(mc.font, runeText, RIGHT_COL + 4, rightY, runeColor, false);
                 rightY += LINE;
             }

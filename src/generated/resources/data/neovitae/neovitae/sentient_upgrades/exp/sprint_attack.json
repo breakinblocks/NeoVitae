@@ -8,10 +8,10 @@
           "victim": false
         },
         "requirements": {
-          "condition": "minecraft:entity_properties",
+          "type": "minecraft:entity_properties",
           "entity": "attacker",
           "predicate": {
-            "flags": {
+            "minecraft:flags": {
               "is_sprinting": true
             }
           }

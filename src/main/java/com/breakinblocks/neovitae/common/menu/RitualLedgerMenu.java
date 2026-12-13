@@ -8,6 +8,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import com.breakinblocks.neovitae.common.item.ItemRitualLedger;
 import com.breakinblocks.neovitae.common.world.ActiveRituals.LedgerEntry;
+import com.breakinblocks.neovitae.util.BufCollections;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -20,7 +21,7 @@ public class RitualLedgerMenu extends AbstractContainerMenu {
     public RitualLedgerMenu(int containerId, Inventory playerInv, FriendlyByteBuf buf) {
         super(NVMenus.RITUAL_LEDGER.get(), containerId);
         this.hand = buf.readEnum(InteractionHand.class);
-        this.entries = buf.readList(LedgerEntry::read);
+        this.entries = BufCollections.read(buf, LedgerEntry::read);
     }
 
     public RitualLedgerMenu(int containerId, Inventory playerInv, InteractionHand hand, List<LedgerEntry> entries) {
@@ -31,7 +32,7 @@ public class RitualLedgerMenu extends AbstractContainerMenu {
 
     public static void write(FriendlyByteBuf buf, InteractionHand hand, List<LedgerEntry> entries) {
         buf.writeEnum(hand);
-        buf.writeCollection(entries, (b, entry) -> entry.write(b));
+        BufCollections.write(buf, entries, (b, entry) -> entry.write(b));
     }
 
     public List<LedgerEntry> getEntries() {

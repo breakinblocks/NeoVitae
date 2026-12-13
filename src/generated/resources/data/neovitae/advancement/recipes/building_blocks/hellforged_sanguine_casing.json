@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:hellforged_sanguine_casing"
+        "recipes": "neovitae:hellforged_sanguine_casing"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

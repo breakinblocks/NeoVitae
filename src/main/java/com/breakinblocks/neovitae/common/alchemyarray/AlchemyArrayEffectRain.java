@@ -8,7 +8,7 @@ package com.breakinblocks.neovitae.common.alchemyarray;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
@@ -61,7 +61,7 @@ public class AlchemyArrayEffectRain extends AlchemyArrayEffect {
                 }
 
                 BlockPos pos = tile.getBlockPos();
-                LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(serverLevel, EntitySpawnReason.TRIGGERED);
+                LightningBolt bolt = EntityTypes.LIGHTNING_BOLT.create(serverLevel, EntitySpawnReason.TRIGGERED);
                 if (bolt != null) {
                     bolt.snapTo(Vec3.atBottomCenterOf(pos));
                     bolt.setVisualOnly(true);

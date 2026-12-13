@@ -1,11 +1,15 @@
 package com.breakinblocks.neovitae.datagen.provider;
 
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.EntityTypeTagsProvider;
 import net.minecraft.resources.Identifier;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import com.breakinblocks.neovitae.NeoVitae;
+import com.breakinblocks.neovitae.common.entity.NVEntities;
 import com.breakinblocks.neovitae.common.tag.NVTags;
 
 import java.util.concurrent.CompletableFuture;
@@ -17,27 +21,38 @@ public class NVEntityTagProvider extends EntityTypeTagsProvider {
     }
 
     @Override
+    protected NVTagAppender<EntityType<?>> tag(TagKey<EntityType<?>> tag) {
+        return new NVTagAppender<>(super.tag(tag), BuiltInRegistries.ENTITY_TYPE);
+    }
+
+    @Override
     protected void addTags(HolderLookup.Provider provider) {
         tag(NVTags.Entities.TELEPOSE_BLACKLIST);
+
+        tag(NVTags.Entities.NO_SACRIFICE)
+                .add(NVEntities.NECROMANCY_SUMMON.get())
+                .add(NVEntities.NECROMANCY_SUMMON_HUSK.get())
+                .add(NVEntities.NECROMANCY_SUMMON_SKELETON.get())
+                .add(NVEntities.NECROMANCY_SUMMON_STRAY.get());
 
         tag(NVTags.Entities.LOYAL_FRIENDS_BLACKLIST);
 
         tag(NVTags.Entities.RITUAL_BOSS_BLACKLIST)
-                .add(EntityType.ENDER_DRAGON)
-                .add(EntityType.WITHER)
-                .add(EntityType.WARDEN);
+                .add(EntityTypes.ENDER_DRAGON)
+                .add(EntityTypes.WITHER)
+                .add(EntityTypes.WARDEN);
 
         getOrCreateRawBuilder(NVTags.Entities.NO_SENTIENT_TRAINING)
                 .addOptionalElement(Identifier.fromNamespaceAndPath("dummmmmmy", "target_dummy"));
 
         tag(NVTags.Entities.WARD_RETRIEVABLE)
-                .add(EntityType.TRIDENT);
+                .add(EntityTypes.TRIDENT);
         getOrCreateRawBuilder(NVTags.Entities.WARD_RETRIEVABLE)
                 .addOptionalElement(Identifier.fromNamespaceAndPath("nautec", "neptunes_trident"));
 
         tag(NVTags.Entities.DENY_IMPRISONMENT)
-                .add(EntityType.ENDER_DRAGON)
-                .add(EntityType.WITHER)
-                .add(EntityType.WARDEN);
+                .add(EntityTypes.ENDER_DRAGON)
+                .add(EntityTypes.WITHER)
+                .add(EntityTypes.WARDEN);
     }
 }

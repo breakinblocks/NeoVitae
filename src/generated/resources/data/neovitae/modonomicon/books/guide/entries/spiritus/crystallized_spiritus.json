@@ -23,6 +23,9 @@
     "id": "neovitae:raw_crystal_shard"
   },
   "id": "neovitae:spiritus/crystallized_spiritus",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.spiritus.crystallized_spiritus.name",
   "parents": [
     {

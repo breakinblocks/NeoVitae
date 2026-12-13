@@ -23,6 +23,9 @@
     "id": "neovitae:holy_water_anointment"
   },
   "id": "neovitae:tabula_vitae/holy_water_anointment",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.tabula_vitae.holy_water_anointment.name",
   "parents": [
     {

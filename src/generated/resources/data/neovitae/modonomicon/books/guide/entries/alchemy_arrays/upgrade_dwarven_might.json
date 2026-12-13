@@ -23,6 +23,9 @@
     "id": "minecraft:diamond_pickaxe"
   },
   "id": "neovitae:alchemy_arrays/upgrade_dwarven_might",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.alchemy_arrays.upgrade_dwarven_might.name",
   "parents": [
     {

@@ -9,6 +9,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import com.breakinblocks.neovitae.client.particle.ColoredParticleOptions;
@@ -36,9 +37,9 @@ public class AlchemyArrayEffectGrowth extends AlchemyArrayEffect {
                     BlockState state = level.getBlockState(target);
 
                     if (state.getBlock() instanceof BonemealableBlock growable) {
-                        if (growable.isValidBonemealTarget(level, target, state)) {
+                        if (growable.isValidBonemealTarget(level, target, state, BonemealSource.INTERACTION)) {
                             if (serverLevel.getRandom().nextFloat() < 0.15f) {
-                                growable.performBonemeal(serverLevel, serverLevel.getRandom(), target, state);
+                                growable.performBonemeal(serverLevel, serverLevel.getRandom(), target, state, BonemealSource.INTERACTION);
                                 serverLevel.sendParticles(new ColoredParticleOptions(NVParticles.BLOOD_GLOW.get(), 0x44DD22),
                                         target.getX() + 0.5, target.getY() + 0.5, target.getZ() + 0.5, 2, 0.2, 0.1, 0.2, 0.01);
                             }

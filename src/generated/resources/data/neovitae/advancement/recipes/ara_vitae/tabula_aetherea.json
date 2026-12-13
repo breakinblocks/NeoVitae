@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:tabula_aetherea"
+        "recipes": "neovitae:ara_vitae/tabula_aetherea"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "neovitae:tabula_aetherea"
+      "neovitae:ara_vitae/tabula_aetherea"
     ]
   }
 }

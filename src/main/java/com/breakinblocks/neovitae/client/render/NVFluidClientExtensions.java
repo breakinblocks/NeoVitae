@@ -1,11 +1,9 @@
 package com.breakinblocks.neovitae.client.render;
 
-import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.Lightmap;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.fog.FogData;
 import net.minecraft.client.renderer.fog.environment.FogEnvironment;
 import net.minecraft.core.BlockPos;
@@ -70,17 +68,6 @@ public final class NVFluidClientExtensions implements IClientFluidTypeExtensions
 
     public static boolean isEyeInNeoVitaeFluid(Player player) {
         return fluidAtEyes(player) != null;
-    }
-
-    public static void renderOverlay(Minecraft minecraft, MultiBufferSource bufferSource) {
-        Player player = minecraft.player;
-        if (player == null || player.isSpectator()) {
-            return;
-        }
-        FluidState fluid = fluidAtEyes(player);
-        if (fluid != null) {
-            IClientFluidTypeExtensions.of(fluid).renderOverlay(minecraft, new PoseStack(), bufferSource);
-        }
     }
 
     private static @Nullable FluidState fluidAtEyes(Player player) {

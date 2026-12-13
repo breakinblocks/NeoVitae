@@ -6,7 +6,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.ProblemReporter;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameType;
@@ -26,7 +26,7 @@ public final class SpawnerCaptureTests {
         if (!(level.getBlockEntity(abs) instanceof SpawnerBlockEntity source)) {
             return ItemStack.EMPTY;
         }
-        source.setEntityId(EntityType.ZOMBIE, level.getRandom());
+        source.setEntityId(EntityTypes.ZOMBIE, level.getRandom());
 
         ItemStack stack = new ItemStack(Blocks.SPAWNER);
         TagValueOutput output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, level.registryAccess());

@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "b": "minecraft:enchanted_book",
     "e": "#c:storage_blocks/lapis",

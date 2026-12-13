@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:vitae_link"
+        "recipes": "neovitae:ara_vitae/vitae_link"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "neovitae:vitae_link"
+      "neovitae:ara_vitae/vitae_link"
     ]
   }
 }

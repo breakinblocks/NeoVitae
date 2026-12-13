@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:prismatic_spiritus_gem"
+        "recipes": "neovitae:athanor/orb/prismatic_spiritus_gem"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "neovitae:prismatic_spiritus_gem"
+      "neovitae:athanor/orb/prismatic_spiritus_gem"
     ]
   }
 }

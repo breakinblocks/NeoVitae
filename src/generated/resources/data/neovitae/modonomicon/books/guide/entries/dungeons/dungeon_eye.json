@@ -14,6 +14,9 @@
     "id": "neovitae:dungeon_eye"
   },
   "id": "neovitae:dungeons/dungeon_eye",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.dungeons.dungeon_eye.name",
   "sort_number": 5,
   "x": -3,

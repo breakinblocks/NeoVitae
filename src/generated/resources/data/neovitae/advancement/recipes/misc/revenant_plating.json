@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:revenant_plating"
+        "recipes": "neovitae:revenant_plating"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

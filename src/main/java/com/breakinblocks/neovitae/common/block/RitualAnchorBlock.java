@@ -1,6 +1,5 @@
 package com.breakinblocks.neovitae.common.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.RandomSource;
@@ -36,7 +35,6 @@ import javax.annotation.Nullable;
 
 public class RitualAnchorBlock extends BaseEntityBlock {
 
-    public static final MapCodec<RitualAnchorBlock> CODEC = simpleCodec(RitualAnchorBlock::new);
     public static final EnumProperty<AnchorAura> AURA = EnumProperty.create("aura", AnchorAura.class);
 
     private static final VoxelShape SHAPE = Shapes.or(
@@ -57,11 +55,6 @@ public class RitualAnchorBlock extends BaseEntityBlock {
                 .noOcclusion()
                 .lightLevel(state -> state.getValue(AURA) == AnchorAura.DORMANT ? 0 : 9));
         registerDefaultState(stateDefinition.any().setValue(AURA, AnchorAura.DORMANT));
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Override

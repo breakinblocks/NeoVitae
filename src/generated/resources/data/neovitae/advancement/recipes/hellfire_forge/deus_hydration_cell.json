@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:deus_hydration_cell"
+        "recipes": "neovitae:hellfire_forge/deus_hydration_cell"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "neovitae:deus_hydration_cell"
+      "neovitae:hellfire_forge/deus_hydration_cell"
     ]
   }
 }

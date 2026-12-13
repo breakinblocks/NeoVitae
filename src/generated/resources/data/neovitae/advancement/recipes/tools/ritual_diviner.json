@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:ritual_diviner"
+        "recipes": "neovitae:ritual_diviner"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

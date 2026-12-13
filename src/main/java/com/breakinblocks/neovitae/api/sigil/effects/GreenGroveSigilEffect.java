@@ -16,6 +16,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
@@ -88,9 +89,9 @@ public record GreenGroveSigilEffect(int range, int verticalRange) implements Sig
                                 }
 
                                 BlockState preBlockState = level.getBlockState(blockPos);
-                                if (growable.isValidBonemealTarget(serverWorld, blockPos, preBlockState)) {
-                                    if (growable.isBonemealSuccess(level, level.getRandom(), blockPos, state)) {
-                                        growable.performBonemeal(serverWorld, level.getRandom(), blockPos, state);
+                                if (growable.isValidBonemealTarget(serverWorld, blockPos, preBlockState, BonemealSource.INTERACTION)) {
+                                    if (growable.isBonemealSuccess(level, level.getRandom(), blockPos, state, BonemealSource.INTERACTION)) {
+                                        growable.performBonemeal(serverWorld, level.getRandom(), blockPos, state, BonemealSource.INTERACTION);
 
                                         BlockState newState = level.getBlockState(blockPos);
                                         if (!newState.equals(preBlockState)) {
@@ -110,10 +111,10 @@ public record GreenGroveSigilEffect(int range, int verticalRange) implements Sig
         BlockState blockstate = level.getBlockState(pos);
 
         if (blockstate.getBlock() instanceof BonemealableBlock growable) {
-            if (growable.isValidBonemealTarget(level, pos, blockstate)) {
+            if (growable.isValidBonemealTarget(level, pos, blockstate, BonemealSource.INTERACTION)) {
                 if (level instanceof ServerLevel serverWorld) {
-                    if (growable.isBonemealSuccess(level, level.getRandom(), pos, blockstate)) {
-                        growable.performBonemeal(serverWorld, level.getRandom(), pos, blockstate);
+                    if (growable.isBonemealSuccess(level, level.getRandom(), pos, blockstate, BonemealSource.INTERACTION)) {
+                        growable.performBonemeal(serverWorld, level.getRandom(), pos, blockstate, BonemealSource.INTERACTION);
                     }
                 }
                 return true;

@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:oxidize/copper_block_to_exposed_copper"
+        "recipes": "neovitae:athanor/hydration/oxidize/copper_block_to_exposed_copper"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -15,7 +15,7 @@
   ],
   "rewards": {
     "recipes": [
-      "neovitae:oxidize/copper_block_to_exposed_copper"
+      "neovitae:athanor/hydration/oxidize/copper_block_to_exposed_copper"
     ]
   }
 }

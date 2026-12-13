@@ -194,7 +194,7 @@ public class DaemoniumCruorisEntity extends Monster implements GeoEntity, IDaemo
                 getBoundingBox().inflate(2.5), e -> e != this && e instanceof Player)) {
             if (entity.distanceToSqr(forward.x, forward.y, forward.z) <= 2.5 * 2.5) {
                 entity.hurtServer((ServerLevel) entity.level(), damageSources().mobAttack(this), damage);
-                entity.invulnerableTime = 0;
+                entity.setInvulnerableTime(0);
             }
         }
 
@@ -236,7 +236,7 @@ public class DaemoniumCruorisEntity extends Monster implements GeoEntity, IDaemo
                 getBoundingBox().inflate(2.5), e -> e != this && e instanceof Player)) {
             if (entity.distanceToSqr(forward.x, forward.y, forward.z) <= 2.5 * 2.5) {
                 entity.hurtServer((ServerLevel) entity.level(), damageSources().mobAttack(this), damage);
-                entity.invulnerableTime = 0;
+                entity.setInvulnerableTime(0);
             }
         }
 

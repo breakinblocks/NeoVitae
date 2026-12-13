@@ -177,9 +177,7 @@ public final class MinorSystemTests {
                 checked++;
                 ItemStack stack = new ItemStack(item);
                 player.setItemInHand(InteractionHand.MAIN_HAND, stack);
-                player.swinging = false;
-                player.swing(InteractionHand.MAIN_HAND, false);
-                if (!player.swinging) {
+                if (stack.onEntitySwing(player, InteractionHand.MAIN_HAND)) {
                     helper.fail("Sigil " + BuiltInRegistries.ITEM.getKey(item) + " suppresses the swing animation");
                     return;
                 }

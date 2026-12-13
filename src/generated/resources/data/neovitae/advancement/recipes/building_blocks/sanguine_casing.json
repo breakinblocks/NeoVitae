@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:sanguine_casing"
+        "recipes": "neovitae:sanguine_casing"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

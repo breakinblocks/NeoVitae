@@ -23,6 +23,9 @@
     "id": "neovitae:silk_touch_anointment"
   },
   "id": "neovitae:tabula_vitae/silk_touch_anointment",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.tabula_vitae.silk_touch_anointment.name",
   "parents": [
     {

@@ -157,10 +157,10 @@ dependencies {
 }
 
 dependencies {
-    implementation("curse.maven:geckolib-388172:7913641")
+    implementation("maven.modrinth:geckolib:2s1O42FX")
 
-    compileOnly("curse.maven:jade-324717:7938398")
-    localRuntime("curse.maven:jade-324717:7938398")
+    compileOnly("maven.modrinth:jade:dVB8U7Td")
+    localRuntime("maven.modrinth:jade:dVB8U7Td")
 
     compileOnly ("com.klikli_dev:modonomicon-${mc_version}-neoforge:${modonomicon_version}") {transitive=false}
     localRuntime ("com.klikli_dev:modonomicon-${mc_version}-neoforge:${modonomicon_version}") {transitive=false}

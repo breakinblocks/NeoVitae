@@ -51,15 +51,15 @@ public final class BeamRenderer {
 
         poseStack.pushPose();
         poseStack.translate(source.x, source.y, source.z);
-        poseStack.mulPose(Axis.YP.rotationDegrees(-rotYaw));
-        poseStack.mulPose(Axis.XN.rotationDegrees(rotPitch - 90f));
+        poseStack.rotate(Axis.YP.rotationDegrees(-rotYaw));
+        poseStack.rotate(Axis.XN.rotationDegrees(rotPitch - 90f));
 
         float f = (float) Math.floorMod(gameTime, 40L) + partialTick;
         float scrollDir = -f;
         float v0base = Mth.frac(scrollDir * 0.2F - Mth.floor(scrollDir * 0.1F));
 
         poseStack.pushPose();
-        poseStack.mulPose(Axis.YP.rotationDegrees(f * 2.25F - 45.0F));
+        poseStack.rotate(Axis.YP.rotationDegrees(f * 2.25F - 45.0F));
         float v1Inner = -1.0F + v0base;
         float v2Inner = distance * (0.5F / INNER_RADIUS) + v1Inner;
         collector.submitCustomGeometry(poseStack, BEAM_OPAQUE, (pose, buf) ->

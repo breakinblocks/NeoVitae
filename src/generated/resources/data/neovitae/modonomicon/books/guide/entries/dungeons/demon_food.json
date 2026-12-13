@@ -14,6 +14,9 @@
     "id": "neovitae:vitae_morsel"
   },
   "id": "neovitae:dungeons/demon_food",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.dungeons.demon_food.name",
   "sort_number": 14,
   "x": -3,

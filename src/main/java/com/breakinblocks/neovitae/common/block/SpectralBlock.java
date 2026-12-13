@@ -1,6 +1,5 @@
 package com.breakinblocks.neovitae.common.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
@@ -31,8 +30,6 @@ import javax.annotation.Nullable;
 
 public class SpectralBlock extends BaseEntityBlock implements LiquidBlockContainer {
 
-    public static final MapCodec<SpectralBlock> CODEC = simpleCodec(SpectralBlock::new);
-
     public SpectralBlock(BlockBehaviour.Properties props) {
         super(props
                 .noCollision()
@@ -46,11 +43,6 @@ public class SpectralBlock extends BaseEntityBlock implements LiquidBlockContain
         if (state.getFluidState().isEmpty()) return false;
         if (state.getBlock() instanceof LiquidBlock) return true;
         return !state.hasBlockEntity() && !state.hasProperty(BlockStateProperties.WATERLOGGED);
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Nullable

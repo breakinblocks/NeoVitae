@@ -23,6 +23,9 @@
     "id": "minecraft:enchanted_book"
   },
   "id": "neovitae:rituals/ritual_enchanted_vitae",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.rituals.ritual_enchanted_vitae.name",
   "parents": [
     {

@@ -23,6 +23,9 @@
     "id": "minecraft:black_stained_glass"
   },
   "id": "neovitae:rituals/ritual_yawning_void",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.rituals.ritual_yawning_void.name",
   "parents": [
     {

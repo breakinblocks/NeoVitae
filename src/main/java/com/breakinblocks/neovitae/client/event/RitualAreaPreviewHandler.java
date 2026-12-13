@@ -1,10 +1,7 @@
 package com.breakinblocks.neovitae.client.event;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
@@ -16,7 +13,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent;
 import com.breakinblocks.neovitae.NeoVitae;
 import com.breakinblocks.neovitae.client.render.RitualBoxRenderer;
 import com.breakinblocks.neovitae.common.item.ItemRitualReader;
@@ -28,7 +25,7 @@ public final class RitualAreaPreviewHandler {
     private RitualAreaPreviewHandler() {}
 
     @SubscribeEvent
-    public static void onRenderLevel(RenderLevelStageEvent.AfterTranslucentParticles event) {
+    public static void onRenderLevel(SubmitCustomGeometryEvent event) {
         Minecraft mc = Minecraft.getInstance();
         Player player = mc.player;
         if (player == null || mc.level == null) return;
@@ -49,16 +46,11 @@ public final class RitualAreaPreviewHandler {
 
         Vec3 cam = event.getLevelRenderState().cameraRenderState.pos;
         PoseStack pose = event.getPoseStack();
-        MultiBufferSource.BufferSource buffers = mc.renderBuffers().bufferSource();
-        RenderType lineType = RenderTypes.lines();
-        VertexConsumer lines = buffers.getBuffer(lineType);
-
         pose.pushPose();
         pose.translate(-cam.x, -cam.y, -cam.z);
-        RitualBoxRenderer.drawLineBox(pose.last().pose(), lines, box, 0.72f, 0.16f, 0.16f, 0.9f);
+        event.getSubmitNodeCollector().submitCustomGeometry(pose, RenderTypes.lines(),
+                (last, lines) -> RitualBoxRenderer.drawLineBox(last.pose(), lines, box, 0.72f, 0.16f, 0.16f, 0.9f));
         pose.popPose();
-
-        buffers.endBatch(lineType);
     }
 
     private static AABB enclosing(BlockPos a, BlockPos b) {

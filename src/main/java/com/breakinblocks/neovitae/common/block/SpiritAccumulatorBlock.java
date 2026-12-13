@@ -1,6 +1,5 @@
 package com.breakinblocks.neovitae.common.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
@@ -38,8 +37,6 @@ import javax.annotation.Nullable;
 
 public class SpiritAccumulatorBlock extends BaseEntityBlock implements IRoutingNodeHost {
 
-    public static final MapCodec<SpiritAccumulatorBlock> CODEC = simpleCodec(SpiritAccumulatorBlock::new);
-
     private static final double VENT_AMOUNT = 50.0;
 
     private static final VoxelShape SHAPE = Shapes.or(
@@ -56,11 +53,6 @@ public class SpiritAccumulatorBlock extends BaseEntityBlock implements IRoutingN
                 .sound(SoundType.AMETHYST)
                 .noOcclusion()
                 .lightLevel(state -> 6));
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Nullable

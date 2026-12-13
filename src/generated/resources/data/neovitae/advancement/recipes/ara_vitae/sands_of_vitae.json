@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:sands_of_vitae"
+        "recipes": "neovitae:ara_vitae/sands_of_vitae"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "neovitae:sands_of_vitae"
+      "neovitae:ara_vitae/sands_of_vitae"
     ]
   }
 }

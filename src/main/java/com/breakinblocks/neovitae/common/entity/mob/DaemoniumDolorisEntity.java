@@ -283,7 +283,7 @@ public class DaemoniumDolorisEntity extends Monster implements GeoEntity, IDaemo
                 getBoundingBox().inflate(4.0), e -> e != this && e instanceof Player)) {
             if (entity.distanceToSqr(forward.x, forward.y, forward.z) <= 4.0 * 4.0) {
                 entity.hurtServer((ServerLevel) entity.level(), damageSources().mobAttack(this), damage);
-                entity.invulnerableTime = 0;
+                entity.setInvulnerableTime(0);
                 entity.addEffect(new MobEffectInstance(MobEffects.WITHER, 100, 1));
                 Vec3 kb = entity.position().subtract(position()).normalize().scale(2.5).add(0, 1.5, 0);
                 entity.setDeltaMovement(entity.getDeltaMovement().add(kb));
@@ -317,7 +317,7 @@ public class DaemoniumDolorisEntity extends Monster implements GeoEntity, IDaemo
         for (LivingEntity entity : level().getEntitiesOfClass(LivingEntity.class,
                 getBoundingBox().inflate(6.0), e -> e != this && e instanceof Player)) {
             entity.hurtServer((ServerLevel) entity.level(), damageSources().mobAttack(this), damage);
-            entity.invulnerableTime = 0;
+            entity.setInvulnerableTime(0);
             Vec3 kb = entity.position().subtract(position()).normalize().scale(1.5).add(0, 1.0, 0);
             entity.setDeltaMovement(entity.getDeltaMovement().add(kb));
         }
@@ -363,7 +363,7 @@ public class DaemoniumDolorisEntity extends Monster implements GeoEntity, IDaemo
                 getBoundingBox().inflate(range), e -> e != this && e instanceof Player)) {
             if (entity.distanceToSqr(forward.x, forward.y, forward.z) <= range * range) {
                 entity.hurtServer((ServerLevel) entity.level(), damageSources().mobAttack(this), damage);
-                entity.invulnerableTime = 0;
+                entity.setInvulnerableTime(0);
                 Vec3 kb = entity.position().subtract(position()).normalize().scale(kbScale).add(0, 0.2, 0);
                 entity.setDeltaMovement(entity.getDeltaMovement().add(kb));
             }

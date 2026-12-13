@@ -23,6 +23,9 @@
     "id": "neovitae:weapon_repair_anointment"
   },
   "id": "neovitae:tabula_vitae/weapon_repair_anointment",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.tabula_vitae.weapon_repair_anointment.name",
   "parents": [
     {

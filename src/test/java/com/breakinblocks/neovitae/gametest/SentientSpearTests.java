@@ -19,7 +19,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -111,7 +111,7 @@ public final class SentientSpearTests {
         r.add("spear/hit_applies_ruina_and_drains_spiritus", 20, helper -> {
             Player player = wielder(helper, SpiritusType.RUINA, 1000);
             ItemStack spear = player.getMainHandItem();
-            Zombie zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(2, 2, 2));
+            Zombie zombie = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(2, 2, 2));
             double before = PlayerSpiritusHandler.getTotalSpiritus(SpiritusType.RUINA, player);
             spear.getItem().hurtEnemy(spear, zombie, player);
             helper.assertTrue(zombie.hasEffect(MobEffects.WITHER), "A Ruina-fed spear hit should inflict Wither");
@@ -124,7 +124,7 @@ public final class SentientSpearTests {
             Player player = wielder(helper, SpiritusType.RAW, 0);
             player.startUsingItem(InteractionHand.MAIN_HAND);
             helper.assertTrue(player.isUsingItem(), "Mock player should be charging the spear");
-            Pig pig = helper.spawn(EntityType.PIG, new BlockPos(2, 2, 2));
+            Pig pig = helper.spawn(EntityTypes.PIG, new BlockPos(2, 2, 2));
             float startHealth = pig.getHealth();
             DamageSource charge = new DamageSource(helper.getLevel().registryAccess()
                     .lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(DamageTypes.SPEAR), player);
@@ -138,7 +138,7 @@ public final class SentientSpearTests {
             Player player = wielder(helper, SpiritusType.RAW, 1000);
             ItemStack spear = player.getMainHandItem();
             ((SentientSpearItem) spear.getItem()).recalculatePowers(spear, helper.getLevel(), player);
-            Zombie zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(2, 2, 2));
+            Zombie zombie = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(2, 2, 2));
             double before = PlayerSpiritusHandler.getTotalSpiritus(SpiritusType.RAW, player);
             zombie.hurtServer(helper.getLevel(), player.damageSources().playerAttack(player), 1000.0F);
             helper.assertTrue(zombie.isDeadOrDying(), "Zombie should die");

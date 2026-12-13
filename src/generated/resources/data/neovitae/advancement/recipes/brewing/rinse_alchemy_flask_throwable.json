@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:rinse_alchemy_flask_throwable"
+        "recipes": "neovitae:rinse_alchemy_flask_throwable"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

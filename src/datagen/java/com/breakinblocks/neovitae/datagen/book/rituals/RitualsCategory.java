@@ -41,225 +41,225 @@ public class RitualsCategory extends CategoryProvider {
 
         var stones = this.add(new RitualStonesEntry(this).generate('S'));
         stones.withParent(this.parent(basics));
-        stones.withCondition(this.condition().entryViewedOnce(basics));
+        stones.withCondition(this.research().entryViewedOnce(basics));
         stones.hideWhileLocked(false);
 
         var diviner = this.add(new RitualDivinerEntry(this).generate('D'));
         diviner.withParent(this.parent(stones));
-        diviner.withCondition(this.condition().entryViewedOnce(stones));
+        diviner.withCondition(this.research().entryViewedOnce(stones));
         diviner.hideWhileLocked(false);
 
         var crystals = this.add(new ActivationCrystalsEntry(this).generate('C'));
         crystals.withParent(this.parent(diviner));
-        crystals.withCondition(this.condition().entryViewedOnce(diviner));
+        crystals.withCondition(this.research().entryViewedOnce(diviner));
         crystals.hideWhileLocked(false);
 
         var tinkerer = this.add(new RitualTinkererEntry(this).generate('T'));
         tinkerer.withParent(this.parent(basics));
-        tinkerer.withCondition(this.condition().entryViewedOnce(basics));
+        tinkerer.withCondition(this.research().entryViewedOnce(basics));
         tinkerer.hideWhileLocked(false);
 
         var ledger = this.add(new RitualLedgerEntry(this).generate('L'));
         ledger.withParent(this.parent(basics));
-        ledger.withCondition(this.condition().entryViewedOnce(basics));
+        ledger.withCondition(this.research().entryViewedOnce(basics));
         ledger.hideWhileLocked(false);
 
         // ---- Tier <=2: basic runes, Weak Activation Crystal ----
         var water = this.add(new RitualWaterEntry(this).generate('a'));
         water.withParent(this.parent(crystals));
-        water.withCondition(this.condition().entryViewedOnce(crystals));
+        water.withCondition(this.research().entryViewedOnce(crystals));
         water.hideWhileLocked(false);
 
         var lava = this.add(new RitualLavaEntry(this).generate('b'));
         lava.withParent(this.parent(crystals));
-        lava.withCondition(this.condition().entryViewedOnce(crystals));
+        lava.withCondition(this.research().entryViewedOnce(crystals));
         lava.hideWhileLocked(false);
 
         var greenGrove = this.add(new RitualGreenGroveEntry(this).generate('c'));
         greenGrove.withParent(this.parent(crystals));
-        greenGrove.withCondition(this.condition().entryViewedOnce(crystals));
+        greenGrove.withCondition(this.research().entryViewedOnce(crystals));
         greenGrove.hideWhileLocked(false);
 
         var harvest = this.add(new RitualHarvestEntry(this).generate('d'));
         harvest.withParent(this.parent(crystals));
-        harvest.withCondition(this.condition().entryViewedOnce(crystals));
+        harvest.withCondition(this.research().entryViewedOnce(crystals));
         harvest.hideWhileLocked(false);
 
         var felling = this.add(new RitualFellingEntry(this).generate('e'));
         felling.withParent(this.parent(crystals));
-        felling.withCondition(this.condition().entryViewedOnce(crystals));
+        felling.withCondition(this.research().entryViewedOnce(crystals));
         felling.hideWhileLocked(false);
 
         var shepherd = this.add(new RitualShepherdEntry(this).generate('f'));
         shepherd.withParent(this.parent(crystals));
-        shepherd.withCondition(this.condition().entryViewedOnce(crystals));
+        shepherd.withCondition(this.research().entryViewedOnce(crystals));
         shepherd.hideWhileLocked(false);
 
         var butchering = this.add(new RitualButcheringEntry(this).generate('8'));
         butchering.withParent(this.parent(shepherd));
-        butchering.withCondition(this.condition().entryViewedOnce(crystals));
+        butchering.withCondition(this.research().entryViewedOnce(crystals));
         butchering.hideWhileLocked(false);
 
         var regeneration = this.add(new RitualRegenerationEntry(this).generate('g'));
         regeneration.withParent(this.parent(crystals));
-        regeneration.withCondition(this.condition().entryViewedOnce(crystals));
+        regeneration.withCondition(this.research().entryViewedOnce(crystals));
         regeneration.hideWhileLocked(false);
 
         var fullStomach = this.add(new RitualFullStomachEntry(this).generate('h'));
         fullStomach.withParent(this.parent(crystals));
-        fullStomach.withCondition(this.condition().entryViewedOnce(crystals));
+        fullStomach.withCondition(this.research().entryViewedOnce(crystals));
         fullStomach.hideWhileLocked(false);
 
         var containment = this.add(new RitualContainmentEntry(this).generate('i'));
         containment.withParent(this.parent(crystals));
-        containment.withCondition(this.condition().entryViewedOnce(crystals));
+        containment.withCondition(this.research().entryViewedOnce(crystals));
         containment.hideWhileLocked(false);
 
         var expulsion = this.add(new RitualExpulsionEntry(this).generate('j'));
         expulsion.withParent(this.parent(crystals));
-        expulsion.withCondition(this.condition().entryViewedOnce(crystals));
+        expulsion.withCondition(this.research().entryViewedOnce(crystals));
         expulsion.hideWhileLocked(false);
 
         var suppression = this.add(new RitualSuppressionEntry(this).generate('k'));
         suppression.withParent(this.parent(crystals));
-        suppression.withCondition(this.condition().entryViewedOnce(crystals));
+        suppression.withCondition(this.research().entryViewedOnce(crystals));
         suppression.hideWhileLocked(false);
 
         var speed = this.add(new RitualSpeedEntry(this).generate('l'));
         speed.withParent(this.parent(crystals));
-        speed.withCondition(this.condition().entryViewedOnce(crystals));
+        speed.withCondition(this.research().entryViewedOnce(crystals));
         speed.hideWhileLocked(false);
 
         var magnetism = this.add(new RitualMagneticEntry(this).generate('m'));
         magnetism.withParent(this.parent(crystals));
-        magnetism.withCondition(this.condition().entryViewedOnce(crystals));
+        magnetism.withCondition(this.research().entryViewedOnce(crystals));
         magnetism.hideWhileLocked(false);
 
         var phantomBridge = this.add(new RitualPhantomBridgeEntry(this).generate('n'));
         phantomBridge.withParent(this.parent(crystals));
-        phantomBridge.withCondition(this.condition().entryViewedOnce(crystals));
+        phantomBridge.withCondition(this.research().entryViewedOnce(crystals));
         phantomBridge.hideWhileLocked(false);
 
         var grounding = this.add(new RitualGroundingEntry(this).generate('o'));
         grounding.withParent(this.parent(crystals));
-        grounding.withCondition(this.condition().entryViewedOnce(crystals));
+        grounding.withCondition(this.research().entryViewedOnce(crystals));
         grounding.hideWhileLocked(false);
 
         var zephyr = this.add(new RitualZephyrEntry(this).generate('p'));
         zephyr.withParent(this.parent(crystals));
-        zephyr.withCondition(this.condition().entryViewedOnce(crystals));
+        zephyr.withCondition(this.research().entryViewedOnce(crystals));
         zephyr.hideWhileLocked(false);
 
         var pump = this.add(new RitualPumpEntry(this).generate('q'));
         pump.withParent(this.parent(crystals));
-        pump.withCondition(this.condition().entryViewedOnce(crystals));
+        pump.withCondition(this.research().entryViewedOnce(crystals));
         pump.hideWhileLocked(false);
 
         var placer = this.add(new RitualPlacerEntry(this).generate('r'));
         placer.withParent(this.parent(crystals));
-        placer.withCondition(this.condition().entryViewedOnce(crystals));
+        placer.withCondition(this.research().entryViewedOnce(crystals));
         placer.hideWhileLocked(false);
 
         var simpleDungeon = this.add(new RitualSimpleDungeonEntry(this).generate('s'));
         simpleDungeon.withParent(this.parent(crystals));
-        simpleDungeon.withCondition(this.condition().entryViewedOnce(crystals));
+        simpleDungeon.withCondition(this.research().entryViewedOnce(crystals));
         simpleDungeon.hideWhileLocked(false);
 
         // ---- Tier 3: requires Tenebrae runes (Weak Activation Crystal) ----
         var featheredKnife = this.add(new RitualFeatheredKnifeEntry(this).generate('t'));
         featheredKnife.withParent(this.parent(stones));
-        featheredKnife.withCondition(this.condition().entryViewedOnce(stones));
+        featheredKnife.withCondition(this.research().entryViewedOnce(stones));
         featheredKnife.hideWhileLocked(false);
 
         var sphereCreate = this.add(new RitualSphereCreateEntry(this).generate('u'));
         sphereCreate.withParent(this.parent(stones));
-        sphereCreate.withCondition(this.condition().entryViewedOnce(stones));
+        sphereCreate.withCondition(this.research().entryViewedOnce(stones));
         sphereCreate.hideWhileLocked(false);
 
         var yawningVoid = this.add(new RitualYawningVoidEntry(this).generate('v'));
         yawningVoid.withParent(this.parent(stones));
-        yawningVoid.withCondition(this.condition().entryViewedOnce(stones));
+        yawningVoid.withCondition(this.research().entryViewedOnce(stones));
         yawningVoid.hideWhileLocked(false);
 
         var wellOfSuffering = this.add(new RitualWellOfSufferingEntry(this).generate('w'));
         wellOfSuffering.withParent(this.parent(stones));
-        wellOfSuffering.withCondition(this.condition().entryViewedOnce(stones));
+        wellOfSuffering.withCondition(this.research().entryViewedOnce(stones));
         wellOfSuffering.hideWhileLocked(false);
 
         var standardDungeon = this.add(new RitualStandardDungeonEntry(this).generate('x'));
         standardDungeon.withParent(this.parent(stones));
-        standardDungeon.withCondition(this.condition().entryViewedOnce(stones));
+        standardDungeon.withCondition(this.research().entryViewedOnce(stones));
         standardDungeon.hideWhileLocked(false);
 
         // ---- Tier 4: requires the Awakened Activation Crystal ----
         var condor = this.add(new RitualCondorEntry(this).generate('y'));
         condor.withParent(this.parent(crystals));
-        condor.withCondition(this.condition().entryViewedOnce(crystals));
+        condor.withCondition(this.research().entryViewedOnce(crystals));
         condor.hideWhileLocked(false);
 
         var celerity = this.add(new RitualCelerityEntry(this).generate('z'));
         celerity.withParent(this.parent(crystals));
-        celerity.withCondition(this.condition().entryViewedOnce(crystals));
+        celerity.withCondition(this.research().entryViewedOnce(crystals));
         celerity.hideWhileLocked(false);
 
         var crystallumFractura = this.add(new RitualCrystallumFracturaEntry(this).generate('1'));
         crystallumFractura.withParent(this.parent(crystals));
-        crystallumFractura.withCondition(this.condition().entryViewedOnce(crystals));
+        crystallumFractura.withCondition(this.research().entryViewedOnce(crystals));
         crystallumFractura.hideWhileLocked(false);
 
         var meteor = this.add(new RitualMeteorEntry(this).generate('2'));
         meteor.withParent(this.parent(crystals));
-        meteor.withCondition(this.condition().entryViewedOnce(crystals));
+        meteor.withCondition(this.research().entryViewedOnce(crystals));
         meteor.hideWhileLocked(false);
 
         var livingDowngrade = this.add(new RitualSentientDowngradeEntry(this).generate('3'));
         livingDowngrade.withParent(this.parent(crystals));
-        livingDowngrade.withCondition(this.condition().entryViewedOnce(crystals));
+        livingDowngrade.withCondition(this.research().entryViewedOnce(crystals));
         livingDowngrade.hideWhileLocked(false);
 
         var armourEvolve = this.add(new RitualSentientArmourEvolveEntry(this).generate('4'));
         armourEvolve.withParent(this.parent(crystals));
-        armourEvolve.withCondition(this.condition().entryViewedOnce(crystals));
+        armourEvolve.withCondition(this.research().entryViewedOnce(crystals));
         armourEvolve.hideWhileLocked(false);
 
         var penance = this.add(new RitualPenanceEntry(this).generate('P'));
         penance.withParent(this.parent(crystals));
-        penance.withCondition(this.condition().entryViewedOnce(crystals));
+        penance.withCondition(this.research().entryViewedOnce(crystals));
         penance.hideWhileLocked(false);
 
         var upgradeRemove = this.add(new RitualUpgradeRemoveEntry(this).generate('5'));
         upgradeRemove.withParent(this.parent(crystals));
-        upgradeRemove.withCondition(this.condition().entryViewedOnce(crystals));
+        upgradeRemove.withCondition(this.research().entryViewedOnce(crystals));
         upgradeRemove.hideWhileLocked(false);
 
         var tormentNexus = this.add(new RitualTormentNexusEntry(this).generate('6'));
         tormentNexus.withParent(this.parent(crystals));
-        tormentNexus.withCondition(this.condition().entryViewedOnce(crystals));
+        tormentNexus.withCondition(this.research().entryViewedOnce(crystals));
         tormentNexus.hideWhileLocked(false);
 
         var crystalCatalyst = this.add(new RitualCrystalCatalystEntry(this).generate('7'));
         crystalCatalyst.withParent(this.parent(crystals));
-        crystalCatalyst.withCondition(this.condition().entryViewedOnce(crystals));
+        crystalCatalyst.withCondition(this.research().entryViewedOnce(crystals));
         crystalCatalyst.hideWhileLocked(false);
 
         var enchantedVitae = this.add(new RitualEnchantedVitaeEntry(this).generate('9'));
         enchantedVitae.withParent(this.parent(crystals));
-        enchantedVitae.withCondition(this.condition().entryViewedOnce(crystals));
+        enchantedVitae.withCondition(this.research().entryViewedOnce(crystals));
         enchantedVitae.hideWhileLocked(false);
 
         var deusRituals = this.add(new DeusRitualsEntry(this).generate('Q'));
         deusRituals.withParent(this.parent(crystals));
-        deusRituals.withCondition(this.condition().entryViewedOnce(crystals));
+        deusRituals.withCondition(this.research().entryViewedOnce(crystals));
         deusRituals.hideWhileLocked(false);
 
         var hellforging = this.add(new RitualHellforgingEntry(this).generate('H'));
         hellforging.withParent(this.parent(deusRituals));
-        hellforging.withCondition(this.condition().entryViewedOnce(crystals));
+        hellforging.withCondition(this.research().entryViewedOnce(crystals));
         hellforging.hideWhileLocked(false);
 
         var anchor = this.add(new RitualAnchorEntry(this).generate('A'));
         anchor.withParent(this.parent(tinkerer));
-        anchor.withCondition(this.condition().entryViewedOnce(tinkerer));
+        anchor.withCondition(this.research().entryViewedOnce(tinkerer));
         anchor.hideWhileLocked(false);
     }
 

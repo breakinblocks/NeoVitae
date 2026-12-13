@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:lex_vitae"
+        "recipes": "neovitae:hellfire_forge/lex_vitae"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "neovitae:lex_vitae"
+      "neovitae:hellfire_forge/lex_vitae"
     ]
   }
 }

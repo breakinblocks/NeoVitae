@@ -4,7 +4,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.DataPackRegistryEvent;
+import net.neoforged.neoforge.registries.NewDatapackRegistryEvent;
 import com.breakinblocks.neovitae.NeoVitae;
 import com.breakinblocks.neovitae.api.sigil.SigilType;
 
@@ -20,13 +20,8 @@ public class SigilTypeRegistry {
         modBus.addListener(SigilTypeRegistry::registerDatapackRegistry);
     }
 
-    private static void registerDatapackRegistry(DataPackRegistryEvent.NewRegistry event) {
-        event.dataPackRegistry(
-                SIGIL_TYPE_KEY,
-                SigilType.CODEC,
-                SigilType.CLIENT_CODEC,
-                builder -> builder.sync(true)
-        );
+    private static void registerDatapackRegistry(NewDatapackRegistryEvent event) {
+        event.worldRegistry(SIGIL_TYPE_KEY, SigilType.CODEC, SigilType.CLIENT_CODEC);
     }
 
     /**

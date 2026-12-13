@@ -23,6 +23,9 @@
     "id": "neovitae:tabula_animata"
   },
   "id": "neovitae:alchemy_arrays/spirit_siphon_array",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.alchemy_arrays.spirit_siphon_array.name",
   "parents": [
     {

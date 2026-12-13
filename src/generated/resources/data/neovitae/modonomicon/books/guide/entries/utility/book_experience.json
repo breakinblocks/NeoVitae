@@ -14,6 +14,9 @@
     "id": "neovitae:experience_tome"
   },
   "id": "neovitae:utility/book_experience",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.utility.book_experience.name",
   "sort_number": 2,
   "x": -1,

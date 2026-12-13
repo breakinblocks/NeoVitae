@@ -16,8 +16,7 @@
   ],
   "client": [
     "client.LocalPlayerMixin",
-    "client.MinecraftMixin",
-    "client.ScreenEffectRendererMixin"
+    "client.MinecraftMixin"
   ],
   "injectors": {
     "defaultRequire": 1

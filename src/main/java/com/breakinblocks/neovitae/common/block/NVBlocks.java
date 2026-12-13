@@ -145,7 +145,7 @@ public class NVBlocks {
             BLOCK_REG.register("incense_altar", BlockIncenseAltar::new, defaultBlockProps());
 
     private static BlockBehaviour.Properties tau_properties_src() {
-        return BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().instabreak().sound(SoundType.CROP).pushReaction(PushReaction.DESTROY).randomTicks();
+        return BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().instabreak().sound(SoundType.CROP).pushReaction(PushReaction.POPPED).randomTicks();
     }
     public static final BlockWithItemHolder<BlockTau, BlockItem> STRONG_TAU =
             BLOCK_REG.register("strong_tau", props -> new BlockTau(props, true), tau_properties_src());

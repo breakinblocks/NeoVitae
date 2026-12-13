@@ -3,7 +3,7 @@ package com.breakinblocks.neovitae.gametest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.entity.player.Player;
@@ -52,7 +52,7 @@ public final class SanguineWardTests {
     }
 
     private static Zombie attackerAt(GameTestHelper helper, Player player, double offsetZ) {
-        Zombie zombie = EntityType.ZOMBIE.create(helper.getLevel(), EntitySpawnReason.TRIGGERED);
+        Zombie zombie = EntityTypes.ZOMBIE.create(helper.getLevel(), EntitySpawnReason.TRIGGERED);
         zombie.snapTo(player.getX(), player.getY(), player.getZ() + offsetZ, 0.0f, 0.0f);
         helper.getLevel().addFreshEntity(zombie);
         return zombie;

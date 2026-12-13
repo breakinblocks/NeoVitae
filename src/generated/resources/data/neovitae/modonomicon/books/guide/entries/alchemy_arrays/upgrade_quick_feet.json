@@ -23,6 +23,9 @@
     "id": "minecraft:sugar"
   },
   "id": "neovitae:alchemy_arrays/upgrade_quick_feet",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.alchemy_arrays.upgrade_quick_feet.name",
   "parents": [
     {

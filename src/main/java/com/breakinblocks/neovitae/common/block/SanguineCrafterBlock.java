@@ -1,6 +1,5 @@
 package com.breakinblocks.neovitae.common.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
@@ -32,7 +31,6 @@ import com.breakinblocks.neovitae.common.blockentity.SanguineCrafterBlockEntity;
 import com.breakinblocks.neovitae.util.helper.BlockEntityHelper;
 
 public class SanguineCrafterBlock extends BaseEntityBlock {
-    public static final MapCodec<SanguineCrafterBlock> CODEC = simpleCodec(SanguineCrafterBlock::new);
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty FORMED = BooleanProperty.create("formed");
     public static final BooleanProperty ACTIVE = BooleanProperty.create("active");
@@ -41,11 +39,6 @@ public class SanguineCrafterBlock extends BaseEntityBlock {
         super(properties.mapColor(MapColor.COLOR_RED).strength(3.0F, 6.0F).requiresCorrectToolForDrops()
                 .lightLevel(state -> state.getValue(ACTIVE) ? 7 : 0));
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(FORMED, false).setValue(ACTIVE, false));
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Override

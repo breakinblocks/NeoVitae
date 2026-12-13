@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:dustshellforged"
+        "recipes": "neovitae:athanor/cutting_fluids/dustshellforged"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -15,7 +15,7 @@
   ],
   "rewards": {
     "recipes": [
-      "neovitae:dustshellforged"
+      "neovitae:athanor/cutting_fluids/dustshellforged"
     ]
   }
 }

@@ -70,7 +70,7 @@ public class RitualYawningVoidEntry extends EntryProvider {
 
     @Override
     protected BookIconModel entryIcon() {
-        return BookIconModel.create(Items.BLACK_STAINED_GLASS);
+        return BookIconModel.create(Items.STAINED_GLASS.black());
     }
 
     @Override

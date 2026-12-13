@@ -14,6 +14,9 @@
     "id": "neovitae:blood_lantern"
   },
   "id": "neovitae:utility/blood_lantern",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.utility.blood_lantern.name",
   "sort_number": 8,
   "x": 5,

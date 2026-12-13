@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:sanguine_deus_block"
+        "recipes": "neovitae:athanor/orb/sanguine_deus_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "neovitae:sanguine_deus_block"
+      "neovitae:athanor/orb/sanguine_deus_block"
     ]
   }
 }

@@ -19,8 +19,8 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.minecraft.client.Minecraft;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.ExtractBlockScreenEffectEvent;
 import net.neoforged.neoforge.client.event.InputEvent;
-import net.neoforged.neoforge.client.event.RenderBlockScreenEffectEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
@@ -51,8 +51,8 @@ import java.util.function.Consumer;
 public class ClientEventHandler {
 
     @SubscribeEvent
-    public static void onBlockScreenEffect(RenderBlockScreenEffectEvent event) {
-        if (event.getOverlayType() == RenderBlockScreenEffectEvent.OverlayType.WATER
+    public static void onBlockScreenEffect(ExtractBlockScreenEffectEvent event) {
+        if (event.getOverlayType() == ExtractBlockScreenEffectEvent.OverlayType.WATER
                 && NVFluidClientExtensions.isEyeInNeoVitaeFluid(event.getPlayer())) {
             event.setCanceled(true);
         }
@@ -62,8 +62,8 @@ public class ClientEventHandler {
     public static void onClientTick(ClientTickEvent.Post event) {
         while (ClientModEventHandler.OPEN_HUD_EDIT.consumeClick()) {
             Minecraft mc = Minecraft.getInstance();
-            if (mc.screen == null && mc.player != null) {
-                mc.setScreen(new GuiEditHUD(null));
+            if (mc.gui.screen() == null && mc.player != null) {
+                mc.gui.setScreen(new GuiEditHUD(null));
             }
         }
 

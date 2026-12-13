@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "e": "neovitae:blood_pearl",
     "g": "#c:ingots/gold",

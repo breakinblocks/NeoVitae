@@ -23,6 +23,9 @@
     "id": "minecraft:shield"
   },
   "id": "neovitae:rituals/ritual_expulsion",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.rituals.ritual_expulsion.name",
   "parents": [
     {

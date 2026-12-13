@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:corrupted_dust_from_tiny"
+        "recipes": "neovitae:corrupted_dust_from_tiny"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

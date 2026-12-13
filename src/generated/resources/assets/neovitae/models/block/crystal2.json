@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/block",
+  "flip_v": true,
+  "loader": "neoforge:obj",
+  "model": "neovitae:models/block/crystal/crystal2.obj",
+  "textures": {
+    "crystal": "neovitae:block/raw_spiritus_crystal",
+    "particle": "neovitae:block/raw_spiritus_crystal"
+  }
+}

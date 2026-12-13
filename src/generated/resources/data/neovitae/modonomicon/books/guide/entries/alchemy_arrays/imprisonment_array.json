@@ -23,6 +23,9 @@
     "id": "minecraft:spawner"
   },
   "id": "neovitae:alchemy_arrays/imprisonment_array",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.alchemy_arrays.imprisonment_array.name",
   "parents": [
     {

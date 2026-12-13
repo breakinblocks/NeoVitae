@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:rune_2_speed"
+        "recipes": "neovitae:rune_2_speed"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

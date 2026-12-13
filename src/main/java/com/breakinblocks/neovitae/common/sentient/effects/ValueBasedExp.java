@@ -22,7 +22,7 @@ public record ValueBasedExp(Holder<SentientUpgrade> upgrade, boolean victim) imp
 
     @Override
     public float process(int level, LootContext lootContext, float value) {
-        Player player = (Player) lootContext.getOptionalParameter(victim ? LootContextParams.THIS_ENTITY : LootContextParams.ATTACKING_ENTITY);
+        Player player = (Player) lootContext.getOptional(victim ? LootContextParams.THIS_ENTITY : LootContextParams.ATTACKING_ENTITY);
         SentientHelper.applyExp(player, upgrade, value);
         return value;
     }

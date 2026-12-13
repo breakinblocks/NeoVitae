@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:imperfect_ritual_stone"
+        "recipes": "neovitae:imperfect_ritual_stone"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

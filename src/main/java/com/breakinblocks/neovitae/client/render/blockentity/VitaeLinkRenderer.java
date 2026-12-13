@@ -79,7 +79,7 @@ public class VitaeLinkRenderer implements BlockEntityRenderer<VitaeLinkBlockEnti
         if (!s.present) return;
         poseStack.pushPose();
         poseStack.translate(0.5F, ITEM_Y, 0.5F);
-        poseStack.mulPose(Axis.YP.rotationDegrees(s.itemRotation));
+        poseStack.rotate(Axis.YP.rotationDegrees(s.itemRotation));
         poseStack.scale(0.4F, 0.4F, 0.4F);
         s.item.submit(poseStack, collector, s.lightCoords, OverlayTexture.NO_OVERLAY, 0);
         poseStack.popPose();

@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "h": "neovitae:hellforged_parts",
     "p": "neovitae:revenant_plate"

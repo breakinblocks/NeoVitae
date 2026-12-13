@@ -36,10 +36,10 @@ public final class DungeonRoomBoundsTests {
                 if (base.size() != 1 || !(base.get(0) instanceof AreaDescriptor.Rectangle baseRect)) continue;
 
                 String structure = room.getStructureMap().keySet().iterator().next();
-                Optional<StructureTemplate> template = helper.getLevel().getStructureManager().get(Identifier.parse(structure));
+                Optional<StructureTemplate> template = helper.getLevel().getStructureTemplateManager().get(Identifier.parse(structure));
                 if (template.isEmpty()) continue;
                 if (!baseRect.getMinimumOffset().equals(BlockPos.ZERO)
-                        || !baseRect.getMaximumOffset().equals(new BlockPos(template.get().getSize()))) continue;
+                        || !baseRect.getMaximumOffset().equals(new BlockPos(template.get().getSize().getX(), template.get().getSize().getY(), template.get().getSize().getZ()))) continue;
 
                 for (Rotation rotation : Rotation.values()) {
                     StructurePlaceSettings settings = new StructurePlaceSettings().setMirror(Mirror.NONE).setRotation(rotation);

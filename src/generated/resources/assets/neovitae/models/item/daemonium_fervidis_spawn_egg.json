@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "neovitae:item/daemonium_fervidis_spawn_egg"
+  }
+}

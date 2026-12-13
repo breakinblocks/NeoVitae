@@ -23,6 +23,9 @@
     "id": "minecraft:arrow"
   },
   "id": "neovitae:alchemy_arrays/upgrade_pin_cushion",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.alchemy_arrays.upgrade_pin_cushion.name",
   "parents": [
     {

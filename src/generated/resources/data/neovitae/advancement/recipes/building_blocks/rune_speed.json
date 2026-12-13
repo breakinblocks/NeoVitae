@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:rune_speed"
+        "recipes": "neovitae:rune_speed"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

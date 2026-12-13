@@ -50,7 +50,7 @@
           }
         },
         "requirements": {
-          "condition": "neovitae:sentient_cooldown_ready",
+          "type": "neovitae:sentient_cooldown_ready",
           "id": "neovitae:battle_hungry"
         }
       }

@@ -17,20 +17,19 @@ import net.minecraft.world.item.ItemInstance;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.context.UseOnContext;
-import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseFireBlock;
-import net.minecraft.world.level.block.entity.FuelValues;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
-import org.jetbrains.annotations.Nullable;
 import com.breakinblocks.neovitae.api.soul.AnimaTicket;
 import com.breakinblocks.neovitae.common.datacomponent.Anima;
 import com.breakinblocks.neovitae.common.datacomponent.Binding;
 import com.breakinblocks.neovitae.common.datacomponent.NVDataComponents;
 import com.breakinblocks.neovitae.common.item.athanor.IAthanorTool;
+import com.breakinblocks.neovitae.common.loot.LavaCrystalBurnTime;
 import com.breakinblocks.neovitae.util.helper.AnimaHelper;
 
 import java.util.function.Consumer;
@@ -44,6 +43,7 @@ public class ItemLavaCrystal extends Item implements IBindable, IAthanorTool {
     public ItemLavaCrystal(Item.Properties props) {
         super(props
                 .stacksTo(1)
+                .cookingFuel(LavaCrystalBurnTime.KEY)
                 .component(NVDataComponents.BINDING.get(), Binding.EMPTY));
     }
 
@@ -74,8 +74,7 @@ public class ItemLavaCrystal extends Item implements IBindable, IAthanorTool {
         return IAthanorTool.syphonNetwork(stack, FUEL_COST);
     }
 
-    @Override
-    public int getBurnTime(ItemStack itemStack, @Nullable RecipeType<?> recipeType, FuelValues fuelValues) {
+    public static int burnTicks(ItemStack itemStack) {
         Binding binding = itemStack.get(NVDataComponents.BINDING.get());
         if (binding == null || binding.isEmpty()) return 0;
 
@@ -90,7 +89,7 @@ public class ItemLavaCrystal extends Item implements IBindable, IAthanorTool {
         ItemStack stack = player.getItemInHand(hand);
 
         if (player.isShiftKeyDown()) {
-            player.swing(hand);
+            player.swing(hand, SwingAnimation.DEFAULT, false);
             return InteractionResult.SUCCESS.heldItemTransformedTo(stack);
         }
 

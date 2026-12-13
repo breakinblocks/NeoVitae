@@ -23,6 +23,9 @@
     "id": "minecraft:clock"
   },
   "id": "neovitae:alchemy_arrays/time_arrays",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.alchemy_arrays.time_arrays.name",
   "parents": [
     {

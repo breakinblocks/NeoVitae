@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:reversion/charging"
+        "recipes": "neovitae:athanor/reverter/reversion/charging"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -15,7 +15,7 @@
   ],
   "rewards": {
     "recipes": [
-      "neovitae:reversion/charging"
+      "neovitae:athanor/reverter/reversion/charging"
     ]
   }
 }

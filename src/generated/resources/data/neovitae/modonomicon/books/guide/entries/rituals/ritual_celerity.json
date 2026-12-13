@@ -23,6 +23,9 @@
     "id": "neovitae:athanor"
   },
   "id": "neovitae:rituals/ritual_celerity",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.rituals.ritual_celerity.name",
   "parents": [
     {

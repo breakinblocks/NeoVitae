@@ -1,11 +1,8 @@
 package com.breakinblocks.neovitae.client.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
@@ -20,7 +17,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent;
 import org.joml.Matrix4f;
 import com.breakinblocks.neovitae.NeoVitae;
 import com.breakinblocks.neovitae.api.ritual.AreaDescriptor;
@@ -54,7 +51,7 @@ public class SeerRitualAreaRenderer {
     private record Resolved(long expiresAt, List<AABB> boxes) {}
 
     @SubscribeEvent
-    public static void onRenderLevel(RenderLevelStageEvent.AfterTranslucentParticles event) {
+    public static void onRenderLevel(SubmitCustomGeometryEvent event) {
         Minecraft mc = Minecraft.getInstance();
         Player player = mc.player;
         ClientLevel level = mc.level;
@@ -69,24 +66,23 @@ public class SeerRitualAreaRenderer {
 
         Vec3 cam = event.getLevelRenderState().cameraRenderState.pos;
         PoseStack poseStack = event.getPoseStack();
-        MultiBufferSource.BufferSource buffers = mc.renderBuffers().bufferSource();
-        RenderType lineType = RenderTypes.lines();
-        VertexConsumer lines = buffers.getBuffer(lineType);
+        long now = level.getGameTime();
+        List<List<AABB>> allBoxes = new ArrayList<>();
+        for (MasterRitualStoneBlockEntity mrs : targets) {
+            allBoxes.add(boxesFor(mrs, now));
+        }
 
         poseStack.pushPose();
         poseStack.translate(-cam.x, -cam.y, -cam.z);
-        Matrix4f matrix = poseStack.last().pose();
-
-        long now = level.getGameTime();
-        for (MasterRitualStoneBlockEntity mrs : targets) {
-            List<AABB> boxes = boxesFor(mrs, now);
-            for (int i = 0; i < boxes.size(); i++) {
-                RitualBoxRenderer.drawLineBox(matrix, lines, boxes.get(i), RANGE_COLORS[i % RANGE_COLORS.length], 1.0f);
+        event.getSubmitNodeCollector().submitCustomGeometry(poseStack, RenderTypes.lines(), (pose, lines) -> {
+            Matrix4f matrix = pose.pose();
+            for (List<AABB> boxes : allBoxes) {
+                for (int i = 0; i < boxes.size(); i++) {
+                    RitualBoxRenderer.drawLineBox(matrix, lines, boxes.get(i), RANGE_COLORS[i % RANGE_COLORS.length], 1.0f);
+                }
             }
-        }
-
+        });
         poseStack.popPose();
-        buffers.endBatch(lineType);
     }
 
     private static List<AABB> boxesFor(MasterRitualStoneBlockEntity mrs, long now) {

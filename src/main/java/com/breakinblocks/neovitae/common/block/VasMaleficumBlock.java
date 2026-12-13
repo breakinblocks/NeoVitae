@@ -1,6 +1,5 @@
 package com.breakinblocks.neovitae.common.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
@@ -26,8 +25,6 @@ import javax.annotation.Nullable;
 
 public class VasMaleficumBlock extends BaseEntityBlock {
 
-    public static final MapCodec<VasMaleficumBlock> CODEC = simpleCodec(VasMaleficumBlock::new);
-
     public VasMaleficumBlock(BlockBehaviour.Properties props) {
         super(props
                 .mapColor(MapColor.METAL)
@@ -35,11 +32,6 @@ public class VasMaleficumBlock extends BaseEntityBlock {
                 .sound(SoundType.METAL)
                 .requiresCorrectToolForDrops()
                 .noOcclusion());
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Nullable

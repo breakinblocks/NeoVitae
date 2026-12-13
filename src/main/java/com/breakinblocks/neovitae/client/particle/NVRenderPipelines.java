@@ -1,10 +1,10 @@
 package com.breakinblocks.neovitae.client.particle;
 
-import com.mojang.blaze3d.pipeline.BlendFunction;
-import com.mojang.blaze3d.pipeline.ColorTargetState;
-import com.mojang.blaze3d.pipeline.DepthStencilState;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
-import com.mojang.blaze3d.platform.CompareOp;
+import com.mojang.renderpearl.api.pipeline.BlendFunction;
+import com.mojang.renderpearl.api.pipeline.ColorTargetState;
+import com.mojang.renderpearl.api.pipeline.DepthStencilState;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.mojang.renderpearl.api.pipeline.CompareOp;
 import net.minecraft.client.particle.SingleQuadParticle;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.texture.TextureAtlas;
@@ -21,7 +21,7 @@ public final class NVRenderPipelines {
     // instead of clipping to squares. writeDepth is off so overlapping additive
     // particles don't z-fight against each other.
     private static final DepthStencilState NO_DEPTH_WRITE =
-            new DepthStencilState(CompareOp.LESS_THAN_OR_EQUAL, false);
+            new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false);
 
     public static final RenderPipeline ADDITIVE_PARTICLE = RenderPipeline.builder(RenderPipelines.PARTICLE_SNIPPET)
             .withLocation(Identifier.fromNamespaceAndPath(NeoVitae.MODID, "pipeline/additive_particle"))
@@ -32,7 +32,7 @@ public final class NVRenderPipelines {
             .build();
 
     public static final SingleQuadParticle.Layer ADDITIVE_LAYER = new SingleQuadParticle.Layer(
-            true, TextureAtlas.LOCATION_PARTICLES, ADDITIVE_PARTICLE);
+            true, TextureAtlas.LOCATION_PARTICLES, ADDITIVE_PARTICLE, RenderPipelines.OIT_PARTICLE);
 
     @SubscribeEvent
     static void registerPipelines(RegisterRenderPipelinesEvent event) {

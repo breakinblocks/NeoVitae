@@ -10,8 +10,8 @@ import net.minecraft.world.entity.boss.enderdragon.phases.DragonPhaseInstance;
 import net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase;
 import net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhaseManager;
 import net.minecraft.world.entity.boss.wither.WitherBoss;
+import net.minecraft.world.level.dimension.end.EnderDragonFight;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.levelgen.feature.EndPodiumFeature;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -67,7 +67,7 @@ public class BurdenGroundingHandler {
         }
 
         Vec3 perch = Vec3.atBottomCenterOf(level.getHeightmapPos(
-                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, EndPodiumFeature.getLocation(dragon.getFightOrigin())));
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, EnderDragonFight.getPodiumLocation(dragon.getFightOrigin())));
         if (perch.distanceToSqr(dragon.position()) < PERCH_SNAP_DISTANCE_SQR) {
             dragon.setPos(perch);
             dragon.setDeltaMovement(Vec3.ZERO);

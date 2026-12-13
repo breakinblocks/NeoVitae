@@ -14,7 +14,7 @@ public record DelegateEffect(SentientEntityEffect effect) implements SentientVal
 
     @Override
     public float process(int level, LootContext lootContext, float value) {
-        effect.apply(level, lootContext.getOptionalParameter(LootContextParams.ATTACKING_ENTITY));
+        effect.apply(level, lootContext.getOptional(LootContextParams.ATTACKING_ENTITY));
         return value;
     }
 

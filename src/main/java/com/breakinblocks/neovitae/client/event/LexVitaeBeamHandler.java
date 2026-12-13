@@ -1,10 +1,7 @@
 package com.breakinblocks.neovitae.client.event;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
@@ -20,9 +17,8 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.InputEvent;
-import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
-import org.joml.Matrix4f;
 import com.breakinblocks.neovitae.client.render.RitualBoxRenderer;
 import com.breakinblocks.neovitae.common.network.LexBeamPayload;
 import com.breakinblocks.neovitae.common.network.LexCycleRadiusPayload;
@@ -33,6 +29,8 @@ import com.breakinblocks.neovitae.common.datacomponent.NVDataComponents;
 import com.breakinblocks.neovitae.common.datacomponent.SpiritusType;
 import com.breakinblocks.neovitae.common.item.soul.LexVitaeItem;
 import com.breakinblocks.neovitae.common.particle.NVParticles;
+import java.util.ArrayList;
+import java.util.List;
 
 @EventBusSubscriber(modid = NeoVitae.MODID, value = Dist.CLIENT)
 public final class LexVitaeBeamHandler {
@@ -54,7 +52,7 @@ public final class LexVitaeBeamHandler {
     private static boolean beamArmed = true;
 
     @SubscribeEvent
-    public static void onRenderLevel(RenderLevelStageEvent.AfterTranslucentParticles event) {
+    public static void onRenderLevel(SubmitCustomGeometryEvent event) {
         Minecraft mc = Minecraft.getInstance();
         Player player = mc.player;
         if (player == null || mc.level == null) return;
@@ -83,21 +81,22 @@ public final class LexVitaeBeamHandler {
 
         Vec3 cameraPos = event.getLevelRenderState().cameraRenderState.pos;
         PoseStack poseStack = event.getPoseStack();
-        MultiBufferSource.BufferSource bufferSource = mc.renderBuffers().bufferSource();
-        RenderType lineType = RenderTypes.lines();
-        VertexConsumer lines = bufferSource.getBuffer(lineType);
+        List<AABB> boxes = new ArrayList<>();
+        boxes.add(new AABB(center).inflate(0.004));
+        for (BlockPos pos : LexVitaeItem.aoePositions(center, hit.getDirection().getAxis(), radius)) {
+            if (LexVitaeItem.canAoeBreak(mc.level, pos, held)) {
+                boxes.add(new AABB(pos).inflate(0.004));
+            }
+        }
 
         poseStack.pushPose();
         poseStack.translate(-cameraPos.x, -cameraPos.y, -cameraPos.z);
-        Matrix4f matrix = poseStack.last().pose();
-        RitualBoxRenderer.drawLineBox(matrix, lines, new AABB(center).inflate(0.004), color, OUTLINE_ALPHA);
-        for (BlockPos pos : LexVitaeItem.aoePositions(center, hit.getDirection().getAxis(), radius)) {
-            if (LexVitaeItem.canAoeBreak(mc.level, pos, held)) {
-                RitualBoxRenderer.drawLineBox(matrix, lines, new AABB(pos).inflate(0.004), color, OUTLINE_ALPHA);
+        event.getSubmitNodeCollector().submitCustomGeometry(poseStack, RenderTypes.lines(), (pose, lines) -> {
+            for (AABB box : boxes) {
+                RitualBoxRenderer.drawLineBox(pose.pose(), lines, box, color, OUTLINE_ALPHA);
             }
-        }
+        });
         poseStack.popPose();
-        bufferSource.endBatch(lineType);
     }
 
     @SubscribeEvent

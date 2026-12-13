@@ -25,7 +25,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:dungeon/dungeon_tile_slab_d_stonecutting"
+        "recipes": "neovitae:dungeon/dungeon_tile_slab_d_stonecutting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -23,6 +23,9 @@
     "id": "minecraft:iron_axe"
   },
   "id": "neovitae:rituals/ritual_butchering",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.rituals.ritual_butchering.name",
   "parents": [
     {

@@ -5,7 +5,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.RedStoneWireBlock;
+import net.minecraft.world.level.block.RedstoneWireBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -103,7 +103,7 @@ public class DungeonAlternatorBlockEntity extends BaseBlockEntity {
             if (receivers.contains(neighbor)) {
                 continue;
             }
-            if (emitting && level.getBlockState(neighbor).getBlock() instanceof RedStoneWireBlock) {
+            if (emitting && level.getBlockState(neighbor).getBlock() instanceof RedstoneWireBlock) {
                 continue;
             }
             if (level.getDirectSignal(neighbor, dir) > 0) {

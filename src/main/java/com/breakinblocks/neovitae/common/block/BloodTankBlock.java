@@ -74,7 +74,7 @@ public class BloodTankBlock extends Block implements EntityBlock {
         if (tank == null) {
             return InteractionResult.CONSUME;
         }
-        if (!FluidUtil.interactWithFluidHandler(player, hand, pos, tank)) {
+        if (!FluidUtil.interactWithFluidHandler(player, hand, pos, tank, null)) {
             return InteractionResult.CONSUME;
         }
         player.getInventory().setChanged();

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:dungeon/forge_dungeon_stone_c"
+        "recipes": "neovitae:hellfire_forge/dungeon/forge_dungeon_stone_c"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "neovitae:dungeon/forge_dungeon_stone_c"
+      "neovitae:hellfire_forge/dungeon/forge_dungeon_stone_c"
     ]
   }
 }

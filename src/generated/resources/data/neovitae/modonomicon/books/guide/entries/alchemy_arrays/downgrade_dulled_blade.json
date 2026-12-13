@@ -23,6 +23,9 @@
     "id": "minecraft:stone_sword"
   },
   "id": "neovitae:alchemy_arrays/downgrade_dulled_blade",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.alchemy_arrays.downgrade_dulled_blade.name",
   "parents": [
     {

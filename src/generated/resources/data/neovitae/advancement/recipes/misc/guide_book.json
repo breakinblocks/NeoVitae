@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:guide_book"
+        "recipes": "neovitae:guide_book"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

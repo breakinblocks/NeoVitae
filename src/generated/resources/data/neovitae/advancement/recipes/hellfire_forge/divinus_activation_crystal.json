@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:divinus_activation_crystal"
+        "recipes": "neovitae:hellfire_forge/divinus_activation_crystal"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "neovitae:divinus_activation_crystal"
+      "neovitae:hellfire_forge/divinus_activation_crystal"
     ]
   }
 }

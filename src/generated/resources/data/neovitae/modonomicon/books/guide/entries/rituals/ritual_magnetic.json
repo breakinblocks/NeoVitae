@@ -23,6 +23,9 @@
     "id": "minecraft:iron_ingot"
   },
   "id": "neovitae:rituals/ritual_magnetic",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.rituals.ritual_magnetic.name",
   "parents": [
     {

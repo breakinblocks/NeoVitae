@@ -23,6 +23,9 @@
     "id": "neovitae:training_bracelet"
   },
   "id": "neovitae:alchemy_arrays/training_bracelet",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.alchemy_arrays.training_bracelet.name",
   "parents": [
     {

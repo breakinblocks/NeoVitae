@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:tabula_vitae"
+        "recipes": "neovitae:tabula_vitae"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

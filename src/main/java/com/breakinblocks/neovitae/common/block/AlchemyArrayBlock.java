@@ -1,6 +1,5 @@
 package com.breakinblocks.neovitae.common.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
@@ -12,6 +11,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -47,7 +47,6 @@ import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.redstone.Orientation;
 
 public class AlchemyArrayBlock extends BaseEntityBlock implements SimpleWaterloggedBlock {
-    public static final MapCodec<AlchemyArrayBlock> CODEC = simpleCodec(AlchemyArrayBlock::new);
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     protected static final VoxelShape BODY = Block.box(1, 0, 1, 15, 1, 15);
 
@@ -75,11 +74,6 @@ public class AlchemyArrayBlock extends BaseEntityBlock implements SimpleWaterlog
             tickAccess.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
         }
         return super.updateShape(state, level, tickAccess, pos, direction, neighborPos, neighborState, random);
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Override
@@ -157,7 +151,7 @@ public class AlchemyArrayBlock extends BaseEntityBlock implements SimpleWaterlog
             ItemStack previous = miner.swapTool(playerItem.copyWithCount(1));
             if (!player.isCreative()) playerItem.shrink(1);
             if (!previous.isEmpty() && !player.getInventory().add(previous)) {
-                player.drop(previous, false);
+                player.drop(previous, false, Prediction.SERVER_ONLY);
             }
             array.setChanged();
             world.playSound(null, pos, SoundEvents.ANVIL_PLACE, SoundSource.BLOCKS, 0.3f, 1.6f);

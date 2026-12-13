@@ -23,6 +23,9 @@
     "id": "neovitae:hellfire_forge"
   },
   "id": "neovitae:spiritus/hellfire_forge",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.spiritus.hellfire_forge.name",
   "parents": [
     {

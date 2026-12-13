@@ -1,0 +1,31 @@
+{
+  "variants": {
+    "direction=east,invisible=false": {
+      "model": "neovitae:block/tabula_vitae_block",
+      "y": 180
+    },
+    "direction=east,invisible=true": {
+      "model": "neovitae:block/tabula_vitae_invis"
+    },
+    "direction=north,invisible=false": {
+      "model": "neovitae:block/tabula_vitae_block",
+      "y": 90
+    },
+    "direction=north,invisible=true": {
+      "model": "neovitae:block/tabula_vitae_invis"
+    },
+    "direction=south,invisible=false": {
+      "model": "neovitae:block/tabula_vitae_block",
+      "y": 270
+    },
+    "direction=south,invisible=true": {
+      "model": "neovitae:block/tabula_vitae_invis"
+    },
+    "direction=west,invisible=false": {
+      "model": "neovitae:block/tabula_vitae_block"
+    },
+    "direction=west,invisible=true": {
+      "model": "neovitae:block/tabula_vitae_invis"
+    }
+  }
+}

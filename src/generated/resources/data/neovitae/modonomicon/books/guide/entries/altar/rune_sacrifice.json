@@ -23,6 +23,9 @@
     "id": "neovitae:rune_sacrifice"
   },
   "id": "neovitae:altar/rune_sacrifice",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.altar.rune_sacrifice.name",
   "parents": [
     {

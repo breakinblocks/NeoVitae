@@ -23,6 +23,9 @@
     "id": "neovitae:basic_cutting_fluid"
   },
   "id": "neovitae:spiritus/ore_processing",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.spiritus.ore_processing.name",
   "parents": [
     {

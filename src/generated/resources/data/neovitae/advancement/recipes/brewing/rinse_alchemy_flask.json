@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:rinse_alchemy_flask"
+        "recipes": "neovitae:rinse_alchemy_flask"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

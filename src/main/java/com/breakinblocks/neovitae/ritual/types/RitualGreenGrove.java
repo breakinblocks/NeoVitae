@@ -14,6 +14,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.FarmlandBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -202,9 +203,9 @@ public class RitualGreenGrove extends Ritual {
     private boolean tryGrow(RitualContext ctx, ServerLevel serverLevel, BlockPos pos, BlockState state) {
         Block block = state.getBlock();
 
-        if (block instanceof BonemealableBlock growable && growable.isValidBonemealTarget(ctx.level(), pos, state)) {
-            if (growable.isBonemealSuccess(ctx.level(), ctx.level().getRandom(), pos, state)) {
-                growable.performBonemeal(serverLevel, ctx.level().getRandom(), pos, state);
+        if (block instanceof BonemealableBlock growable && growable.isValidBonemealTarget(ctx.level(), pos, state, BonemealSource.INTERACTION)) {
+            if (growable.isBonemealSuccess(ctx.level(), ctx.level().getRandom(), pos, state, BonemealSource.INTERACTION)) {
+                growable.performBonemeal(serverLevel, ctx.level().getRandom(), pos, state, BonemealSource.INTERACTION);
             } else {
                 state.randomTick(serverLevel, pos, ctx.level().getRandom());
             }

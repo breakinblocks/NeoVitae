@@ -1,10 +1,11 @@
 package com.breakinblocks.neovitae.client.screen;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.resources.language.I18n;
+import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
@@ -351,7 +352,7 @@ public class RitualConfiguratorScreen extends AbstractContainerScreen<RitualConf
 
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean dragging) {
-        if (event.button() == 0 && minecraft != null && minecraft.gameMode != null) {
+        if (event.button() == InputConstants.MOUSE_BUTTON_LEFT && minecraft != null && minecraft.gameMode != null) {
             double mouseX = event.x();
             double mouseY = event.y();
             for (int i = 0; i < ranges.size(); i++) {
@@ -482,8 +483,8 @@ public class RitualConfiguratorScreen extends AbstractContainerScreen<RitualConf
         String ritualKey = menu.getRitualKey();
         String perAspect = ritualKey + ".aspect." + type.getSerializedName();
         String perRitual = ritualKey + ".aspect_effect";
-        String effectKey = I18n.exists(perAspect) ? perAspect
-                : I18n.exists(perRitual) ? perRitual
+        String effectKey = Language.getInstance().has(perAspect) ? perAspect
+                : Language.getInstance().has(perRitual) ? perRitual
                 : "gui.neovitae.configurator.aspect.none";
 
         addWrapped(lines, Component.translatable(effectKey).getString(), 160, ChatFormatting.GRAY);

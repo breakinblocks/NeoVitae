@@ -23,6 +23,9 @@
     "id": "minecraft:feather"
   },
   "id": "neovitae:alchemy_arrays/movement_arrays",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.alchemy_arrays.movement_arrays.name",
   "parents": [
     {

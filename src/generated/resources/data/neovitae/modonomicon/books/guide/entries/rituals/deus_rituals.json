@@ -23,6 +23,9 @@
     "id": "neovitae:deus_ritual_stone"
   },
   "id": "neovitae:rituals/deus_rituals",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.rituals.deus_rituals.name",
   "parents": [
     {

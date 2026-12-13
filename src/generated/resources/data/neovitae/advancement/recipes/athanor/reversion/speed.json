@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:reversion/speed"
+        "recipes": "neovitae:athanor/reverter/reversion/speed"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -15,7 +15,7 @@
   ],
   "rewards": {
     "recipes": [
-      "neovitae:reversion/speed"
+      "neovitae:athanor/reverter/reversion/speed"
     ]
   }
 }

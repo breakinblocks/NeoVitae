@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:deus_resonator"
+        "recipes": "neovitae:hellfire_forge/deus_resonator"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "neovitae:deus_resonator"
+      "neovitae:hellfire_forge/deus_resonator"
     ]
   }
 }

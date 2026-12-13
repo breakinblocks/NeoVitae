@@ -14,6 +14,9 @@
     "id": "neovitae:spike_trap"
   },
   "id": "neovitae:dungeons/spike_trap",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.dungeons.spike_trap.name",
   "sort_number": 9,
   "x": 1,

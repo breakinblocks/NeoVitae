@@ -23,6 +23,9 @@
     "id": "minecraft:iron_ingot"
   },
   "id": "neovitae:alchemy_arrays/spike_array",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.alchemy_arrays.spike_array.name",
   "parents": [
     {

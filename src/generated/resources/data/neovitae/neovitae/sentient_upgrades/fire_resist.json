@@ -40,17 +40,17 @@
           }
         },
         "requirements": {
-          "condition": "minecraft:all_of",
+          "type": "minecraft:all_of",
           "terms": [
             {
-              "condition": "neovitae:sentient_cooldown_ready",
+              "type": "neovitae:sentient_cooldown_ready",
               "id": "neovitae:fire_resist"
             },
             {
-              "condition": "minecraft:entity_properties",
+              "type": "minecraft:entity_properties",
               "entity": "this",
               "predicate": {
-                "flags": {
+                "minecraft:flags": {
                   "is_on_fire": true
                 }
               }

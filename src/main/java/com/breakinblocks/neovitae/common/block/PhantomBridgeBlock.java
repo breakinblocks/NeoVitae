@@ -1,6 +1,5 @@
 package com.breakinblocks.neovitae.common.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.BlockGetter;
@@ -24,8 +23,6 @@ import javax.annotation.Nullable;
 
 public class PhantomBridgeBlock extends BaseEntityBlock {
 
-    public static final MapCodec<PhantomBridgeBlock> CODEC = simpleCodec(PhantomBridgeBlock::new);
-
     private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 16, 16);
 
     public PhantomBridgeBlock(BlockBehaviour.Properties props) {
@@ -33,13 +30,8 @@ public class PhantomBridgeBlock extends BaseEntityBlock {
                 .strength(-1.0F, 3600000.0F) // Unbreakable like bedrock
                 .noLootTable()
                 .noOcclusion()
-                .isViewBlocking((state, level, pos) -> false)
+                .isViewBlocking((state, level, pos, box) -> false)
                 .isSuffocating((state, level, pos) -> false));
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Nullable

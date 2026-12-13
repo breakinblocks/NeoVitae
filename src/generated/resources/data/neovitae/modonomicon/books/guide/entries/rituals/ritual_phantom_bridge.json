@@ -23,6 +23,9 @@
     "id": "minecraft:glass"
   },
   "id": "neovitae:rituals/ritual_phantom_bridge",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.rituals.ritual_phantom_bridge.name",
   "parents": [
     {

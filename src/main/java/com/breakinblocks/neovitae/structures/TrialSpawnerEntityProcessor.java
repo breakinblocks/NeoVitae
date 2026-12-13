@@ -6,15 +6,15 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.levelgen.structure.templatesystem.BlockRotProcessor;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 
 import javax.annotation.Nullable;
 import java.util.Map;
 
-public class TrialSpawnerEntityProcessor extends StructureProcessor {
+public class TrialSpawnerEntityProcessor implements StructureProcessor {
 
     public static final MapCodec<TrialSpawnerEntityProcessor> CODEC = MapCodec.unit(TrialSpawnerEntityProcessor::new);
 
@@ -99,7 +99,7 @@ public class TrialSpawnerEntityProcessor extends StructureProcessor {
     }
 
     @Override
-    protected StructureProcessorType<?> getType() {
-        return StructureProcessorType.BLOCK_ROT;
+    public MapCodec<? extends StructureProcessor> codec() {
+        return BlockRotProcessor.MAP_CODEC;
     }
 }

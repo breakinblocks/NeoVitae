@@ -1,0 +1,25 @@
+{
+  "variants": {
+    "aura=blood": {
+      "model": "neovitae:block/ritual_anchor_lit"
+    },
+    "aura=dormant": {
+      "model": "neovitae:block/ritual_anchor"
+    },
+    "aura=invictus": {
+      "model": "neovitae:block/ritual_anchor_lit"
+    },
+    "aura=nihilum": {
+      "model": "neovitae:block/ritual_anchor_lit"
+    },
+    "aura=raw": {
+      "model": "neovitae:block/ritual_anchor_lit"
+    },
+    "aura=ruina": {
+      "model": "neovitae:block/ritual_anchor_lit"
+    },
+    "aura=vindicta": {
+      "model": "neovitae:block/ritual_anchor_lit"
+    }
+  }
+}

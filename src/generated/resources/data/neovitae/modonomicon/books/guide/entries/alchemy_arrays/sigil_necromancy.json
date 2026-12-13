@@ -23,6 +23,9 @@
     "id": "neovitae:sigil_necromancy"
   },
   "id": "neovitae:alchemy_arrays/sigil_necromancy",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.alchemy_arrays.sigil_necromancy.name",
   "parents": [
     {

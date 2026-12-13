@@ -1,6 +1,5 @@
 package com.breakinblocks.neovitae.common.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -20,8 +19,6 @@ import javax.annotation.Nullable;
 
 public class CrystallariumMaleficumBlock extends BaseEntityBlock {
 
-    public static final MapCodec<CrystallariumMaleficumBlock> CODEC = simpleCodec(CrystallariumMaleficumBlock::new);
-
     public CrystallariumMaleficumBlock(BlockBehaviour.Properties props) {
         super(props
                 .mapColor(MapColor.METAL)
@@ -29,11 +26,6 @@ public class CrystallariumMaleficumBlock extends BaseEntityBlock {
                 .sound(SoundType.METAL)
                 .requiresCorrectToolForDrops()
                 .noOcclusion());
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Nullable

@@ -23,6 +23,9 @@
     "id": "neovitae:sentient_plate"
   },
   "id": "neovitae:rituals/ritual_armour_evolve",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.rituals.ritual_armour_evolve.name",
   "parents": [
     {

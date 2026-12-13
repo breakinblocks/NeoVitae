@@ -12,7 +12,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.clock.WorldClock;
 import net.minecraft.world.clock.WorldClocks;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
@@ -47,7 +47,7 @@ public class AlchemyArrayEffectNight extends AlchemyArrayEffect {
                 .getOrThrow(WorldClocks.OVERWORLD);
 
         if (ticksActive == START_TICK) {
-            startTime = level.clockManager().getTotalTicks(overworldClock);
+            startTime = level.clockManager().getInstance(overworldClock).totalTicks();
             tile.doDropIngredients(true);
         }
 
@@ -67,7 +67,7 @@ public class AlchemyArrayEffectNight extends AlchemyArrayEffect {
         // Spawn lightning effect on completion
         if (level instanceof ServerLevel serverLevel) {
             BlockPos pos = tile.getBlockPos();
-            LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(serverLevel, EntitySpawnReason.TRIGGERED);
+            LightningBolt bolt = EntityTypes.LIGHTNING_BOLT.create(serverLevel, EntitySpawnReason.TRIGGERED);
             if (bolt != null) {
                 bolt.snapTo(Vec3.atBottomCenterOf(pos));
                 bolt.setVisualOnly(true);

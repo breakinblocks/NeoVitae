@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shapeless",
-  "category": "misc",
   "ingredients": [
     "neovitae:corrupted_tiny_dust",
     "neovitae:corrupted_tiny_dust",

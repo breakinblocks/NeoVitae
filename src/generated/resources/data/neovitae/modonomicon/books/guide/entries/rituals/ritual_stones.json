@@ -23,6 +23,9 @@
     "id": "neovitae:water_ritual_stone"
   },
   "id": "neovitae:rituals/ritual_stones",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.rituals.ritual_stones.name",
   "parents": [
     {

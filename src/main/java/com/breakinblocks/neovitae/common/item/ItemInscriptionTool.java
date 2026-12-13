@@ -8,6 +8,7 @@ package com.breakinblocks.neovitae.common.item;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TextColor;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -46,7 +47,8 @@ public class ItemInscriptionTool extends Item {
             ritualStone.setRuneType(world, pos, type);
             if (!world.isClientSide()) {
                 world.playSound(null, pos, NVSounds.INSCRIPTION_TOOL_SCRIBE.get(), SoundSource.PLAYERS, 0.5f, 1.0f);
-                int runeColor = type.colorCode.getColor() != null ? type.colorCode.getColor() : 0xAA0000;
+                TextColor textColor = TextColor.fromLegacyFormat(type.colorCode);
+                int runeColor = textColor != null ? textColor.getValue() : 0xAA0000;
                 ((ServerLevel) world).sendParticles(new ColoredParticleOptions(NVParticles.BLOOD_GLOW.get(), 0xAA0000), pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 3, 0.15, 0.15, 0.15, 0);
                 ((ServerLevel) world).sendParticles(new ColoredParticleOptions(NVParticles.BLOOD_FLAME.get(), runeColor), pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 3, 0.15, 0.15, 0.15, 0.01);
                 ((ServerLevel) world).sendParticles(new ColoredParticleOptions(NVParticles.RUNE_GLOW.get(), runeColor), pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 1, 0.0, 0.0, 0.0, 0);

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:raw_demonite_block"
+        "recipes": "neovitae:raw_demonite_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

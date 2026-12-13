@@ -27,7 +27,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntitySpawnReason;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
@@ -318,16 +318,16 @@ public final class GameplayRegressionTests {
             // Entity queries only see tracked chunks. Let the remote chunk become
             // entity-ticking before populating either side of the transfer.
             h.runAfterDelay(10, () -> {
-                var pig = EntityType.PIG.create(h.getLevel(), EntitySpawnReason.COMMAND);
+                var pig = EntityTypes.PIG.create(h.getLevel(), EntitySpawnReason.COMMAND);
                 pig.setPos(source.getX() + 0.5, source.getY() + 1, source.getZ() + 0.5);
                 h.getLevel().addFreshEntity(pig);
                 UUID id = pig.getUUID();
-                var passenger = EntityType.CHICKEN.create(h.getLevel(), EntitySpawnReason.COMMAND);
+                var passenger = EntityTypes.CHICKEN.create(h.getLevel(), EntitySpawnReason.COMMAND);
                 passenger.setPos(pig.position());
                 h.getLevel().addFreshEntity(passenger);
                 passenger.startRiding(pig, true, false);
                 UUID passengerId = passenger.getUUID();
-                var returning = EntityType.COW.create(other, EntitySpawnReason.COMMAND);
+                var returning = EntityTypes.COW.create(other, EntitySpawnReason.COMMAND);
                 returning.setPos(target.getX() + 0.5, target.getY() + 1, target.getZ() + 0.5);
                 other.addFreshEntity(returning);
                 UUID returningId = returning.getUUID();

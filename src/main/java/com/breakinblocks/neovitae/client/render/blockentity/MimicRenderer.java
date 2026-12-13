@@ -60,7 +60,7 @@ public class MimicRenderer implements BlockEntityRenderer<MimicBlockEntity, Mimi
     @Override
     public void submit(State s, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
         if (s.block != null) {
-            collector.submitMovingBlock(poseStack, s.block);
+            collector.submitMovingBlock(poseStack, s.block, 0);
         }
     }
 }

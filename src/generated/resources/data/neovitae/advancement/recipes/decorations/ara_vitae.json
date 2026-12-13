@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:ara_vitae"
+        "recipes": "neovitae:ara_vitae"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

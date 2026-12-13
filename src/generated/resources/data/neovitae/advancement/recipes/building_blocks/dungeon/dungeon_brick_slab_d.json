@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:dungeon/dungeon_brick_slab_d"
+        "recipes": "neovitae:dungeon/dungeon_brick_slab_d"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -1,6 +1,0 @@
-{
-  "render_type": "minecraft:solid",
-  "textures": {
-    "particle": "neovitae:block/essentia_vitae_still"
-  }
-}

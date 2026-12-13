@@ -45,8 +45,8 @@ public final class GuideQuickOpen {
 
     public static ItemStack hoveredStack() {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.screen instanceof AbstractContainerScreen<?> containerScreen) {
-            var slot = containerScreen.getSlotUnderMouse();
+        if (mc.gui.screen() instanceof AbstractContainerScreen<?> containerScreen) {
+            var slot = containerScreen.getHoveredSlot();
             if (slot != null && slot.hasItem()) {
                 return slot.getItem();
             }

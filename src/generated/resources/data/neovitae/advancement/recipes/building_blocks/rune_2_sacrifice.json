@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:rune_2_sacrifice"
+        "recipes": "neovitae:rune_2_sacrifice"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

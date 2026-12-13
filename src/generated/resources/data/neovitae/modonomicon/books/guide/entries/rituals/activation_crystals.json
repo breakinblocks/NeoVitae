@@ -23,6 +23,9 @@
     "id": "neovitae:activation_crystal_weak"
   },
   "id": "neovitae:rituals/activation_crystals",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.rituals.activation_crystals.name",
   "parents": [
     {

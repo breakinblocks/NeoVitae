@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:dungeon/dungeon_tile_wall_v"
+        "recipes": "neovitae:dungeon/dungeon_tile_wall_v"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

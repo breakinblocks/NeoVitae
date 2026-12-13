@@ -86,7 +86,7 @@ public class HellfireForgeRenderer implements BlockEntityRenderer<HellfireForgeB
         if (!s.present[HellfireForgeBlockEntity.GEM_SLOT]) return;
         poseStack.pushPose();
         poseStack.translate(0.5F, GEM_HEIGHT + s.gemBob, 0.5F);
-        poseStack.mulPose(Axis.YP.rotationDegrees(s.gemYaw));
+        poseStack.rotate(Axis.YP.rotationDegrees(s.gemYaw));
         poseStack.scale(GEM_SCALE, GEM_SCALE, GEM_SCALE);
         s.items[HellfireForgeBlockEntity.GEM_SLOT].submit(poseStack, collector, s.lightCoords, OverlayTexture.NO_OVERLAY, 0);
         poseStack.popPose();
@@ -96,7 +96,7 @@ public class HellfireForgeRenderer implements BlockEntityRenderer<HellfireForgeB
         if (!s.present[slotIndex]) return;
         poseStack.pushPose();
         poseStack.translate(x, y, z);
-        poseStack.mulPose(Axis.YP.rotationDegrees(s.itemRotation));
+        poseStack.rotate(Axis.YP.rotationDegrees(s.itemRotation));
         poseStack.scale(0.5F, 0.5F, 0.5F);
         s.items[slotIndex].submit(poseStack, collector, s.lightCoords, OverlayTexture.NO_OVERLAY, 0);
         poseStack.popPose();

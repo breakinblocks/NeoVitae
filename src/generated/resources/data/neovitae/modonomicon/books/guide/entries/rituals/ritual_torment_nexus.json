@@ -23,6 +23,9 @@
     "id": "minecraft:spawner"
   },
   "id": "neovitae:rituals/ritual_torment_nexus",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.rituals.ritual_torment_nexus.name",
   "parents": [
     {

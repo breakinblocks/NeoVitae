@@ -1,0 +1,19 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "neovitae:sentient"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "neovitae:sentient"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "neovitae:sentient"
+      }
+    ]
+  }
+}

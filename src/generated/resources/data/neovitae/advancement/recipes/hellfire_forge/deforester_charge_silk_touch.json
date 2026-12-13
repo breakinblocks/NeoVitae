@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:deforester_charge_silk_touch"
+        "recipes": "neovitae:hellfire_forge/deforester_charge_silk_touch"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "neovitae:deforester_charge_silk_touch"
+      "neovitae:hellfire_forge/deforester_charge_silk_touch"
     ]
   }
 }

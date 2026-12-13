@@ -23,6 +23,9 @@
     "id": "neovitae:sigil_holding"
   },
   "id": "neovitae:alchemy_arrays/sigil_holding",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.alchemy_arrays.sigil_holding.name",
   "parents": [
     {

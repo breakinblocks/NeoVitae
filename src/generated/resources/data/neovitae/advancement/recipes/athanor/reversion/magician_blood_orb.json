@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:reversion/magician_blood_orb"
+        "recipes": "neovitae:athanor/reverter/reversion/magician_blood_orb"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -15,7 +15,7 @@
   ],
   "rewards": {
     "recipes": [
-      "neovitae:reversion/magician_blood_orb"
+      "neovitae:athanor/reverter/reversion/magician_blood_orb"
     ]
   }
 }

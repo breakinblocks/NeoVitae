@@ -1,0 +1,26 @@
+{
+  "default_block": "minecraft:air",
+  "default_fluid": "minecraft:water",
+  "disable_mob_generation": true,
+  "legacy_random_source": false,
+  "material_rule": {
+    "type": "minecraft:block",
+    "result_state": "minecraft:air"
+  },
+  "noise": {
+    "height": 384,
+    "min_y": -64
+  },
+  "noise_router": {
+    "chunk_surface_level": 0.0,
+    "continents": 0.0,
+    "depth": 0.0,
+    "erosion": 0.0,
+    "final_density": -1.0,
+    "ridges": 0.0,
+    "temperature": 0.0,
+    "vegetation": 0.0
+  },
+  "sea_level": -64,
+  "spawn_target": []
+}

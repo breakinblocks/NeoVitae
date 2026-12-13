@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "neovitae:block/sanguine_crafter/swift_sanguine_casing_open",
+    "east": "neovitae:block/swift_sanguine_casing",
+    "north": "neovitae:block/swift_sanguine_casing",
+    "particle": "neovitae:block/swift_sanguine_casing",
+    "south": "neovitae:block/swift_sanguine_casing",
+    "up": "neovitae:block/swift_sanguine_casing",
+    "west": "neovitae:block/swift_sanguine_casing"
+  }
+}

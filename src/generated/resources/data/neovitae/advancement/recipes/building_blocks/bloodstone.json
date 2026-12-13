@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:bloodstone"
+        "recipes": "neovitae:bloodstone"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

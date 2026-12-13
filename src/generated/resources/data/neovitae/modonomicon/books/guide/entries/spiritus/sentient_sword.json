@@ -23,6 +23,9 @@
     "id": "neovitae:sentient_sword"
   },
   "id": "neovitae:spiritus/sentient_sword",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.spiritus.sentient_sword.name",
   "parents": [
     {

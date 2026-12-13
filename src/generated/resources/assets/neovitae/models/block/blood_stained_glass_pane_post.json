@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_glass_pane_post",
+  "textures": {
+    "edge": "neovitae:block/blood_stained_glass_pane_top",
+    "pane": "neovitae:block/blood_stained_glass"
+  }
+}

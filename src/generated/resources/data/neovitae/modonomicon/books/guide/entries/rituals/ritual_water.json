@@ -23,6 +23,9 @@
     "id": "minecraft:water_bucket"
   },
   "id": "neovitae:rituals/ritual_water",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.rituals.ritual_water.name",
   "parents": [
     {

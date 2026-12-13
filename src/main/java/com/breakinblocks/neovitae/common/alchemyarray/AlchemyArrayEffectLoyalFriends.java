@@ -9,7 +9,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityProcessor;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.TamableAnimal;
@@ -36,6 +38,7 @@ import net.minecraft.world.item.ItemStack;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntitySpawnRequest;
 
 public class AlchemyArrayEffectLoyalFriends extends AlchemyArrayEffect {
 
@@ -68,7 +71,7 @@ public class AlchemyArrayEffectLoyalFriends extends AlchemyArrayEffect {
         summonLivingPets(serverLevel, nearest, pos);
         reviveDeadPets(serverLevel, nearest, pos);
 
-        LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(serverLevel, EntitySpawnReason.TRIGGERED);
+        LightningBolt bolt = EntityTypes.LIGHTNING_BOLT.create(serverLevel, EntitySpawnReason.TRIGGERED);
         if (bolt != null) {
             bolt.snapTo(Vec3.atBottomCenterOf(pos));
             bolt.setVisualOnly(true);
@@ -94,7 +97,7 @@ public class AlchemyArrayEffectLoyalFriends extends AlchemyArrayEffect {
         if (storage.pets().isEmpty()) return;
 
         for (CompoundTag petData : storage.pets()) {
-            Entity loaded = EntityType.loadEntityRecursive(petData, level, EntitySpawnReason.TRIGGERED, e -> e);
+            Entity loaded = EntityType.loadEntityRecursive(petData, level, new EntitySpawnRequest(EntitySpawnReason.TRIGGERED, false), EntityProcessor.NOP);
             if (loaded instanceof TamableAnimal pet) {
                 if (pet.getType().getTags().anyMatch(t -> t.equals(NVTags.Entities.LOYAL_FRIENDS_BLACKLIST))) continue;
                 pet.snapTo(pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, level.getRandom().nextFloat() * 360, 0);

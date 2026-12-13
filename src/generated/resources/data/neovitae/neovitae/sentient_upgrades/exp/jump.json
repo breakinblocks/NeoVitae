@@ -8,10 +8,10 @@
           "upgrade": "neovitae:jump"
         },
         "requirements": {
-          "condition": "minecraft:entity_properties",
+          "type": "minecraft:entity_properties",
           "entity": "this",
           "predicate": {
-            "flags": {
+            "minecraft:flags": {
               "is_flying": false,
               "is_on_ground": false
             }

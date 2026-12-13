@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:incense_altar"
+        "recipes": "neovitae:incense_altar"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

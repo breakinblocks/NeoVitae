@@ -23,6 +23,9 @@
     "id": "neovitae:tabula_robur"
   },
   "id": "neovitae:spiritus/blood_mending",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.spiritus.blood_mending.name",
   "parents": [
     {

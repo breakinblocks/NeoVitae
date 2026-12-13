@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:clay_from_dust"
+        "recipes": "neovitae:athanor/hydration/clay_from_dust"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -15,7 +15,7 @@
   ],
   "rewards": {
     "recipes": [
-      "neovitae:clay_from_dust"
+      "neovitae:athanor/hydration/clay_from_dust"
     ]
   }
 }

@@ -23,6 +23,9 @@
     "id": "neovitae:sigil_bound_treasures"
   },
   "id": "neovitae:alchemy_arrays/sigil_bound_treasures",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.alchemy_arrays.sigil_bound_treasures.name",
   "parents": [
     {

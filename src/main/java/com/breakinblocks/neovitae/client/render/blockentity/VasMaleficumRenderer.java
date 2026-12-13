@@ -57,7 +57,7 @@ public class VasMaleficumRenderer implements BlockEntityRenderer<VasMaleficumBlo
         if (!s.present) return;
         poseStack.pushPose();
         poseStack.translate(0.5, 1.35, 0.5);
-        poseStack.mulPose(Axis.YP.rotationDegrees(s.itemRotation));
+        poseStack.rotate(Axis.YP.rotationDegrees(s.itemRotation));
         poseStack.scale(0.45F, 0.45F, 0.45F);
         s.item.submit(poseStack, collector, s.lightCoords, OverlayTexture.NO_OVERLAY, 0);
         poseStack.popPose();

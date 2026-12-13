@@ -23,6 +23,9 @@
     "id": "neovitae:spirit_accumulator"
   },
   "id": "neovitae:spiritus/spirit_accumulator",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.spiritus.spirit_accumulator.name",
   "parents": [
     {

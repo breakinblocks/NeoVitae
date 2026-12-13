@@ -56,7 +56,7 @@ public class MasterRitualStoneRenderer implements BlockEntityRenderer<MasterRitu
 
         poseStack.pushPose();
         poseStack.translate(0.5, -1.99, 0.5);
-        poseStack.mulPose(Axis.YP.rotationDegrees(-rotation));
+        poseStack.rotate(Axis.YP.rotationDegrees(-rotation));
 
         collector.submitCustomGeometry(poseStack, RenderTypes.entityTranslucentEmissive(RITUAL_TEXTURE), (pose, buf) -> {
             Matrix4f matrix = pose.pose();

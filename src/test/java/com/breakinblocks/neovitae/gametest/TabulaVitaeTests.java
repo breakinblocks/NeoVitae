@@ -278,7 +278,7 @@ public final class TabulaVitaeTests {
                 orb.set(NVDataComponents.BINDING, TIER_BINDING);
 
                 table.inv.setStackInSlot(0, new ItemStack(Items.REDSTONE));
-                table.inv.setStackInSlot(1, new ItemStack(Items.WHITE_DYE));
+                table.inv.setStackInSlot(1, new ItemStack(Items.DYE.white()));
                 table.inv.setStackInSlot(2, new ItemStack(Items.GUNPOWDER));
                 table.inv.setStackInSlot(3, new ItemStack(Items.COAL));
                 table.inv.setStackInSlot(TabulaVitaeBlockEntity.ORB_SLOT, orb);

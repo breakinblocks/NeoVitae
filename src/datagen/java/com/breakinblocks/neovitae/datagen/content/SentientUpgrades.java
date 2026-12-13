@@ -1,7 +1,12 @@
 package com.breakinblocks.neovitae.datagen.content;
 
-import net.minecraft.advancements.criterion.*;
+import net.minecraft.advancements.predicates.DamageSourcePredicate;
+import net.minecraft.advancements.predicates.MobEffectsPredicate;
+import net.minecraft.advancements.predicates.TagPredicate;
+import net.minecraft.advancements.predicates.entity.EntityFlagsPredicate;
+import net.minecraft.advancements.predicates.entity.EntityPredicate;
 import net.minecraft.core.HolderGetter;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.tags.TagsProvider;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
@@ -26,12 +31,14 @@ import com.breakinblocks.neovitae.common.sentient.effects.*;
 import com.breakinblocks.neovitae.common.registry.NVRegistries;
 import com.breakinblocks.neovitae.common.tag.NVTags;
 
-import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.function.BiConsumer;
 import java.util.function.Function;
 import net.minecraft.data.tags.TagAppender;
+import net.minecraft.world.damagesource.DamageType;
 
 public class SentientUpgrades {
     // Downgrades
@@ -76,6 +83,7 @@ public class SentientUpgrades {
     public static final ResourceKey<SentientUpgrade> LUCK = key("luck");
 
     public static void bootstrap(BootstrapContext<SentientUpgrade> context) {
+        HolderGetter<DamageType> damageTypes = context.lookup(Registries.DAMAGE_TYPE);
         context.register(
                 BATTLE_HUNGRY,
                 new SentientUpgrade.Builder()
@@ -218,8 +226,8 @@ public class SentientUpgrades {
         );
         LootItemCondition.Builder arrowDamage = DamageSourceCondition.hasDamageSource(
                 DamageSourcePredicate.Builder.damageType()
-                        .tag(TagPredicate.isNot(DamageTypeTags.BYPASSES_INVULNERABILITY))
-                        .tag(TagPredicate.is(DamageTypeTags.IS_PROJECTILE))
+                        .tag(TagPredicate.isNot(damageTypes, DamageTypeTags.BYPASSES_INVULNERABILITY))
+                        .tag(TagPredicate.is(damageTypes, DamageTypeTags.IS_PROJECTILE))
         );
         context.register(
                 ARROW_PROTECT,
@@ -304,8 +312,8 @@ public class SentientUpgrades {
         );
         LootItemCondition.Builder fallDamage = DamageSourceCondition.hasDamageSource(
                 DamageSourcePredicate.Builder.damageType()
-                        .tag(TagPredicate.isNot(DamageTypeTags.BYPASSES_INVULNERABILITY))
-                        .tag(TagPredicate.is(DamageTypeTags.IS_FALL))
+                        .tag(TagPredicate.isNot(damageTypes, DamageTypeTags.BYPASSES_INVULNERABILITY))
+                        .tag(TagPredicate.is(damageTypes, DamageTypeTags.IS_FALL))
         );
         context.register(
                 FALL_PROTECT,
@@ -400,8 +408,8 @@ public class SentientUpgrades {
         );
         LootItemCondition.Builder physicalDamage = DamageSourceCondition.hasDamageSource(
                 DamageSourcePredicate.Builder.damageType()
-                        .tag(TagPredicate.isNot(DamageTypeTags.BYPASSES_INVULNERABILITY))
-                        .tag(TagPredicate.isNot(NVTags.DamageTypes.TOUGH_IGNORED))
+                        .tag(TagPredicate.isNot(damageTypes, DamageTypeTags.BYPASSES_INVULNERABILITY))
+                        .tag(TagPredicate.isNot(damageTypes, NVTags.DamageTypes.TOUGH_IGNORED))
         );
         context.register(
                 PHYSICAL_PROTECT,
@@ -631,7 +639,7 @@ public class SentientUpgrades {
                 exp(SELF_SACRIFICE),
                 new SentientUpgrade.Builder()
                         .level(1, 0)
-                        .withEffect(SentientEffectComponents.DAMAGE_TAKEN_EXP.get(), new ValueBasedExp(lookup.getOrThrow(SELF_SACRIFICE), ValueBasedExp.THIS_ENTITY), DamageSourceCondition.hasDamageSource(new DamageSourcePredicate.Builder().tag(TagPredicate.is(NVTags.DamageTypes.SELF_SACRIFICE))))
+                        .withEffect(SentientEffectComponents.DAMAGE_TAKEN_EXP.get(), new ValueBasedExp(lookup.getOrThrow(SELF_SACRIFICE), ValueBasedExp.THIS_ENTITY), DamageSourceCondition.hasDamageSource(new DamageSourcePredicate.Builder().tag(TagPredicate.is(damageTypes, NVTags.DamageTypes.SELF_SACRIFICE))))
                         .build()
         );
         context.register(
@@ -650,7 +658,7 @@ public class SentientUpgrades {
         );
     }
 
-    private static List<ResourceKey<SentientUpgrade>> expList = new ArrayList<>();
+    private static final Set<ResourceKey<SentientUpgrade>> expList = new LinkedHashSet<>();
     private static ResourceKey<SentientUpgrade> exp(ResourceKey<SentientUpgrade> key) {
         ResourceKey<SentientUpgrade> xpKey = ResourceKey.create(key.registryKey(), key.identifier().withPrefix("exp/"));
         expList.add(xpKey);
@@ -699,7 +707,7 @@ public class SentientUpgrades {
             UNBOUNDED_FLIGHT   // Unbounded Flight
     );
 
-    public static void tags(Function<TagKey<SentientUpgrade>, TagAppender<ResourceKey<SentientUpgrade>, SentientUpgrade>> adder) {
+    public static void tags(Function<TagKey<SentientUpgrade>, TagAppender<SentientUpgrade>> adder) {
         adder.apply(NVTags.Sentient.TRAINERS)
                 .addAll(expList);
 

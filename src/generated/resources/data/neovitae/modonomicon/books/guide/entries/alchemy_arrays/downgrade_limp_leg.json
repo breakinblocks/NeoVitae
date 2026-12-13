@@ -23,6 +23,9 @@
     "id": "minecraft:soul_sand"
   },
   "id": "neovitae:alchemy_arrays/downgrade_limp_leg",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.alchemy_arrays.downgrade_limp_leg.name",
   "parents": [
     {

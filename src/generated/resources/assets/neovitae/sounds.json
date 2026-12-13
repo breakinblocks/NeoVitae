@@ -1,0 +1,177 @@
+{
+  "alchemy_array_activate": {
+    "sounds": [
+      "neovitae:alchemy_array_activate"
+    ]
+  },
+  "alchemy_array_craft": {
+    "sounds": [
+      "neovitae:alchemy_array_craft"
+    ]
+  },
+  "athanor_bubble": {
+    "sounds": [
+      "neovitae:athanor_bubble"
+    ]
+  },
+  "athanor_complete": {
+    "sounds": [
+      "neovitae:athanor_complete"
+    ]
+  },
+  "blood_altar_ambient": {
+    "sounds": [
+      "neovitae:blood_altar_ambient"
+    ]
+  },
+  "blood_altar_craft_complete": {
+    "sounds": [
+      "neovitae:blood_altar_craft_complete"
+    ]
+  },
+  "blood_altar_craft_start": {
+    "sounds": [
+      "neovitae:blood_altar_craft_start"
+    ]
+  },
+  "blood_altar_fail": {
+    "sounds": [
+      "neovitae:blood_altar_fail"
+    ]
+  },
+  "blood_lamp": {
+    "sounds": [
+      "neovitae:blood_lamp"
+    ]
+  },
+  "blood_shield_absorb": {
+    "sounds": [
+      "neovitae:blood_shield_absorb"
+    ]
+  },
+  "blood_siphon": {
+    "sounds": [
+      "neovitae:blood_siphon",
+      "neovitae:blood_siphon_2",
+      "neovitae:blood_siphon_3",
+      "neovitae:blood_siphon_4"
+    ]
+  },
+  "blood_tank_drain": {
+    "sounds": [
+      "neovitae:blood_tank_drain"
+    ]
+  },
+  "blood_tank_fill": {
+    "sounds": [
+      "neovitae:tank_drain"
+    ]
+  },
+  "bloodsweatandtears": {
+    "sounds": [
+      {
+        "name": "neovitae:bloodsweatandtears",
+        "stream": true
+      }
+    ]
+  },
+  "hellfire_forge_ambient": {
+    "sounds": [
+      "neovitae:hellfire_forge_ambient"
+    ]
+  },
+  "hellfire_forge_complete": {
+    "sounds": [
+      "neovitae:hellfire_forge_complete"
+    ]
+  },
+  "hellfire_forge_craft": {
+    "sounds": [
+      "neovitae:hellfire_forge_craft"
+    ]
+  },
+  "incense_ambient": {
+    "sounds": [
+      "neovitae:incense_ambient"
+    ]
+  },
+  "incense_ignite": {
+    "sounds": [
+      "neovitae:incense_ignite"
+    ]
+  },
+  "inscription_tool_scribe": {
+    "sounds": [
+      "neovitae:inscription_tool_scribe"
+    ]
+  },
+  "overgrowth": {
+    "sounds": [
+      "neovitae:overgrowth"
+    ]
+  },
+  "ritual_activate": {
+    "sounds": [
+      "neovitae:ritual_activate"
+    ]
+  },
+  "ritual_ambient": {
+    "sounds": [
+      "neovitae:ritual_ambient"
+    ]
+  },
+  "ritual_complete": {
+    "sounds": [
+      "neovitae:ritual_complete"
+    ]
+  },
+  "sanguine_crafter_working": {
+    "sounds": [
+      {
+        "name": "block/beacon/ambient",
+        "pitch": 0.7,
+        "volume": 0.6
+      }
+    ]
+  },
+  "sigil_activate": {
+    "sounds": [
+      "neovitae:sigil_activate"
+    ]
+  },
+  "sigil_toggle_off": {
+    "sounds": [
+      "neovitae:sigil_toggle_off"
+    ]
+  },
+  "sigil_toggle_on": {
+    "sounds": [
+      "neovitae:sigil_toggle_on"
+    ]
+  },
+  "tabula_vitae_activate": {
+    "sounds": [
+      "neovitae:tabula_vitae_activate"
+    ]
+  },
+  "tabula_vitae_complete": {
+    "sounds": [
+      "neovitae:tabula_vitae_complete"
+    ]
+  },
+  "tabula_vitae_craft": {
+    "sounds": [
+      "neovitae:tabula_vitae_craft"
+    ]
+  },
+  "teleposer_activate": {
+    "sounds": [
+      "neovitae:teleposer_activate"
+    ]
+  },
+  "teleposer_arrival": {
+    "sounds": [
+      "neovitae:teleposer_arrival"
+    ]
+  }
+}

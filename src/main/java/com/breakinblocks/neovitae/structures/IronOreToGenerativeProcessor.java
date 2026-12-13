@@ -8,9 +8,9 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.structure.templatesystem.BlockRotProcessor;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import com.breakinblocks.neovitae.common.tag.NVTags;
 
@@ -18,7 +18,7 @@ import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
-public class IronOreToGenerativeProcessor extends StructureProcessor {
+public class IronOreToGenerativeProcessor implements StructureProcessor {
 
     public static final MapCodec<IronOreToGenerativeProcessor> CODEC = MapCodec.unit(new IronOreToGenerativeProcessor());
 
@@ -57,7 +57,7 @@ public class IronOreToGenerativeProcessor extends StructureProcessor {
     }
 
     @Override
-    protected StructureProcessorType<?> getType() {
-        return StructureProcessorType.BLOCK_ROT;
+    public MapCodec<? extends StructureProcessor> codec() {
+        return BlockRotProcessor.MAP_CODEC;
     }
 }

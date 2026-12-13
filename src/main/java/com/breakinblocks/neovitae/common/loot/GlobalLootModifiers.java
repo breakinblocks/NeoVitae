@@ -3,6 +3,7 @@ package com.breakinblocks.neovitae.common.loot;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
+import net.minecraft.core.Holder;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
@@ -24,6 +25,7 @@ import com.breakinblocks.neovitae.common.datacomponent.NVDataComponents;
 import com.breakinblocks.neovitae.common.tag.NVTags;
 
 import javax.annotation.Nonnull;
+import java.util.Optional;
 import net.minecraft.world.item.ItemInstance;
 
 /**
@@ -88,14 +90,14 @@ public class GlobalLootModifiers {
         public static final MapCodec<SmeltingModifier> CODEC = RecordCodecBuilder.mapCodec(inst ->
                 codecStart(inst).apply(inst, SmeltingModifier::new));
 
-        public SmeltingModifier(LootItemCondition[] conditions, int priority) {
+        public SmeltingModifier(Optional<Holder<LootItemCondition>> conditions, int priority) {
             super(conditions, priority);
         }
 
         @Nonnull
         @Override
         protected @NotNull ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> generatedLoot, LootContext context) {
-            ItemInstance toolInstance = context.getOptionalParameter(LootContextParams.TOOL);
+            ItemInstance toolInstance = context.getOptional(LootContextParams.TOOL);
             if (!(toolInstance instanceof ItemStack tool) || tool.isEmpty()) return generatedLoot;
 
             // Skip explosive charges
@@ -137,14 +139,14 @@ public class GlobalLootModifiers {
         public static final MapCodec<VoidingModifier> CODEC = RecordCodecBuilder.mapCodec(inst ->
                 codecStart(inst).apply(inst, VoidingModifier::new));
 
-        public VoidingModifier(LootItemCondition[] conditions, int priority) {
+        public VoidingModifier(Optional<Holder<LootItemCondition>> conditions, int priority) {
             super(conditions, priority);
         }
 
         @Nonnull
         @Override
         protected @NotNull ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> generatedLoot, LootContext context) {
-            ItemInstance toolInstance = context.getOptionalParameter(LootContextParams.TOOL);
+            ItemInstance toolInstance = context.getOptional(LootContextParams.TOOL);
             if (!(toolInstance instanceof ItemStack tool) || tool.isEmpty()) return generatedLoot;
 
             // Skip explosive charges
@@ -153,7 +155,7 @@ public class GlobalLootModifiers {
             // Check for voiding anointment
             if (!hasVoidingAnointment(tool)) return generatedLoot;
 
-            BlockState blockState = context.getOptionalParameter(LootContextParams.BLOCK_STATE);
+            BlockState blockState = context.getOptional(LootContextParams.BLOCK_STATE);
             if (blockState == null) return generatedLoot;
 
             // Only void mundane blocks

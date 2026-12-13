@@ -14,6 +14,9 @@
     "id": "neovitae:arcane_scribe_tool"
   },
   "id": "neovitae:alchemy_arrays/arcane_ash",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.alchemy_arrays.arcane_ash.name",
   "sort_number": 0,
   "x": -6,

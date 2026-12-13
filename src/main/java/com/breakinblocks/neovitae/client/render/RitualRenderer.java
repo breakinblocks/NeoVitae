@@ -2,9 +2,7 @@ package com.breakinblocks.neovitae.client.render;
 
 import com.google.common.collect.Lists;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -22,7 +20,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent;
 import com.breakinblocks.neovitae.NeoVitae;
 import com.breakinblocks.neovitae.common.blockentity.MasterRitualStoneBlockEntity;
 import com.breakinblocks.neovitae.common.item.ItemRitualDiviner;
@@ -49,7 +47,7 @@ public class RitualRenderer {
     private static final float GHOST_INSET = 0.05F;
 
     @SubscribeEvent
-    public static void onRenderLevel(RenderLevelStageEvent.AfterTranslucentParticles event) {
+    public static void onRenderLevel(SubmitCustomGeometryEvent event) {
         Minecraft mc = Minecraft.getInstance();
         Player player = mc.player;
         if (player == null) return;
@@ -77,9 +75,6 @@ public class RitualRenderer {
         Vec3 eyePos = event.getLevelRenderState().cameraRenderState.pos;
         PoseStack poseStack = event.getPoseStack();
 
-        MultiBufferSource.BufferSource buffers = mc.renderBuffers().bufferSource();
-        VertexConsumer buffer = buffers.getBuffer(Sheets.translucentBlockSheet());
-
         List<RitualComponent> components = RitualLayouts.get(level, ritual);
 
         for (RitualComponent component : components) {
@@ -96,13 +91,12 @@ public class RitualRenderer {
             NeoVitaeRenderer.Model3D model = getBlockModel(textureRL);
 
             poseStack.pushPose();
-            poseStack.translate(minX, minY, minZ);
-            RenderResizableCuboid.INSTANCE.renderCube(
-                    model, poseStack, buffer, GHOST_COLOR, FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+            poseStack.translate(minX + model.minX, minY + model.minY, minZ + model.minZ);
+            event.getSubmitNodeCollector().submitCustomGeometry(poseStack, Sheets.translucentBlockItemSheet(),
+                    (pose, buffer) -> RenderResizableCuboid.INSTANCE.renderCube(
+                            model, pose.pose(), buffer, GHOST_COLOR, FULL_BRIGHT, OverlayTexture.NO_OVERLAY));
             poseStack.popPose();
         }
-
-        buffers.endBatch(Sheets.translucentBlockSheet());
     }
 
     private static Identifier getRuneTexture(EnumRuneType runeType) {

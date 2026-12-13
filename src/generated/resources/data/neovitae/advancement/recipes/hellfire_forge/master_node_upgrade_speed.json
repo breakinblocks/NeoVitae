@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:master_node_upgrade_speed"
+        "recipes": "neovitae:hellfire_forge/master_node_upgrade_speed"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "neovitae:master_node_upgrade_speed"
+      "neovitae:hellfire_forge/master_node_upgrade_speed"
     ]
   }
 }

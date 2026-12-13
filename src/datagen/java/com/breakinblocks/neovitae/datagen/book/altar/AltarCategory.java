@@ -32,112 +32,112 @@ public class AltarCategory extends CategoryProvider {
         var bloodAltar = this.add(new AraVitaeEntry(this).generate('a'));
         var anima = this.add(new AnimaEntry(this).generate('b'));
         anima.withParent(this.parent(bloodAltar));
-        anima.withCondition(this.condition().entryViewedOnce(bloodAltar));
+        anima.withCondition(this.research().entryViewedOnce(bloodAltar));
         anima.hideWhileLocked(false);
 
         var slates = this.add(new SlatesEntry(this).generate('c'));
         slates.withParent(this.parent(bloodAltar));
-        slates.withCondition(this.condition().entryViewedOnce(bloodAltar));
+        slates.withCondition(this.research().entryViewedOnce(bloodAltar));
         slates.hideWhileLocked(false);
 
         var redstone = this.add(new RedstoneAutomationEntry(this).generate('d'));
         redstone.withParent(this.parent(bloodAltar));
-        redstone.withCondition(this.condition().entryViewedOnce(bloodAltar));
+        redstone.withCondition(this.research().entryViewedOnce(bloodAltar));
         redstone.hideWhileLocked(false);
 
         var vitaeLink = this.add(new VitaeLinkEntry(this).generate('w'));
         vitaeLink.withParent(this.parent(redstone));
-        vitaeLink.withCondition(this.condition().entryViewedOnce(redstone));
+        vitaeLink.withCondition(this.research().entryViewedOnce(redstone));
         vitaeLink.hideWhileLocked(false);
 
         var selfSacrifice = this.add(new SelfSacrificeRuneEntry(this).generate('e'));
         selfSacrifice.withParent(this.parent(bloodAltar));
-        selfSacrifice.withCondition(this.condition().entryViewedOnce(bloodAltar));
+        selfSacrifice.withCondition(this.research().entryViewedOnce(bloodAltar));
         selfSacrifice.hideWhileLocked(false);
 
         var sacrifice = this.add(new SacrificeRuneEntry(this).generate('f'));
         sacrifice.withParent(this.parent(bloodAltar));
-        sacrifice.withCondition(this.condition().entryViewedOnce(bloodAltar));
+        sacrifice.withCondition(this.research().entryViewedOnce(bloodAltar));
         sacrifice.hideWhileLocked(false);
 
         var orbRune = this.add(new OrbRuneEntry(this).generate('g'));
         orbRune.withParent(this.parent(anima));
-        orbRune.withCondition(this.condition().entryViewedOnce(anima));
+        orbRune.withCondition(this.research().entryViewedOnce(anima));
         orbRune.hideWhileLocked(false);
 
         var speed = this.add(new SpeedRuneEntry(this).generate('h'));
         speed.withParent(this.parent(bloodAltar));
-        speed.withCondition(this.condition().entryViewedOnce(bloodAltar));
+        speed.withCondition(this.research().entryViewedOnce(bloodAltar));
         speed.hideWhileLocked(false);
 
         var acceleration = this.add(new AccelerationRuneEntry(this).generate('i'));
         acceleration.withParent(this.parent(bloodAltar));
-        acceleration.withCondition(this.condition().entryViewedOnce(bloodAltar));
+        acceleration.withCondition(this.research().entryViewedOnce(bloodAltar));
         acceleration.hideWhileLocked(false);
 
         var charging = this.add(new ChargingRuneEntry(this).generate('j'));
         charging.withParent(this.parent(bloodAltar));
-        charging.withCondition(this.condition().entryViewedOnce(bloodAltar));
+        charging.withCondition(this.research().entryViewedOnce(bloodAltar));
         charging.hideWhileLocked(false);
 
         var dislocation = this.add(new DislocationRuneEntry(this).generate('k'));
         dislocation.withParent(this.parent(bloodAltar));
-        dislocation.withCondition(this.condition().entryViewedOnce(bloodAltar));
+        dislocation.withCondition(this.research().entryViewedOnce(bloodAltar));
         dislocation.hideWhileLocked(false);
 
         var capacity = this.add(new CapacityRuneEntry(this).generate('l'));
         capacity.withParent(this.parent(bloodAltar));
-        capacity.withCondition(this.condition().entryViewedOnce(bloodAltar));
+        capacity.withCondition(this.research().entryViewedOnce(bloodAltar));
         capacity.hideWhileLocked(false);
 
         var augCapacity = this.add(new AugCapacityRuneEntry(this).generate('m'));
         augCapacity.withParent(this.parent(capacity));
-        augCapacity.withCondition(this.condition().entryViewedOnce(capacity));
+        augCapacity.withCondition(this.research().entryViewedOnce(capacity));
         augCapacity.hideWhileLocked(false);
 
         var reinforcedOrb = this.add(new ReinforcedOrbRuneEntry(this).generate('n'));
         reinforcedOrb.withParent(this.parent(orbRune));
-        reinforcedOrb.withCondition(this.condition().entryViewedOnce(orbRune));
+        reinforcedOrb.withCondition(this.research().entryViewedOnce(orbRune));
         reinforcedOrb.hideWhileLocked(false);
 
         var reinforcedSpeed = this.add(new ReinforcedSpeedRuneEntry(this).generate('o'));
         reinforcedSpeed.withParent(this.parent(speed));
-        reinforcedSpeed.withCondition(this.condition().entryViewedOnce(speed));
+        reinforcedSpeed.withCondition(this.research().entryViewedOnce(speed));
         reinforcedSpeed.hideWhileLocked(false);
 
         var reinforcedAcceleration = this.add(new ReinforcedAccelerationRuneEntry(this).generate('p'));
         reinforcedAcceleration.withParent(this.parent(acceleration));
-        reinforcedAcceleration.withCondition(this.condition().entryViewedOnce(acceleration));
+        reinforcedAcceleration.withCondition(this.research().entryViewedOnce(acceleration));
         reinforcedAcceleration.hideWhileLocked(false);
 
         var reinforcedCharging = this.add(new ReinforcedChargingRuneEntry(this).generate('q'));
         reinforcedCharging.withParent(this.parent(charging));
-        reinforcedCharging.withCondition(this.condition().entryViewedOnce(charging));
+        reinforcedCharging.withCondition(this.research().entryViewedOnce(charging));
         reinforcedCharging.hideWhileLocked(false);
 
         var reinforcedDislocation = this.add(new ReinforcedDislocationRuneEntry(this).generate('r'));
         reinforcedDislocation.withParent(this.parent(dislocation));
-        reinforcedDislocation.withCondition(this.condition().entryViewedOnce(dislocation));
+        reinforcedDislocation.withCondition(this.research().entryViewedOnce(dislocation));
         reinforcedDislocation.hideWhileLocked(false);
 
         var reinforcedCapacity = this.add(new ReinforcedCapacityRuneEntry(this).generate('s'));
         reinforcedCapacity.withParent(this.parent(capacity));
-        reinforcedCapacity.withCondition(this.condition().entryViewedOnce(capacity));
+        reinforcedCapacity.withCondition(this.research().entryViewedOnce(capacity));
         reinforcedCapacity.hideWhileLocked(false);
 
         var reinforcedAugCapacity = this.add(new ReinforcedAugCapacityRuneEntry(this).generate('t'));
         reinforcedAugCapacity.withParent(this.parent(augCapacity));
-        reinforcedAugCapacity.withCondition(this.condition().entryViewedOnce(augCapacity));
+        reinforcedAugCapacity.withCondition(this.research().entryViewedOnce(augCapacity));
         reinforcedAugCapacity.hideWhileLocked(false);
 
         var reinforcedSelfSacrifice = this.add(new ReinforcedSelfSacrificeRuneEntry(this).generate('u'));
         reinforcedSelfSacrifice.withParent(this.parent(selfSacrifice));
-        reinforcedSelfSacrifice.withCondition(this.condition().entryViewedOnce(selfSacrifice));
+        reinforcedSelfSacrifice.withCondition(this.research().entryViewedOnce(selfSacrifice));
         reinforcedSelfSacrifice.hideWhileLocked(false);
 
         var reinforcedSacrifice = this.add(new ReinforcedSacrificeRuneEntry(this).generate('v'));
         reinforcedSacrifice.withParent(this.parent(sacrifice));
-        reinforcedSacrifice.withCondition(this.condition().entryViewedOnce(sacrifice));
+        reinforcedSacrifice.withCondition(this.research().entryViewedOnce(sacrifice));
         reinforcedSacrifice.hideWhileLocked(false);
     }
 

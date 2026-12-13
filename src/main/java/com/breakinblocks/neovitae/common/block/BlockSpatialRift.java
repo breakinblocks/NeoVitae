@@ -1,6 +1,5 @@
 package com.breakinblocks.neovitae.common.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.InsideBlockEffectApplier;
 import net.minecraft.world.entity.Entity;
@@ -25,13 +24,6 @@ import com.breakinblocks.neovitae.common.blockentity.SpatialRiftBlockEntity;
 import javax.annotation.Nullable;
 
 public class BlockSpatialRift extends BaseEntityBlock {
-
-    public static final MapCodec<BlockSpatialRift> CODEC = simpleCodec(BlockSpatialRift::new);
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     public BlockSpatialRift(BlockBehaviour.Properties props) {
         super(props

@@ -1,9 +1,8 @@
 package com.breakinblocks.neovitae.datagen.provider;
 
-import net.minecraft.advancements.criterion.ItemPredicate;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.advancements.Advancement;
+import net.minecraft.advancements.predicates.ItemPredicate;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.core.component.DataComponents;
@@ -51,6 +50,12 @@ import com.breakinblocks.neovitae.datagen.builder.recipe.FlaskRecipeBuilder;
 import com.breakinblocks.neovitae.datagen.builder.recipe.SentientDowngradeRecipeBuilder;
 import com.breakinblocks.neovitae.common.meteor.MeteorLayer;
 import com.breakinblocks.neovitae.common.effect.NVMobEffects;
+import com.breakinblocks.neovitae.common.recipe.AnointmentApplyRecipe;
+import com.breakinblocks.neovitae.common.recipe.ArcaneScribeDyeRecipe;
+import com.breakinblocks.neovitae.common.recipe.SigilColorResetRecipe;
+import com.breakinblocks.neovitae.common.recipe.SigilDyeRecipe;
+import com.breakinblocks.neovitae.common.recipe.SigilRainbowRecipe;
+import com.breakinblocks.neovitae.common.recipe.UpgradeTomeCombineRecipe;
 import net.minecraft.core.Holder;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffects;
@@ -58,7 +63,6 @@ import net.minecraft.world.level.block.Blocks;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.CompletableFuture;
 import net.minecraft.world.item.crafting.CookingBookCategory;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
@@ -67,7 +71,10 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.core.component.DataComponentPatch;
+import net.minecraft.data.recipes.SpecialRecipeBuilder;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.world.item.crafting.CraftingBookCategory;
 
 public class NVRecipeProvider extends RecipeProvider {
 
@@ -78,11 +85,11 @@ public class NVRecipeProvider extends RecipeProvider {
     private final HolderGetter<Fluid> fluids;
     private final HolderGetter<SentientUpgrade> sentientUpgrades;
 
-    protected NVRecipeProvider(HolderLookup.Provider registries, RecipeOutput output) {
-        super(registries, output);
-        this.items = registries.lookupOrThrow(Registries.ITEM);
-        this.fluids = registries.lookupOrThrow(Registries.FLUID);
-        this.sentientUpgrades = registries.lookupOrThrow(NVRegistries.Keys.SENTIENT_UPGRADES);
+    public NVRecipeProvider(BootstrapContext<Recipe<?>> recipes, BootstrapContext<Advancement> advancements) {
+        super(recipes, advancements);
+        this.items = recipes.lookup(Registries.ITEM);
+        this.fluids = recipes.lookup(Registries.FLUID);
+        this.sentientUpgrades = recipes.lookup(NVRegistries.Keys.SENTIENT_UPGRADES);
     }
 
     /** Wrap an Identifier as a recipe ResourceKey (the 26.1 save() contract). */
@@ -117,22 +124,16 @@ public class NVRecipeProvider extends RecipeProvider {
         addMeteorRecipes(output);
         addFlaskRecipes(output);
         addSentientDowngradeRecipes(output);
+        addSpecialRecipes(output);
     }
 
-    public static class Runner extends RecipeProvider.Runner {
-        public Runner(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
-            super(output, registries);
-        }
-
-        @Override
-        protected RecipeProvider createRecipeProvider(HolderLookup.Provider registries, RecipeOutput output) {
-            return new NVRecipeProvider(registries, output);
-        }
-
-        @Override
-        public String getName() {
-            return "NeoVitae Recipes";
-        }
+    private void addSpecialRecipes(RecipeOutput output) {
+        SpecialRecipeBuilder.special(AnointmentApplyRecipe::new).save(output, NeoVitae.MODID + ":anointment_apply");
+        SpecialRecipeBuilder.special(() -> new ArcaneScribeDyeRecipe(CraftingBookCategory.MISC)).save(output, NeoVitae.MODID + ":arcane_scribe_dye");
+        SpecialRecipeBuilder.special(() -> new SigilDyeRecipe(CraftingBookCategory.MISC)).save(output, NeoVitae.MODID + ":sigil_dye_blood_light");
+        SpecialRecipeBuilder.special(() -> new SigilRainbowRecipe(CraftingBookCategory.MISC)).save(output, NeoVitae.MODID + ":sigil_rainbow_blood_light");
+        SpecialRecipeBuilder.special(() -> new SigilColorResetRecipe(CraftingBookCategory.MISC)).save(output, NeoVitae.MODID + ":sigil_reset_blood_light");
+        SpecialRecipeBuilder.special(() -> new UpgradeTomeCombineRecipe(CraftingBookCategory.MISC)).save(output, NeoVitae.MODID + ":upgrade_tome_combine");
     }
 
     private void addVanillaCraftingRecipes(RecipeOutput output) {
@@ -3561,21 +3562,21 @@ public class NVRecipeProvider extends RecipeProvider {
         AthanorRecipeBuilder.build(NVTags.Items.HYDRATION)
                 .input(Ingredient.of(items.getOrThrow(ItemTags.WOOL)))
                 .fluidInput(Fluids.WATER, 200)
-                .guaranteedOutput(Items.WHITE_WOOL, 1)
+                .guaranteedOutput(Items.WOOL.white(), 1)
                 .save(output, rKey(NeoVitae.rl("wash_wool")));
 
         // Carpet washing (any colored carpet → white carpet)
         AthanorRecipeBuilder.build(NVTags.Items.HYDRATION)
                 .input(Ingredient.of(items.getOrThrow(ItemTags.WOOL_CARPETS)))
                 .fluidInput(Fluids.WATER, 200)
-                .guaranteedOutput(Items.WHITE_CARPET, 1)
+                .guaranteedOutput(Items.CARPET.white(), 1)
                 .save(output, rKey(NeoVitae.rl("wash_carpet")));
 
         // Bed washing (any colored bed → white bed)
         AthanorRecipeBuilder.build(NVTags.Items.HYDRATION)
                 .input(Ingredient.of(items.getOrThrow(ItemTags.BEDS)))
                 .fluidInput(Fluids.WATER, 200)
-                .guaranteedOutput(Items.WHITE_BED, 1)
+                .guaranteedOutput(Items.BED.white(), 1)
                 .save(output, rKey(NeoVitae.rl("wash_bed")));
 
         // Stained glass washing → clear glass
@@ -3594,99 +3595,99 @@ public class NVRecipeProvider extends RecipeProvider {
 
         // === CONCRETE SOLIDIFICATION RECIPES ===
         AthanorRecipeBuilder.build(NVTags.Items.HYDRATION)
-                .input(Ingredient.of(Items.WHITE_CONCRETE_POWDER))
+                .input(Ingredient.of(Items.CONCRETE_POWDER.white()))
                 .fluidInput(Fluids.WATER, 200)
-                .guaranteedOutput(Items.WHITE_CONCRETE, 1)
+                .guaranteedOutput(Items.CONCRETE.white(), 1)
                 .save(output, rKey(NeoVitae.rl("solidify_white_concrete")));
 
         AthanorRecipeBuilder.build(NVTags.Items.HYDRATION)
-                .input(Ingredient.of(Items.ORANGE_CONCRETE_POWDER))
+                .input(Ingredient.of(Items.CONCRETE_POWDER.orange()))
                 .fluidInput(Fluids.WATER, 200)
-                .guaranteedOutput(Items.ORANGE_CONCRETE, 1)
+                .guaranteedOutput(Items.CONCRETE.orange(), 1)
                 .save(output, rKey(NeoVitae.rl("solidify_orange_concrete")));
 
         AthanorRecipeBuilder.build(NVTags.Items.HYDRATION)
-                .input(Ingredient.of(Items.MAGENTA_CONCRETE_POWDER))
+                .input(Ingredient.of(Items.CONCRETE_POWDER.magenta()))
                 .fluidInput(Fluids.WATER, 200)
-                .guaranteedOutput(Items.MAGENTA_CONCRETE, 1)
+                .guaranteedOutput(Items.CONCRETE.magenta(), 1)
                 .save(output, rKey(NeoVitae.rl("solidify_magenta_concrete")));
 
         AthanorRecipeBuilder.build(NVTags.Items.HYDRATION)
-                .input(Ingredient.of(Items.LIGHT_BLUE_CONCRETE_POWDER))
+                .input(Ingredient.of(Items.CONCRETE_POWDER.lightBlue()))
                 .fluidInput(Fluids.WATER, 200)
-                .guaranteedOutput(Items.LIGHT_BLUE_CONCRETE, 1)
+                .guaranteedOutput(Items.CONCRETE.lightBlue(), 1)
                 .save(output, rKey(NeoVitae.rl("solidify_light_blue_concrete")));
 
         AthanorRecipeBuilder.build(NVTags.Items.HYDRATION)
-                .input(Ingredient.of(Items.YELLOW_CONCRETE_POWDER))
+                .input(Ingredient.of(Items.CONCRETE_POWDER.yellow()))
                 .fluidInput(Fluids.WATER, 200)
-                .guaranteedOutput(Items.YELLOW_CONCRETE, 1)
+                .guaranteedOutput(Items.CONCRETE.yellow(), 1)
                 .save(output, rKey(NeoVitae.rl("solidify_yellow_concrete")));
 
         AthanorRecipeBuilder.build(NVTags.Items.HYDRATION)
-                .input(Ingredient.of(Items.LIME_CONCRETE_POWDER))
+                .input(Ingredient.of(Items.CONCRETE_POWDER.lime()))
                 .fluidInput(Fluids.WATER, 200)
-                .guaranteedOutput(Items.LIME_CONCRETE, 1)
+                .guaranteedOutput(Items.CONCRETE.lime(), 1)
                 .save(output, rKey(NeoVitae.rl("solidify_lime_concrete")));
 
         AthanorRecipeBuilder.build(NVTags.Items.HYDRATION)
-                .input(Ingredient.of(Items.PINK_CONCRETE_POWDER))
+                .input(Ingredient.of(Items.CONCRETE_POWDER.pink()))
                 .fluidInput(Fluids.WATER, 200)
-                .guaranteedOutput(Items.PINK_CONCRETE, 1)
+                .guaranteedOutput(Items.CONCRETE.pink(), 1)
                 .save(output, rKey(NeoVitae.rl("solidify_pink_concrete")));
 
         AthanorRecipeBuilder.build(NVTags.Items.HYDRATION)
-                .input(Ingredient.of(Items.GRAY_CONCRETE_POWDER))
+                .input(Ingredient.of(Items.CONCRETE_POWDER.gray()))
                 .fluidInput(Fluids.WATER, 200)
-                .guaranteedOutput(Items.GRAY_CONCRETE, 1)
+                .guaranteedOutput(Items.CONCRETE.gray(), 1)
                 .save(output, rKey(NeoVitae.rl("solidify_gray_concrete")));
 
         AthanorRecipeBuilder.build(NVTags.Items.HYDRATION)
-                .input(Ingredient.of(Items.LIGHT_GRAY_CONCRETE_POWDER))
+                .input(Ingredient.of(Items.CONCRETE_POWDER.lightGray()))
                 .fluidInput(Fluids.WATER, 200)
-                .guaranteedOutput(Items.LIGHT_GRAY_CONCRETE, 1)
+                .guaranteedOutput(Items.CONCRETE.lightGray(), 1)
                 .save(output, rKey(NeoVitae.rl("solidify_light_gray_concrete")));
 
         AthanorRecipeBuilder.build(NVTags.Items.HYDRATION)
-                .input(Ingredient.of(Items.CYAN_CONCRETE_POWDER))
+                .input(Ingredient.of(Items.CONCRETE_POWDER.cyan()))
                 .fluidInput(Fluids.WATER, 200)
-                .guaranteedOutput(Items.CYAN_CONCRETE, 1)
+                .guaranteedOutput(Items.CONCRETE.cyan(), 1)
                 .save(output, rKey(NeoVitae.rl("solidify_cyan_concrete")));
 
         AthanorRecipeBuilder.build(NVTags.Items.HYDRATION)
-                .input(Ingredient.of(Items.PURPLE_CONCRETE_POWDER))
+                .input(Ingredient.of(Items.CONCRETE_POWDER.purple()))
                 .fluidInput(Fluids.WATER, 200)
-                .guaranteedOutput(Items.PURPLE_CONCRETE, 1)
+                .guaranteedOutput(Items.CONCRETE.purple(), 1)
                 .save(output, rKey(NeoVitae.rl("solidify_purple_concrete")));
 
         AthanorRecipeBuilder.build(NVTags.Items.HYDRATION)
-                .input(Ingredient.of(Items.BLUE_CONCRETE_POWDER))
+                .input(Ingredient.of(Items.CONCRETE_POWDER.blue()))
                 .fluidInput(Fluids.WATER, 200)
-                .guaranteedOutput(Items.BLUE_CONCRETE, 1)
+                .guaranteedOutput(Items.CONCRETE.blue(), 1)
                 .save(output, rKey(NeoVitae.rl("solidify_blue_concrete")));
 
         AthanorRecipeBuilder.build(NVTags.Items.HYDRATION)
-                .input(Ingredient.of(Items.BROWN_CONCRETE_POWDER))
+                .input(Ingredient.of(Items.CONCRETE_POWDER.brown()))
                 .fluidInput(Fluids.WATER, 200)
-                .guaranteedOutput(Items.BROWN_CONCRETE, 1)
+                .guaranteedOutput(Items.CONCRETE.brown(), 1)
                 .save(output, rKey(NeoVitae.rl("solidify_brown_concrete")));
 
         AthanorRecipeBuilder.build(NVTags.Items.HYDRATION)
-                .input(Ingredient.of(Items.GREEN_CONCRETE_POWDER))
+                .input(Ingredient.of(Items.CONCRETE_POWDER.green()))
                 .fluidInput(Fluids.WATER, 200)
-                .guaranteedOutput(Items.GREEN_CONCRETE, 1)
+                .guaranteedOutput(Items.CONCRETE.green(), 1)
                 .save(output, rKey(NeoVitae.rl("solidify_green_concrete")));
 
         AthanorRecipeBuilder.build(NVTags.Items.HYDRATION)
-                .input(Ingredient.of(Items.RED_CONCRETE_POWDER))
+                .input(Ingredient.of(Items.CONCRETE_POWDER.red()))
                 .fluidInput(Fluids.WATER, 200)
-                .guaranteedOutput(Items.RED_CONCRETE, 1)
+                .guaranteedOutput(Items.CONCRETE.red(), 1)
                 .save(output, rKey(NeoVitae.rl("solidify_red_concrete")));
 
         AthanorRecipeBuilder.build(NVTags.Items.HYDRATION)
-                .input(Ingredient.of(Items.BLACK_CONCRETE_POWDER))
+                .input(Ingredient.of(Items.CONCRETE_POWDER.black()))
                 .fluidInput(Fluids.WATER, 200)
-                .guaranteedOutput(Items.BLACK_CONCRETE, 1)
+                .guaranteedOutput(Items.CONCRETE.black(), 1)
                 .save(output, rKey(NeoVitae.rl("solidify_black_concrete")));
 
         // === MOSS SPREADING RECIPES ===
@@ -3741,78 +3742,78 @@ public class NVRecipeProvider extends RecipeProvider {
         // === COPPER OXIDATION RECIPES ===
         // Copper Block oxidation chain
         AthanorRecipeBuilder.build(NVTags.Items.HYDRATION)
-                .input(Ingredient.of(Items.COPPER_BLOCK))
+                .input(Ingredient.of(Items.COPPER_BLOCK.weathering().unaffected()))
                 .fluidInput(Fluids.WATER, 200)
-                .guaranteedOutput(Items.EXPOSED_COPPER, 1)
+                .guaranteedOutput(Items.COPPER_BLOCK.weathering().exposed(), 1)
                 .save(output, rKey(NeoVitae.rl("oxidize/copper_block_to_exposed_copper")));
 
         AthanorRecipeBuilder.build(NVTags.Items.HYDRATION)
-                .input(Ingredient.of(Items.EXPOSED_COPPER))
+                .input(Ingredient.of(Items.COPPER_BLOCK.weathering().exposed()))
                 .fluidInput(Fluids.WATER, 200)
-                .guaranteedOutput(Items.WEATHERED_COPPER, 1)
+                .guaranteedOutput(Items.COPPER_BLOCK.weathering().weathered(), 1)
                 .save(output, rKey(NeoVitae.rl("oxidize/exposed_copper_to_weathered_copper")));
 
         AthanorRecipeBuilder.build(NVTags.Items.HYDRATION)
-                .input(Ingredient.of(Items.WEATHERED_COPPER))
+                .input(Ingredient.of(Items.COPPER_BLOCK.weathering().weathered()))
                 .fluidInput(Fluids.WATER, 200)
-                .guaranteedOutput(Items.OXIDIZED_COPPER, 1)
+                .guaranteedOutput(Items.COPPER_BLOCK.weathering().oxidized(), 1)
                 .save(output, rKey(NeoVitae.rl("oxidize/weathered_copper_to_oxidized_copper")));
 
         // Cut Copper oxidation chain
         AthanorRecipeBuilder.build(NVTags.Items.HYDRATION)
-                .input(Ingredient.of(Items.CUT_COPPER))
+                .input(Ingredient.of(Items.CUT_COPPER.weathering().unaffected()))
                 .fluidInput(Fluids.WATER, 200)
-                .guaranteedOutput(Items.EXPOSED_CUT_COPPER, 1)
+                .guaranteedOutput(Items.CUT_COPPER.weathering().exposed(), 1)
                 .save(output, rKey(NeoVitae.rl("oxidize/cut_copper_to_exposed_cut_copper")));
 
         AthanorRecipeBuilder.build(NVTags.Items.HYDRATION)
-                .input(Ingredient.of(Items.EXPOSED_CUT_COPPER))
+                .input(Ingredient.of(Items.CUT_COPPER.weathering().exposed()))
                 .fluidInput(Fluids.WATER, 200)
-                .guaranteedOutput(Items.WEATHERED_CUT_COPPER, 1)
+                .guaranteedOutput(Items.CUT_COPPER.weathering().weathered(), 1)
                 .save(output, rKey(NeoVitae.rl("oxidize/exposed_cut_copper_to_weathered_cut_copper")));
 
         AthanorRecipeBuilder.build(NVTags.Items.HYDRATION)
-                .input(Ingredient.of(Items.WEATHERED_CUT_COPPER))
+                .input(Ingredient.of(Items.CUT_COPPER.weathering().weathered()))
                 .fluidInput(Fluids.WATER, 200)
-                .guaranteedOutput(Items.OXIDIZED_CUT_COPPER, 1)
+                .guaranteedOutput(Items.CUT_COPPER.weathering().oxidized(), 1)
                 .save(output, rKey(NeoVitae.rl("oxidize/weathered_cut_copper_to_oxidized_cut_copper")));
 
         // Cut Copper Stairs oxidation chain
         AthanorRecipeBuilder.build(NVTags.Items.HYDRATION)
-                .input(Ingredient.of(Items.CUT_COPPER_STAIRS))
+                .input(Ingredient.of(Items.CUT_COPPER_STAIRS.weathering().unaffected()))
                 .fluidInput(Fluids.WATER, 200)
-                .guaranteedOutput(Items.EXPOSED_CUT_COPPER_STAIRS, 1)
+                .guaranteedOutput(Items.CUT_COPPER_STAIRS.weathering().exposed(), 1)
                 .save(output, rKey(NeoVitae.rl("oxidize/cut_copper_stairs_to_exposed_cut_copper_stairs")));
 
         AthanorRecipeBuilder.build(NVTags.Items.HYDRATION)
-                .input(Ingredient.of(Items.EXPOSED_CUT_COPPER_STAIRS))
+                .input(Ingredient.of(Items.CUT_COPPER_STAIRS.weathering().exposed()))
                 .fluidInput(Fluids.WATER, 200)
-                .guaranteedOutput(Items.WEATHERED_CUT_COPPER_STAIRS, 1)
+                .guaranteedOutput(Items.CUT_COPPER_STAIRS.weathering().weathered(), 1)
                 .save(output, rKey(NeoVitae.rl("oxidize/exposed_cut_copper_stairs_to_weathered_cut_copper_stairs")));
 
         AthanorRecipeBuilder.build(NVTags.Items.HYDRATION)
-                .input(Ingredient.of(Items.WEATHERED_CUT_COPPER_STAIRS))
+                .input(Ingredient.of(Items.CUT_COPPER_STAIRS.weathering().weathered()))
                 .fluidInput(Fluids.WATER, 200)
-                .guaranteedOutput(Items.OXIDIZED_CUT_COPPER_STAIRS, 1)
+                .guaranteedOutput(Items.CUT_COPPER_STAIRS.weathering().oxidized(), 1)
                 .save(output, rKey(NeoVitae.rl("oxidize/weathered_cut_copper_stairs_to_oxidized_cut_copper_stairs")));
 
         // Cut Copper Slab oxidation chain
         AthanorRecipeBuilder.build(NVTags.Items.HYDRATION)
-                .input(Ingredient.of(Items.CUT_COPPER_SLAB))
+                .input(Ingredient.of(Items.CUT_COPPER_SLAB.weathering().unaffected()))
                 .fluidInput(Fluids.WATER, 200)
-                .guaranteedOutput(Items.EXPOSED_CUT_COPPER_SLAB, 1)
+                .guaranteedOutput(Items.CUT_COPPER_SLAB.weathering().exposed(), 1)
                 .save(output, rKey(NeoVitae.rl("oxidize/cut_copper_slab_to_exposed_cut_copper_slab")));
 
         AthanorRecipeBuilder.build(NVTags.Items.HYDRATION)
-                .input(Ingredient.of(Items.EXPOSED_CUT_COPPER_SLAB))
+                .input(Ingredient.of(Items.CUT_COPPER_SLAB.weathering().exposed()))
                 .fluidInput(Fluids.WATER, 200)
-                .guaranteedOutput(Items.WEATHERED_CUT_COPPER_SLAB, 1)
+                .guaranteedOutput(Items.CUT_COPPER_SLAB.weathering().weathered(), 1)
                 .save(output, rKey(NeoVitae.rl("oxidize/exposed_cut_copper_slab_to_weathered_cut_copper_slab")));
 
         AthanorRecipeBuilder.build(NVTags.Items.HYDRATION)
-                .input(Ingredient.of(Items.WEATHERED_CUT_COPPER_SLAB))
+                .input(Ingredient.of(Items.CUT_COPPER_SLAB.weathering().weathered()))
                 .fluidInput(Fluids.WATER, 200)
-                .guaranteedOutput(Items.OXIDIZED_CUT_COPPER_SLAB, 1)
+                .guaranteedOutput(Items.CUT_COPPER_SLAB.weathering().oxidized(), 1)
                 .save(output, rKey(NeoVitae.rl("oxidize/weathered_cut_copper_slab_to_oxidized_cut_copper_slab")));
 
         // === RUNE REVERSION RECIPES ===

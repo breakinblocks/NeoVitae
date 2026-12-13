@@ -23,6 +23,9 @@
     "id": "neovitae:sigil_frost"
   },
   "id": "neovitae:alchemy_arrays/sigil_ice",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.alchemy_arrays.sigil_ice.name",
   "parents": [
     {

@@ -45,6 +45,7 @@ import com.breakinblocks.neovitae.common.blockentity.MasterRitualStoneBlockEntit
 import com.breakinblocks.neovitae.common.datacomponent.NVDataComponents;
 import com.breakinblocks.neovitae.common.menu.RitualDivinerMenu;
 import com.breakinblocks.neovitae.ritual.*;
+import com.breakinblocks.neovitae.util.BufCollections;
 import com.breakinblocks.neovitae.util.helper.KeyboardHelper;
 
 import java.util.*;
@@ -186,7 +187,7 @@ public class ItemRitualDiviner extends Item {
                 Component.translatable("container.neovitae.ritual_diviner")
         ), buf -> {
             buf.writeEnum(hand);
-            buf.writeCollection(buildable, (b, rid) -> b.writeUtf(rid.toString()));
+            BufCollections.write(buf, buildable, (b, rid) -> b.writeUtf(rid.toString()));
         });
     }
 

@@ -1,7 +1,7 @@
 package com.breakinblocks.neovitae.common.attribute;
 
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.RangedAttribute;
 import net.neoforged.bus.api.IEventBus;
@@ -36,13 +36,13 @@ public class NVAttributes {
             () -> new RangedAttribute("attribute.neovitae.blood_shield", 0.0D, 0.0D, 100.0D).setSyncable(true));
 
     private static void addToPlayer(EntityAttributeModificationEvent event) {
-        event.add(EntityType.PLAYER, SELF_SACRIFICE_MULTIPLIER, 1);
-        event.add(EntityType.PLAYER, BONUS_SACRIFICE, 0);
-        event.add(EntityType.PLAYER, BONUS_SELF_SACRIFICE, 0);
-        event.add(EntityType.PLAYER, BONUS_SPIRITUS, 0);
-        event.add(EntityType.PLAYER, SIGIL_COST_REDUCTION, 0);
-        event.add(EntityType.PLAYER, BLOOD_SIPHON, 0);
-        event.add(EntityType.PLAYER, BLOOD_SHIELD, 0);
+        event.add(EntityTypes.PLAYER, SELF_SACRIFICE_MULTIPLIER, 1);
+        event.add(EntityTypes.PLAYER, BONUS_SACRIFICE, 0);
+        event.add(EntityTypes.PLAYER, BONUS_SELF_SACRIFICE, 0);
+        event.add(EntityTypes.PLAYER, BONUS_SPIRITUS, 0);
+        event.add(EntityTypes.PLAYER, SIGIL_COST_REDUCTION, 0);
+        event.add(EntityTypes.PLAYER, BLOOD_SIPHON, 0);
+        event.add(EntityTypes.PLAYER, BLOOD_SHIELD, 0);
     }
 
     public static void register(IEventBus modBus) {

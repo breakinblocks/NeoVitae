@@ -31,6 +31,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import net.minecraft.world.level.block.StructureBlock;
+import net.minecraft.world.level.block.entity.SignTextSlot;
 
 public class DungeonShowcaseCommand {
 
@@ -51,7 +52,7 @@ public class DungeonShowcaseCommand {
         // Start placement at a clean Y level on superflat
         BlockPos startPos = new BlockPos(origin.getX(), 4, origin.getZ());
 
-        StructureTemplateManager templateManager = level.getStructureManager();
+        StructureTemplateManager templateManager = level.getStructureTemplateManager();
         ResourceManager resourceManager = level.getServer().getResourceManager();
 
         // Find all structure NBT files under the neovitae namespace
@@ -180,14 +181,14 @@ public class DungeonShowcaseCommand {
         if (be instanceof SignBlockEntity sign) {
             // Split name into lines if needed
             String[] parts = name.split("/");
-            SignText text = sign.getFrontText();
+            SignText.Mutable text = sign.getText(SignTextSlot.FRONT).asMutable();
             if (parts.length >= 2) {
-                text = text.setMessage(0, Component.literal(parts[0]));
-                text = text.setMessage(1, Component.literal(parts[1]));
+                text.setLine(0, Component.literal(parts[0]));
+                text.setLine(1, Component.literal(parts[1]));
             } else {
-                text = text.setMessage(0, Component.literal(name));
+                text.setLine(0, Component.literal(name));
             }
-            sign.setText(text, true);
+            sign.setText(text.asImmutable(), SignTextSlot.FRONT);
             sign.setChanged();
         }
     }

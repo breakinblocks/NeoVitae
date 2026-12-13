@@ -30,11 +30,13 @@ import com.breakinblocks.neovitae.common.network.RoutingNodeSetFluidGhostPayload
 import com.breakinblocks.neovitae.common.network.RoutingNodeSetComponentsPayload;
 import com.breakinblocks.neovitae.common.network.RoutingNodeSetGhostPayload;
 import com.breakinblocks.neovitae.api.routing.ISpiritusExportNode;
+import com.breakinblocks.neovitae.client.widgets.DigitEditBox;
 import com.breakinblocks.neovitae.common.routing.FaceDirection;
 import com.breakinblocks.neovitae.common.routing.FilterMatchRules;
 import com.breakinblocks.neovitae.common.routing.FilterMode;
 import com.breakinblocks.neovitae.util.helper.KeyboardHelper;
 import com.breakinblocks.neovitae.util.helper.RenderHelper;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -43,7 +45,6 @@ import java.util.List;
 import java.util.Set;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import org.jetbrains.annotations.Nullable;
-import org.lwjgl.glfw.GLFW;
 
 public class RoutingNodeScreen extends AbstractContainerScreen<RoutingNodeMenu> {
     private static final Identifier BACKGROUND = NeoVitae.rl("textures/gui/routingnode.png");
@@ -156,10 +157,9 @@ public class RoutingNodeScreen extends AbstractContainerScreen<RoutingNodeMenu> 
         energyButton.visible = false;
         this.addRenderableWidget(energyButton);
 
-        energyRateBox = new EditBox(this.font, leftPos + ENERGY_BOX_X, topPos + ENERGY_BOX_Y,
+        energyRateBox = new DigitEditBox(this.font, leftPos + ENERGY_BOX_X, topPos + ENERGY_BOX_Y,
                 ENERGY_BOX_W, ENERGY_BOX_H, Component.translatable("gui.neovitae.routing.rate"));
         energyRateBox.setMaxLength(7);
-        energyRateBox.setFilter(str -> str.isEmpty() || str.chars().allMatch(Character::isDigit));
         lastSyncedEnergyRate = menu.getEnergyRate();
         energyRateBox.setValue(String.valueOf(lastSyncedEnergyRate));
         energyRateBox.visible = false;
@@ -468,8 +468,8 @@ public class RoutingNodeScreen extends AbstractContainerScreen<RoutingNodeMenu> 
         }
 
         List<PickerRow> components = new ArrayList<>();
-        for (var entry : ghost.getComponentsPatch().entrySet()) {
-            Identifier id = BuiltInRegistries.DATA_COMPONENT_TYPE.getKey(entry.getKey());
+        for (var type : ghost.getComponentsPatch().keySet()) {
+            Identifier id = BuiltInRegistries.DATA_COMPONENT_TYPE.getKey(type);
             if (id != null) {
                 components.add(new PickerRow(id, Component.literal(id.toString())));
             }
@@ -824,7 +824,7 @@ public class RoutingNodeScreen extends AbstractContainerScreen<RoutingNodeMenu> 
         if (componentPickerSlot >= 0) {
             return handleComponentPickerClick(event.x(), event.y());
         }
-        if (button == 1) {
+        if (button == InputConstants.MOUSE_BUTTON_RIGHT) {
             for (int i = 0; i < 6; i++) {
                 if (directionButtons[i].isHovered() && i != menu.getCurrentSlot()) {
                     if (menu.tile != null) {
@@ -845,7 +845,7 @@ public class RoutingNodeScreen extends AbstractContainerScreen<RoutingNodeMenu> 
             ItemStack carried = menu.getCarried();
 
             if (activeTab == Tab.ITEMS) {
-                if (button == 0) {
+                if (button == InputConstants.MOUSE_BUTTON_LEFT) {
                     if (!carried.isEmpty()) {
                         ClientPacketDistributor.sendToServer(new RoutingNodeSetGhostPayload(
                                 menu.tile.getBlockPos(),
@@ -855,7 +855,7 @@ public class RoutingNodeScreen extends AbstractContainerScreen<RoutingNodeMenu> 
                         menu.clicked(slotIdx, 0, ContainerInput.PICKUP, this.minecraft.player);
                     }
                     return true;
-                } else if (button == 1) {
+                } else if (button == InputConstants.MOUSE_BUTTON_RIGHT) {
                     ItemStack ghost = this.hoveredSlot.getItem();
                     if (KeyboardHelper.isShiftDown() && !ghost.isEmpty()) {
                         openComponentPicker(slotIdx, ghost);
@@ -870,7 +870,7 @@ public class RoutingNodeScreen extends AbstractContainerScreen<RoutingNodeMenu> 
                     return true;
                 }
             } else {
-                if (button == 0) {
+                if (button == InputConstants.MOUSE_BUTTON_LEFT) {
                     if (!carried.isEmpty()) {
                         FluidStack extracted = FluidUtil.getFirstStackContained(carried);
                         if (!extracted.isEmpty()) {
@@ -884,7 +884,7 @@ public class RoutingNodeScreen extends AbstractContainerScreen<RoutingNodeMenu> 
                         }
                     }
                     return true;
-                } else if (button == 1) {
+                } else if (button == InputConstants.MOUSE_BUTTON_RIGHT) {
                     ClientPacketDistributor.sendToServer(new RoutingNodeSetFluidGhostPayload(
                             menu.tile.getBlockPos(),
                             menu.absoluteSlot(slotIdx),
@@ -900,11 +900,11 @@ public class RoutingNodeScreen extends AbstractContainerScreen<RoutingNodeMenu> 
 
     @Override
     public boolean keyPressed(KeyEvent event) {
-        if (componentPickerSlot >= 0 && event.key() == GLFW.GLFW_KEY_ESCAPE) {
+        if (componentPickerSlot >= 0 && event.key() == InputConstants.KEY_ESCAPE) {
             componentPickerSlot = -1;
             return true;
         }
-        if ((event.key() == GLFW.GLFW_KEY_ENTER || event.key() == GLFW.GLFW_KEY_KP_ENTER)
+        if ((event.key() == InputConstants.KEY_RETURN || event.key() == InputConstants.KEY_NUMPADENTER)
                 && energyRateBox != null && energyRateBox.isFocused()) {
             commitEnergyRate();
             return true;

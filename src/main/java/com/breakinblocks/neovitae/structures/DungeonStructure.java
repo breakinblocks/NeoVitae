@@ -49,7 +49,7 @@ public class DungeonStructure {
             return false;
         }
 
-        StructureTemplateManager templateManager = world.getStructureManager();
+        StructureTemplateManager templateManager = world.getStructureTemplateManager();
         Optional<StructureTemplate> template = templateManager.get(resource);
 
         if (template.isEmpty()) {

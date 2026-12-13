@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:netherrack_to_sulfur"
+        "recipes": "neovitae:athanor/cutting_fluids/netherrack_to_sulfur"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -15,7 +15,7 @@
   ],
   "rewards": {
     "recipes": [
-      "neovitae:netherrack_to_sulfur"
+      "neovitae:athanor/cutting_fluids/netherrack_to_sulfur"
     ]
   }
 }

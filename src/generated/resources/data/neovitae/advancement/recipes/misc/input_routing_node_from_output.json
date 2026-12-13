@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:input_routing_node_from_output"
+        "recipes": "neovitae:input_routing_node_from_output"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

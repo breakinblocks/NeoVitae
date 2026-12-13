@@ -23,6 +23,9 @@
     "id": "minecraft:lead"
   },
   "id": "neovitae:rituals/ritual_containment",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.rituals.ritual_containment.name",
   "parents": [
     {

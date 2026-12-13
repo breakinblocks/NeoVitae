@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:mud_from_dirt"
+        "recipes": "neovitae:athanor/hydration/mud_from_dirt"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -15,7 +15,7 @@
   ],
   "rewards": {
     "recipes": [
-      "neovitae:mud_from_dirt"
+      "neovitae:athanor/hydration/mud_from_dirt"
     ]
   }
 }

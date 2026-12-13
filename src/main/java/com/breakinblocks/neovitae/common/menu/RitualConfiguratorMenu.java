@@ -16,6 +16,7 @@ import com.breakinblocks.neovitae.ritual.EnumQuarryMode;
 import com.breakinblocks.neovitae.common.datacomponent.SpiritusType;
 import com.breakinblocks.neovitae.common.item.ItemRitualReader;
 import com.breakinblocks.neovitae.ritual.EnumRitualReaderState;
+import com.breakinblocks.neovitae.util.BufCollections;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -55,7 +56,7 @@ public class RitualConfiguratorMenu extends AbstractContainerMenu {
         this.hand = buf.readEnum(InteractionHand.class);
         this.masterPos = buf.readBlockPos();
         this.ritualKey = buf.readUtf();
-        this.ranges = buf.readList(b -> new RangeInfo(b.readUtf(),
+        this.ranges = BufCollections.read(buf, b -> new RangeInfo(b.readUtf(),
                 b.readVarInt(), b.readVarInt(), b.readVarInt(),
                 b.readVarInt(), b.readVarInt(), b.readVarInt()));
         this.initialAspect = buf.readVarInt();
@@ -104,7 +105,7 @@ public class RitualConfiguratorMenu extends AbstractContainerMenu {
         buf.writeEnum(hand);
         buf.writeBlockPos(masterPos);
         buf.writeUtf(ritualKey);
-        buf.writeCollection(ranges, (b, r) -> {
+        BufCollections.write(buf, ranges, (b, r) -> {
             b.writeUtf(r.key());
             b.writeVarInt(r.sizeX());
             b.writeVarInt(r.sizeY());

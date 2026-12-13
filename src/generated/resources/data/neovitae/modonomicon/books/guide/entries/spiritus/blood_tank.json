@@ -23,6 +23,9 @@
     "id": "neovitae:blood_tank"
   },
   "id": "neovitae:spiritus/blood_tank",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.spiritus.blood_tank.name",
   "parents": [
     {

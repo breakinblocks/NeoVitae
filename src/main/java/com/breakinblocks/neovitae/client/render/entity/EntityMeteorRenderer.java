@@ -49,7 +49,7 @@ public class EntityMeteorRenderer extends EntityRenderer<EntityMeteor, EntityMet
         poseStack.pushPose();
         float scale = 2.0F;
         poseStack.scale(scale, scale, scale);
-        poseStack.mulPose(Axis.YP.rotationDegrees(state.rotationDegrees));
+        poseStack.rotate(Axis.YP.rotationDegrees(state.rotationDegrees));
 
         int light = state.lightCoords;
 

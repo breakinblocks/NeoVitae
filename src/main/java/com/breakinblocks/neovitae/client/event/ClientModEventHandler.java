@@ -20,7 +20,6 @@ import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.minecraft.client.KeyMapping;
 import com.mojang.blaze3d.platform.InputConstants;
-import org.lwjgl.glfw.GLFW;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.event.RegisterSpecialModelRendererEvent;
 import com.breakinblocks.neovitae.client.render.NVFluidClientExtensions;
@@ -215,19 +214,19 @@ public class ClientModEventHandler {
 
     public static final KeyMapping.Category HUD_CATEGORY = KeyMapping.Category.register(NeoVitae.rl("neovitae"));
     public static final KeyMapping OPEN_HUD_EDIT = new KeyMapping(
-            "key.neovitae.edit_hud", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_H, HUD_CATEGORY);
+            "key.neovitae.edit_hud", InputConstants.Type.KEYBOARD, InputConstants.KEY_H, HUD_CATEGORY);
 
     public static final KeyMapping LEX_BEAM = new KeyMapping(
-            "key.neovitae.lex_beam", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, HUD_CATEGORY);
+            "key.neovitae.lex_beam", InputConstants.Type.KEYBOARD, InputConstants.UNKNOWN.getValue(), HUD_CATEGORY);
 
     public static final KeyMapping BLOOD_SHIELD = new KeyMapping(
-            "key.neovitae.blood_shield", InputConstants.Type.MOUSE, GLFW.GLFW_MOUSE_BUTTON_RIGHT, HUD_CATEGORY);
+            "key.neovitae.blood_shield", InputConstants.Type.MOUSE, InputConstants.MOUSE_BUTTON_RIGHT, HUD_CATEGORY);
 
     public static final KeyMapping LEX_MODE = new KeyMapping(
-            "key.neovitae.lex_mode", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_PERIOD, HUD_CATEGORY);
+            "key.neovitae.lex_mode", InputConstants.Type.KEYBOARD, InputConstants.KEY_PERIOD, HUD_CATEGORY);
 
     public static final KeyMapping OPEN_GUIDE = new KeyMapping(
-            "key.neovitae.open_guide", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, HUD_CATEGORY);
+            "key.neovitae.open_guide", InputConstants.Type.KEYBOARD, InputConstants.UNKNOWN.getValue(), HUD_CATEGORY);
 
     @SubscribeEvent
     public static void onRegisterKeyMappings(RegisterKeyMappingsEvent event) {

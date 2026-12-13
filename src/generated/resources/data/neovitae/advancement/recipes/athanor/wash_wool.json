@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:wash_wool"
+        "recipes": "neovitae:athanor/hydration/wash_wool"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -15,7 +15,7 @@
   ],
   "rewards": {
     "recipes": [
-      "neovitae:wash_wool"
+      "neovitae:athanor/hydration/wash_wool"
     ]
   }
 }

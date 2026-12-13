@@ -95,12 +95,12 @@ public class AlchemyArrayRenderer implements BlockEntityRenderer<AlchemyArrayBlo
                 case WEST -> 270;
                 default -> 0;
             };
-            poseStack.mulPose(Axis.YP.rotationDegrees(angle));
+            poseStack.rotate(Axis.YP.rotationDegrees(angle));
         }
 
         if (s.active) {
             float time = s.animationTicks * 0.5f;
-            poseStack.mulPose(Axis.YP.rotationDegrees(time % 360));
+            poseStack.rotate(Axis.YP.rotationDegrees(time % 360));
         }
 
         poseStack.translate(-0.5, 0, -0.5);

@@ -1,0 +1,7 @@
+{
+  "type": "neovitae:smelting",
+  "condition": {
+    "type": "minecraft:match_tool",
+    "predicate": {}
+  }
+}

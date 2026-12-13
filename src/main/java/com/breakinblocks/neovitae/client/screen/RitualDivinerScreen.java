@@ -1,5 +1,6 @@
 package com.breakinblocks.neovitae.client.screen;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -135,7 +136,7 @@ public class RitualDivinerScreen extends AbstractContainerScreen<RitualDivinerMe
 
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean dragging) {
-        if (event.button() == 0) {
+        if (event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
             double mouseX = event.x();
             double mouseY = event.y();
             int listTop = topPos + TITLE_HEIGHT;

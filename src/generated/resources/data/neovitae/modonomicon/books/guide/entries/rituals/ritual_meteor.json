@@ -23,6 +23,9 @@
     "id": "minecraft:fire_charge"
   },
   "id": "neovitae:rituals/ritual_meteor",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.rituals.ritual_meteor.name",
   "parents": [
     {

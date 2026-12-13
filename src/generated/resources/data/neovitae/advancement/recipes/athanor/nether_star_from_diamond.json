@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:nether_star_from_diamond"
+        "recipes": "neovitae:athanor/resonator/nether_star_from_diamond"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -15,7 +15,7 @@
   ],
   "rewards": {
     "recipes": [
-      "neovitae:nether_star_from_diamond"
+      "neovitae:athanor/resonator/nether_star_from_diamond"
     ]
   }
 }

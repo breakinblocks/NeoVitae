@@ -117,7 +117,7 @@ public class AraVitaeRenderer extends GeoBlockRenderer<AraVitaeTile, AraVitaeRen
         // rotate manually based on the block's FACING using direct Y-axis yaw.
         Direction facing = info.getOrDefaultGeckolibData(
                 GeoBlockRenderer.DIRECTION_FACING, Direction.NORTH);
-        poseStack.mulPose(Axis.YP.rotationDegrees(facing.toYRot()));
+        poseStack.rotate(Axis.YP.rotationDegrees(facing.toYRot()));
     }
 
     @Override
@@ -211,7 +211,7 @@ public class AraVitaeRenderer extends GeoBlockRenderer<AraVitaeTile, AraVitaeRen
         if (!s.hasInput) return;
         poseStack.pushPose();
         poseStack.translate(0.5, 1, 0.5);
-        poseStack.mulPose(Axis.YP.rotationDegrees(s.itemRotation));
+        poseStack.rotate(Axis.YP.rotationDegrees(s.itemRotation));
         poseStack.scale(0.5F, 0.5F, 0.5F);
         s.inputItem.submit(poseStack, collector, s.lightCoords, OverlayTexture.NO_OVERLAY, 0);
         poseStack.popPose();
@@ -222,7 +222,7 @@ public class AraVitaeRenderer extends GeoBlockRenderer<AraVitaeTile, AraVitaeRen
 
         poseStack.pushPose();
         poseStack.translate(0.5, 0.01, 0.5);
-        poseStack.mulPose(Axis.YP.rotationDegrees(-rotation));
+        poseStack.rotate(Axis.YP.rotationDegrees(-rotation));
 
         final float half = 1.682f;
         final int packedOverlay = OverlayTexture.NO_OVERLAY;
@@ -282,7 +282,7 @@ public class AraVitaeRenderer extends GeoBlockRenderer<AraVitaeTile, AraVitaeRen
 
         poseStack.pushPose();
         poseStack.translate(cap.getX() + 0.5, cap.getY() + 1.0 + 0.01 + height, cap.getZ() + 0.5);
-        poseStack.mulPose(Axis.YP.rotationDegrees(rotation));
+        poseStack.rotate(Axis.YP.rotationDegrees(rotation));
         poseStack.scale(pulse, 1f, pulse);
         poseStack.translate(-0.5, 0, -0.5);
 

@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:oxidize/cut_copper_slab_to_exposed_cut_copper_slab"
+        "recipes": "neovitae:athanor/hydration/oxidize/cut_copper_slab_to_exposed_cut_copper_slab"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -15,7 +15,7 @@
   ],
   "rewards": {
     "recipes": [
-      "neovitae:oxidize/cut_copper_slab_to_exposed_cut_copper_slab"
+      "neovitae:athanor/hydration/oxidize/cut_copper_slab_to_exposed_cut_copper_slab"
     ]
   }
 }

@@ -14,6 +14,9 @@
     "id": "neovitae:dungeon_ore"
   },
   "id": "neovitae:dungeons/demonite",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.dungeons.demonite.name",
   "sort_number": 4,
   "x": -7,

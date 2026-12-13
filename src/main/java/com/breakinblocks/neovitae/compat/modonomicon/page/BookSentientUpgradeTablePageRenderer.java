@@ -22,7 +22,7 @@ public class BookSentientUpgradeTablePageRenderer extends BookPageRenderer<BookS
         }
 
         if (!this.page.getText().isEmpty()) {
-            this.renderBookTextHolder(guiGraphics, this.page.getText(), 0, y, BookEntryScreen.PAGE_WIDTH);
+            this.renderBookTextHolder(guiGraphics, this.page.getText(), 0, y, BookEntryScreen.PAGE_WIDTH, this.getAvailablePageHeight() - y);
         }
     }
 

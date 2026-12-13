@@ -1,8 +1,0 @@
-{
-    "parent": "block/orientable",
-    "textures": {
-        "top": "neovitae:block/dungeon/dungeon_polished",
-        "front": "neovitae:block/dungeon/dungeon_spike_trap",
-        "side": "neovitae:block/dungeon/dungeon_polished"
-    }
-}

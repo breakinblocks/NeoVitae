@@ -138,7 +138,7 @@ public class NeoVitae {
 
         CuriosCompat.init(modBus);
 
-        container.registerConfig(ModConfig.Type.SERVER, SERVER_CONFIG_SPEC);
+        container.registerConfig(ModConfig.Type.SYNCED, SERVER_CONFIG_SPEC);
         container.registerConfig(ModConfig.Type.CLIENT, CLIENT_CONFIG_SPEC);
 
         modBus.addListener(this::commonSetup);

@@ -23,6 +23,9 @@
     "id": "minecraft:ender_eye"
   },
   "id": "neovitae:alchemy_arrays/ender_sever_array",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.alchemy_arrays.ender_sever_array.name",
   "parents": [
     {

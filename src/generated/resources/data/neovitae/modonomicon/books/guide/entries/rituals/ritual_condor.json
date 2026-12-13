@@ -23,6 +23,9 @@
     "id": "minecraft:feather"
   },
   "id": "neovitae:rituals/ritual_condor",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.rituals.ritual_condor.name",
   "parents": [
     {

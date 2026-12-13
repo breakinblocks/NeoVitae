@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:dungeon/dungeon_stone_stairs"
+        "recipes": "neovitae:dungeon/dungeon_stone_stairs"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

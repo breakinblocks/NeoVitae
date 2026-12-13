@@ -5,7 +5,6 @@
 
 package com.breakinblocks.neovitae.common.block.dungeon;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -33,7 +32,6 @@ import com.breakinblocks.neovitae.common.blockentity.NVTiles;
 import com.breakinblocks.neovitae.common.menu.AlternatorMenu;
 
 public class BlockAlternator extends BaseEntityBlock {
-    public static final MapCodec<BlockAlternator> CODEC = simpleCodec(BlockAlternator::new);
 
     public static final BooleanProperty ACTIVE = BooleanProperty.create("active");
     public static final BooleanProperty RUNNING = BooleanProperty.create("running");
@@ -41,11 +39,6 @@ public class BlockAlternator extends BaseEntityBlock {
     public BlockAlternator(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(ACTIVE, false).setValue(RUNNING, false));
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Override

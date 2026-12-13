@@ -7,6 +7,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.Containers;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -200,7 +201,7 @@ public class AlchemyArrayEffectMiner extends AlchemyArrayEffect {
         if (tool.isEmpty()) return false;
         ItemStack removed = swapTool(ItemStack.EMPTY);
         if (!player.getInventory().add(removed)) {
-            player.drop(removed, false);
+            player.drop(removed, false, Prediction.SERVER_ONLY);
         }
         player.sendOverlayMessage(Component.translatable("chat.neovitae.miner_array.removed", removed.getHoverName()));
         tile.setChanged();

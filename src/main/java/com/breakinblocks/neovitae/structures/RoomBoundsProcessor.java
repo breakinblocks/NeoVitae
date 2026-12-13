@@ -1,17 +1,18 @@
 package com.breakinblocks.neovitae.structures;
 
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.levelgen.structure.templatesystem.BlockRotProcessor;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import com.breakinblocks.neovitae.api.ritual.AreaDescriptor;
 
 import javax.annotation.Nullable;
 import java.util.List;
 
-public class RoomBoundsProcessor extends StructureProcessor {
+public class RoomBoundsProcessor implements StructureProcessor {
 
     private final List<AreaDescriptor> bounds;
 
@@ -51,7 +52,7 @@ public class RoomBoundsProcessor extends StructureProcessor {
     }
 
     @Override
-    protected StructureProcessorType<?> getType() {
-        return StructureProcessorType.BLOCK_ROT;
+    public MapCodec<? extends StructureProcessor> codec() {
+        return BlockRotProcessor.MAP_CODEC;
     }
 }

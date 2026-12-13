@@ -25,16 +25,6 @@ public class LivingEntityMixin {
                 && SentientHelper.has(player, SentientEffectComponents.LAVA_STRIDER.get());
     }
 
-    // This branch does not dispatch LivingBreatheEvent from the vanilla air-supply path.
-    @Inject(method = "decreaseAirSupply", at = @At("HEAD"), cancellable = true)
-    private void neovitae$gills(int air, CallbackInfoReturnable<Integer> cir) {
-        if ((Object) this instanceof Player player && player.isUnderWater()
-                && SentientHelper.hasFullSet(player)
-                && SentientHelper.has(player, SentientEffectComponents.GILLS.get())) {
-            cir.setReturnValue(Math.min(air + 4, player.getMaxAirSupply()));
-        }
-    }
-
     @Inject(method = "canStandOnFluid", at = @At("RETURN"), cancellable = true)
     private void neovitae$lavaStrider(FluidState fluid, CallbackInfoReturnable<Boolean> cir) {
         if (!cir.getReturnValue() && fluid.is(FluidTags.LAVA) && neovitae$canWalkOnLava()) {

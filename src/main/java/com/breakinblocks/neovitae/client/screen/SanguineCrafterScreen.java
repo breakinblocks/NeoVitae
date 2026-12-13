@@ -1,5 +1,6 @@
 package com.breakinblocks.neovitae.client.screen;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Tooltip;
@@ -185,7 +186,7 @@ public class SanguineCrafterScreen extends AbstractContainerScreen<SanguineCraft
         if (sidePanel.mouseClicked(event)) {
             return true;
         }
-        if (event.button() == 1 && limitButton.isMouseOver(event.x(), event.y())) {
+        if (event.button() == InputConstants.MOUSE_BUTTON_RIGHT && limitButton.isMouseOver(event.x(), event.y())) {
             menu.tile.setOutputLimit(0);
             sendSetting(SanguineCrafterSettingPayload.LIMIT, 0);
             return true;

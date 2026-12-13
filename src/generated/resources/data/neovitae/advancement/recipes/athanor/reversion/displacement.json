@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:reversion/displacement"
+        "recipes": "neovitae:athanor/reverter/reversion/displacement"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -15,7 +15,7 @@
   ],
   "rewards": {
     "recipes": [
-      "neovitae:reversion/displacement"
+      "neovitae:athanor/reverter/reversion/displacement"
     ]
   }
 }

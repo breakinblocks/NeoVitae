@@ -3,9 +3,10 @@ package com.breakinblocks.neovitae.common.alchemyarray;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.Containers;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.monster.EnderMan;
+import net.minecraft.world.entity.monster.Enderman;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -84,7 +85,7 @@ public class AlchemyArrayEffectVortex extends AlchemyArrayEffect {
                 if (p.getOffhandItem().getItem() instanceof BloodOrbItem) continue;
             }
 
-            if (entity instanceof EnderMan) {
+            if (entity instanceof Enderman) {
                 teleportSuppression.put(entity.getUUID(), level.getGameTime() + TELEPORT_SUPPRESS_TICKS);
             }
 
@@ -94,9 +95,9 @@ public class AlchemyArrayEffectVortex extends AlchemyArrayEffect {
 
             Vec3 pull = dir.normalize().scale(PULL_SPEED);
             entity.setDeltaMovement(pull);
-            entity.hurtMarked = true;
+            entity.syncVelocity = true;
             if (entity instanceof Player player) {
-                player.hurtMarked = true;
+                player.syncVelocity = true;
             }
         }
 
@@ -111,7 +112,7 @@ public class AlchemyArrayEffectVortex extends AlchemyArrayEffect {
         ignorePlayers = false;
         ItemStack tabula = new ItemStack(NVItems.TABULA_RASA.get());
         if (!player.getInventory().add(tabula)) {
-            player.drop(tabula, false);
+            player.drop(tabula, false, Prediction.SERVER_ONLY);
         }
         player.sendOverlayMessage(Component.translatable("chat.neovitae.vortex_array.tabula_removed"));
         tile.setChanged();

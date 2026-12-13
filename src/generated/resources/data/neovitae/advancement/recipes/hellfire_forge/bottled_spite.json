@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:bottled_spite"
+        "recipes": "neovitae:hellfire_forge/bottled_spite"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "neovitae:bottled_spite"
+      "neovitae:hellfire_forge/bottled_spite"
     ]
   }
 }

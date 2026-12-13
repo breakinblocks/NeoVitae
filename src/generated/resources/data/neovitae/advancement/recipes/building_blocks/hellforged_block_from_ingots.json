@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:hellforged_block_from_ingots"
+        "recipes": "neovitae:hellforged_block_from_ingots"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

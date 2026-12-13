@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:tipped_throwing_dagger"
+        "recipes": "neovitae:athanor_potion/lingering_flask/tipped_throwing_dagger"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -15,7 +15,7 @@
   ],
   "rewards": {
     "recipes": [
-      "neovitae:tipped_throwing_dagger"
+      "neovitae:athanor_potion/lingering_flask/tipped_throwing_dagger"
     ]
   }
 }

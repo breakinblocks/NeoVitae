@@ -5,7 +5,6 @@
 
 package com.breakinblocks.neovitae.common.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
@@ -24,15 +23,8 @@ import javax.annotation.Nullable;
 
 public class BlockMasterRoutingNode extends BlockRoutingNode {
 
-    public static final MapCodec<BlockMasterRoutingNode> CODEC = simpleCodec(BlockMasterRoutingNode::new);
-
     public BlockMasterRoutingNode(Properties properties) {
         super(properties);
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Nullable

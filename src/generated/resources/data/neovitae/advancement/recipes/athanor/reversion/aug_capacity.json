@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:reversion/aug_capacity"
+        "recipes": "neovitae:athanor/reverter/reversion/aug_capacity"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -15,7 +15,7 @@
   ],
   "rewards": {
     "recipes": [
-      "neovitae:reversion/aug_capacity"
+      "neovitae:athanor/reverter/reversion/aug_capacity"
     ]
   }
 }

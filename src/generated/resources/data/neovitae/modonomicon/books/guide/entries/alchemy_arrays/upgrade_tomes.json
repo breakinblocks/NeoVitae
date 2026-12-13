@@ -23,6 +23,9 @@
     "id": "neovitae:upgrade_tome"
   },
   "id": "neovitae:alchemy_arrays/upgrade_tomes",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.alchemy_arrays.upgrade_tomes.name",
   "parents": [
     {

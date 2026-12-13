@@ -1,6 +1,5 @@
 package com.breakinblocks.neovitae.common.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.core.Direction;
@@ -43,8 +42,6 @@ import net.minecraft.world.level.ScheduledTickAccess;
 
 public class BloodLightBlock extends BaseEntityBlock implements SimpleWaterloggedBlock {
 
-    public static final MapCodec<BloodLightBlock> CODEC = simpleCodec(BloodLightBlock::new);
-
     public static final IntegerProperty BRIGHTNESS = IntegerProperty.create("brightness", 1, 15);
     public static final BooleanProperty POWERED = BooleanProperty.create("powered");
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
@@ -72,11 +69,6 @@ public class BloodLightBlock extends BaseEntityBlock implements SimpleWaterlogge
             return state.getValue(BRIGHTNESS);
         }
         return 0;
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Override

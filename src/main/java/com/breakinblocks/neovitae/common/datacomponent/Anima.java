@@ -121,7 +121,7 @@ public class Anima implements IAnima {
         if (PlayerHelper.isFakePlayer(user)) return false;
 
         int dmg = Math.ceilDiv((int) syphon, 100);
-        user.invulnerableTime = 0;
+        user.setInvulnerableTime(0);
         Level level = user.level();
         user.hurtServer((ServerLevel) user.level(), level.damageSources().source(NVDamageSources.SACRIFICE, user), dmg);
         return true;

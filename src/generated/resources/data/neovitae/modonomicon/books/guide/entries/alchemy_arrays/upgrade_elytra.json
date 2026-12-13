@@ -23,6 +23,9 @@
     "id": "minecraft:elytra"
   },
   "id": "neovitae:alchemy_arrays/upgrade_elytra",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.alchemy_arrays.upgrade_elytra.name",
   "parents": [
     {

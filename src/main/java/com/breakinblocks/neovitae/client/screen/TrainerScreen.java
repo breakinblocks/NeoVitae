@@ -1,5 +1,6 @@
 package com.breakinblocks.neovitae.client.screen;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -150,7 +151,7 @@ public class TrainerScreen extends AbstractContainerScreen<TrainerMenu> {
     public boolean mouseClicked(MouseButtonEvent event, boolean dragging) {
         double mouseX = event.x();
         double mouseY = event.y();
-        if (event.button() == 0) {
+        if (event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
             int sx = stepperX();
             for (int row = 0; row < VISIBLE_ROWS && scroll + row < upgrades.size(); row++) {
                 int y = listTop() + row * ROW_HEIGHT;

@@ -23,6 +23,9 @@
     "id": "neovitae:hollow_gut"
   },
   "id": "neovitae:alchemy_arrays/downgrade_hollow_hunger",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.alchemy_arrays.downgrade_hollow_hunger.name",
   "parents": [
     {

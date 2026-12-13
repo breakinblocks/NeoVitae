@@ -23,6 +23,9 @@
     "id": "minecraft:redstone"
   },
   "id": "neovitae:altar/redstone_automation",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.altar.redstone_automation.name",
   "parents": [
     {

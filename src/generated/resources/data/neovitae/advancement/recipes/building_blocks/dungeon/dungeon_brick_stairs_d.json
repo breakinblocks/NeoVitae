@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:dungeon/dungeon_brick_stairs_d"
+        "recipes": "neovitae:dungeon/dungeon_brick_stairs_d"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

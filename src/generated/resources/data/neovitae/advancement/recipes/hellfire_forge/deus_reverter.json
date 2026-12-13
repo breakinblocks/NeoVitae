@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:deus_reverter"
+        "recipes": "neovitae:hellfire_forge/deus_reverter"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "neovitae:deus_reverter"
+      "neovitae:hellfire_forge/deus_reverter"
     ]
   }
 }

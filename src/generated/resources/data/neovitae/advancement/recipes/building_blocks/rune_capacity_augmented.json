@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:rune_capacity_augmented"
+        "recipes": "neovitae:rune_capacity_augmented"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

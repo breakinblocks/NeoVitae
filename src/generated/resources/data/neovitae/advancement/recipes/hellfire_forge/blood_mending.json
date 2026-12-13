@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:blood_mending"
+        "recipes": "neovitae:hellfire_forge/blood_mending"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "neovitae:blood_mending"
+      "neovitae:hellfire_forge/blood_mending"
     ]
   }
 }

@@ -3,7 +3,6 @@ package com.breakinblocks.neovitae.client.event;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -14,7 +13,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent;
 import org.joml.Matrix4f;
 import com.breakinblocks.neovitae.NeoVitae;
 import com.breakinblocks.neovitae.client.render.NVRenderTypes;
@@ -37,7 +36,7 @@ public final class AlternatorLinkOverlayHandler {
     private AlternatorLinkOverlayHandler() {}
 
     @SubscribeEvent
-    public static void onRenderLevel(RenderLevelStageEvent.AfterTranslucentParticles event) {
+    public static void onRenderLevel(SubmitCustomGeometryEvent event) {
         Minecraft mc = Minecraft.getInstance();
         Player player = mc.player;
         if (player == null || mc.level == null) return;
@@ -62,25 +61,21 @@ public final class AlternatorLinkOverlayHandler {
 
         Vec3 cameraPos = event.getLevelRenderState().cameraRenderState.pos;
         PoseStack poseStack = event.getPoseStack();
-        MultiBufferSource.BufferSource bufferSource = mc.renderBuffers().bufferSource();
-        VertexConsumer lines = bufferSource.getBuffer(NVRenderTypes.LINES_SEE_THROUGH);
-
         poseStack.pushPose();
         poseStack.translate(-cameraPos.x, -cameraPos.y, -cameraPos.z);
-        Matrix4f matrix = poseStack.last().pose();
-
-        for (DungeonAlternatorBlockEntity alternator : targets) {
-            BlockPos sourcePos = alternator.getBlockPos();
-            RitualBoxRenderer.drawLineBox(matrix, lines, new AABB(sourcePos).inflate(0.004), RED, GREEN, BLUE, ALPHA);
-            Vec3 sourceCenter = Vec3.atCenterOf(sourcePos);
-            for (BlockPos receiver : alternator.getReceivers()) {
-                RitualBoxRenderer.drawLineBox(matrix, lines, new AABB(receiver).inflate(0.004), RED, GREEN, BLUE, ALPHA);
-                drawLine(matrix, lines, sourceCenter, Vec3.atCenterOf(receiver));
+        event.getSubmitNodeCollector().submitCustomGeometry(poseStack, NVRenderTypes.LINES_SEE_THROUGH, (pose, lines) -> {
+            Matrix4f matrix = pose.pose();
+            for (DungeonAlternatorBlockEntity alternator : targets) {
+                BlockPos sourcePos = alternator.getBlockPos();
+                RitualBoxRenderer.drawLineBox(matrix, lines, new AABB(sourcePos).inflate(0.004), RED, GREEN, BLUE, ALPHA);
+                Vec3 sourceCenter = Vec3.atCenterOf(sourcePos);
+                for (BlockPos receiver : alternator.getReceivers()) {
+                    RitualBoxRenderer.drawLineBox(matrix, lines, new AABB(receiver).inflate(0.004), RED, GREEN, BLUE, ALPHA);
+                    drawLine(matrix, lines, sourceCenter, Vec3.atCenterOf(receiver));
+                }
             }
-        }
-
+        });
         poseStack.popPose();
-        bufferSource.endBatch(NVRenderTypes.LINES_SEE_THROUGH);
     }
 
     private static void drawLine(Matrix4f matrix, VertexConsumer consumer, Vec3 from, Vec3 to) {

@@ -23,6 +23,9 @@
     "id": "minecraft:arrow"
   },
   "id": "neovitae:alchemy_arrays/downgrade_storm_trooper",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.alchemy_arrays.downgrade_storm_trooper.name",
   "parents": [
     {

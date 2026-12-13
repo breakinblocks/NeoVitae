@@ -23,6 +23,9 @@
     "id": "neovitae:lex_vitae"
   },
   "id": "neovitae:spiritus/lex_vitae",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.spiritus.lex_vitae.name",
   "parents": [
     {

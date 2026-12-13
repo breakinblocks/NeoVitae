@@ -3,6 +3,7 @@ package com.breakinblocks.neovitae.common.block;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.util.Prediction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -102,7 +103,7 @@ public class OrbFillingLinkBlock extends Block implements EntityBlock {
         }
         if (!held.isEmpty()) {
             if (!level.isClientSide()) {
-                player.getInventory().placeItemBackInInventory(held.copy());
+                player.getInventory().placeItemBackInInventory(held.copy(), Prediction.SERVER_ONLY);
                 be.inv.setStackInSlot(OrbFillingLinkBlockEntity.ORB_SLOT, ItemStack.EMPTY);
             }
             return InteractionResult.SUCCESS;

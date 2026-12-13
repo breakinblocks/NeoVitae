@@ -23,6 +23,9 @@
     "id": "minecraft:feather"
   },
   "id": "neovitae:alchemy_arrays/upgrade_soft_fall",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.alchemy_arrays.upgrade_soft_fall.name",
   "parents": [
     {

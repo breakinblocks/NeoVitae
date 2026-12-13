@@ -260,7 +260,7 @@ public class NVItems {
     public static final DeferredHolder<Item, Item> FROZEN_MARROW_SHARD = plainItem("frozen_marrow_shard");
     public static final DeferredHolder<Item, Item> CINDER_HEART_FRAGMENT = plainItem("cinder_heart_fragment");
     public static final DeferredHolder<Item, Item> PERMAFROST_CORE = plainItem("permafrost_core");
-    private static final ResourceKey<TrimMaterial> DEMONITE_TRIM_MATERIAL =
+    public static final ResourceKey<TrimMaterial> DEMONITE_TRIM_MATERIAL =
             ResourceKey.create(Registries.TRIM_MATERIAL, Identifier.withDefaultNamespace("demonite"));
     public static final DeferredHolder<Item, Item> DEMONITE_TRIM_INGOT = BASIC_ITEMS.registerItem("demonite_trim_ingot",
             props -> new Item(props.trimMaterial(DEMONITE_TRIM_MATERIAL)));

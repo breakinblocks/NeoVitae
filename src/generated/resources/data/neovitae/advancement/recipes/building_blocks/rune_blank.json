@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:rune_blank"
+        "recipes": "neovitae:rune_blank"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -10,6 +10,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Block;
@@ -38,36 +39,36 @@ public final class BloodLanternTests {
 
         r.addIsolated("blood_lantern/first_spawn_finds_existing_blood_lantern", 100, helper -> {
             place(helper, NVBlocks.BLOOD_LANTERN.block().get());
-            helper.assertTrue(spawn(helper, EntityType.COW, EntitySpawnReason.NATURAL).isSpawnCancelled(),
+            helper.assertTrue(spawn(helper, EntityTypes.COW, EntitySpawnReason.NATURAL).isSpawnCancelled(),
                     "First spawn did not discover the existing lantern");
             helper.succeed();
         });
 
         r.addIsolated("blood_lantern/monsters_and_generation_are_unaffected", 100, helper -> {
             place(helper, NVBlocks.BLOOD_LANTERN.block().get());
-            helper.assertTrue(!spawn(helper, EntityType.ZOMBIE, EntitySpawnReason.NATURAL).isSpawnCancelled(),
+            helper.assertTrue(!spawn(helper, EntityTypes.ZOMBIE, EntitySpawnReason.NATURAL).isSpawnCancelled(),
                     "Lantern suppressed a monster");
-            helper.assertTrue(!spawn(helper, EntityType.COW, EntitySpawnReason.CHUNK_GENERATION).isSpawnCancelled(),
+            helper.assertTrue(!spawn(helper, EntityTypes.COW, EntitySpawnReason.CHUNK_GENERATION).isSpawnCancelled(),
                     "Lantern suppressed chunk generation");
             helper.succeed();
         });
 
         r.addIsolated("blood_lantern/removed_lantern_does_not_suppress", 100, helper -> {
             place(helper, NVBlocks.BLOOD_LANTERN.block().get());
-            helper.assertTrue(spawn(helper, EntityType.COW, EntitySpawnReason.NATURAL).isSpawnCancelled(),
+            helper.assertTrue(spawn(helper, EntityTypes.COW, EntitySpawnReason.NATURAL).isSpawnCancelled(),
                     "Lantern was not indexed");
             helper.setBlock(LANTERN, Blocks.AIR);
-            helper.assertTrue(!spawn(helper, EntityType.COW, EntitySpawnReason.NATURAL).isSpawnCancelled(),
+            helper.assertTrue(!spawn(helper, EntityTypes.COW, EntitySpawnReason.NATURAL).isSpawnCancelled(),
                     "Stale cache entry suppressed a spawn after removal");
             helper.succeed();
         });
 
         r.addIsolated("blood_lantern/powered_demon_lantern_does_not_suppress", 100, helper -> {
             place(helper, NVBlocks.DEMON_LANTERN.block().get());
-            helper.assertTrue(spawn(helper, EntityType.COW, EntitySpawnReason.NATURAL).isSpawnCancelled(),
+            helper.assertTrue(spawn(helper, EntityTypes.COW, EntitySpawnReason.NATURAL).isSpawnCancelled(),
                     "Unpowered Demon Lantern did not suppress a spawn");
             helper.setBlock(LANTERN.east(), Blocks.REDSTONE_BLOCK);
-            helper.assertTrue(!spawn(helper, EntityType.COW, EntitySpawnReason.NATURAL).isSpawnCancelled(),
+            helper.assertTrue(!spawn(helper, EntityTypes.COW, EntitySpawnReason.NATURAL).isSpawnCancelled(),
                     "Powered Demon Lantern suppressed a spawn");
             helper.succeed();
         });
@@ -77,12 +78,12 @@ public final class BloodLanternTests {
             boolean previous = NeoVitae.SERVER_CONFIG.LANTERN_SPAWN_SUPPRESSION.get();
             try {
                 NeoVitae.SERVER_CONFIG.LANTERN_SPAWN_SUPPRESSION.set(false);
-                helper.assertTrue(!spawn(helper, EntityType.COW, EntitySpawnReason.NATURAL).isSpawnCancelled(),
+                helper.assertTrue(!spawn(helper, EntityTypes.COW, EntitySpawnReason.NATURAL).isSpawnCancelled(),
                         "Disabled lantern handler suppressed a spawn");
             } finally {
                 NeoVitae.SERVER_CONFIG.LANTERN_SPAWN_SUPPRESSION.set(previous);
             }
-            helper.assertTrue(spawn(helper, EntityType.COW, EntitySpawnReason.NATURAL).isSpawnCancelled(),
+            helper.assertTrue(spawn(helper, EntityTypes.COW, EntitySpawnReason.NATURAL).isSpawnCancelled(),
                     "Re-enabled handler failed to rediscover a lantern");
             helper.succeed();
         });
@@ -91,7 +92,7 @@ public final class BloodLanternTests {
             ServerLevel level = helper.getLevel();
             BlockPos remote = new BlockPos(24_000_000, 80, 24_000_000);
             assertAreaUnloaded(helper, remote);
-            FinalizeSpawnEvent event = event(level, EntityType.COW, EntitySpawnReason.NATURAL, remote);
+            FinalizeSpawnEvent event = event(level, EntityTypes.COW, EntitySpawnReason.NATURAL, remote);
             BloodLanternSpawnHandler.onFinalizeSpawn(event);
             assertAreaUnloaded(helper, remote);
             helper.assertTrue(!event.isSpawnCancelled(), "Empty unloaded area suppressed a spawn");
@@ -109,7 +110,7 @@ public final class BloodLanternTests {
             chunk.setBlockState(pos, NVBlocks.DEMON_LANTERN.block().get().defaultBlockState(), 0);
             BloodLanternSpawnHandler.onChunkLoad(new ChunkEvent.Load(chunk, false));
             try {
-                FinalizeSpawnEvent event = event(level, EntityType.COW, EntitySpawnReason.NATURAL, pos.above());
+                FinalizeSpawnEvent event = event(level, EntityTypes.COW, EntitySpawnReason.NATURAL, pos.above());
                 BloodLanternSpawnHandler.onFinalizeSpawn(event);
                 helper.assertTrue(level.getChunkSource().getChunkNow(chunkX + 1, chunkZ) == null,
                         "Demon Lantern redstone check loaded its neighbor chunk");

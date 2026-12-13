@@ -19,7 +19,7 @@ public final class ClientBloodLightTicker {
     public static void tick(Level level, BlockPos pos, BlockState state, BloodLightBlockEntity be) {
         if (!state.getValue(BloodLightBlock.POWERED)) return;
 
-        Camera camera = Minecraft.getInstance().gameRenderer.getMainCamera();
+        Camera camera = Minecraft.getInstance().gameRenderer.mainCamera();
         if (!camera.isInitialized()) return;
 
         double dx = pos.getX() + 0.5 - camera.position().x;

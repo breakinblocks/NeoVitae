@@ -23,6 +23,9 @@
     "id": "neovitae:rune_2_orb"
   },
   "id": "neovitae:altar/rune_2_orb",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.altar.rune_2_orb.name",
   "parents": [
     {

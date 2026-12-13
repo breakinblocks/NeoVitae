@@ -23,6 +23,9 @@
     "id": "minecraft:milk_bucket"
   },
   "id": "neovitae:alchemy_arrays/upgrade_poison_resistance",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.alchemy_arrays.upgrade_poison_resistance.name",
   "parents": [
     {

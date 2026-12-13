@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:demonite_trim_ingot"
+        "recipes": "neovitae:hellfire_forge/demonite_trim_ingot"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "neovitae:demonite_trim_ingot"
+      "neovitae:hellfire_forge/demonite_trim_ingot"
     ]
   }
 }

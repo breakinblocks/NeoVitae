@@ -1,0 +1,7 @@
+{
+  "type": "neovitae:voiding",
+  "condition": {
+    "type": "minecraft:match_tool",
+    "predicate": {}
+  }
+}

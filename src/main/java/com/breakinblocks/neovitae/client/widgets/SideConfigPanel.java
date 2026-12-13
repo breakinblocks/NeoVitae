@@ -1,5 +1,6 @@
 package com.breakinblocks.neovitae.client.widgets;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.EditBox;
@@ -102,7 +103,7 @@ public class SideConfigPanel {
     }
 
     public boolean mouseClicked(MouseButtonEvent event) {
-        if (event.button() != 1 || pushTarget == null || activeSlot.getAsInt() != pushSlot) return false;
+        if (event.button() != InputConstants.MOUSE_BUTTON_RIGHT || pushTarget == null || activeSlot.getAsInt() != pushSlot) return false;
         for (SideToggleButton button : buttons.values()) {
             if (button.visible && button.isMouseOver(event.x(), event.y())) {
                 Direction face = pushTarget.getOutputFace() == button.getDirection() ? null : button.getDirection();
@@ -175,7 +176,7 @@ public class SideConfigPanel {
 
     private static void notify(Component message) {
         Minecraft minecraft = Minecraft.getInstance();
-        SystemToast.addOrUpdate(minecraft.getToastManager(), CLIPBOARD_TOAST, Component.translatable("gui.neovitae.side_config.title"), message);
+        SystemToast.addOrUpdate(minecraft.gui.toastManager(), CLIPBOARD_TOAST, Component.translatable("gui.neovitae.side_config.title"), message);
         if (minecraft.player != null) {
             minecraft.player.playSound(SoundEvents.UI_BUTTON_CLICK.value(), 0.4f, 1.0f);
         }

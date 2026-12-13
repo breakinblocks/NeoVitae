@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:blasting/hellforged_ingot_from_raw"
+        "recipes": "neovitae:blasting/hellforged_ingot_from_raw"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

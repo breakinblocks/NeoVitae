@@ -23,6 +23,9 @@
     "id": "neovitae:blood_orb_weak"
   },
   "id": "neovitae:alchemy_arrays/upgrade_tough_palms",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.alchemy_arrays.upgrade_tough_palms.name",
   "parents": [
     {

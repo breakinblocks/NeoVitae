@@ -23,6 +23,9 @@
     "id": "minecraft:oak_sapling"
   },
   "id": "neovitae:rituals/ritual_felling",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.rituals.ritual_felling.name",
   "parents": [
     {

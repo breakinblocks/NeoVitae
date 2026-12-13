@@ -23,6 +23,9 @@
     "id": "minecraft:hopper"
   },
   "id": "neovitae:rituals/ritual_zephyr",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.rituals.ritual_zephyr.name",
   "parents": [
     {

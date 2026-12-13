@@ -9,16 +9,16 @@ import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.levelgen.structure.templatesystem.BlockRotProcessor;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import com.breakinblocks.neovitae.common.block.dungeon.DungeonBlocks;
 import com.breakinblocks.neovitae.common.block.dungeon.DungeonVariant;
 
 import javax.annotation.Nullable;
 
-public class StoneToOreProcessor extends StructureProcessor {
+public class StoneToOreProcessor implements StructureProcessor {
 
     public static final MapCodec<StoneToOreProcessor> CODEC = MapCodec.unit(new StoneToOreProcessor(0.0f));
 
@@ -57,8 +57,8 @@ public class StoneToOreProcessor extends StructureProcessor {
     }
 
     @Override
-    protected StructureProcessorType<?> getType() {
-        return StructureProcessorType.BLOCK_ROT;
+    public MapCodec<? extends StructureProcessor> codec() {
+        return BlockRotProcessor.MAP_CODEC;
     }
 
 }

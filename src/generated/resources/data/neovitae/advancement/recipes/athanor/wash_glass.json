@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:wash_glass"
+        "recipes": "neovitae:athanor/hydration/wash_glass"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -15,7 +15,7 @@
   ],
   "rewards": {
     "recipes": [
-      "neovitae:wash_glass"
+      "neovitae:athanor/hydration/wash_glass"
     ]
   }
 }

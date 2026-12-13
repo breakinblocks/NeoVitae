@@ -1,6 +1,5 @@
 package com.breakinblocks.neovitae.common.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -34,8 +33,6 @@ import javax.annotation.Nullable;
 
 public class BlockOmniRoutingNode extends BaseEntityBlock implements IRoutingNodeHost {
 
-    public static final MapCodec<BlockOmniRoutingNode> CODEC = simpleCodec(BlockOmniRoutingNode::new);
-
     private static final VoxelShape SHAPE = Block.box(4.0D, 4.0D, 4.0D, 12.0D, 12.0D, 12.0D);
 
     public BlockOmniRoutingNode(BlockBehaviour.Properties properties) {
@@ -53,11 +50,6 @@ public class BlockOmniRoutingNode extends BaseEntityBlock implements IRoutingNod
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(BlockRoutingNode.TINT);
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Nullable

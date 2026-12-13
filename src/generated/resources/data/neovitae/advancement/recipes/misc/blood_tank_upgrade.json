@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:blood_tank_upgrade"
+        "recipes": "neovitae:blood_tank_upgrade"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

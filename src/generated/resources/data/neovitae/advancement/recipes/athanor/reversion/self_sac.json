@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:reversion/self_sac"
+        "recipes": "neovitae:athanor/reverter/reversion/self_sac"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -15,7 +15,7 @@
   ],
   "rewards": {
     "recipes": [
-      "neovitae:reversion/self_sac"
+      "neovitae:athanor/reverter/reversion/self_sac"
     ]
   }
 }

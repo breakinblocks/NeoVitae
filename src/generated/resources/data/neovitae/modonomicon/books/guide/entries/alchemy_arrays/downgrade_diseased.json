@@ -23,6 +23,9 @@
     "id": "minecraft:ghast_tear"
   },
   "id": "neovitae:alchemy_arrays/downgrade_diseased",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.alchemy_arrays.downgrade_diseased.name",
   "parents": [
     {

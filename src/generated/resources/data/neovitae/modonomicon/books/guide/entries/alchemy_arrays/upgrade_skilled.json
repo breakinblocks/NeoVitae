@@ -23,6 +23,9 @@
     "id": "minecraft:rabbit_foot"
   },
   "id": "neovitae:alchemy_arrays/upgrade_skilled",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.alchemy_arrays.upgrade_skilled.name",
   "parents": [
     {

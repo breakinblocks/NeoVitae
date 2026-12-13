@@ -23,6 +23,9 @@
     "id": "neovitae:rune_2_sacrifice_self"
   },
   "id": "neovitae:altar/rune_2_self_sacrifice",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.altar.rune_2_self_sacrifice.name",
   "parents": [
     {

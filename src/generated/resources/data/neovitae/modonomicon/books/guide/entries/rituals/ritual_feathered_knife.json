@@ -23,6 +23,9 @@
     "id": "neovitae:blood_orb_weak"
   },
   "id": "neovitae:rituals/ritual_feathered_knife",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.rituals.ritual_feathered_knife.name",
   "parents": [
     {

@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "neovitae:item/weapon_repair_anointment_2"
-  }
-}

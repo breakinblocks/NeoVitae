@@ -1,6 +1,5 @@
 package com.breakinblocks.neovitae.common.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -20,15 +19,8 @@ import javax.annotation.Nullable;
  */
 public class BlockRoutingConduit extends BlockRoutingNode {
 
-    public static final MapCodec<BlockRoutingConduit> CODEC = simpleCodec(BlockRoutingConduit::new);
-
     public BlockRoutingConduit(BlockBehaviour.Properties properties) {
         super(properties);
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Nullable

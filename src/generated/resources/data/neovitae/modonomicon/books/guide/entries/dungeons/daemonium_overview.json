@@ -14,6 +14,9 @@
     "id": "neovitae:tainted_flesh"
   },
   "id": "neovitae:dungeons/daemonium_overview",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.dungeons.daemonium_overview.name",
   "sort_number": 10,
   "x": -3,

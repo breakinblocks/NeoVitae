@@ -23,6 +23,9 @@
     "id": "neovitae:alchemy_flask"
   },
   "id": "neovitae:tabula_vitae/flask_heavy_heart",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.tabula_vitae.flask_heavy_heart.name",
   "parents": [
     {

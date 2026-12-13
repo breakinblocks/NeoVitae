@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:blood_tank"
+        "recipes": "neovitae:hellfire_forge/blood_tank"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "neovitae:blood_tank"
+      "neovitae:hellfire_forge/blood_tank"
     ]
   }
 }

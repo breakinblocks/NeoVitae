@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:furnacecell_primitive"
+        "recipes": "neovitae:furnacecell_primitive"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -14,6 +14,9 @@
     "id": "neovitae:inversion_pillar"
   },
   "id": "neovitae:dungeons/endless_realm",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.dungeons.endless_realm.name",
   "sort_number": 1,
   "x": 1,

@@ -23,6 +23,9 @@
     "id": "neovitae:master_core"
   },
   "id": "neovitae:spiritus/upgrades",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
   "name": "book.neovitae.guide.spiritus.upgrades.name",
   "parents": [
     {

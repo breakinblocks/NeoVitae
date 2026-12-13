@@ -1,0 +1,41 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "cases": [
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "neovitae:item/variant/raw_spiritus_ruina"
+        },
+        "when": "ruina"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "neovitae:item/variant/raw_spiritus_nihilum"
+        },
+        "when": "nihilum"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "neovitae:item/variant/raw_spiritus_invictus"
+        },
+        "when": "invictus"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "neovitae:item/variant/raw_spiritus_vindicta"
+        },
+        "when": "vindicta"
+      }
+    ],
+    "component": "neovitae:spiritus_type",
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "neovitae:item/variant/raw_spiritus_raw"
+    },
+    "property": "minecraft:component"
+  }
+}

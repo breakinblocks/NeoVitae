@@ -8,7 +8,7 @@ package com.breakinblocks.neovitae.common.alchemyarray;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
@@ -72,7 +72,7 @@ public class AlchemyArrayEffectBinding extends AlchemyArrayEffectCrafting {
         double x = pos.getX() + 0.5 + Math.cos(angle) * radius;
         double z = pos.getZ() + 0.5 + Math.sin(angle) * radius;
 
-        LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(serverLevel, EntitySpawnReason.TRIGGERED);
+        LightningBolt bolt = EntityTypes.LIGHTNING_BOLT.create(serverLevel, EntitySpawnReason.TRIGGERED);
         if (bolt != null) {
             bolt.snapTo(x, pos.getY(), z);
             bolt.setVisualOnly(true);

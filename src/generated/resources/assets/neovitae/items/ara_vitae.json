@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "neovitae:item/ara_vitae_fallback",
+    "model": {
+      "type": "geckolib:geckolib"
+    }
+  }
+}

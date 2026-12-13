@@ -1,6 +1,5 @@
 package com.breakinblocks.neovitae.common.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.Containers;
@@ -42,7 +41,6 @@ import com.breakinblocks.neovitae.spiritus.PlayerSpiritusHandler;
 public class BlockSpiritusCrystal extends BaseEntityBlock implements IEnchantmentAmplifier {
 
     public static final int HARVEST_SPIRITUS_REQUIRED = 512;
-    public static final MapCodec<BlockSpiritusCrystal> CODEC = simpleCodec(p -> new BlockSpiritusCrystal(SpiritusType.RAW, p));
 
     public static final IntegerProperty AGE = IntegerProperty.create("age", 0, 6);
     public static final EnumProperty<Direction> ATTACHED = EnumProperty.create("attached", Direction.class);
@@ -62,11 +60,6 @@ public class BlockSpiritusCrystal extends BaseEntityBlock implements IEnchantmen
         this.registerDefaultState(this.stateDefinition.any()
                 .setValue(ATTACHED, Direction.UP)
                 .setValue(AGE, 0));
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Override

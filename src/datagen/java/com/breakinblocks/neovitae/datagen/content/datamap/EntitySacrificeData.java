@@ -2,6 +2,7 @@ package com.breakinblocks.neovitae.datagen.content.datamap;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.neoforged.neoforge.common.data.DataMapProvider;
 import net.neoforged.neoforge.registries.datamaps.DataMapType;
 import com.breakinblocks.neovitae.common.datamap.NVDataMaps;
@@ -55,104 +56,104 @@ public class EntitySacrificeData {
 
         // Easy to farm, low EV value
         builder
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.CHICKEN), EntitySacrificeValue.of(15), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.COW), EntitySacrificeValue.of(PASSIVE_EV), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.PIG), EntitySacrificeValue.of(PASSIVE_EV), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.SHEEP), EntitySacrificeValue.of(PASSIVE_EV), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.RABBIT), EntitySacrificeValue.of(15), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.HORSE), EntitySacrificeValue.of(40), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.DONKEY), EntitySacrificeValue.of(40), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.MULE), EntitySacrificeValue.of(40), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.LLAMA), EntitySacrificeValue.of(35), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.MOOSHROOM), EntitySacrificeValue.of(40), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.GOAT), EntitySacrificeValue.of(30), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.CAMEL), EntitySacrificeValue.of(50), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.SNIFFER), EntitySacrificeValue.of(75), false);
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.CHICKEN), EntitySacrificeValue.of(15), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.COW), EntitySacrificeValue.of(PASSIVE_EV), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.PIG), EntitySacrificeValue.of(PASSIVE_EV), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.SHEEP), EntitySacrificeValue.of(PASSIVE_EV), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.RABBIT), EntitySacrificeValue.of(15), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.HORSE), EntitySacrificeValue.of(40), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.DONKEY), EntitySacrificeValue.of(40), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.MULE), EntitySacrificeValue.of(40), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.LLAMA), EntitySacrificeValue.of(35), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.MOOSHROOM), EntitySacrificeValue.of(40), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.GOAT), EntitySacrificeValue.of(30), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.CAMEL), EntitySacrificeValue.of(50), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.SNIFFER), EntitySacrificeValue.of(75), false);
 
         builder
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.ZOMBIE), EntitySacrificeValue.of(HOSTILE_EV), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.SKELETON), EntitySacrificeValue.of(HOSTILE_EV), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.SPIDER), EntitySacrificeValue.of(HOSTILE_EV), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.CAVE_SPIDER), EntitySacrificeValue.of(40), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.CREEPER), EntitySacrificeValue.of(75), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.SLIME), EntitySacrificeValue.of(20), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.DROWNED), EntitySacrificeValue.of(HOSTILE_EV), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.HUSK), EntitySacrificeValue.of(HOSTILE_EV), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.STRAY), EntitySacrificeValue.of(HOSTILE_EV), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.PHANTOM), EntitySacrificeValue.of(75), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.SILVERFISH), EntitySacrificeValue.of(15), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.ENDERMITE), EntitySacrificeValue.of(25), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.BOGGED), EntitySacrificeValue.of(60), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.BREEZE), EntitySacrificeValue.of(100), false);
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.ZOMBIE), EntitySacrificeValue.of(HOSTILE_EV), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.SKELETON), EntitySacrificeValue.of(HOSTILE_EV), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.SPIDER), EntitySacrificeValue.of(HOSTILE_EV), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.CAVE_SPIDER), EntitySacrificeValue.of(40), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.CREEPER), EntitySacrificeValue.of(75), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.SLIME), EntitySacrificeValue.of(20), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.DROWNED), EntitySacrificeValue.of(HOSTILE_EV), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.HUSK), EntitySacrificeValue.of(HOSTILE_EV), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.STRAY), EntitySacrificeValue.of(HOSTILE_EV), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.PHANTOM), EntitySacrificeValue.of(75), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.SILVERFISH), EntitySacrificeValue.of(15), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.ENDERMITE), EntitySacrificeValue.of(25), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.BOGGED), EntitySacrificeValue.of(60), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.BREEZE), EntitySacrificeValue.of(100), false);
 
         builder
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.ENDERMAN), EntitySacrificeValue.of(STRONG_HOSTILE_EV), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.WITCH), EntitySacrificeValue.of(STRONG_HOSTILE_EV), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.BLAZE), EntitySacrificeValue.of(STRONG_HOSTILE_EV), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.GHAST), EntitySacrificeValue.of(150), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.MAGMA_CUBE), EntitySacrificeValue.of(40), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.ZOMBIFIED_PIGLIN), EntitySacrificeValue.of(75), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.PIGLIN), EntitySacrificeValue.of(75), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.PIGLIN_BRUTE), EntitySacrificeValue.of(150), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.HOGLIN), EntitySacrificeValue.of(STRONG_HOSTILE_EV), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.ZOGLIN), EntitySacrificeValue.of(STRONG_HOSTILE_EV), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.GUARDIAN), EntitySacrificeValue.of(STRONG_HOSTILE_EV), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.SHULKER), EntitySacrificeValue.of(150), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.VEX), EntitySacrificeValue.of(40), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.VINDICATOR), EntitySacrificeValue.of(STRONG_HOSTILE_EV), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.PILLAGER), EntitySacrificeValue.of(75), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.WARDEN), EntitySacrificeValue.withCap(BOSS_EV, BOSS_CAP), false);
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.ENDERMAN), EntitySacrificeValue.of(STRONG_HOSTILE_EV), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.WITCH), EntitySacrificeValue.of(STRONG_HOSTILE_EV), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.BLAZE), EntitySacrificeValue.of(STRONG_HOSTILE_EV), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.GHAST), EntitySacrificeValue.of(150), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.MAGMA_CUBE), EntitySacrificeValue.of(40), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.ZOMBIFIED_PIGLIN), EntitySacrificeValue.of(75), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.PIGLIN), EntitySacrificeValue.of(75), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.PIGLIN_BRUTE), EntitySacrificeValue.of(150), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.HOGLIN), EntitySacrificeValue.of(STRONG_HOSTILE_EV), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.ZOGLIN), EntitySacrificeValue.of(STRONG_HOSTILE_EV), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.GUARDIAN), EntitySacrificeValue.of(STRONG_HOSTILE_EV), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.SHULKER), EntitySacrificeValue.of(150), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.VEX), EntitySacrificeValue.of(40), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.VINDICATOR), EntitySacrificeValue.of(STRONG_HOSTILE_EV), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.PILLAGER), EntitySacrificeValue.of(75), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.WARDEN), EntitySacrificeValue.withCap(BOSS_EV, BOSS_CAP), false);
 
         builder
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.ELDER_GUARDIAN), EntitySacrificeValue.of(MINIBOSS_EV), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.EVOKER), EntitySacrificeValue.of(MINIBOSS_EV), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.RAVAGER), EntitySacrificeValue.of(MINIBOSS_EV), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.ILLUSIONER), EntitySacrificeValue.of(MINIBOSS_EV), false);
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.ELDER_GUARDIAN), EntitySacrificeValue.of(MINIBOSS_EV), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.EVOKER), EntitySacrificeValue.of(MINIBOSS_EV), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.RAVAGER), EntitySacrificeValue.of(MINIBOSS_EV), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.ILLUSIONER), EntitySacrificeValue.of(MINIBOSS_EV), false);
 
         // High EV but capped to prevent exploitation
         builder
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.WITHER), EntitySacrificeValue.withCap(BOSS_EV, BOSS_CAP), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.ENDER_DRAGON), EntitySacrificeValue.withCap(1000, 5000), false);
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.WITHER), EntitySacrificeValue.withCap(BOSS_EV, BOSS_CAP), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.ENDER_DRAGON), EntitySacrificeValue.withCap(1000, 5000), false);
 
         builder
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.SQUID), EntitySacrificeValue.of(20), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.GLOW_SQUID), EntitySacrificeValue.of(30), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.COD), EntitySacrificeValue.of(10), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.SALMON), EntitySacrificeValue.of(10), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.TROPICAL_FISH), EntitySacrificeValue.of(10), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.PUFFERFISH), EntitySacrificeValue.of(20), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.DOLPHIN), EntitySacrificeValue.of(50), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.TURTLE), EntitySacrificeValue.of(35), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.AXOLOTL), EntitySacrificeValue.of(30), false);
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.SQUID), EntitySacrificeValue.of(20), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.GLOW_SQUID), EntitySacrificeValue.of(30), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.COD), EntitySacrificeValue.of(10), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.SALMON), EntitySacrificeValue.of(10), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.TROPICAL_FISH), EntitySacrificeValue.of(10), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.PUFFERFISH), EntitySacrificeValue.of(20), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.DOLPHIN), EntitySacrificeValue.of(50), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.TURTLE), EntitySacrificeValue.of(35), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.AXOLOTL), EntitySacrificeValue.of(30), false);
 
         builder
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.VILLAGER), EntitySacrificeValue.of(STRONG_HOSTILE_EV), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.WANDERING_TRADER), EntitySacrificeValue.of(150), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.IRON_GOLEM), EntitySacrificeValue.of(200), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.SNOW_GOLEM), EntitySacrificeValue.of(50), false);
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.VILLAGER), EntitySacrificeValue.of(STRONG_HOSTILE_EV), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.WANDERING_TRADER), EntitySacrificeValue.of(150), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.IRON_GOLEM), EntitySacrificeValue.of(200), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.SNOW_GOLEM), EntitySacrificeValue.of(50), false);
 
         builder
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.BAT), EntitySacrificeValue.of(10), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.BEE), EntitySacrificeValue.of(20), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.CAT), EntitySacrificeValue.of(25), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.FOX), EntitySacrificeValue.of(30), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.OCELOT), EntitySacrificeValue.of(30), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.PANDA), EntitySacrificeValue.of(50), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.PARROT), EntitySacrificeValue.of(20), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.POLAR_BEAR), EntitySacrificeValue.of(75), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.WOLF), EntitySacrificeValue.of(35), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.FROG), EntitySacrificeValue.of(15), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.TADPOLE), EntitySacrificeValue.of(5), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.ALLAY), EntitySacrificeValue.of(50), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.ARMADILLO), EntitySacrificeValue.of(25), false);
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.BAT), EntitySacrificeValue.of(10), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.BEE), EntitySacrificeValue.of(20), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.CAT), EntitySacrificeValue.of(25), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.FOX), EntitySacrificeValue.of(30), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.OCELOT), EntitySacrificeValue.of(30), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.PANDA), EntitySacrificeValue.of(50), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.PARROT), EntitySacrificeValue.of(20), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.POLAR_BEAR), EntitySacrificeValue.of(75), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.WOLF), EntitySacrificeValue.of(35), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.FROG), EntitySacrificeValue.of(15), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.TADPOLE), EntitySacrificeValue.of(5), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.ALLAY), EntitySacrificeValue.of(50), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.ARMADILLO), EntitySacrificeValue.of(25), false);
 
         builder
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.ZOMBIE_VILLAGER), EntitySacrificeValue.of(75), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.ZOMBIE_HORSE), EntitySacrificeValue.of(50), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.SKELETON_HORSE), EntitySacrificeValue.of(50), false)
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.GIANT), EntitySacrificeValue.of(MINIBOSS_EV), false);
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.ZOMBIE_VILLAGER), EntitySacrificeValue.of(75), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.ZOMBIE_HORSE), EntitySacrificeValue.of(50), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.SKELETON_HORSE), EntitySacrificeValue.of(50), false)
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.GIANT), EntitySacrificeValue.of(MINIBOSS_EV), false);
 
         builder
-            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityType.WITHER_SKELETON), EntitySacrificeValue.of(150), false);
+            .add(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.WITHER_SKELETON), EntitySacrificeValue.of(150), false);
     }
 }

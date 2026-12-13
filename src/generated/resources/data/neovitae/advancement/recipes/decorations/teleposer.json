@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:teleposer"
+        "recipes": "neovitae:teleposer"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

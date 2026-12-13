@@ -1,0 +1,41 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "cases": [
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "neovitae:item/variant/spiritus_gem_greater_ruina"
+        },
+        "when": "ruina"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "neovitae:item/variant/spiritus_gem_greater_nihilum"
+        },
+        "when": "nihilum"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "neovitae:item/variant/spiritus_gem_greater_invictus"
+        },
+        "when": "invictus"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "neovitae:item/variant/spiritus_gem_greater_vindicta"
+        },
+        "when": "vindicta"
+      }
+    ],
+    "component": "neovitae:spiritus_type",
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "neovitae:item/variant/spiritus_gem_greater_raw"
+    },
+    "property": "minecraft:component"
+  }
+}

@@ -188,7 +188,7 @@ public class DaemoniumIgnisEntity extends Monster implements GeoEntity, IDaemoni
                 float damage = (float) getAttributeValue(Attributes.ATTACK_DAMAGE);
                 swordTarget.hurtServer((ServerLevel) swordTarget.level(), damageSources().mobAttack(this), damage);
                 swordTarget.setDeltaMovement(Vec3.ZERO);
-                swordTarget.invulnerableTime = 0; // Reset i-frames for multi-hit
+                swordTarget.setInvulnerableTime(0); // Reset i-frames for multi-hit
                 swordTarget.setRemainingFireTicks(100);
                 spawnSwordHitParticles(swordTarget);
                 playSwordHitSounds();
@@ -285,7 +285,7 @@ public class DaemoniumIgnisEntity extends Monster implements GeoEntity, IDaemoni
         for (LivingEntity entity : level().getEntitiesOfClass(LivingEntity.class,
                 target.getBoundingBox().inflate(2.5), e -> e != this && e instanceof Player)) {
             entity.hurtServer((ServerLevel) entity.level(), damageSources().mobAttack(this), damage);
-            entity.invulnerableTime = 0;
+            entity.setInvulnerableTime(0);
             entity.setRemainingFireTicks(100);
         }
 

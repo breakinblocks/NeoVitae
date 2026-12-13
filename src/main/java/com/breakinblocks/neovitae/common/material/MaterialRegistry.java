@@ -32,7 +32,9 @@ import java.lang.reflect.Type;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.*;
+import java.util.stream.Stream;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.packs.PackMetadataResources;
 
 public class MaterialRegistry {
 
@@ -509,13 +511,13 @@ public class MaterialRegistry {
 
             Pack.ResourcesSupplier supplier = new Pack.ResourcesSupplier() {
                 @Override
-                public PackResources openPrimary(PackLocationInfo info) {
+                public PackMetadataResources openMetadata(PackLocationInfo info) {
                     return GENERATED_PACK;
                 }
 
                 @Override
-                public PackResources openFull(PackLocationInfo info, Pack.Metadata metadata) {
-                    return GENERATED_PACK;
+                public Stream<PackResources> openResources(PackLocationInfo info, Pack.Metadata metadata) {
+                    return Stream.of(GENERATED_PACK);
                 }
             };
 

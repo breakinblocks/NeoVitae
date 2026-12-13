@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "neovitae:ritual_diviner_tenebrae"
+        "recipes": "neovitae:ritual_diviner_tenebrae"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -1,5 +1,7 @@
 package com.breakinblocks.neovitae.datagen.provider;
 
+import com.breakinblocks.neovitae.NeoVitae;
+
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.Registry;
 import net.minecraft.data.tags.TagAppender;
@@ -23,7 +25,7 @@ public class ProviderHelper {
     public <T> PackGenerator.DataProviderFromOutputLookup<TagsProvider<T>> tagsFor(
             ResourceKey<Registry<T>> key,
             Consumer<Function<TagKey<T>, TagAppender<T>>> adder) {
-        return (output, lookup) -> new TagsProvider<>(output, key, lookup) {
+        return (output, lookup) -> new TagsProvider<>(output, key, lookup, NeoVitae.MODID) {
             @Override
             protected void addTags(HolderLookup.Provider provider) {
                 adder.accept(tagKey -> TagAppender.forBuilder(this.getOrCreateRawBuilder(tagKey)));

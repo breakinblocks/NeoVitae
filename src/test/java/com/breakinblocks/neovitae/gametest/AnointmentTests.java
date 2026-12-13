@@ -5,6 +5,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.SmithingRecipeInput;
+import net.neoforged.neoforge.network.connection.ConnectionType;
 import com.breakinblocks.neovitae.common.datacomponent.NVDataComponents;
 import com.breakinblocks.neovitae.common.item.NVItems;
 import com.breakinblocks.neovitae.common.recipe.AnointmentApplyRecipe;
@@ -52,7 +53,7 @@ public final class AnointmentTests {
         });
 
         r.add("anointment_recipe_stream_codec_encodes", 20, helper -> {
-            RegistryFriendlyByteBuf buf = new RegistryFriendlyByteBuf(Unpooled.buffer(), helper.getLevel().registryAccess());
+            RegistryFriendlyByteBuf buf = new RegistryFriendlyByteBuf(Unpooled.buffer(), helper.getLevel().registryAccess(), ConnectionType.NEOFORGE);
             AnointmentApplyRecipe recipe = new AnointmentApplyRecipe();
             try {
                 AnointmentApplyRecipe.STREAM_CODEC.encode(buf, recipe);

@@ -141,7 +141,7 @@ public class TabulaVitaeScreen extends AbstractContainerScreen<TabulaVitaeMenu> 
         if (event.button() == InputConstants.MOUSE_BUTTON_LEFT && isOverProgress(event.x(), event.y())) {
             var runtime = NeoVitaeJEIPlugin.jeiRuntime;
             if (runtime != null) {
-                runtime.getRecipesGui().showTypes(List.of(TabulaVitaeRecipeCategory.RECIPE_TYPE));
+                runtime.getGuiRuntime().getRecipesGui().showTypes(List.of(TabulaVitaeRecipeCategory.RECIPE_TYPE));
                 return true;
             }
         }

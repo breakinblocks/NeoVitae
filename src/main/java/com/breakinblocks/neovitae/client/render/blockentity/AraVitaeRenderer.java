@@ -5,6 +5,7 @@ import com.geckolib.renderer.base.RenderPassInfo;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
+import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
@@ -36,7 +37,6 @@ import com.breakinblocks.neovitae.common.registry.AltarTier;
 import com.breakinblocks.neovitae.common.structure.NVMultiblock;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.block.FluidModel;
-import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 
 import java.util.ArrayList;
@@ -345,7 +345,7 @@ public class AraVitaeRenderer extends GeoBlockRenderer<AraVitaeTile, AraVitaeRen
         int overlay = OverlayTexture.NO_OVERLAY;
         float u0 = s.fluidU0, u1 = s.fluidU1, v0 = s.fluidV0, v1 = s.fluidV1;
 
-        collector.submitCustomGeometry(poseStack, RenderTypes.entityTranslucent(TextureAtlas.LOCATION_BLOCKS), (pose, buf) -> {
+        collector.submitCustomGeometry(poseStack, RenderTypes.entityTranslucent(Sheets.BLOCKS_MAPPER.sheet()), (pose, buf) -> {
             Matrix4f matrix = pose.pose();
             Vector3f norm = new Vector3f();
             pose.transformNormal(0, 1, 0, norm);

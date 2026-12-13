@@ -79,7 +79,7 @@ public final class LexVitaeGrowth {
     public static double blockExperience(BlockState state, float hardness, boolean area) {
         if (hardness <= 0) return 0;
         double experience = area ? AREA_BLOCK_EXPERIENCE : DIRECT_BLOCK_EXPERIENCE;
-        return state.is(Tags.Blocks.ORES) ? experience * ORE_MULTIPLIER : experience;
+        return state.is(Tags.BlockItems.ORES.block()) ? experience * ORE_MULTIPLIER : experience;
     }
 
     public static double killExperience(LivingEntity target) {

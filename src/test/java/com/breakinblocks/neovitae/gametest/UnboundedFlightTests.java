@@ -134,7 +134,7 @@ public final class UnboundedFlightTests {
                 helper.succeedWhen(() -> {
                     ItemStack output = table.inv.getStackInSlot(TabulaVitaeBlockEntity.OUTPUT_SLOT);
                     UpgradeTome result = output.get(NVDataComponents.UPGRADE_TOME_DATA);
-                    helper.assertTrue(result != null && result.upgrade().is(upgrade.getKey()),
+                    helper.assertTrue(result != null && result.upgrade().is(upgrade.key()),
                             "Expected a Tome of Unbounded Flight, got " + output);
                     int spent = before - anima.getCurrentEV();
                     helper.assertTrue(spent >= 100000, "Recipe costs 100000 EV, only " + spent + " was syphoned");

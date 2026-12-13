@@ -103,7 +103,7 @@ public class SpiritusGemItem extends Item implements ISpiritusGem {
     @Override
     @SuppressWarnings("deprecation")
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag tooltipFlag) {
-        Identifier loc = stack.typeHolder().getKey().identifier();
+        Identifier loc = stack.typeHolder().key().identifier();
 
         tooltip.accept(Component.translatable("tooltip.neovitae.spiritus_gem." + loc.getPath()).withStyle(ChatFormatting.GRAY));
         // The shared spiritus tooltip adds stored amount, capacity, and type.

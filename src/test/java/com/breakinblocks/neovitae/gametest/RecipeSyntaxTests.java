@@ -5,11 +5,14 @@ import com.google.gson.JsonParser;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.DynamicOps;
 import com.mojang.serialization.JsonOps;
+import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
+import java.util.List;
 import java.util.Optional;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -165,6 +168,10 @@ public final class RecipeSyntaxTests {
     }
 
     private static boolean sameIngredient(Ingredient a, Ingredient b) {
-        return a.items().toList().equals(b.items().toList());
+        return items(a).equals(items(b));
+    }
+
+    private static List<Holder<Item>> items(Ingredient ingredient) {
+        return (ingredient.isCustom() ? ingredient.getCustomIngredient().items() : ingredient.getValues().stream()).toList();
     }
 }

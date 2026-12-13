@@ -45,10 +45,10 @@ public class TrainerItem extends Item {
 
         tooltip.accept(Component.translatable("tooltip.neovitae.trainer.plan").withStyle(ChatFormatting.GOLD));
         limits.limits().object2FloatEntrySet().stream()
-                .sorted(Comparator.comparing(entry -> SentientUpgrade.descriptionId(entry.getKey().getKey())))
+                .sorted(Comparator.comparing(entry -> SentientUpgrade.descriptionId(entry.getKey().key())))
                 .forEach(entry -> {
                     int level = SentientHelper.getLevelFromXp(entry.getKey(), entry.getFloatValue());
-                    MutableComponent name = Component.translatable(SentientUpgrade.descriptionId(entry.getKey().getKey()));
+                    MutableComponent name = Component.translatable(SentientUpgrade.descriptionId(entry.getKey().key()));
                     if (level <= 0) {
                         tooltip.accept(Component.translatable("tooltip.neovitae.trainer.blocked", name)
                                 .withStyle(ChatFormatting.RED));

@@ -80,7 +80,7 @@ public final class DeusSanguinisTests {
         anima.add(AnimaTicket.create(1000000), 10000000);
         player.setHealth(20.0F);
         player.setInvulnerableTime(0);
-        player.hurt(helper.getLevel().damageSources().generic(), 10.0F);
+        player.hurtServer(helper.getLevel(), helper.getLevel().damageSources().generic(), 10.0F);
         double cap = NeoVitae.SERVER_CONFIG.BLOOD_SHIELD_CAP.get();
         float expectedLoss = (float) (10.0 * (1.0 - cap / 100.0));
         float loss = 20.0F - player.getHealth();
@@ -95,7 +95,7 @@ public final class DeusSanguinisTests {
         Anima anima = AnimaHelper.getAnima(player.getUUID());
         int before = anima.getCurrentEV();
         Pig pig = helper.spawn(EntityTypes.PIG, 2, 2, 2);
-        pig.hurt(player.damageSources().playerAttack(player), 5.0F);
+        pig.hurtServer(helper.getLevel(), player.damageSources().playerAttack(player), 5.0F);
         int gained = anima.getCurrentEV() - before;
         int expected = (int) (5.0 * 0.40 * NeoVitae.SERVER_CONFIG.BLOOD_SIPHON_MOB_MULTIPLIER.get());
         pig.discard();

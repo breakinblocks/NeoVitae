@@ -103,13 +103,13 @@ public class CrystalGrowthCategory implements IRecipeCategory<CrystalGrowthJEIRe
     public void setRecipe(@Nonnull IRecipeLayoutBuilder builder, @Nonnull CrystalGrowthJEIRecipe recipe,
             @Nonnull IFocusGroup focuses) {
         builder.addSlot(RecipeIngredientRole.CRAFTING_STATION, slot1X + 1, ROW_Y + 1)
-                .addItemStack(new ItemStack(NVBlocks.CRYSTALLARIUM_MALEFICUM.block().get()));
+                .add(new ItemStack(NVBlocks.CRYSTALLARIUM_MALEFICUM.block().get()));
 
         builder.addSlot(RecipeIngredientRole.OUTPUT, slot2X + 1, ROW_Y + 1)
-                .addItemStack(recipe.cluster());
+                .add(recipe.cluster());
 
         builder.addSlot(RecipeIngredientRole.OUTPUT, slot3X + 1, ROW_Y + 1)
-                .addItemStack(recipe.shard())
+                .add(recipe.shard())
                 .addRichTooltipCallback((view, tooltip) -> {
                     tooltip.add(Component.translatable("jei.neovitae.crystal_growth.harvest_hand",
                             FORMAT.format(recipe.harvestSpiritus())).withStyle(ChatFormatting.GRAY));

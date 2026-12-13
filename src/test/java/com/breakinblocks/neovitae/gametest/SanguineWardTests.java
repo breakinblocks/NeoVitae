@@ -103,7 +103,7 @@ public final class SanguineWardTests {
                 Arrow arrow = arrowAt(helper, player, 2.0);
 
                 float before = player.getHealth();
-                player.hurt(helper.getLevel().damageSources().arrow(arrow, null), 4.0f);
+                player.hurtServer(helper.getLevel(), helper.getLevel().damageSources().arrow(arrow, null), 4.0f);
 
                 BloodOrbItem.setShieldActive(player, false);
                 if (player.getHealth() < before) {
@@ -128,7 +128,7 @@ public final class SanguineWardTests {
                 helper.getLevel().addFreshEntity(trident);
 
                 float before = player.getHealth();
-                player.hurt(helper.getLevel().damageSources().trident(trident, null), 8.0f);
+                player.hurtServer(helper.getLevel(), helper.getLevel().damageSources().trident(trident, null), 8.0f);
 
                 BloodOrbItem.setShieldActive(player, false);
                 if (player.getHealth() < before) {
@@ -159,7 +159,7 @@ public final class SanguineWardTests {
                 helper.getLevel().addFreshEntity(dagger);
 
                 float before = player.getHealth();
-                player.hurt(helper.getLevel().damageSources().thrown(dagger, null), 4.0f);
+                player.hurtServer(helper.getLevel(), helper.getLevel().damageSources().thrown(dagger, null), 4.0f);
 
                 BloodOrbItem.setShieldActive(player, false);
                 if (player.getHealth() < before) {
@@ -181,7 +181,7 @@ public final class SanguineWardTests {
                 Arrow arrow = arrowAt(helper, player, -2.0);
 
                 float before = player.getHealth();
-                player.hurt(helper.getLevel().damageSources().arrow(arrow, null), 4.0f);
+                player.hurtServer(helper.getLevel(), helper.getLevel().damageSources().arrow(arrow, null), 4.0f);
 
                 BloodOrbItem.setShieldActive(player, false);
                 if (player.getHealth() >= before) {
@@ -199,7 +199,7 @@ public final class SanguineWardTests {
                 Zombie zombie = attackerAt(helper, player, 2.0);
 
                 float before = player.getHealth();
-                player.hurt(helper.getLevel().damageSources().mobAttack(zombie), 4.0f);
+                player.hurtServer(helper.getLevel(), helper.getLevel().damageSources().mobAttack(zombie), 4.0f);
 
                 BloodOrbItem.setShieldActive(player, false);
                 if (player.getHealth() >= before) {
@@ -217,7 +217,7 @@ public final class SanguineWardTests {
                 Arrow arrow = arrowAt(helper, player, 2.0);
 
                 float before = player.getHealth();
-                player.hurt(helper.getLevel().damageSources().arrow(arrow, null), 4.0f);
+                player.hurtServer(helper.getLevel(), helper.getLevel().damageSources().arrow(arrow, null), 4.0f);
 
                 if (player.getHealth() >= before) {
                     helper.fail("An inactive ward must not block arrows");

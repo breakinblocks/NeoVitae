@@ -241,7 +241,7 @@ public class TabulaVitaeBlockEntity extends BaseBlockEntity implements MenuProvi
 
     @Nullable
     private TabulaVitaeBlockEntity getPartner() {
-        if (level == null || connectedPos.distManhattan(worldPosition) != 1 || !level.hasChunkAt(connectedPos)) {
+        if (level == null || connectedPos.distManhattan(worldPosition) != 1 || !level.isLoaded(connectedPos)) {
             return null;
         }
         return level.getBlockEntity(connectedPos) instanceof TabulaVitaeBlockEntity partner ? partner : null;

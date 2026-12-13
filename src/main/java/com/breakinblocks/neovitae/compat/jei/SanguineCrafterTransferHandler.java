@@ -3,6 +3,7 @@ package com.breakinblocks.neovitae.compat.jei;
 import mezz.jei.api.gui.ingredient.IRecipeSlotView;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.recipe.RecipeIngredientRole;
+import mezz.jei.api.recipe.transfer.IRecipeTransferContext;
 import mezz.jei.api.recipe.transfer.IRecipeTransferError;
 import mezz.jei.api.recipe.transfer.IRecipeTransferHandler;
 import mezz.jei.api.recipe.types.IRecipeType;
@@ -46,8 +47,18 @@ public class SanguineCrafterTransferHandler<R> implements IRecipeTransferHandler
     }
 
     @Override
+    public @Nullable IRecipeTransferError transferRecipe(IRecipeTransferContext<R, SanguineCrafterMenu> context, boolean doTransfer) {
+        return transfer(context.getContainer(), context.getRecipeSlots(), doTransfer);
+    }
+
+    @Override
+    @SuppressWarnings("removal")
     public @Nullable IRecipeTransferError transferRecipe(SanguineCrafterMenu container, R recipe, IRecipeSlotsView recipeSlots,
                                                          Player player, boolean maxTransfer, boolean doTransfer) {
+        return transfer(container, recipeSlots, doTransfer);
+    }
+
+    private @Nullable IRecipeTransferError transfer(SanguineCrafterMenu container, IRecipeSlotsView recipeSlots, boolean doTransfer) {
         if (!doTransfer) {
             return null;
         }

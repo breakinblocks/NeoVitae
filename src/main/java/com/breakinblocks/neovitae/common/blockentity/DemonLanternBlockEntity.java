@@ -197,6 +197,7 @@ public class DemonLanternBlockEntity extends BaseBlockEntity {
         return blocksMotion(level.getBlockState(pos.below()));
     }
 
+    @SuppressWarnings("deprecation")
     private static boolean blocksMotion(BlockState state) {
         return state.isSolid() && !state.is(Blocks.COBWEB) && !state.is(Blocks.BAMBOO_SAPLING);
     }

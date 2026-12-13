@@ -212,7 +212,7 @@ public class ClientModEventHandler {
         event.registerSpriteSet(NVParticles.OVERGROWTH_DRIP.get(), OvergrowthDripParticle.Provider::new);
     }
 
-    public static final KeyMapping.Category HUD_CATEGORY = KeyMapping.Category.register(NeoVitae.rl("neovitae"));
+    public static final KeyMapping.Category HUD_CATEGORY = new KeyMapping.Category(NeoVitae.rl("neovitae"));
     public static final KeyMapping OPEN_HUD_EDIT = new KeyMapping(
             "key.neovitae.edit_hud", InputConstants.Type.KEYBOARD, InputConstants.KEY_H, HUD_CATEGORY);
 
@@ -230,6 +230,7 @@ public class ClientModEventHandler {
 
     @SubscribeEvent
     public static void onRegisterKeyMappings(RegisterKeyMappingsEvent event) {
+        event.registerCategory(HUD_CATEGORY);
         event.register(OPEN_HUD_EDIT);
         event.register(LEX_BEAM);
         event.register(BLOOD_SHIELD);

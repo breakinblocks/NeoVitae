@@ -45,6 +45,7 @@ public class ItemRitualLedger extends Item {
     }
 
     @Override
+    @SuppressWarnings("deprecation")
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flag) {
         tooltip.accept(Component.translatable("tooltip.neovitae.ritual_ledger").withStyle(ChatFormatting.GRAY));
     }

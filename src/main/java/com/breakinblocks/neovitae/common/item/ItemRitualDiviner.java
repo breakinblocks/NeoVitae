@@ -186,7 +186,7 @@ public class ItemRitualDiviner extends Item {
                 (id, inv, p) -> new RitualDivinerMenu(id, inv, hand, buildable),
                 Component.translatable("container.neovitae.ritual_diviner")
         ), buf -> {
-            buf.writeEnum(hand);
+            buf.writeVarInt(hand.ordinal());
             BufCollections.write(buf, buildable, (b, rid) -> b.writeUtf(rid.toString()));
         });
     }

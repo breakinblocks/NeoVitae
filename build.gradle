@@ -126,7 +126,7 @@ neoForge {
         gameTestServer {
             type = "gameTestServer"
             loadedMods = [ mods.mod ]
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            programArguments.addAll '--tests', "${project.mod_id}:*"
             gameDirectory = project.file('run-gametest')
         }
 

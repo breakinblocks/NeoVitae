@@ -24,6 +24,7 @@ public class RoutingUpgradeItem extends Item {
     }
 
     @Override
+    @SuppressWarnings("deprecation")
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, TooltipDisplay display,
                                 Consumer<Component> tooltip, TooltipFlag flag) {
         RoutingNodeStats stats = RoutingNodeHelper.getMasterStats(NVBlocks.MASTER_ROUTING_NODE.block().get());

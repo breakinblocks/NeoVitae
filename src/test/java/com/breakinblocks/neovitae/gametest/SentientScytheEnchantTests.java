@@ -36,12 +36,12 @@ public final class SentientScytheEnchantTests {
             var lookup = helper.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
             for (ResourceKey<Enchantment> key : WEAPON_ENCHANTS) {
                 Holder<Enchantment> enchantment = lookup.getOrThrow(key);
-                helper.assertTrue(enchantment.value().isSupportedItem(scythe),
+                helper.assertTrue(scythe.supportsEnchantment(enchantment),
                         "Sentient Scythe should accept " + key.identifier());
             }
             for (ResourceKey<Enchantment> key : TABLE_ENCHANTS) {
                 Holder<Enchantment> enchantment = lookup.getOrThrow(key);
-                helper.assertTrue(enchantment.value().isPrimaryItem(scythe),
+                helper.assertTrue(scythe.isPrimaryItemFor(enchantment),
                         "Sentient Scythe should roll " + key.identifier() + " at the enchanting table");
             }
             helper.succeed();

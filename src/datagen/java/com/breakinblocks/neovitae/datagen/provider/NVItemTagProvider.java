@@ -47,7 +47,7 @@ public class NVItemTagProvider extends ItemTagsProvider {
                 .add(NVBlocks.RAW_DEMONITE_BLOCK.item().get());
         tag(NVTags.Items.STORAGE_BLOCKS_RAW)
                 .addTag(NVTags.Items.STORAGE_BLOCKS_RAW_HELLFORGED);
-        tag(Tags.Items.STORAGE_BLOCKS)
+        tag(Tags.BlockItems.STORAGE_BLOCKS.item())
                 .addTag(NVTags.Items.STORAGE_BLOCKS_RAW);
 
         tag(Tags.Items.STRINGS).add(Items.STRING);
@@ -207,7 +207,7 @@ public class NVItemTagProvider extends ItemTagsProvider {
 
         // Ore tags
         tag(NVTags.Items.ORES_HELLFORGED).add(DungeonBlocks.DUNGEON_ORE.item().get());
-        tag(Tags.Items.ORES).addTag(NVTags.Items.ORES_HELLFORGED);
+        tag(Tags.BlockItems.ORES.item()).addTag(NVTags.Items.ORES_HELLFORGED);
 
         // Armor trim material
         tag(ItemTags.TRIM_MATERIALS).add(NVItems.DEMONITE_TRIM_INGOT.get());

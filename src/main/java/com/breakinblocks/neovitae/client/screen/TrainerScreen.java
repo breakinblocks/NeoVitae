@@ -51,7 +51,7 @@ public class TrainerScreen extends AbstractContainerScreen<TrainerMenu> {
         super.init();
         if (minecraft != null && minecraft.level != null) {
             upgrades = TrainerMenu.trainable(minecraft.level.registryAccess()).stream()
-                    .sorted(Comparator.comparing(holder -> Component.translatable(SentientUpgrade.descriptionId(holder.getKey())).getString()))
+                    .sorted(Comparator.comparing(holder -> Component.translatable(SentientUpgrade.descriptionId(holder.key())).getString()))
                     .toList();
         }
         scroll = Mth.clamp(scroll, 0, maxScroll());
@@ -99,7 +99,7 @@ public class TrainerScreen extends AbstractContainerScreen<TrainerMenu> {
             int current = SentientHelper.getLevelFromXp(upgrade, stats.upgrades().getOrDefault(upgrade, 0f));
             int max = SentientHelper.getMaxLevel(upgrade);
             int cap = limits.capLevel(upgrade);
-            g.text(font, Component.translatable(SentientUpgrade.descriptionId(upgrade.getKey())),
+            g.text(font, Component.translatable(SentientUpgrade.descriptionId(upgrade.key())),
                     leftPos + LIST_X + 3, textY, current > 0 ? 0xFFE0C8CF : 0xFF9A8088, false);
             String have = current + "/" + max;
             g.text(font, have, sx - 6 - font.width(have), textY, 0xFF9A8088, false);

@@ -36,7 +36,7 @@ public class NVBlockTagProvider extends BlockTagsProvider {
                 .add(NVBlocks.RAW_DEMONITE_BLOCK.block().get());
         this.tag(NVTags.Blocks.STORAGE_BLOCKS_RAW)
                 .addTag(NVTags.Blocks.STORAGE_BLOCKS_RAW_HELLFORGED);
-        this.tag(Tags.Blocks.STORAGE_BLOCKS)
+        this.tag(Tags.BlockItems.STORAGE_BLOCKS.block())
                 .addTag(NVTags.Blocks.STORAGE_BLOCKS_RAW);
 
         this.tag(NVTags.Blocks.RUNES)
@@ -90,7 +90,7 @@ public class NVBlockTagProvider extends BlockTagsProvider {
 
         this.tag(NVTags.Blocks.ORES_HELLFORGED)
                 .add(DungeonBlocks.DUNGEON_ORE.block().get());
-        this.tag(Tags.Blocks.ORES)
+        this.tag(Tags.BlockItems.ORES.block())
                 .addTag(NVTags.Blocks.ORES_HELLFORGED);
 
         this.tag(BlockTags.BEACON_BASE_BLOCKS)
@@ -250,7 +250,7 @@ public class NVBlockTagProvider extends BlockTagsProvider {
         // Other mods (AE2, GeoOres, etc.) can add their clusters via datapacks
         this.tag(NVTags.Blocks.GEODE_HARVESTABLE)
                 .add(Blocks.AMETHYST_CLUSTER)
-                .addOptionalTag(Tags.Blocks.CLUSTERS);
+                .addOptionalTag(Tags.BlockItems.CLUSTERS.block());
 
         this.tag(NVTags.Blocks.GEODE_ACCELERATABLE)
                 .add(Blocks.BUDDING_AMETHYST)
@@ -261,7 +261,7 @@ public class NVBlockTagProvider extends BlockTagsProvider {
                 .add(Blocks.END_STONE)
                 .addOptionalTag(BlockTags.BASE_STONE_OVERWORLD)
                 .addOptionalTag(BlockTags.BASE_STONE_NETHER)
-                .addOptionalTag(Tags.Blocks.COBBLESTONES);
+                .addOptionalTag(Tags.BlockItems.COBBLESTONES.block());
 
         this.tag(NVTags.Blocks.QUARRY_BLACKLIST)
                 .addOptionalTag(TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("c", "ores/allthemodium")))
@@ -270,7 +270,7 @@ public class NVBlockTagProvider extends BlockTagsProvider {
 
         this.tag(NVTags.Blocks.QUARRY_BLOCKS)
                 .add(Blocks.GLOWSTONE, Blocks.BONE_BLOCK, Blocks.QUARTZ_BLOCK, Blocks.GILDED_BLACKSTONE)
-                .addTag(Tags.Blocks.ORES)
+                .addTag(Tags.BlockItems.ORES.block())
                 .addOptionalTag(NVTags.Blocks.GENERATIVE_ORES)
                 .addOptionalTag(TagKey.create(Registries.BLOCK,
                         Identifier.fromNamespaceAndPath("c", "storage_blocks/certus_quartz")));

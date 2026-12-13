@@ -70,7 +70,7 @@ public class UpgradeTomeItem extends Item {
     // @Override (removed: not an override in 26.1)
     public String getDescriptionId(ItemStack stack) {
         UpgradeTome tome = stack.get(NVDataComponents.UPGRADE_TOME_DATA);
-        return tome == null ? getDescriptionId() : getDescriptionId() + "." + tome.upgrade().getKey().identifier().getPath();
+        return tome == null ? getDescriptionId() : getDescriptionId() + "." + tome.upgrade().key().identifier().getPath();
     }
     @Override
     @SuppressWarnings("deprecation")

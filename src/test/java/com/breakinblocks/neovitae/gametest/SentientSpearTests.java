@@ -89,10 +89,10 @@ public final class SentientSpearTests {
             ItemStack spear = new ItemStack(NVItems.SENTIENT_SPEAR.get());
             var lookup = helper.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
             for (ResourceKey<Enchantment> key : SPEAR_ENCHANTS) {
-                helper.assertTrue(lookup.getOrThrow(key).value().isSupportedItem(spear),
+                helper.assertTrue(spear.supportsEnchantment(lookup.getOrThrow(key)),
                         "Sentient Spear should accept " + key.identifier());
             }
-            helper.assertTrue(lookup.getOrThrow(Enchantments.LUNGE).value().isPrimaryItem(spear),
+            helper.assertTrue(spear.isPrimaryItemFor(lookup.getOrThrow(Enchantments.LUNGE)),
                     "Sentient Spear should roll Lunge at the enchanting table");
             helper.succeed();
         });

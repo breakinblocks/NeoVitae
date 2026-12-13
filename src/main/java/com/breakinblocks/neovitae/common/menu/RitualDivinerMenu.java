@@ -24,7 +24,7 @@ public class RitualDivinerMenu extends AbstractContainerMenu {
 
     public RitualDivinerMenu(int containerId, Inventory playerInv, FriendlyByteBuf buf) {
         super(NVMenus.RITUAL_DIVINER.get(), containerId);
-        this.hand = buf.readEnum(InteractionHand.class);
+        this.hand = InteractionHand.values()[buf.readVarInt()];
         this.ritualIds = BufCollections.read(buf, b -> Identifier.parse(b.readUtf()));
     }
 

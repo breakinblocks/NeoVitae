@@ -79,7 +79,7 @@ public final class SpawnerSuppression {
         if (SUPPRESSED.isEmpty() || !(level instanceof ServerLevel serverLevel)) return false;
         GlobalPos master = SUPPRESSED.get(GlobalPos.of(serverLevel.dimension(), pos));
         if (master == null) return false;
-        if (!master.dimension().equals(serverLevel.dimension()) || !serverLevel.hasChunkAt(master.pos())) {
+        if (!master.dimension().equals(serverLevel.dimension()) || !serverLevel.isLoaded(master.pos())) {
             return true;
         }
         if (serverLevel.getBlockEntity(master.pos()) instanceof MasterRitualStoneBlockEntity stone

@@ -277,7 +277,7 @@ public class AthanorScreen extends AbstractContainerScreen<AthanorMenu> {
         if (event.button() == InputConstants.MOUSE_BUTTON_LEFT && isOverProgressArrow(event.x(), event.y())) {
             var runtime = NeoVitaeJEIPlugin.jeiRuntime;
             if (runtime != null) {
-                runtime.getRecipesGui().showTypes(List.of(AthanorRecipeCategory.RECIPE_TYPE));
+                runtime.getGuiRuntime().getRecipesGui().showTypes(List.of(AthanorRecipeCategory.RECIPE_TYPE));
                 return true;
             }
         }

@@ -7,7 +7,7 @@ import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import com.mojang.renderpearl.api.pipeline.CompareOp;
 import net.minecraft.client.particle.SingleQuadParticle;
 import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.client.renderer.texture.TextureAtlas;
+import net.minecraft.client.renderer.oit.OitPipelineSet;
 import net.minecraft.resources.Identifier;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -31,12 +31,21 @@ public final class NVRenderPipelines {
             .withDepthStencilState(NO_DEPTH_WRITE)
             .build();
 
+    public static final OitPipelineSet OIT_ADDITIVE_PARTICLE = OitPipelineSet.builder(
+                    Identifier.fromNamespaceAndPath(NeoVitae.MODID, "additive_particle"),
+                    RenderPipeline.builder(RenderPipelines.OIT_PARTICLE_SNIPPET)
+                            .withVertexShader(Identifier.fromNamespaceAndPath(NeoVitae.MODID, "core/additive_particle"))
+                            .withFragmentShader(Identifier.fromNamespaceAndPath(NeoVitae.MODID, "core/additive_particle"))
+                            .withShaderDefine("OIT_ADDITIVE"))
+            .build();
+
     public static final SingleQuadParticle.Layer ADDITIVE_LAYER = new SingleQuadParticle.Layer(
-            true, TextureAtlas.LOCATION_PARTICLES, ADDITIVE_PARTICLE, RenderPipelines.OIT_PARTICLE);
+            true, SingleQuadParticle.Layer.TRANSLUCENT.textureAtlasLocation(), ADDITIVE_PARTICLE, OIT_ADDITIVE_PARTICLE);
 
     @SubscribeEvent
     static void registerPipelines(RegisterRenderPipelinesEvent event) {
         event.registerPipeline(ADDITIVE_PARTICLE);
+        event.registerOitPipelineSet(OIT_ADDITIVE_PARTICLE);
     }
 
     private NVRenderPipelines() {}

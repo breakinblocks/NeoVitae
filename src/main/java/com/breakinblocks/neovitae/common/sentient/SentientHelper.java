@@ -364,7 +364,7 @@ public class SentientHelper {
         if (result.leveledUp) {
             context.chest.set(NVDataComponents.CURRENT_UPGRADE_POINTS, result.newTotalPoints);
             NeoForge.EVENT_BUS.post(new SentientArmourEvent.LevelUp(context.wearer, context.upgrade, result.oldLevel, result.newLevel));
-            context.wearer.sendOverlayMessage(Component.translatable("chat.neovitae.sentient_upgrade.level_up", Component.translatable(SentientUpgrade.descriptionId(context.upgrade.getKey())), result.newLevel));
+            context.wearer.sendOverlayMessage(Component.translatable("chat.neovitae.sentient_upgrade.level_up", Component.translatable(SentientUpgrade.descriptionId(context.upgrade.key())), result.newLevel));
         }
     }
     
@@ -388,7 +388,7 @@ public class SentientHelper {
             levelComp = Component.literal("0").withStyle(ChatFormatting.OBFUSCATED);
         }
 
-        MutableComponent mutable = Component.translatable(SentientUpgrade.descriptionId(upgrade.getKey())).withStyle(style, colour);
+        MutableComponent mutable = Component.translatable(SentientUpgrade.descriptionId(upgrade.key())).withStyle(style, colour);
 
         if (hasShiftDown) {
             mutable.append(CommonComponents.SPACE).append(expComp);

@@ -151,7 +151,7 @@ public class NVRecipeProvider extends RecipeProvider {
                 .pattern("lbl")
                 .pattern("gog")
                 .define('s', Tags.Items.STRINGS)
-                .define('e', Tags.Items.STORAGE_BLOCKS_LAPIS)
+                .define('e', Tags.BlockItems.STORAGE_BLOCKS_LAPIS.item())
                 .define('l', NVItems.TABULA_ANIMATA.get())
                 .define('b', Items.ENCHANTED_BOOK)
                 .define('g', Tags.Items.INGOTS_GOLD)
@@ -178,7 +178,7 @@ public class NVRecipeProvider extends RecipeProvider {
                 .define('i', Tags.Items.INGOTS_IRON)
                 .define('s', NVTags.Items.VITAE_STONE)
                 .define('S', NVItems.TABULA_RASA.get())
-                .define('o', Tags.Items.STORAGE_BLOCKS_IRON)
+                .define('o', Tags.BlockItems.STORAGE_BLOCKS_IRON.item())
                 .unlockedBy("has_blank_slate", has(NVItems.TABULA_RASA.get()))
                 .save(output);
 
@@ -284,7 +284,7 @@ public class NVRecipeProvider extends RecipeProvider {
                 .requires(NVBlocks.VITAE_LINK.block().get())
                 .requires(Items.IRON_INGOT)
                 .requires(Items.IRON_INGOT)
-                .requires(Tags.Items.GLASS_BLOCKS_COLORLESS)
+                .requires(Tags.BlockItems.GLASS_BLOCKS_COLORLESS.item())
                 .unlockedBy("has_vitae_link", has(NVBlocks.VITAE_LINK.block().get()))
                 .save(output, rKey(NeoVitae.rl("orb_filling_link")));
 
@@ -448,7 +448,7 @@ public class NVRecipeProvider extends RecipeProvider {
                 .pattern("aba")
                 .pattern("cdc")
                 .pattern("aea")
-                .define('a', Tags.Items.OBSIDIANS)
+                .define('a', Tags.BlockItems.OBSIDIANS.item())
                 .define('b', NVItems.TABULA_SPIRITUS.get())
                 .define('c', Items.BUCKET)
                 .define('d', NVBlocks.RUNE_CAPACITY.block().get())
@@ -577,10 +577,10 @@ public class NVRecipeProvider extends RecipeProvider {
                 .pattern("aba")
                 .pattern("bcb")
                 .pattern("ded")
-                .define('a', Tags.Items.GLASS_BLOCKS)
+                .define('a', Tags.BlockItems.GLASS_BLOCKS.item())
                 .define('b', Items.LAVA_BUCKET)
                 .define('c', OrbTierIngredient.of(0))
-                .define('d', Tags.Items.OBSIDIANS)
+                .define('d', Tags.BlockItems.OBSIDIANS.item())
                 .define('e', Tags.Items.GEMS_DIAMOND)
                 .unlockedBy("has_weak_orb", has(NVItems.ORB_WEAK.get()))
                 .save(output);
@@ -590,7 +590,7 @@ public class NVRecipeProvider extends RecipeProvider {
                 .pattern("oso")
                 .pattern("scs")
                 .pattern("oso")
-                .define('o', Tags.Items.OBSIDIANS)
+                .define('o', Tags.BlockItems.OBSIDIANS.item())
                 .define('s', NVItems.TABULA_ROBUR.get())
                 .define('c', OrbTierIngredient.of(1))
                 .unlockedBy("has_reinforced_slate", has(NVItems.TABULA_ROBUR.get()))
@@ -601,7 +601,7 @@ public class NVRecipeProvider extends RecipeProvider {
                 .pattern("oso")
                 .pattern("scs")
                 .pattern("oso")
-                .define('o', Tags.Items.OBSIDIANS)
+                .define('o', Tags.BlockItems.OBSIDIANS.item())
                 .define('s', NVBlocks.BLANK_RITUAL_STONE.block().get())
                 .define('c', OrbTierIngredient.of(2))
                 .unlockedBy("has_ritual_stone", has(NVBlocks.BLANK_RITUAL_STONE.block().get()))
@@ -613,7 +613,7 @@ public class NVRecipeProvider extends RecipeProvider {
                 .pattern("oso")
                 .pattern("scs")
                 .pattern("oso")
-                .define('o', Tags.Items.OBSIDIANS)
+                .define('o', Tags.BlockItems.OBSIDIANS.item())
                 .define('s', NVTags.Items.VITAE_STONE)
                 .define('c', NVItems.ORB_WEAK.get())
                 .unlockedBy("has_weak_orb", has(NVItems.ORB_WEAK.get()))
@@ -625,7 +625,7 @@ public class NVRecipeProvider extends RecipeProvider {
                 .pattern("isi")
                 .pattern(" s ")
                 .define('s', NVItems.TABULA_SPIRITUS.get())
-                .define('g', Tags.Items.GLASS_BLOCKS)
+                .define('g', Tags.BlockItems.GLASS_BLOCKS.item())
                 .define('i', Tags.Items.INGOTS_GOLD)
                 .define('o', OrbTierIngredient.of(3))
                 .unlockedBy("has_demonic_slate", has(NVItems.TABULA_SPIRITUS.get()))
@@ -638,7 +638,7 @@ public class NVRecipeProvider extends RecipeProvider {
                 .define('c', OrbTierIngredient.of(3))
                 .define('s', NVBlocks.BLANK_RITUAL_STONE.block().get())
                 .define('t', NVItems.TABULA_SPIRITUS.get())
-                .define('o', Tags.Items.OBSIDIANS)
+                .define('o', Tags.BlockItems.OBSIDIANS.item())
                 .unlockedBy("has_master_ritual_stone", has(NVBlocks.MASTER_RITUAL_STONE.block().get()))
                 .save(output);
 
@@ -773,7 +773,7 @@ public class NVRecipeProvider extends RecipeProvider {
                 .pattern("g g")
                 .pattern("tgt")
                 .pattern("gsg")
-                .define('g', Tags.Items.GLASS_BLOCKS_COLORLESS)
+                .define('g', Tags.BlockItems.GLASS_BLOCKS_COLORLESS.item())
                 .define('t', NVBlocks.BLOOD_TANK.block().get())
                 .define('s', NVBlocks.BLOODSTONE.block().get())
                 .primary(3) // slot index for primary tank
@@ -812,7 +812,7 @@ public class NVRecipeProvider extends RecipeProvider {
                 .save(output, rKey(NeoVitae.rl("weak_blood_orb")));
 
         AltarRecipeBuilder.build(NVItems.ORB_APPRENTICE.get())
-                .from(Tags.Items.STORAGE_BLOCKS_REDSTONE)  // Redstone Block
+                .from(Tags.BlockItems.STORAGE_BLOCKS_REDSTONE.item())  // Redstone Block
                 .minTier(1)
                 .bloodNeeded(5000)
                 .consumption(5)
@@ -821,7 +821,7 @@ public class NVRecipeProvider extends RecipeProvider {
                 .save(output, rKey(NeoVitae.rl("apprentice_blood_orb")));
 
         AltarRecipeBuilder.build(NVItems.ORB_MAGICIAN.get())
-                .from(Tags.Items.STORAGE_BLOCKS_GOLD)  // Gold Block
+                .from(Tags.BlockItems.STORAGE_BLOCKS_GOLD.item())  // Gold Block
                 .minTier(2)
                 .bloodNeeded(25000)
                 .consumption(20)
@@ -900,7 +900,7 @@ public class NVRecipeProvider extends RecipeProvider {
                 .save(output, rKey(NeoVitae.rl("tabula_rasa")));
 
         AltarRecipeBuilder.build(Items.COBBLED_DEEPSLATE)
-                .from(Tags.Items.COBBLESTONES_NORMAL)
+                .from(Tags.BlockItems.COBBLESTONES_NORMAL.item())
                 .minTier(0)
                 .bloodNeeded(50)
                 .consumption(5)
@@ -993,7 +993,7 @@ public class NVRecipeProvider extends RecipeProvider {
                 .save(output, rKey(NeoVitae.rl("fire_tool")));
 
         AltarRecipeBuilder.build(NVItems.INSCRIPTION_TOOL_WATER.get())
-                .from(Tags.Items.STORAGE_BLOCKS_LAPIS)
+                .from(Tags.BlockItems.STORAGE_BLOCKS_LAPIS.item())
                 .minTier(2)
                 .bloodNeeded(1000)
                 .consumption(5)
@@ -1002,7 +1002,7 @@ public class NVRecipeProvider extends RecipeProvider {
                 .save(output, rKey(NeoVitae.rl("water_tool")));
 
         AltarRecipeBuilder.build(NVItems.INSCRIPTION_TOOL_EARTH.get())
-                .from(Tags.Items.OBSIDIANS)
+                .from(Tags.BlockItems.OBSIDIANS.item())
                 .minTier(2)
                 .bloodNeeded(1000)
                 .consumption(5)
@@ -1011,7 +1011,7 @@ public class NVRecipeProvider extends RecipeProvider {
                 .save(output, rKey(NeoVitae.rl("earth_tool")));
 
         AltarRecipeBuilder.build(NVItems.INSCRIPTION_TOOL_TENEBRAE.get())
-                .from(Tags.Items.STORAGE_BLOCKS_COAL)
+                .from(Tags.BlockItems.STORAGE_BLOCKS_COAL.item())
                 .minTier(3)
                 .bloodNeeded(2000)
                 .consumption(20)
@@ -1091,7 +1091,7 @@ public class NVRecipeProvider extends RecipeProvider {
         HellfireForgeRecipeBuilder.build(NVItems.SPIRITUS_GEM_PETTY.get())
                 .requires(Tags.Items.DUSTS_REDSTONE)
                 .requires(Tags.Items.INGOTS_GOLD)
-                .requires(Tags.Items.GLASS_BLOCKS)
+                .requires(Tags.BlockItems.GLASS_BLOCKS.item())
                 .requires(Tags.Items.GEMS_LAPIS)
                 .minSpiritus(1)
                 .drain(1)
@@ -1102,8 +1102,8 @@ public class NVRecipeProvider extends RecipeProvider {
         HellfireForgeRecipeBuilder.build(NVItems.SPIRITUS_GEM_LESSER.get())
                 .requires(NVItems.SPIRITUS_GEM_PETTY.get())
                 .requires(Tags.Items.GEMS_DIAMOND)
-                .requires(Tags.Items.STORAGE_BLOCKS_REDSTONE)
-                .requires(Tags.Items.STORAGE_BLOCKS_LAPIS)
+                .requires(Tags.BlockItems.STORAGE_BLOCKS_REDSTONE.item())
+                .requires(Tags.BlockItems.STORAGE_BLOCKS_LAPIS.item())
                 .minSpiritus(60)
                 .drain(20)
                 .unlockedBy("has_petty_gem", has(NVItems.SPIRITUS_GEM_PETTY.get()))
@@ -1113,7 +1113,7 @@ public class NVRecipeProvider extends RecipeProvider {
         HellfireForgeRecipeBuilder.build(NVItems.SPIRITUS_GEM_COMMON.get())
                 .requires(NVItems.SPIRITUS_GEM_LESSER.get())
                 .requires(Tags.Items.GEMS_DIAMOND)
-                .requires(Tags.Items.STORAGE_BLOCKS_GOLD)
+                .requires(Tags.BlockItems.STORAGE_BLOCKS_GOLD.item())
                 .requires(NVItems.TABULA_ANIMATA.get())
                 .minSpiritus(240)
                 .drain(50)
@@ -1150,7 +1150,7 @@ public class NVRecipeProvider extends RecipeProvider {
                 .pattern("csc")
                 .pattern("cBc")
                 .pattern("coc")
-                .define('c', Tags.Items.COBBLESTONES)
+                .define('c', Tags.BlockItems.COBBLESTONES.item())
                 .define('s', NVItems.TABULA_RASA.get())
                 .define('B', Items.WATER_BUCKET)
                 .define('o', OrbTierIngredient.of(2))
@@ -1161,16 +1161,16 @@ public class NVRecipeProvider extends RecipeProvider {
                 .pattern("csc")
                 .pattern("cfc")
                 .pattern("coc")
-                .define('c', Tags.Items.COBBLESTONES)
+                .define('c', Tags.BlockItems.COBBLESTONES.item())
                 .define('s', NVItems.TABULA_RASA.get())
-                .define('f', Tags.Items.STORAGE_BLOCKS_COAL)
+                .define('f', Tags.BlockItems.STORAGE_BLOCKS_COAL.item())
                 .define('o', OrbTierIngredient.of(2))
                 .unlockedBy("has_magician_orb", has(NVItems.ORB_MAGICIAN.get()))
                 .save(output);
 
         // Blood Tank
         HellfireForgeRecipeBuilder.build(NVBlocks.BLOOD_TANK.block().get())
-                .requires(Ingredient.of(items.getOrThrow(Tags.Items.GLASS_BLOCKS_COLORLESS)), 3)
+                .requires(Ingredient.of(items.getOrThrow(Tags.BlockItems.GLASS_BLOCKS_COLORLESS.item())), 3)
                 .requires(NVBlocks.BLOODSTONE.block().get())
                 .minSpiritus(30)
                 .drain(5)
@@ -1253,7 +1253,7 @@ public class NVRecipeProvider extends RecipeProvider {
                 .requires(NVBlocks.HELLFIRE_FORGE.block().get())
                 .requires(NVTags.Items.VITAE_STONE)
                 .requires(Tags.Items.GEMS_LAPIS)
-                .requires(Tags.Items.GLASS_BLOCKS)
+                .requires(Tags.BlockItems.GLASS_BLOCKS.item())
                 .minSpiritus(500)
                 .drain(100)
                 .unlockedBy("has_hellfire_forge", has(NVBlocks.HELLFIRE_FORGE.block().get()))
@@ -1263,7 +1263,7 @@ public class NVRecipeProvider extends RecipeProvider {
                 .requires(NVTags.Items.SPIRITUS_CRYSTALS)
                 .requires(NVTags.Items.VITAE_STONE)
                 .requires(Tags.Items.GEMS_LAPIS)
-                .requires(Tags.Items.STORAGE_BLOCKS_IRON)
+                .requires(Tags.BlockItems.STORAGE_BLOCKS_IRON.item())
                 .minSpiritus(400)
                 .drain(50)
                 .unlockedBy("has_spiritus_crystal", has(NVItems.RAW_SPIRITUS_CRYSTAL_ITEM.get()))
@@ -1309,7 +1309,7 @@ public class NVRecipeProvider extends RecipeProvider {
         HellfireForgeRecipeBuilder.build(NVBlocks.ROUTING_CONDUIT.block().get())
                 .requires(Ingredient.of(items.getOrThrow(NVTags.Items.VITAE_STONE)), 2)
                 .requires(Tags.Items.INGOTS_IRON)
-                .requires(Tags.Items.GLASS_BLOCKS)
+                .requires(Tags.BlockItems.GLASS_BLOCKS.item())
                 .minSpiritus(100)
                 .drain(5)
                 .unlockedBy("has_lesser_gem", has(NVItems.SPIRITUS_GEM_LESSER.get()))
@@ -1336,7 +1336,7 @@ public class NVRecipeProvider extends RecipeProvider {
         HellfireForgeRecipeBuilder.build(NVBlocks.MASTER_ROUTING_NODE.block().get())
                 .requires(NVBlocks.ROUTING_CONDUIT.block().get())
                 .requires(Tags.Items.GEMS_DIAMOND)
-                .requires(Tags.Items.STORAGE_BLOCKS_LAPIS)
+                .requires(Tags.BlockItems.STORAGE_BLOCKS_LAPIS.item())
                 .minSpiritus(400)
                 .drain(25)
                 .unlockedBy("has_routing_node", has(NVBlocks.ROUTING_CONDUIT.block().get()))
@@ -1345,8 +1345,8 @@ public class NVRecipeProvider extends RecipeProvider {
         // Node Upgrades
         HellfireForgeRecipeBuilder.build(NVItems.MASTER_NODE_UPGRADE.get())
                 .requires(Ingredient.of(items.getOrThrow(Tags.Items.INGOTS_IRON)), 2)
-                .requires(Tags.Items.GLASS_BLOCKS)
-                .requires(Tags.Items.STORAGE_BLOCKS_LAPIS)
+                .requires(Tags.BlockItems.GLASS_BLOCKS.item())
+                .requires(Tags.BlockItems.STORAGE_BLOCKS_LAPIS.item())
                 .minSpiritus(400)
                 .drain(50)
                 .unlockedBy("has_master_routing_node", has(NVBlocks.MASTER_ROUTING_NODE.block().get()))
@@ -1354,8 +1354,8 @@ public class NVRecipeProvider extends RecipeProvider {
 
         HellfireForgeRecipeBuilder.build(NVItems.MASTER_NODE_UPGRADE_SPEED.get())
                 .requires(Ingredient.of(items.getOrThrow(Tags.Items.INGOTS_GOLD)), 2)
-                .requires(Tags.Items.GLASS_BLOCKS)
-                .requires(Tags.Items.STORAGE_BLOCKS_REDSTONE)
+                .requires(Tags.BlockItems.GLASS_BLOCKS.item())
+                .requires(Tags.BlockItems.STORAGE_BLOCKS_REDSTONE.item())
                 .minSpiritus(400)
                 .drain(50)
                 .unlockedBy("has_master_routing_node", has(NVBlocks.MASTER_ROUTING_NODE.block().get()))
@@ -1375,7 +1375,7 @@ public class NVRecipeProvider extends RecipeProvider {
         HellfireForgeRecipeBuilder.build(NVItems.SPIRITUS_GAUGE.get())
                 .requires(Tags.Items.INGOTS_GOLD)
                 .requires(Tags.Items.DUSTS_REDSTONE)
-                .requires(Tags.Items.GLASS_BLOCKS)
+                .requires(Tags.BlockItems.GLASS_BLOCKS.item())
                 .requires(NVTags.Items.SPIRITUS_CRYSTALS)
                 .minSpiritus(400)
                 .drain(50)
@@ -1527,9 +1527,9 @@ public class NVRecipeProvider extends RecipeProvider {
 
         // Explosive Charges
         HellfireForgeRecipeBuilder.build(NVBlocks.SHAPED_CHARGE.item().get(), 8)
-                .requires(Tags.Items.COBBLESTONES)
+                .requires(Tags.BlockItems.COBBLESTONES.item())
                 .requires(Items.CHARCOAL)
-                .requires(Tags.Items.SANDS)
+                .requires(Tags.BlockItems.SANDS.item())
                 .requires(NVTags.Items.VITAE_STONE)
                 .minSpiritus(10)
                 .drain(0.5)
@@ -1537,7 +1537,7 @@ public class NVRecipeProvider extends RecipeProvider {
                 .save(output, rKey(NeoVitae.rl("shaped_charge")));
 
         HellfireForgeRecipeBuilder.build(NVBlocks.DEFORESTER_CHARGE.item().get(), 8)
-                .requires(Tags.Items.COBBLESTONES)
+                .requires(Tags.BlockItems.COBBLESTONES.item())
                 .requires(Items.CHARCOAL)
                 .requires(ItemTags.LOGS)
                 .requires(ItemTags.PLANKS)
@@ -1547,17 +1547,17 @@ public class NVRecipeProvider extends RecipeProvider {
                 .save(output, rKey(NeoVitae.rl("deforester_charge")));
 
         HellfireForgeRecipeBuilder.build(NVBlocks.VEINMINE_CHARGE.item().get(), 8)
-                .requires(Tags.Items.COBBLESTONES)
+                .requires(Tags.BlockItems.COBBLESTONES.item())
                 .requires(Items.CHARCOAL)
-                .requires(Tags.Items.SANDSTONE_BLOCKS)
-                .requires(Tags.Items.SANDS)
+                .requires(Tags.BlockItems.SANDSTONE_BLOCKS.item())
+                .requires(Tags.BlockItems.SANDS.item())
                 .minSpiritus(10)
                 .drain(0.5)
                 .unlockedBy("has_charcoal", has(Items.CHARCOAL))
                 .save(output, rKey(NeoVitae.rl("veinmine_charge")));
 
         HellfireForgeRecipeBuilder.build(NVBlocks.FUNGAL_CHARGE.item().get(), 8)
-                .requires(Tags.Items.COBBLESTONES)
+                .requires(Tags.BlockItems.COBBLESTONES.item())
                 .requires(Items.CHARCOAL)
                 .requires(ItemTags.CRIMSON_STEMS)
                 .requires(Tags.Items.MUSHROOMS)
@@ -1568,13 +1568,13 @@ public class NVRecipeProvider extends RecipeProvider {
 
         // Tier 2 charges
         HellfireForgeRecipeBuilder.build(NVBlocks.AUG_SHAPED_CHARGE.item().get(), 6)
-                .requires(Tags.Items.STORAGE_BLOCKS_COPPER)
+                .requires(Tags.BlockItems.STORAGE_BLOCKS_COPPER.item())
                 .requires(Items.CHARCOAL)
-                .requires(Tags.Items.SANDS)
+                .requires(Tags.BlockItems.SANDS.item())
                 .requires(Items.BRICK)
                 .minSpiritus(80)
                 .drain(2.5)
-                .unlockedBy("has_copper_block", has(Tags.Items.STORAGE_BLOCKS_COPPER))
+                .unlockedBy("has_copper_block", has(Tags.BlockItems.STORAGE_BLOCKS_COPPER.item()))
                 .save(output, rKey(NeoVitae.rl("aug_shaped_charge")));
 
         // Charge upgrade recipes - Tier 1 charges with basic anointments
@@ -2183,7 +2183,7 @@ public class NVRecipeProvider extends RecipeProvider {
 
         // Spike Array - cobblestone + iron ingot
         AlchemyArrayEffectRecipeBuilder.effect(AlchemyArrayEffectType.SPIKE)
-                .base(Ingredient.of(items.getOrThrow(Tags.Items.COBBLESTONES)))
+                .base(Ingredient.of(items.getOrThrow(Tags.BlockItems.COBBLESTONES.item())))
                 .added(Ingredient.of(items.getOrThrow(Tags.Items.INGOTS_IRON)))
                 .texture("textures/models/alchemyarrays/spikearray.png")
                 .save(output, "spike");
@@ -2253,7 +2253,7 @@ public class NVRecipeProvider extends RecipeProvider {
         // Furnace Array - coal + iron block
         AlchemyArrayEffectRecipeBuilder.effect(AlchemyArrayEffectType.FURNACE)
                 .base(Items.COAL)
-                .added(Ingredient.of(items.getOrThrow(Tags.Items.STORAGE_BLOCKS_IRON)))
+                .added(Ingredient.of(items.getOrThrow(Tags.BlockItems.STORAGE_BLOCKS_IRON.item())))
                 .texture("textures/models/alchemyarrays/furnacearray.png")
                 .evCost(10)
                 .save(output, "furnace");
@@ -2417,7 +2417,7 @@ public class NVRecipeProvider extends RecipeProvider {
         TabulaVitaeRecipeBuilder.build(NVItems.REAGENT_LAVA.get())
                 .input(Items.LAVA_BUCKET)
                 .input(Ingredient.of(items.getOrThrow(Tags.Items.DUSTS_REDSTONE)))
-                .input(Ingredient.of(items.getOrThrow(Tags.Items.COBBLESTONES)))
+                .input(Ingredient.of(items.getOrThrow(Tags.BlockItems.COBBLESTONES.item())))
                 .input(Items.COAL_BLOCK)
                 .syphon(1000)
                 .ticks(200)
@@ -2482,7 +2482,7 @@ public class NVRecipeProvider extends RecipeProvider {
                 .input(Ingredient.of(items.getOrThrow(Tags.Items.STRINGS)))
                 .input(Ingredient.of(items.getOrThrow(Tags.Items.INGOTS_GOLD)))
                 .input(Ingredient.of(items.getOrThrow(Tags.Items.INGOTS_GOLD)))
-                .input(Ingredient.of(items.getOrThrow(Tags.Items.STORAGE_BLOCKS_IRON)))
+                .input(Ingredient.of(items.getOrThrow(Tags.BlockItems.STORAGE_BLOCKS_IRON.item())))
                 .syphon(1000)
                 .ticks(200)
                 .minimumTier(3)
@@ -2502,8 +2502,8 @@ public class NVRecipeProvider extends RecipeProvider {
         // Reagent Sight - glowstone_dust, glass x2, divination sigil
         TabulaVitaeRecipeBuilder.build(NVItems.REAGENT_SIGHT.get())
                 .input(Ingredient.of(items.getOrThrow(Tags.Items.DUSTS_GLOWSTONE)))
-                .input(Ingredient.of(items.getOrThrow(Tags.Items.GLASS_BLOCKS)))
-                .input(Ingredient.of(items.getOrThrow(Tags.Items.GLASS_BLOCKS)))
+                .input(Ingredient.of(items.getOrThrow(Tags.BlockItems.GLASS_BLOCKS.item())))
+                .input(Ingredient.of(items.getOrThrow(Tags.BlockItems.GLASS_BLOCKS.item())))
                 .input(NVItems.SIGIL_DIVINATION.get())
                 .syphon(500)
                 .ticks(200)
@@ -2523,7 +2523,7 @@ public class NVRecipeProvider extends RecipeProvider {
 
         // Reagent Holding - chest, leather, string x2
         TabulaVitaeRecipeBuilder.build(NVItems.REAGENT_HOLDING.get())
-                .input(Ingredient.of(items.getOrThrow(Tags.Items.CHESTS)))
+                .input(Ingredient.of(items.getOrThrow(Tags.BlockItems.CHESTS.item())))
                 .input(Ingredient.of(items.getOrThrow(Tags.Items.LEATHERS)))
                 .input(Ingredient.of(items.getOrThrow(Tags.Items.STRINGS)))
                 .input(Ingredient.of(items.getOrThrow(Tags.Items.STRINGS)))
@@ -2568,7 +2568,7 @@ public class NVRecipeProvider extends RecipeProvider {
         // Reagent Phantom Bridge - feather, glass, soul sand, slime ball
         TabulaVitaeRecipeBuilder.build(NVItems.REAGENT_PHANTOM_BRIDGE.get())
                 .input(Items.FEATHER)
-                .input(Ingredient.of(items.getOrThrow(Tags.Items.GLASS_BLOCKS)))
+                .input(Ingredient.of(items.getOrThrow(Tags.BlockItems.GLASS_BLOCKS.item())))
                 .input(Items.SOUL_SAND)
                 .input(Ingredient.of(items.getOrThrow(Tags.Items.SLIME_BALLS)))
                 .syphon(5000)
@@ -2642,7 +2642,7 @@ public class NVRecipeProvider extends RecipeProvider {
         // Sulfur from lava bucket + cobblestone
         TabulaVitaeRecipeBuilder.build(NVItems.SULFUR.get(), 4)
                 .input(Items.LAVA_BUCKET)
-                .input(Ingredient.of(items.getOrThrow(Tags.Items.COBBLESTONES)))
+                .input(Ingredient.of(items.getOrThrow(Tags.BlockItems.COBBLESTONES.item())))
                 .syphon(200)
                 .ticks(100)
                 .minimumTier(0)
@@ -2730,11 +2730,11 @@ public class NVRecipeProvider extends RecipeProvider {
         // Slate Vial - blank slate + 5 glass
         TabulaVitaeRecipeBuilder.build(NVItems.TABULA_VIAL.get(), 8)
                 .input(NVItems.TABULA_RASA.get())
-                .input(Ingredient.of(items.getOrThrow(Tags.Items.GLASS_BLOCKS)))
-                .input(Ingredient.of(items.getOrThrow(Tags.Items.GLASS_BLOCKS)))
-                .input(Ingredient.of(items.getOrThrow(Tags.Items.GLASS_BLOCKS)))
-                .input(Ingredient.of(items.getOrThrow(Tags.Items.GLASS_BLOCKS)))
-                .input(Ingredient.of(items.getOrThrow(Tags.Items.GLASS_BLOCKS)))
+                .input(Ingredient.of(items.getOrThrow(Tags.BlockItems.GLASS_BLOCKS.item())))
+                .input(Ingredient.of(items.getOrThrow(Tags.BlockItems.GLASS_BLOCKS.item())))
+                .input(Ingredient.of(items.getOrThrow(Tags.BlockItems.GLASS_BLOCKS.item())))
+                .input(Ingredient.of(items.getOrThrow(Tags.BlockItems.GLASS_BLOCKS.item())))
+                .input(Ingredient.of(items.getOrThrow(Tags.BlockItems.GLASS_BLOCKS.item())))
                 .syphon(500)
                 .ticks(200)
                 .minimumTier(1)
@@ -2863,7 +2863,7 @@ public class NVRecipeProvider extends RecipeProvider {
 
         // Frame Parts and Filter Recipes
         TabulaVitaeRecipeBuilder.build(NVItems.FRAME_PARTS.get(), 2)
-                .input(Ingredient.of(items.getOrThrow(Tags.Items.GLASS_BLOCKS)))
+                .input(Ingredient.of(items.getOrThrow(Tags.BlockItems.GLASS_BLOCKS.item())))
                 .input(Ingredient.of(items.getOrThrow(NVTags.Items.VITAE_STONE)))
                 .input(NVItems.TABULA_RASA.get())
                 .syphon(1000)
@@ -3288,7 +3288,7 @@ public class NVRecipeProvider extends RecipeProvider {
                 .input(Ingredient.of(items.getOrThrow(Tags.Items.GEMS_LAPIS)))
                 .input(Ingredient.of(items.getOrThrow(Tags.Items.GEMS_LAPIS)))
                 .input(Ingredient.of(items.getOrThrow(Tags.Items.DYES_GREEN)))
-                .input(Ingredient.of(items.getOrThrow(Tags.Items.SANDS)))
+                .input(Ingredient.of(items.getOrThrow(Tags.BlockItems.SANDS.item())))
                 .syphon(1000)
                 .ticks(100)
                 .minimumTier(2)
@@ -3371,8 +3371,8 @@ public class NVRecipeProvider extends RecipeProvider {
 
         // Clay from Sand with Water Sigil
         TabulaVitaeRecipeBuilder.build(Items.CLAY_BALL, 2)
-                .input(Ingredient.of(items.getOrThrow(Tags.Items.SANDS)))
-                .input(Ingredient.of(items.getOrThrow(Tags.Items.SANDS)))
+                .input(Ingredient.of(items.getOrThrow(Tags.BlockItems.SANDS.item())))
+                .input(Ingredient.of(items.getOrThrow(Tags.BlockItems.SANDS.item())))
                 .input(NVItems.SIGIL_WATER.get())
                 .syphon(350)
                 .ticks(100)
@@ -3395,7 +3395,7 @@ public class NVRecipeProvider extends RecipeProvider {
         // Sulfur from Lava Sigil
         TabulaVitaeRecipeBuilder.build(NVItems.SULFUR.get(), 4)
                 .input(NVItems.SIGIL_LAVA.get())
-                .input(Ingredient.of(items.getOrThrow(Tags.Items.COBBLESTONES)))
+                .input(Ingredient.of(items.getOrThrow(Tags.BlockItems.COBBLESTONES.item())))
                 .syphon(1200)
                 .ticks(100)
                 .minimumTier(0)
@@ -3525,7 +3525,7 @@ public class NVRecipeProvider extends RecipeProvider {
     private void addAthanorRecipes(RecipeOutput output) {
         // Utility recipes - hydration (all require 200mB water)
         AthanorRecipeBuilder.build(NVTags.Items.HYDRATION)
-                .input(Ingredient.of(items.getOrThrow(Tags.Items.SANDS)))
+                .input(Ingredient.of(items.getOrThrow(Tags.BlockItems.SANDS.item())))
                 .fluidInput(Fluids.WATER, 200)
                 .guaranteedOutput(Items.CLAY_BALL, 1)
                 .chancedOutput(Items.CLAY_BALL, 1, 0.5)
@@ -3581,14 +3581,14 @@ public class NVRecipeProvider extends RecipeProvider {
 
         // Stained glass washing → clear glass
         AthanorRecipeBuilder.build(NVTags.Items.HYDRATION)
-                .input(Ingredient.of(items.getOrThrow(Tags.Items.GLASS_BLOCKS)))
+                .input(Ingredient.of(items.getOrThrow(Tags.BlockItems.GLASS_BLOCKS.item())))
                 .fluidInput(Fluids.WATER, 200)
                 .guaranteedOutput(Items.GLASS, 1)
                 .save(output, rKey(NeoVitae.rl("wash_glass")));
 
         // Stained glass pane washing → clear glass pane
         AthanorRecipeBuilder.build(NVTags.Items.HYDRATION)
-                .input(Ingredient.of(items.getOrThrow(Tags.Items.GLASS_PANES)))
+                .input(Ingredient.of(items.getOrThrow(Tags.BlockItems.GLASS_PANES.item())))
                 .fluidInput(Fluids.WATER, 200)
                 .guaranteedOutput(Items.GLASS_PANE, 1)
                 .save(output, rKey(NeoVitae.rl("wash_glass_pane")));
@@ -4161,7 +4161,7 @@ public class NVRecipeProvider extends RecipeProvider {
         String basePath = "meteor/";
 
         // Iron Block Meteor - basic ores with cobblestone shell
-        MeteorRecipeBuilder.meteor(Ingredient.of(items.getOrThrow(Tags.Items.STORAGE_BLOCKS_IRON)), 1000000, 14)
+        MeteorRecipeBuilder.meteor(Ingredient.of(items.getOrThrow(Tags.BlockItems.STORAGE_BLOCKS_IRON.item())), 1000000, 14)
                 .addLayer(new MeteorLayer(8, 0, Blocks.IRON_ORE)
                         .addShellBlock(Blocks.COBBLESTONE)
                         .addWeightedBlock(Blocks.GOLD_ORE, 30)

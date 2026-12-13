@@ -10,6 +10,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.tags.TagLoader;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -34,7 +35,8 @@ public final class MeteorTagInjector {
         Set<Holder<Item>> catalysts = new LinkedHashSet<>();
         registry.get(NVTags.Items.METEOR).ifPresent(named -> named.forEach(catalysts::add));
         for (RecipeHolder<MeteorRecipe> holder : event.getServerResources().getRecipeManager().recipeMap().byType(NVRecipes.METEOR_TYPE.get())) {
-            holder.value().getInput().items().forEach(catalysts::add);
+            Ingredient input = holder.value().getInput();
+            (input.isCustom() ? input.getCustomIngredient().items() : input.getValues().stream()).forEach(catalysts::add);
         }
 
         Map<TagKey<Item>, List<Holder<Item>>> tags = new HashMap<>();

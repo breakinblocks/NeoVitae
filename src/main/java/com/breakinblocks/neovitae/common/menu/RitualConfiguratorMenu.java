@@ -53,7 +53,7 @@ public class RitualConfiguratorMenu extends AbstractContainerMenu {
 
     public RitualConfiguratorMenu(int containerId, Inventory playerInv, FriendlyByteBuf buf) {
         super(NVMenus.RITUAL_CONFIGURATOR.get(), containerId);
-        this.hand = buf.readEnum(InteractionHand.class);
+        this.hand = InteractionHand.values()[buf.readVarInt()];
         this.masterPos = buf.readBlockPos();
         this.ritualKey = buf.readUtf();
         this.ranges = BufCollections.read(buf, b -> new RangeInfo(b.readUtf(),
@@ -65,11 +65,11 @@ public class RitualConfiguratorMenu extends AbstractContainerMenu {
         this.usesKeepCount = buf.readBoolean();
         this.initialKeepCount = buf.readVarInt();
         this.usesFillMode = buf.readBoolean();
-        this.initialFillMode = buf.readEnum(EnumFillMode.class);
+        this.initialFillMode = EnumFillMode.values()[buf.readVarInt()];
         this.usesMiningMode = buf.readBoolean();
-        this.initialMiningMode = buf.readEnum(EnumMiningMode.class);
+        this.initialMiningMode = EnumMiningMode.values()[buf.readVarInt()];
         this.usesQuarryMode = buf.readBoolean();
-        this.initialQuarryMode = buf.readEnum(EnumQuarryMode.class);
+        this.initialQuarryMode = EnumQuarryMode.values()[buf.readVarInt()];
     }
 
     public RitualConfiguratorMenu(int containerId, Inventory playerInv, InteractionHand hand,
@@ -102,7 +102,7 @@ public class RitualConfiguratorMenu extends AbstractContainerMenu {
                              boolean usesFillMode, EnumFillMode initialFillMode,
                              boolean usesMiningMode, EnumMiningMode initialMiningMode,
                                   boolean usesQuarryMode, EnumQuarryMode initialQuarryMode) {
-        buf.writeEnum(hand);
+        buf.writeVarInt(hand.ordinal());
         buf.writeBlockPos(masterPos);
         buf.writeUtf(ritualKey);
         BufCollections.write(buf, ranges, (b, r) -> {
@@ -120,11 +120,11 @@ public class RitualConfiguratorMenu extends AbstractContainerMenu {
         buf.writeBoolean(usesKeepCount);
         buf.writeVarInt(initialKeepCount);
         buf.writeBoolean(usesFillMode);
-        buf.writeEnum(initialFillMode);
+        buf.writeVarInt(initialFillMode.ordinal());
         buf.writeBoolean(usesMiningMode);
-        buf.writeEnum(initialMiningMode);
+        buf.writeVarInt(initialMiningMode.ordinal());
         buf.writeBoolean(usesQuarryMode);
-        buf.writeEnum(initialQuarryMode);
+        buf.writeVarInt(initialQuarryMode.ordinal());
     }
 
     public boolean isRitualActive() {

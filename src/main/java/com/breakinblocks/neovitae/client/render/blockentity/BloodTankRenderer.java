@@ -3,7 +3,7 @@ package com.breakinblocks.neovitae.client.render.blockentity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.color.block.BlockTintSource;
+import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.block.FluidModel;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
@@ -13,10 +13,10 @@ import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.client.fluid.FluidTintSource;
 import net.neoforged.neoforge.fluids.FluidStack;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
@@ -68,9 +68,9 @@ public class BloodTankRenderer implements BlockEntityRenderer<BloodTankBlockEnti
             s.u1 = sprite.getU1();
             s.v0 = sprite.getV0();
             s.v1 = sprite.getV1();
-            BlockTintSource tintSource = model.tintSource();
+            FluidTintSource tintSource = model.fluidTintSource();
             if (tintSource != null) {
-                int rgb = tintSource.color(fluid.defaultFluidState().createLegacyBlock()) & 0xFFFFFF;
+                int rgb = tintSource.color(fluid.defaultFluidState()) & 0xFFFFFF;
                 s.tintColor = 0xFF000000 | rgb;
             } else {
                 s.tintColor = 0xFFFFFFFF;
@@ -88,7 +88,7 @@ public class BloodTankRenderer implements BlockEntityRenderer<BloodTankBlockEnti
         int color = s.tintColor;
         float u0 = s.u0, u1 = s.u1, v0 = s.v0, v1 = s.v1;
 
-        collector.submitCustomGeometry(poseStack, RenderTypes.entityTranslucent(TextureAtlas.LOCATION_BLOCKS), (pose, buf) -> {
+        collector.submitCustomGeometry(poseStack, RenderTypes.entityTranslucent(Sheets.BLOCKS_MAPPER.sheet()), (pose, buf) -> {
             drawCube(pose, buf, color, light, overlay, start, minHeight, start, end, minHeight + height, end, u0, u1, v0, v1);
         });
     }

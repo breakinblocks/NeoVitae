@@ -34,12 +34,12 @@ public final class ActiveRituals {
             buf.writeBlockPos(pos);
             buf.writeVarInt(refreshCost);
             buf.writeVarInt(refreshTime);
-            buf.writeEnum(status);
+            buf.writeVarInt(status.ordinal());
         }
 
         public static LedgerEntry read(FriendlyByteBuf buf) {
             return new LedgerEntry(buf.readIdentifier(), buf.readIdentifier(), buf.readBlockPos(),
-                    buf.readVarInt(), buf.readVarInt(), buf.readEnum(Status.class));
+                    buf.readVarInt(), buf.readVarInt(), Status.values()[buf.readVarInt()]);
         }
 
         public String coordinates() {

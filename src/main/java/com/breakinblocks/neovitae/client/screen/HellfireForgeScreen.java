@@ -154,7 +154,7 @@ public class HellfireForgeScreen extends AbstractContainerScreen<HellfireForgeMe
         if (event.button() == InputConstants.MOUSE_BUTTON_LEFT && isOverProgress(event.x(), event.y())) {
             var runtime = NeoVitaeJEIPlugin.jeiRuntime;
             if (runtime != null) {
-                runtime.getRecipesGui().showTypes(List.of(HellfireForgeRecipeCategory.RECIPE_TYPE));
+                runtime.getGuiRuntime().getRecipesGui().showTypes(List.of(HellfireForgeRecipeCategory.RECIPE_TYPE));
                 return true;
             }
         }

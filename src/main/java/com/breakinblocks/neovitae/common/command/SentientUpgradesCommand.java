@@ -190,7 +190,7 @@ public class SentientUpgradesCommand {
         map.put(id, exp);
         chest.set(NVDataComponents.UPGRADES, new SentientStats(map));
 
-        source.sendSuccess(() -> Component.translatable("commands.neovitae.upgrade.set", Component.translatable(SentientUpgrade.descriptionId(id.getKey())), exp, target.getName()), true);
+        source.sendSuccess(() -> Component.translatable("commands.neovitae.upgrade.set", Component.translatable(SentientUpgrade.descriptionId(id.key())), exp, target.getName()), true);
 
         return Command.SINGLE_SUCCESS;
     }
@@ -205,11 +205,11 @@ public class SentientUpgradesCommand {
         MutableComponent result = Component.empty();
         if (filter.isEmpty()) {
             stats.object2FloatEntrySet().forEach(entry -> {
-                result.append(Component.translatable(SentientUpgrade.descriptionId(entry.getKey().getKey())));
+                result.append(Component.translatable(SentientUpgrade.descriptionId(entry.getKey().key())));
                 result.append(Component.literal(": " + entry.getFloatValue() + "exp\n"));
             });
         } else {
-            result.append(Component.translatable(SentientUpgrade.descriptionId(filter.get().getKey())));
+            result.append(Component.translatable(SentientUpgrade.descriptionId(filter.get().key())));
             result.append(Component.literal(": " + stats.upgrades().getFloat(filter.get()) + "exp"));
         }
 
@@ -228,7 +228,7 @@ public class SentientUpgradesCommand {
         map.put(id, exp);
         chest.set(NVDataComponents.LIMITS, new UpgradeLimits(limits.allowOthers(), map));
 
-        source.sendSuccess(() -> Component.translatable("commands.neovitae.limit.set", Component.translatable(SentientUpgrade.descriptionId(id.getKey())), exp, target.getName()), true);
+        source.sendSuccess(() -> Component.translatable("commands.neovitae.limit.set", Component.translatable(SentientUpgrade.descriptionId(id.key())), exp, target.getName()), true);
 
         return Command.SINGLE_SUCCESS;
     }
@@ -244,11 +244,11 @@ public class SentientUpgradesCommand {
         Component mode = Component.translatable("commands.neovitae.limit.mode." + (stats.allowOthers() ? "allow" : "deny"));
         if (filter.isEmpty()) {
             stats.limits().object2FloatEntrySet().forEach(entry -> {
-                result.append(Component.translatable(SentientUpgrade.descriptionId(entry.getKey().getKey())));
+                result.append(Component.translatable(SentientUpgrade.descriptionId(entry.getKey().key())));
                 result.append(Component.literal(": " + entry.getFloatValue() + "exp\n"));
             });
         } else {
-            result.append(Component.translatable(SentientUpgrade.descriptionId(filter.get().getKey())));
+            result.append(Component.translatable(SentientUpgrade.descriptionId(filter.get().key())));
             result.append(Component.literal(": " + stats.getLimit(filter.get()) + "exp"));
         }
 

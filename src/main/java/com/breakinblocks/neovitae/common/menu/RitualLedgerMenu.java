@@ -20,7 +20,7 @@ public class RitualLedgerMenu extends AbstractContainerMenu {
 
     public RitualLedgerMenu(int containerId, Inventory playerInv, FriendlyByteBuf buf) {
         super(NVMenus.RITUAL_LEDGER.get(), containerId);
-        this.hand = buf.readEnum(InteractionHand.class);
+        this.hand = InteractionHand.values()[buf.readVarInt()];
         this.entries = BufCollections.read(buf, LedgerEntry::read);
     }
 
@@ -31,7 +31,7 @@ public class RitualLedgerMenu extends AbstractContainerMenu {
     }
 
     public static void write(FriendlyByteBuf buf, InteractionHand hand, List<LedgerEntry> entries) {
-        buf.writeEnum(hand);
+        buf.writeVarInt(hand.ordinal());
         BufCollections.write(buf, entries, (b, entry) -> entry.write(b));
     }
 

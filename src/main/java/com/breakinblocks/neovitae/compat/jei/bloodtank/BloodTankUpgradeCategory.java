@@ -55,7 +55,7 @@ public class BloodTankUpgradeCategory implements IRecipeCategory<BloodTankUpgrad
 
     @Override
     public void setRecipe(@Nonnull IRecipeLayoutBuilder builder, @Nonnull BloodTankUpgradeJEIRecipe recipe, @Nonnull IFocusGroup focuses) {
-        Ingredient glass = Ingredient.of(BuiltInRegistries.ITEM.get(Tags.Items.GLASS_BLOCKS_COLORLESS).orElseThrow());
+        Ingredient glass = Ingredient.of(BuiltInRegistries.ITEM.get(Tags.BlockItems.GLASS_BLOCKS_COLORLESS.item()).orElseThrow());
         input(builder, 0, 0).add(glass);
         input(builder, 2, 0).add(glass);
         input(builder, 0, 1).add(recipe.inputTank());

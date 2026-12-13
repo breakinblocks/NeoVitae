@@ -60,7 +60,7 @@ public final class DungeonBlockRotationTests {
 
         r.add("dungeon_blocks/cap_rotates_with_structures", 20, helper -> {
             BlockState north = cap().defaultBlockState().setValue(BlockPillarCap.FACING, Direction.NORTH);
-            helper.assertTrue(north.rotate(Rotation.CLOCKWISE_90).getValue(BlockPillarCap.FACING) == Direction.EAST,
+            helper.assertTrue(north.rotate(helper.getLevel(), helper.absolutePos(SUPPORT), Rotation.CLOCKWISE_90).getValue(BlockPillarCap.FACING) == Direction.EAST,
                     "A north cap rotated clockwise should face east");
             helper.succeed();
         });
@@ -71,7 +71,7 @@ public final class DungeonBlockRotationTests {
             BlockState placed = place(helper, eye, SUPPORT, Direction.EAST, false);
             helper.assertTrue(placed != null && placed.getValue(BlockStateProperties.AXIS) == Direction.Axis.X,
                     "An eye placed on an east face should lie along the x axis, got " + placed);
-            helper.assertTrue(placed.getLightEmission() == 15, "The eye should still glow");
+            helper.assertTrue(placed.getLightEmission(helper.getLevel(), helper.absolutePos(SUPPORT.east())) == 15, "The eye should still glow");
             helper.succeed();
         });
 

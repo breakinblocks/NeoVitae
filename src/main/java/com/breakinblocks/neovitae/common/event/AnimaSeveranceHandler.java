@@ -13,7 +13,7 @@ public final class AnimaSeveranceHandler {
 
     @SubscribeEvent
     public static void onEffectRemoved(MobEffectEvent.Remove event) {
-        if (event.getEffect().is(NVMobEffects.ANIMA_SEVERANCE)) {
+        if (event.getEffect().is(NVMobEffects.ANIMA_SEVERANCE.key())) {
             event.setCanceled(true);
         }
     }

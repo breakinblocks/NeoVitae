@@ -3,6 +3,7 @@ package com.breakinblocks.neovitae.ritual.types;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Animal;
@@ -66,14 +67,15 @@ public class RitualButchering extends Ritual {
             counts.merge(animal.getType(), 1, Integer::sum);
         }
 
-        DamageSource source = ctx.level().damageSources().source(NVDamageSources.RITUAL);
+        if (!(ctx.level() instanceof ServerLevel serverLevel)) return;
+        DamageSource source = serverLevel.damageSources().source(NVDamageSources.RITUAL);
         int kills = 0;
         for (Animal animal : animals) {
             if (kills >= maxKills) break;
             EntityType<?> type = animal.getType();
             int remaining = counts.getOrDefault(type, 0);
             if (remaining <= keep) continue;
-            animal.hurt(source, Float.MAX_VALUE);
+            animal.hurtServer(serverLevel, source, Float.MAX_VALUE);
             counts.put(type, remaining - 1);
             kills++;
         }

@@ -68,7 +68,7 @@ public class NVMultiblock {
 
         for (Holder<AltarTier> holder : tierList) {
             int tier = holder.value().tier();
-            keys[tier] = holder.getKey().identifier();
+            keys[tier] = holder.key().identifier();
             tiers[tier] = holder.value();
             
             MultiblockValidator.Builder builder = MultiblockValidator.builder();

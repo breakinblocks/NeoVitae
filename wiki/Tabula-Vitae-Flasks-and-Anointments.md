@@ -48,7 +48,7 @@ For a **Throwable Alchemy Flask**, add a Simple Catalyst and gunpowder. For a **
 | Levitation | Lifts the drinker into the air. |
 | Night Vision | Brightens your view in the dark. |
 | Obsidian Cloak | Reduces incoming damage except direct magic. |
-| Passivity | On 1.21.1 the effect gives affected pathfinding mobs a dummy targeting goal. On 26.1.2 that goal isn't applied, so hostile mobs can still attack. |
+| Passivity | Affected pathfinding mobs drop their current target and won't choose another until the effect wears off. |
 | Poison | Wears the target down to half a heart. |
 | Regeneration | Restores health over time. |
 | Slow Falling | Slows your descent. |

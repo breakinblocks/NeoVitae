@@ -5,9 +5,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.BlockGetter;
@@ -25,6 +27,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
@@ -48,6 +51,7 @@ public class BloodLightBlock extends BaseEntityBlock implements SimpleWaterlogge
     public static final IntegerProperty BRIGHTNESS = IntegerProperty.create("brightness", 1, 15);
     public static final BooleanProperty POWERED = BooleanProperty.create("powered");
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
+    public static final EnumProperty<DyeColor> COLOR = EnumProperty.create("color", DyeColor.class);
 
     protected static final VoxelShape BODY = Block.box(5, 5, 5, 11, 11, 11);
 
@@ -64,7 +68,8 @@ public class BloodLightBlock extends BaseEntityBlock implements SimpleWaterlogge
         registerDefaultState(stateDefinition.any()
                 .setValue(BRIGHTNESS, DEFAULT_BRIGHTNESS)
                 .setValue(POWERED, false)
-                .setValue(WATERLOGGED, false));
+                .setValue(WATERLOGGED, false)
+                .setValue(COLOR, DyeColor.RED));
     }
 
     private static int getLightLevel(BlockState state) {
@@ -81,7 +86,7 @@ public class BloodLightBlock extends BaseEntityBlock implements SimpleWaterlogge
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(BRIGHTNESS, POWERED, WATERLOGGED);
+        builder.add(BRIGHTNESS, POWERED, WATERLOGGED, COLOR);
     }
 
     @Override
@@ -116,7 +121,7 @@ public class BloodLightBlock extends BaseEntityBlock implements SimpleWaterlogge
 
     @Override
     public RenderShape getRenderShape(BlockState state) {
-        return RenderShape.INVISIBLE;
+        return RenderShape.MODEL;
     }
 
     @Override
@@ -179,6 +184,16 @@ public class BloodLightBlock extends BaseEntityBlock implements SimpleWaterlogge
         }
         if (state.getValue(POWERED) != shouldBeOn) {
             level.setBlock(pos, state.setValue(POWERED, shouldBeOn), Block.UPDATE_ALL);
+        }
+    }
+
+    @Override
+    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        if (level.getBlockEntity(pos) instanceof BloodLightBlockEntity ble) {
+            DyeColor legacy = ble.takeLegacyColor();
+            if (legacy != null && state.getValue(COLOR) != legacy) {
+                level.setBlock(pos, state.setValue(COLOR, legacy), Block.UPDATE_CLIENTS);
+            }
         }
     }
 

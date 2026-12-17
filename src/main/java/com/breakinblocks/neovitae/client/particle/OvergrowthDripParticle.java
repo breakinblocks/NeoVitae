@@ -48,7 +48,7 @@ public class OvergrowthDripParticle extends SingleQuadParticle {
 
     @Override
     public SingleQuadParticle.Layer getLayer() {
-        return NVRenderPipelines.ADDITIVE_LAYER;
+        return NVRenderPipelines.additiveLayer();
     }
 
     @Override

@@ -2,16 +2,20 @@ package com.breakinblocks.neovitae.common.blockentity;
 
 
 import com.breakinblocks.neovitae.client.helper.ClientBloodLightTicker;
+import com.breakinblocks.neovitae.common.block.BloodLightBlock;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import org.jetbrains.annotations.Nullable;
 
 public class BloodLightBlockEntity extends BaseBlockEntity {
 
-    private DyeColor color = DyeColor.RED;
+    @Nullable
+    private DyeColor legacyColor;
     private boolean redstoneControlled = false;
 
     public BloodLightBlockEntity(BlockPos pos, BlockState blockState) {
@@ -19,12 +23,17 @@ public class BloodLightBlockEntity extends BaseBlockEntity {
     }
 
     public DyeColor getColor() {
-        return color;
+        return legacyColor != null ? legacyColor : getBlockState().getValue(BloodLightBlock.COLOR);
     }
 
-    public void setColor(DyeColor color) {
-        this.color = color;
-        setChanged();
+    @Nullable
+    public DyeColor takeLegacyColor() {
+        DyeColor taken = legacyColor;
+        if (taken != null) {
+            legacyColor = null;
+            setChanged();
+        }
+        return taken;
     }
 
     public boolean isRedstoneControlled() {
@@ -37,16 +46,26 @@ public class BloodLightBlockEntity extends BaseBlockEntity {
     }
 
     @Override
+    public void onLoad() {
+        super.onLoad();
+        if (legacyColor != null && level instanceof ServerLevel serverLevel) {
+            serverLevel.scheduleTick(worldPosition, getBlockState().getBlock(), 1);
+        }
+    }
+
+    @Override
     protected void saveAdditional(ValueOutput tag) {
         super.saveAdditional(tag);
-        tag.putInt("Color", color.getId());
+        if (legacyColor != null) {
+            tag.putInt("Color", legacyColor.getId());
+        }
         tag.putBoolean("RedstoneControlled", redstoneControlled);
     }
 
     @Override
     protected void loadAdditional(ValueInput tag) {
         super.loadAdditional(tag);
-        color = DyeColor.byId(tag.getIntOr("Color", color.getId()));
+        legacyColor = tag.getInt("Color").map(DyeColor::byId).orElse(null);
         redstoneControlled = tag.getBooleanOr("RedstoneControlled", redstoneControlled);
     }
 

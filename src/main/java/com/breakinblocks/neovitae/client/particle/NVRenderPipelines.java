@@ -14,6 +14,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent;
 import com.breakinblocks.neovitae.NeoVitae;
+import com.breakinblocks.neovitae.client.helper.ShaderPackHelper;
 
 @EventBusSubscriber(value = Dist.CLIENT, modid = NeoVitae.MODID)
 public final class NVRenderPipelines {
@@ -41,6 +42,10 @@ public final class NVRenderPipelines {
 
     public static final SingleQuadParticle.Layer ADDITIVE_LAYER = new SingleQuadParticle.Layer(
             true, SingleQuadParticle.Layer.TRANSLUCENT.textureAtlasLocation(), ADDITIVE_PARTICLE, OIT_ADDITIVE_PARTICLE);
+
+    public static SingleQuadParticle.Layer additiveLayer() {
+        return ShaderPackHelper.isShaderPackInUse() ? SingleQuadParticle.Layer.TRANSLUCENT : ADDITIVE_LAYER;
+    }
 
     @SubscribeEvent
     static void registerPipelines(RegisterRenderPipelinesEvent event) {

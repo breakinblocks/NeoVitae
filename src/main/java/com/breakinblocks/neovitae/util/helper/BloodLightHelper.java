@@ -11,28 +11,18 @@ import net.minecraft.world.level.block.state.BlockState;
 import com.breakinblocks.neovitae.common.NVSounds;
 import com.breakinblocks.neovitae.common.block.BloodLightBlock;
 import com.breakinblocks.neovitae.common.block.NVBlocks;
-import com.breakinblocks.neovitae.common.blockentity.BloodLightBlockEntity;
 import com.breakinblocks.neovitae.common.datacomponent.NVDataComponents;
 
 public final class BloodLightHelper {
 
     private BloodLightHelper() {}
 
-    public static BlockState createBlockState(int brightness) {
-        return createBlockState(brightness, false);
-    }
-
-    public static BlockState createBlockState(int brightness, boolean waterlogged) {
+    public static BlockState createBlockState(int brightness, boolean waterlogged, DyeColor color) {
         return NVBlocks.BLOOD_LIGHT.get().defaultBlockState()
                 .setValue(BloodLightBlock.BRIGHTNESS, brightness)
                 .setValue(BloodLightBlock.POWERED, true)
-                .setValue(BloodLightBlock.WATERLOGGED, waterlogged);
-    }
-
-    public static void setBlockEntityColor(Level level, BlockPos pos, DyeColor color) {
-        if (level.getBlockEntity(pos) instanceof BloodLightBlockEntity ble) {
-            ble.setColor(color);
-        }
+                .setValue(BloodLightBlock.WATERLOGGED, waterlogged)
+                .setValue(BloodLightBlock.COLOR, color);
     }
 
     public static void playSound(Level level, BlockPos pos) {

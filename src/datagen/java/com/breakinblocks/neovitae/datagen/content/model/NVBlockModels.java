@@ -444,7 +444,6 @@ public class NVBlockModels {
         particleOnly("liquified_experience_block", tex("liquified_experience_still"));
         particleOnly("spirit_accumulator", tex("spirit_accumulator"));
         particleOnly("tabula_vitae_invis", tex("tabula_vitae"));
-        particleOnly("blood_light", vanillaTex("glowstone"));
         particleOnly("spectral_block", vanillaTex("water_still"));
 
         TextureSlot[] cacheSlots = {TextureSlot.create("1"), TextureSlot.create("3"), TextureSlot.create("4"),

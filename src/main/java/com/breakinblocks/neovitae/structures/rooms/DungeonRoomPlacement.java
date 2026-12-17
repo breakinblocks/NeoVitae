@@ -17,9 +17,9 @@ import org.apache.commons.lang3.tuple.Pair;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import com.breakinblocks.neovitae.common.block.BlockDungeonSeal;
+import com.breakinblocks.neovitae.common.block.BloodLightBlock;
 import com.breakinblocks.neovitae.common.block.NVBlocks;
 import com.breakinblocks.neovitae.common.block.dungeon.DungeonBlocks;
-import com.breakinblocks.neovitae.common.blockentity.BloodLightBlockEntity;
 import com.breakinblocks.neovitae.common.blockentity.DungeonSealBlockEntity;
 import com.breakinblocks.neovitae.api.ritual.AreaDescriptor;
 import com.breakinblocks.neovitae.structures.DungeonDoor;
@@ -216,16 +216,13 @@ public class DungeonRoomPlacement {
 
     private void spawnSpecialSealLights(ServerLevel world, BlockPos sealPos) {
         RandomSource rand = world.getRandom();
-        BlockState lightState = NVBlocks.BLOOD_LIGHT.get().defaultBlockState();
+        BlockState lightState = NVBlocks.BLOOD_LIGHT.get().defaultBlockState().setValue(BloodLightBlock.COLOR, DyeColor.CYAN);
         int count = 3 + rand.nextInt(4);
         for (int i = 0; i < count; i++) {
             for (int attempt = 0; attempt < 10; attempt++) {
                 BlockPos lightPos = sealPos.offset(rand.nextInt(7) - 3, rand.nextInt(5) - 2, rand.nextInt(7) - 3);
                 if (world.isEmptyBlock(lightPos)) {
                     world.setBlockAndUpdate(lightPos, lightState);
-                    if (world.getBlockEntity(lightPos) instanceof BloodLightBlockEntity lightBE) {
-                        lightBE.setColor(DyeColor.CYAN);
-                    }
                     break;
                 }
             }

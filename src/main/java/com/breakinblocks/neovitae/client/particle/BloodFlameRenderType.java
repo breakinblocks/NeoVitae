@@ -13,6 +13,7 @@ import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
+import com.breakinblocks.neovitae.client.helper.ShaderPackHelper;
 
 /**
  * Custom particle render type for Nitor-style flame effects.
@@ -27,7 +28,7 @@ public class BloodFlameRenderType {
         public BufferBuilder begin(Tesselator tesselator, TextureManager textureManager) {
             RenderSystem.depthMask(false);
             ShaderInstance custom = NVShaders.additiveParticle();
-            RenderSystem.setShader(custom != null ? () -> custom : GameRenderer::getParticleShader);
+            RenderSystem.setShader(custom != null && !ShaderPackHelper.isShaderPackInUse() ? () -> custom : GameRenderer::getParticleShader);
             RenderSystem.setShaderTexture(0, TextureAtlas.LOCATION_PARTICLES);
             RenderSystem.enableBlend();
             RenderSystem.blendFunc(

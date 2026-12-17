@@ -8,16 +8,19 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
+import org.jetbrains.annotations.Nullable;
 
 public class BloodLightBlockEntity extends BaseBlockEntity {
 
-    private DyeColor color = DyeColor.RED;
+    @Nullable
+    private DyeColor legacyColor;
     private boolean redstoneControlled = false;
 
     public BloodLightBlockEntity(BlockPos pos, BlockState blockState) {
@@ -25,12 +28,17 @@ public class BloodLightBlockEntity extends BaseBlockEntity {
     }
 
     public DyeColor getColor() {
-        return color;
+        return legacyColor != null ? legacyColor : getBlockState().getValue(BloodLightBlock.COLOR);
     }
 
-    public void setColor(DyeColor color) {
-        this.color = color;
-        setChanged();
+    @Nullable
+    public DyeColor takeLegacyColor() {
+        DyeColor taken = legacyColor;
+        if (taken != null) {
+            legacyColor = null;
+            setChanged();
+        }
+        return taken;
     }
 
     public boolean isRedstoneControlled() {
@@ -43,18 +51,26 @@ public class BloodLightBlockEntity extends BaseBlockEntity {
     }
 
     @Override
+    public void onLoad() {
+        super.onLoad();
+        if (legacyColor != null && level instanceof ServerLevel serverLevel) {
+            serverLevel.scheduleTick(worldPosition, getBlockState().getBlock(), 1);
+        }
+    }
+
+    @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
-        tag.putInt("Color", color.getId());
+        if (legacyColor != null) {
+            tag.putInt("Color", legacyColor.getId());
+        }
         tag.putBoolean("RedstoneControlled", redstoneControlled);
     }
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-        if (tag.contains("Color")) {
-            color = DyeColor.byId(tag.getInt("Color"));
-        }
+        legacyColor = tag.contains("Color") ? DyeColor.byId(tag.getInt("Color")) : null;
         if (tag.contains("RedstoneControlled")) {
             redstoneControlled = tag.getBoolean("RedstoneControlled");
         }

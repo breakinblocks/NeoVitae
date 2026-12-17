@@ -70,10 +70,8 @@ public class EntityBloodLight extends ThrowableProjectile {
         BlockState existing = level().getBlockState(placePos);
         if (level().isEmptyBlock(placePos) || existing.canBeReplaced()) {
             boolean waterlogged = existing.getFluidState().is(FluidTags.WATER);
-            BlockState lightState = BloodLightHelper.createBlockState(brightness, waterlogged);
-            if (BlockProtectionHelper.tryPlaceBlock(level(), placePos, lightState, ownerUUID)) {
-                BloodLightHelper.setBlockEntityColor(level(), placePos, color);
-            }
+            BlockState lightState = BloodLightHelper.createBlockState(brightness, waterlogged, color);
+            BlockProtectionHelper.tryPlaceBlock(level(), placePos, lightState, ownerUUID);
         }
     }
 

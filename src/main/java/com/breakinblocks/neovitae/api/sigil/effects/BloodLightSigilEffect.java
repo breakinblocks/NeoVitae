@@ -56,9 +56,8 @@ public record BloodLightSigilEffect(int defaultBrightness) implements SigilEffec
 
         if (!level.isClientSide) {
             boolean waterlogged = existing.getFluidState().is(FluidTags.WATER);
-            BlockState lightState = BloodLightHelper.createBlockState(brightness, waterlogged);
+            BlockState lightState = BloodLightHelper.createBlockState(brightness, waterlogged, color);
             if (BlockProtectionHelper.tryPlaceBlock(level, placePos, lightState, player)) {
-                BloodLightHelper.setBlockEntityColor(level, placePos, color);
                 BloodLightHelper.playSound(level, placePos);
             }
         }

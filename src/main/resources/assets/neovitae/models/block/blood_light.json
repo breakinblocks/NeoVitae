@@ -1,5 +1,22 @@
 {
+  "render_type": "minecraft:cutout",
   "textures": {
-    "particle": "minecraft:block/glowstone"
-  }
+    "particle": "minecraft:block/glowstone",
+    "core": "neovitae:block/blood_light"
+  },
+  "elements": [
+    {
+      "from": [7, 7, 7],
+      "to": [9, 9, 9],
+      "shade": false,
+      "faces": {
+        "down": {"uv": [8, 8, 10, 10], "texture": "#core"},
+        "up": {"uv": [8, 8, 10, 10], "texture": "#core"},
+        "north": {"uv": [8, 8, 10, 10], "texture": "#core"},
+        "south": {"uv": [8, 8, 10, 10], "texture": "#core"},
+        "west": {"uv": [8, 8, 10, 10], "texture": "#core"},
+        "east": {"uv": [8, 8, 10, 10], "texture": "#core"}
+      }
+    }
+  ]
 }

@@ -132,6 +132,15 @@ public class LexVitaeItem extends Item implements ISentientTool {
         return m == MODE_BOTH || m == MODE_DAMAGING;
     }
 
+    public static boolean refusesBlocks(ItemStack stack) {
+        return stack.getItem() instanceof LexVitaeItem && isActive(stack) && !canMine(stack);
+    }
+
+    @Override
+    public boolean canAttackBlock(BlockState state, Level level, BlockPos pos, Player player) {
+        return !refusesBlocks(player.getMainHandItem());
+    }
+
     @Override
     @SuppressWarnings("deprecation")
     public int getEnchantmentValue() {

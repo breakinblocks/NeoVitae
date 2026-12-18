@@ -470,12 +470,12 @@ public class NVBlockStateProvider extends BlockStateProvider {
         b.element()
                 .from(-0.005f, -0.005f, -0.005f).to(16.005f, 16.005f, 16.005f)
                 .emissivity(15, 15)
-                .face(Direction.DOWN ).texture("#glow").end()
-                .face(Direction.UP   ).texture("#glow").end()
-                .face(Direction.NORTH).texture("#glow").end()
-                .face(Direction.SOUTH).texture("#glow").end()
-                .face(Direction.WEST ).texture("#glow").end()
-                .face(Direction.EAST ).texture("#glow").end()
+                .face(Direction.DOWN ).texture("#glow").uvs(0, 0, 16, 16).end()
+                .face(Direction.UP   ).texture("#glow").uvs(0, 0, 16, 16).end()
+                .face(Direction.NORTH).texture("#glow").uvs(0, 0, 16, 16).end()
+                .face(Direction.SOUTH).texture("#glow").uvs(0, 0, 16, 16).end()
+                .face(Direction.WEST ).texture("#glow").uvs(0, 0, 16, 16).end()
+                .face(Direction.EAST ).texture("#glow").uvs(0, 0, 16, 16).end()
                 .end();
 
         return b;

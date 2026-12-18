@@ -43,6 +43,18 @@
       "use_markdown_in_title": false
     },
     {
+      "type": "modonomicon:crafting_recipe",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "recipe_id_1": "neovitae:revenant_plate_block",
+      "recipe_id_2": "neovitae:revenant_plating_block",
+      "text": "book.neovitae.guide.dungeons.demon_drops.revenant_blocks.text",
+      "title1": "Revenant Plate Block",
+      "title2": "Revenant Plating Block"
+    },
+    {
       "type": "modonomicon:spotlight",
       "anchor": "",
       "condition": {

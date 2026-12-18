@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "b": {
+      "item": "neovitae:revenant_plate_block"
+    },
+    "p": {
+      "item": "neovitae:revenant_plating"
+    }
+  },
+  "pattern": [
+    "bbb",
+    "bpb",
+    "bbb"
+  ],
+  "result": {
+    "count": 8,
+    "id": "neovitae:revenant_plating_block"
+  }
+}

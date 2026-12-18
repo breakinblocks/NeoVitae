@@ -140,6 +140,15 @@ public class LexVitaeItem extends Item implements ISentientTool {
         return m == MODE_BOTH || m == MODE_DAMAGING;
     }
 
+    public static boolean refusesBlocks(ItemStack stack) {
+        return stack.getItem() instanceof LexVitaeItem && isActive(stack) && !canMine(stack);
+    }
+
+    @Override
+    public boolean canDestroyBlock(ItemStack stack, BlockState state, Level level, BlockPos pos, LivingEntity user) {
+        return !refusesBlocks(stack) && super.canDestroyBlock(stack, state, level, pos, user);
+    }
+
     @Override
     public <T extends LivingEntity> int damageItem(ItemStack stack, int amount, T entity, Consumer<ItemStack> onBroken) {
         if (entity != null) {

@@ -198,10 +198,18 @@ public class NVBlockTagProvider extends BlockTagsProvider {
         this.tag(BlockTags.NEEDS_IRON_TOOL)
                 .addAll(BlockGroups.HELLFORGED_BLOCK)
                 .add(NVBlocks.SANGUINE_DEUS_BLOCK.block().get())
-                .add(NVBlocks.RAW_DEMONITE_BLOCK.block().get());
+                .add(NVBlocks.RAW_DEMONITE_BLOCK.block().get())
+                .add(NVBlocks.REVENANT_PLATE_BLOCK.block().get(), NVBlocks.REVENANT_PLATING_BLOCK.block().get());
 
         this.tag(BlockTags.MINEABLE_WITH_PICKAXE)
-                .add(NVBlocks.RAW_DEMONITE_BLOCK.block().get());
+                .add(NVBlocks.RAW_DEMONITE_BLOCK.block().get())
+                .add(NVBlocks.REVENANT_PLATE_BLOCK.block().get(), NVBlocks.REVENANT_PLATING_BLOCK.block().get());
+
+        this.tag(BlockTags.WITHER_IMMUNE)
+                .add(NVBlocks.REVENANT_PLATING_BLOCK.block().get());
+
+        this.tag(BlockTags.DRAGON_IMMUNE)
+                .add(NVBlocks.REVENANT_PLATING_BLOCK.block().get());
 
         this.tag(BlockTags.NEEDS_DIAMOND_TOOL)
                 .addAll(BlockGroups.RUNE_T2);

@@ -59,6 +59,12 @@ Smelt or blast Raw Demonite or Hellforged Dust into Hellforged Ingots. In the [A
 
 Nine Hellforged Ingots make a **Hellforged Block**. Nine pieces of Raw Demonite make a **Raw Demonite Block**. Decorative dungeon metal blocks can also be crafted back into nine Hellforged Ingots.
 
+## Revenant Blocks
+
+Four **Revenant Plates** around a stone make eight **Revenant Plate Blocks**. One **Revenant Plating** surrounded by eight Revenant Plate Blocks makes eight **Revenant Plating Blocks**. Neither recipe can be reversed.
+
+Both blocks resist explosions as well as obsidian does. Revenant Plating Blocks also can't be broken by the Wither or the Ender Dragon. Mine either with an iron pickaxe or better.
+
 ## Weak Blood Shards
 
 Process Strong Tau in an [Athanor](Athanor-and-Materials) with a Hydration Cell and **3,200 mB of Essentia Vitae** for a Weak Blood Shard. You'll need shards for [Hellfire Forge](Hellfire-Forge-and-Sentient-Equipment) recipes such as Vitae Morsels and Hellforged Trim Ingots.

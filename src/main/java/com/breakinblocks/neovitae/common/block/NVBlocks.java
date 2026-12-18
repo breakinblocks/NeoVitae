@@ -124,6 +124,12 @@ public class NVBlocks {
     public static final BlockWithItemHolder<Block, BlockItem> SANGUINE_DEUS_BLOCK = BASIC_REG.register("sanguine_deus_block", metal_block_properties_src(), new Item.Properties());
     public static final BlockWithItemHolder<Block, BlockItem> RAW_DEMONITE_BLOCK = BASIC_REG.register("raw_demonite_block", metal_block_properties_src(), new Item.Properties());
 
+    private static BlockBehaviour.Properties revenant_block_properties_src() {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.DEEPSLATE).strength(5.0F, 1200.0F).sound(SoundType.NETHERITE_BLOCK).requiresCorrectToolForDrops();
+    }
+    public static final BlockWithItemHolder<Block, RuneBlockItem> REVENANT_PLATE_BLOCK = BASIC_REG.register("revenant_plate_block", revenant_block_properties_src(), (b, p) -> new RuneBlockItem(b, p, "tooltip.neovitae.revenant_plate_block"));
+    public static final BlockWithItemHolder<Block, RuneBlockItem> REVENANT_PLATING_BLOCK = BASIC_REG.register("revenant_plating_block", revenant_block_properties_src(), (b, p) -> new RuneBlockItem(b, p, "tooltip.neovitae.revenant_plating_block"));
+
     public static final BlockWithItemHolder<EnchantingPowerBlock, BlockItem> CRYSTAL_CLUSTER = BASIC_REG.register("crystal_cluster", props -> new EnchantingPowerBlock(props, 15F), rune_properties_src(), rune_item_properties_src());
     public static final BlockWithItemHolder<EnchantingPowerBlock, BlockItem> CRYSTAL_CLUSTER_BRICK = BASIC_REG.register("crystal_cluster_brick", props -> new EnchantingPowerBlock(props, 15F), rune_properties_src(), rune_item_properties_src());
 

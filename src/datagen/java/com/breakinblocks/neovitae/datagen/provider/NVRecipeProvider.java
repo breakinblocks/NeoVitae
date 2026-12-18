@@ -492,6 +492,24 @@ public class NVRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_revenant_plate", has(NVItems.REVENANT_PLATE.get()))
                 .save(output);
 
+        ShapedRecipeBuilder.shaped(items, RecipeCategory.BUILDING_BLOCKS, NVBlocks.REVENANT_PLATE_BLOCK.block().get(), 8)
+                .pattern(" p ")
+                .pattern("psp")
+                .pattern(" p ")
+                .define('p', NVItems.REVENANT_PLATE.get())
+                .define('s', Tags.Items.STONES)
+                .unlockedBy("has_revenant_plate", has(NVItems.REVENANT_PLATE.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(items, RecipeCategory.BUILDING_BLOCKS, NVBlocks.REVENANT_PLATING_BLOCK.block().get(), 8)
+                .pattern("bbb")
+                .pattern("bpb")
+                .pattern("bbb")
+                .define('b', NVBlocks.REVENANT_PLATE_BLOCK.block().get())
+                .define('p', NVItems.REVENANT_PLATING.get())
+                .unlockedBy("has_revenant_plating", has(NVItems.REVENANT_PLATING.get()))
+                .save(output);
+
         // Tier 2 Runes (require bloodstone and netherite)
         addTier2RuneRecipe(output, NVBlocks.RUNE_2_SPEED.block().get(), NVBlocks.RUNE_SPEED.block().get());
         addTier2RuneRecipe(output, NVBlocks.RUNE_2_SACRIFICE.block().get(), NVBlocks.RUNE_SACRIFICE.block().get());

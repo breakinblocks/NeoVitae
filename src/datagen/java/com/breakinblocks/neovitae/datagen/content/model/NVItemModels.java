@@ -108,6 +108,7 @@ public class NVItemModels {
             "hellforged_block", "hellforged_sanguine_casing", "imperfect_ritual_stone", "incense_altar",
             "inverted_master_ritual_stone", "master_ritual_stone", "mimic", "obsidian_brick_path",
             "obsidian_tile_path", "orb_filling_link", "prismatic_demonite", "raw_demonite_block",
+            "revenant_plate_block", "revenant_plating_block",
             "ritual_stone", "rune_2_acceleration", "rune_2_capacity", "rune_2_capacity_augmented",
             "rune_2_charging", "rune_2_dislocation", "rune_2_efficiency", "rune_2_orb",
             "rune_2_sacrifice", "rune_2_sacrifice_self", "rune_2_speed", "rune_acceleration",

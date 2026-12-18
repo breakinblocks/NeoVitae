@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "neovitae:revenant_plate_block"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "neovitae:blocks/revenant_plate_block"
+}

@@ -4,8 +4,10 @@ import com.klikli_dev.modonomicon.api.datagen.CategoryProviderBase;
 import com.klikli_dev.modonomicon.api.datagen.EntryBackground;
 import com.klikli_dev.modonomicon.api.datagen.EntryProvider;
 import com.klikli_dev.modonomicon.api.datagen.book.BookIconModel;
+import com.klikli_dev.modonomicon.api.datagen.book.page.BookCraftingRecipePageModel;
 import com.klikli_dev.modonomicon.api.datagen.book.page.BookSpotlightPageModel;
 import com.klikli_dev.modonomicon.api.datagen.book.page.BookTextPageModel;
+import com.breakinblocks.neovitae.NeoVitae;
 import com.breakinblocks.neovitae.common.item.NVItems;
 import com.klikli_dev.modonomicon.client.gui.book.theme.GuiSprite;
 
@@ -42,6 +44,14 @@ public class DemonDropsEntry extends EntryProvider {
                 + "[#](8B0000)Blight Marrow[#]() comes from Corrodis. You'll need two pieces for a Blight Whetstone.\\\n"
                 + "\\\n"
                 + "Look for [#](8B0000)Revenant Plate[#]() on Fervidis and [#](8B0000)Frozen Marrow Shard[#]() on Doloris.");
+
+        this.page("revenant_blocks", () -> BookCraftingRecipePageModel.create()
+                .withTitle1("Revenant Plate Block")
+                .withRecipeId1(NeoVitae.rl("revenant_plate_block"))
+                .withTitle2("Revenant Plating Block")
+                .withRecipeId2(NeoVitae.rl("revenant_plating_block"))
+                .withText(this.context().pageText()));
+        this.pageText("Both blocks shrug off explosions. The Wither and the Ender Dragon cannot break [#](8B0000)Revenant Plating Blocks[#]().");
 
         this.page("boss_drops", () -> BookSpotlightPageModel.create()
                 .withItem(NVItems.PERMAFROST_CORE.get())

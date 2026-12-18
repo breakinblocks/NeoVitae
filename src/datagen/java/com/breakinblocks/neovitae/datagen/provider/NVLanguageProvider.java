@@ -101,6 +101,8 @@ public class NVLanguageProvider extends LanguageProvider implements ModonomiconL
 
         add(NVBlocks.HELLFORGED_BLOCK, "Hellforged Block");
         add(NVBlocks.SANGUINE_DEUS_BLOCK, "Sanguine Deus Block");
+        add(NVBlocks.REVENANT_PLATE_BLOCK, "Revenant Plate Block");
+        add(NVBlocks.REVENANT_PLATING_BLOCK, "Revenant Plating Block");
 
         add(NVBlocks.CRYSTAL_CLUSTER, "Crystal Cluster");
         add(NVBlocks.CRYSTAL_CLUSTER_BRICK, "Crystal Cluster Brick");
@@ -329,6 +331,8 @@ public class NVLanguageProvider extends LanguageProvider implements ModonomiconL
         add(NVItems.SIGIL_NECROMANCY.get(), "Sigil of Necromancy");
         add(NVItems.SIGIL_BOUND_TREASURES.get(), "Sigil of Bound Treasures");
         add("tooltip.neovitae.enchantment_amplifier", "Can act as an Enchanting Table amplifier");
+        add("tooltip.neovitae.revenant_plate_block", "Blast resistant");
+        add("tooltip.neovitae.revenant_plating_block", "Blast resistant. The Wither and the Ender Dragon cannot break it.");
         add("tooltip.neovitae.bound_treasures.linked", "Container linked");
         add("tooltip.neovitae.bound_treasures.not_linked", "No container linked. Shift right-click a container to bind.");
         add("tooltip.neovitae.bound_treasures.unloaded", "Linked container is in an unloaded area");

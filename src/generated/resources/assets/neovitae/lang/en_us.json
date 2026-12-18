@@ -1713,7 +1713,7 @@
   "book.neovitae.guide.spiritus.upgrades.speed_recipe.text": "At 19 Speed Upgrades, the Master operates every tick. Add Stack Upgrades if you need to move more on each operation.",
   "book.neovitae.guide.spiritus.upgrades.speed_recipe.title": "Routing Speed Upgrade",
   "book.neovitae.guide.tabula_vitae.anointments.description": "Alchemical coatings for tools and weapons.",
-  "book.neovitae.guide.tabula_vitae.anointments.intro.text": "An [#](8B0000)anointment[#]() coats a tool or weapon for a limited number of uses. Hold the vial in one hand and the item in the other, then use the vial. The item's tooltip shows which coating took hold.",
+  "book.neovitae.guide.tabula_vitae.anointments.intro.text": "An [#](8B0000)anointment[#]() coats a tool or weapon for a limited number of uses. In your inventory, pick up the vial and right-click the item with it. You can also hold the vial in one hand and the item in the other, then use the vial. The item's tooltip shows which coating took hold.",
   "book.neovitae.guide.tabula_vitae.anointments.intro.title": "Anointments",
   "book.neovitae.guide.tabula_vitae.anointments.name": "Anointments",
   "book.neovitae.guide.tabula_vitae.anointments.slate_vial.text": "The [#](8B0000)Tabula Vial[#]() holds the coating until you're ready to apply it. A Tabula Rasa and five glass blocks make eight vials at a Tabula Vitae with a tier 1 orb.",

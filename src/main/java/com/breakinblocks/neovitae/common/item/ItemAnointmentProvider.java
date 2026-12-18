@@ -14,7 +14,10 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.SlotAccess;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.ClickAction;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SwordItem;
@@ -86,6 +89,43 @@ public class ItemAnointmentProvider extends Item {
         }
 
         return super.use(level, player, hand);
+    }
+
+    @Override
+    public boolean overrideStackedOnOther(ItemStack stack, Slot slot, ClickAction action, Player player) {
+        if (action != ClickAction.SECONDARY || !slot.allowModification(player)) {
+            return false;
+        }
+        ItemStack anointed = applyToSingleStack(slot.getItem());
+        if (anointed.isEmpty()) {
+            return false;
+        }
+        slot.setByPlayer(anointed);
+        stack.shrink(1);
+        player.playSound(SoundEvents.BOTTLE_EMPTY, 1.0F, 1.0F);
+        return true;
+    }
+
+    @Override
+    public boolean overrideOtherStackedOnMe(
+            ItemStack stack, ItemStack other, Slot slot, ClickAction action, Player player, SlotAccess access) {
+        if (action != ClickAction.SECONDARY || !slot.allowModification(player)) {
+            return false;
+        }
+        ItemStack anointed = applyToSingleStack(other);
+        if (anointed.isEmpty() || !access.set(anointed)) {
+            return false;
+        }
+        stack.shrink(1);
+        player.playSound(SoundEvents.BOTTLE_EMPTY, 1.0F, 1.0F);
+        return true;
+    }
+
+    private ItemStack applyToSingleStack(ItemStack targetStack) {
+        if (targetStack.getCount() != 1) {
+            return ItemStack.EMPTY;
+        }
+        return applyToStack(targetStack);
     }
 
     private boolean canApplyAnointment(AnointmentHolder holder, Anointment anointment, int level, int maxDamage) {

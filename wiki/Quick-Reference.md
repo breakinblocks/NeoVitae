@@ -36,7 +36,7 @@ See [Ara Vitae and Runes](Ara-Vitae-and-Runes) for the ring layouts and [Blood O
 | Training Bracelet | Sets limits on training particular Sentient Armor upgrades. |
 | Arcane Scribe Tool | Draw an [Alchemy Array](Alchemy-Arrays) on a surface and offer the two ingredients in order. |
 | Ritual Diviner | Select a ritual and place its stone layout. Tenebrae and Deus diviners support higher rune tiers. |
-| Anointment | Apply a vial to compatible equipment in the other hand or at a smithing table. Charges wear down through use. |
+| Anointment | Right-click a vial onto compatible equipment in your inventory, use it with the equipment in the other hand, or combine them at a smithing table. Charges wear down through use. |
 | Alchemy Flask | Holds eight doses and can carry multiple effects. See [Tabula Vitae, Flasks and Anointments](Tabula-Vitae-Flasks-and-Anointments). |
 
 ## Workstations and utility blocks

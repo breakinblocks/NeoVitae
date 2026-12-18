@@ -20,9 +20,10 @@ public class AnointmentsEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Anointments");
-        this.pageText("An [#](8B0000)anointment[#]() coats a tool or weapon for a limited number of uses. Hold the vial "
-                + "in one hand and the item in the other, then use the vial. The item's tooltip shows which coating "
-                + "took hold.");
+        this.pageText("An [#](8B0000)anointment[#]() coats a tool or weapon for a limited number of uses. In your "
+                + "inventory, pick up the vial and right-click the item with it. You can also hold the vial in one "
+                + "hand and the item in the other, then use the vial. The item's tooltip shows which coating took "
+                + "hold.");
 
         this.page("slate_vial", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())

@@ -63,7 +63,7 @@ For a **Throwable Alchemy Flask**, add a Simple Catalyst and gunpowder. For a **
 
 ## Anointments
 
-Hold a vial in one hand and a compatible tool or weapon in the other. Use the vial to apply its coating. At a smithing table you can put the vial in the template slot and the item in the base slot. Leave the addition slot empty.
+Pick up a vial in your inventory and right-click a compatible tool or weapon with it to apply its coating. You can also hold the vial in one hand and the item in the other, then use the vial. At a smithing table you can put the vial in the template slot and the item in the base slot. Leave the addition slot empty.
 
 Anointments wear down through use. Basic vials have 256 uses, long versions 1,024 and extra-long versions 4,096. To make the empty **Tabula Vials**, take one Tabula Rasa and five glass blocks to a table with a tier 1 orb. You'll get eight vials.
 

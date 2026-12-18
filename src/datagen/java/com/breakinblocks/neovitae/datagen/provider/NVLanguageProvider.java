@@ -420,7 +420,7 @@ public class NVLanguageProvider extends LanguageProvider implements ModonomiconL
         addTooltip("sentientSpear.desc", "Empowered by spiritus in your inventory");
 
         add(NVItems.LEX_VITAE.get(), "Lex Vitae");
-        addTooltip("lexVitae.desc", "Sentient multitool: chops, mines, digs, tills. Sneak-right-click to toggle. Sneak+scroll to set mining radius. The Cycle Mode key switches the beam between mining, damage, and both. Mined blocks are sent straight to your inventory.");
+        addTooltip("lexVitae.desc", "Sentient multitool: chops, mines, digs, tills. Sneak-right-click to toggle. Sneak+scroll to set mining radius. The Cycle Mode key switches between mining, damage, and both. Damage mode breaks no blocks. Mined blocks are sent straight to your inventory.");
         addTooltip("lexVitae.dormant", "Dormant");
         addTooltip("lexVitae.active", "Active");
         addTooltip("lexVitae.radius", "Radius: %sx%s");

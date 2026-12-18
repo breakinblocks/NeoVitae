@@ -34,9 +34,10 @@ public class LexVitaeEntry extends EntryProvider {
         this.page("modes", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
-        this.pageTitle("Beam Modes");
+        this.pageTitle("Modes");
         this.pageText("Press [#](8B0000)Cycle Mode[#]() to choose [#](8B0000)Mining & Damage[#](), [#](8B0000)Mining[#]() or "
-                + "[#](8B0000)Damage[#](). Check the tooltip before using the beam near a mob you want to keep.");
+                + "[#](8B0000)Damage[#](). In Mining mode the beam ignores creatures. In Damage mode the Lex Vitae breaks no "
+                + "blocks, by hand or by beam. Check the tooltip before using the beam near a mob you want to keep.");
 
         this.page("felling", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())

@@ -11,6 +11,7 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
 import com.breakinblocks.neovitae.NeoVitae;
 import com.breakinblocks.neovitae.common.datacomponent.NVDataComponents;
@@ -28,6 +29,13 @@ public final class LexVitaeAoeHandler {
     private LexVitaeAoeHandler() {}
 
     @SubscribeEvent
+    public static void onBreakSpeed(PlayerEvent.BreakSpeed event) {
+        if (LexVitaeItem.refusesBlocks(event.getEntity().getMainHandItem())) {
+            event.setCanceled(true);
+        }
+    }
+
+    @SubscribeEvent
     public static void onBlockBreak(BreakBlockEvent event) {
         if (AOE_BREAKING.get()) return;
         Player player = event.getPlayer();
@@ -36,6 +44,10 @@ public final class LexVitaeAoeHandler {
         ItemStack stack = player.getMainHandItem();
         if (!(stack.getItem() instanceof LexVitaeItem)) return;
         if (!LexVitaeItem.isActive(stack)) return;
+        if (LexVitaeItem.refusesBlocks(stack)) {
+            event.setCanceled(true);
+            return;
+        }
         if (LexVitaeItem.isBeaming(player)) return;
 
         if (LexVitaeItem.attackedRecently(player)) {

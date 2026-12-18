@@ -409,6 +409,79 @@ public final class LexVitaeTests {
             expectForm(helper, Blocks.GLASS.defaultBlockState(), LexVitaeForm.BASE);
             helper.succeed();
         });
+
+        r.add("lex_vitae/damage_mode_breaks_no_blocks", 60, helper -> {
+            BlockPos center = new BlockPos(2, 2, 1);
+            for (int x = 1; x <= 3; x++) {
+                for (int y = 1; y <= 3; y++) {
+                    helper.setBlock(new BlockPos(x, y, 1), Blocks.STONE.defaultBlockState());
+                }
+            }
+
+            FakePlayer player = RitualHelper.createRitualFakePlayer(helper.getLevel(), UUID.randomUUID(),
+                    "NeoVitae Lex Test", helper.absolutePos(new BlockPos(2, 1, 3)));
+            ItemStack lex = activeLexVitae(1);
+            lex.set(NVDataComponents.LEX_MODE.get(), LexVitaeItem.MODE_DAMAGING);
+            player.setItemInHand(InteractionHand.MAIN_HAND, lex);
+            player.setYRot(180.0F);
+            player.setXRot(0.0F);
+
+            helper.runAfterDelay(1, () -> {
+                BlockPos absCenter = helper.absolutePos(center);
+                if (player.gameMode.destroyBlock(absCenter)) {
+                    helper.fail("An active Lex Vitae in Damage mode should not break the block it hits");
+                    return;
+                }
+                for (int x = 1; x <= 3; x++) {
+                    for (int y = 1; y <= 3; y++) {
+                        helper.assertBlockPresent(Blocks.STONE, new BlockPos(x, y, 1));
+                    }
+                }
+                if (!postBreak(helper, player, absCenter)) {
+                    helper.fail("A break event from a Damage mode Lex Vitae should be canceled");
+                    return;
+                }
+                helper.assertBlockPresent(Blocks.STONE, new BlockPos(1, 2, 1));
+
+                BlockState stone = helper.getLevel().getBlockState(absCenter);
+                if (stone.getDestroyProgress(player, helper.getLevel(), absCenter) > 0) {
+                    helper.fail("Damage mode should make no mining progress on a block");
+                    return;
+                }
+
+                lex.set(NVDataComponents.LEX_MODE.get(), LexVitaeItem.MODE_MINING);
+                if (stone.getDestroyProgress(player, helper.getLevel(), absCenter) <= 0) {
+                    helper.fail("Mining mode should make mining progress on a block");
+                    return;
+                }
+                if (!player.gameMode.destroyBlock(absCenter)) {
+                    helper.fail("Mining mode should break the block it hits");
+                    return;
+                }
+                helper.assertBlockNotPresent(Blocks.STONE, new BlockPos(1, 2, 1));
+                helper.succeed();
+            });
+        });
+
+        r.add("lex_vitae/dormant_ignores_damage_mode", 60, helper -> {
+            BlockPos center = new BlockPos(2, 2, 1);
+            helper.setBlock(center, Blocks.DIRT.defaultBlockState());
+
+            FakePlayer player = RitualHelper.createRitualFakePlayer(helper.getLevel(), UUID.randomUUID(),
+                    "NeoVitae Lex Test", helper.absolutePos(new BlockPos(2, 1, 3)));
+            ItemStack lex = new ItemStack(NVItems.LEX_VITAE.get());
+            lex.set(NVDataComponents.LEX_MODE.get(), LexVitaeItem.MODE_DAMAGING);
+            player.setItemInHand(InteractionHand.MAIN_HAND, lex);
+
+            helper.runAfterDelay(1, () -> {
+                if (!player.gameMode.destroyBlock(helper.absolutePos(center))) {
+                    helper.fail("A dormant Lex Vitae should break blocks like any other held item");
+                    return;
+                }
+                helper.assertBlockNotPresent(Blocks.DIRT, center);
+                helper.succeed();
+            });
+        });
     }
 
     private static void expectForm(GameTestHelper helper, BlockState state, LexVitaeForm expected) {

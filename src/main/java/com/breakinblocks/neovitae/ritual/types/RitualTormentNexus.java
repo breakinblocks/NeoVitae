@@ -9,6 +9,7 @@ import com.breakinblocks.neovitae.common.datamap.EntitySacrificeHelper;
 import com.breakinblocks.neovitae.common.item.ExperienceTomeItem;
 import com.breakinblocks.neovitae.common.tag.NVTags;
 import com.breakinblocks.neovitae.compat.enderio.EnderIOCompat;
+import com.breakinblocks.neovitae.mixin.LivingEntityInvoker;
 import com.breakinblocks.neovitae.ritual.EnumRuneType;
 import com.breakinblocks.neovitae.ritual.IMasterRitualStone;
 import com.breakinblocks.neovitae.ritual.Ritual;
@@ -33,11 +34,13 @@ import net.minecraft.util.ProblemReporter;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.random.Weighted;
 import net.minecraft.util.random.WeightedList;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -64,10 +67,13 @@ import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
 
+import javax.annotation.Nullable;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
@@ -556,38 +562,93 @@ public class RitualTormentNexus extends Ritual {
 
     private void rollScaledLoot(ServerLevel level, LivingEntity living, FakePlayer fakePlayer,
             long performed, ResourceHandler<ItemResource> chestInv) {
-        ResourceKey<LootTable> lootKey = living.getLootTable().orElse(null);
-        if (lootKey == null) return;
-        LootTable table = level.getServer().reloadableRegistries().getLootTable(lootKey);
-        if (table == LootTable.EMPTY) return;
+        long rolls = Math.min(performed, getMaxLootRolls());
+        double scale = performed / (double) rolls;
+        RandomSource rng = level.getRandom();
+        DamageSource source = level.damageSources().source(NVDamageSources.RITUAL, fakePlayer);
         try {
-            LootParams params = new LootParams.Builder(level)
-                    .withParameter(LootContextParams.THIS_ENTITY, living)
-                    .withParameter(LootContextParams.ORIGIN, living.position())
-                    .withParameter(LootContextParams.DAMAGE_SOURCE, level.damageSources().source(NVDamageSources.RITUAL, fakePlayer))
-                    .withOptionalParameter(LootContextParams.ATTACKING_ENTITY, fakePlayer)
-                    .withOptionalParameter(LootContextParams.LAST_DAMAGE_PLAYER, fakePlayer)
-                    .withOptionalParameter(LootContextParams.DIRECT_ATTACKING_ENTITY, fakePlayer)
-                    .create(LootContextParamSets.ENTITY);
-            long rolls = Math.min(performed, getMaxLootRolls());
-            double scale = performed / (double) rolls;
-            RandomSource rng = level.getRandom();
-            for (long r = 0; r < rolls; r++) {
-                for (ItemStack drop : table.getRandomItems(params)) {
-                    if (drop.isEmpty() || drop.is(NVTags.Items.NEXUS_LOOT_BLACKLIST)) continue;
-                    double scaled = drop.getCount() * scale;
-                    long count = (long) scaled;
-                    if (rng.nextDouble() < scaled - count) count++;
-                    int maxStack = drop.getMaxStackSize();
-                    while (count > 0) {
-                        ItemStack piece = drop.copyWithCount((int) Math.min(count, maxStack));
-                        count -= piece.getCount();
-                        Utils.insertItemStacked(chestInv, piece, false);
+            LootTable table = lootTableOf(level, living);
+            if (table != null) {
+                LootParams params = lootParams(level, living, fakePlayer, source);
+                for (long r = 0; r < rolls; r++) {
+                    for (ItemStack drop : table.getRandomItems(params)) {
+                        insertScaled(chestInv, drop, scale, rng);
                     }
                 }
             }
         } catch (Throwable ignored) {
         }
+        if (!living.typeHolder().is(NVTags.Entities.NEXUS_CUSTOM_DEATH_LOOT)) return;
+        try {
+            for (long r = 0; r < rolls; r++) {
+                Entity sample = living.getType().create(level, EntitySpawnReason.SPAWNER);
+                if (!(sample instanceof LivingEntity sampled)) {
+                    if (sample != null) sample.discard();
+                    return;
+                }
+                try {
+                    sampled.snapTo(living.getX(), living.getY(), living.getZ(), 0f, 0f);
+                    for (ItemStack drop : collectCustomDeathLoot(level, sampled, source)) {
+                        insertScaled(chestInv, drop, scale, rng);
+                    }
+                } finally {
+                    sampled.discard();
+                }
+            }
+        } catch (Throwable t) {
+            NeoVitae.LOGGER.debug("Torment Nexus could not collect custom death loot for {}", living.getType(), t);
+        }
+    }
+
+    @Nullable
+    private static LootTable lootTableOf(ServerLevel level, LivingEntity living) {
+        ResourceKey<LootTable> lootKey = living.getLootTable().orElse(null);
+        if (lootKey == null) return null;
+        LootTable table = level.getServer().reloadableRegistries().getLootTable(lootKey);
+        return table == LootTable.EMPTY ? null : table;
+    }
+
+    private static LootParams lootParams(ServerLevel level, LivingEntity living, FakePlayer fakePlayer, DamageSource source) {
+        return new LootParams.Builder(level)
+                .withParameter(LootContextParams.THIS_ENTITY, living)
+                .withParameter(LootContextParams.ORIGIN, living.position())
+                .withParameter(LootContextParams.DAMAGE_SOURCE, source)
+                .withOptionalParameter(LootContextParams.ATTACKING_ENTITY, fakePlayer)
+                .withOptionalParameter(LootContextParams.LAST_DAMAGE_PLAYER, fakePlayer)
+                .withOptionalParameter(LootContextParams.DIRECT_ATTACKING_ENTITY, fakePlayer)
+                .create(LootContextParamSets.ENTITY);
+    }
+
+    private static void insertScaled(ResourceHandler<ItemResource> chestInv, ItemStack drop, double scale, RandomSource rng) {
+        if (drop.isEmpty() || drop.is(NVTags.Items.NEXUS_LOOT_BLACKLIST)) return;
+        double scaled = drop.getCount() * scale;
+        long count = (long) scaled;
+        if (rng.nextDouble() < scaled - count) count++;
+        int maxStack = drop.getMaxStackSize();
+        while (count > 0) {
+            ItemStack piece = drop.copyWithCount((int) Math.min(count, maxStack));
+            count -= piece.getCount();
+            Utils.insertItemStacked(chestInv, piece, false);
+        }
+    }
+
+    public static List<ItemStack> collectCustomDeathLoot(ServerLevel level, LivingEntity living, DamageSource source) {
+        living.noPhysics = true;
+        living.aiStep();
+        Collection<ItemEntity> previous = living.captureDrops(new ArrayList<>());
+        Collection<ItemEntity> captured;
+        try {
+            ((LivingEntityInvoker) living).neovitae$dropCustomDeathLoot(level, source, true);
+        } finally {
+            captured = living.captureDrops(previous);
+        }
+        List<ItemStack> drops = new ArrayList<>();
+        if (captured != null) {
+            for (ItemEntity item : captured) {
+                if (!item.getItem().isEmpty()) drops.add(item.getItem());
+            }
+        }
+        return drops;
     }
 
     private KillResult reapLiving(ServerLevel level, LivingEntity living, FakePlayer fakePlayer, int evModPercent, ResourceHandler<ItemResource> chestInv) {
@@ -600,25 +661,24 @@ public class RitualTormentNexus extends Ritual {
         }
 
         if (chestInv != null) {
+            DamageSource source = level.damageSources().source(NVDamageSources.RITUAL, fakePlayer);
             try {
-                LootParams params = new LootParams.Builder(level)
-                        .withParameter(LootContextParams.THIS_ENTITY, living)
-                        .withParameter(LootContextParams.ORIGIN, living.position())
-                        .withParameter(LootContextParams.DAMAGE_SOURCE, level.damageSources().source(NVDamageSources.RITUAL, fakePlayer))
-                        .withOptionalParameter(LootContextParams.ATTACKING_ENTITY, fakePlayer)
-                        .withOptionalParameter(LootContextParams.LAST_DAMAGE_PLAYER, fakePlayer)
-                        .withOptionalParameter(LootContextParams.DIRECT_ATTACKING_ENTITY, fakePlayer)
-                        .create(LootContextParamSets.ENTITY);
-                ResourceKey<LootTable> lootKey = living.getLootTable().orElse(null);
-                if (lootKey != null) {
-                    LootTable table = level.getServer().reloadableRegistries().getLootTable(lootKey);
-                    if (table != LootTable.EMPTY) {
-                        for (ItemStack drop : table.getRandomItems(params)) {
-                            if (!drop.isEmpty() && !drop.is(NVTags.Items.NEXUS_LOOT_BLACKLIST)) Utils.insertItemStacked(chestInv, drop, false);
-                        }
+                LootTable table = lootTableOf(level, living);
+                if (table != null) {
+                    for (ItemStack drop : table.getRandomItems(lootParams(level, living, fakePlayer, source))) {
+                        insertScaled(chestInv, drop, 1.0, level.getRandom());
                     }
                 }
             } catch (Throwable ignored) {
+            }
+            if (living.typeHolder().is(NVTags.Entities.NEXUS_CUSTOM_DEATH_LOOT)) {
+                try {
+                    for (ItemStack drop : collectCustomDeathLoot(level, living, source)) {
+                        insertScaled(chestInv, drop, 1.0, level.getRandom());
+                    }
+                } catch (Throwable t) {
+                    NeoVitae.LOGGER.debug("Torment Nexus could not collect custom death loot for {}", living.getType(), t);
+                }
             }
         }
         return new KillResult(ev, xp);

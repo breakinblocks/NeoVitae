@@ -74,6 +74,7 @@ public record NecromancySigilEffect() implements SigilEffect {
 
         if (target instanceof INecromancySummon summon && player.getUUID().equals(summon.getOwnerUUID())) {
             target.discard();
+            return true;
         }
         return false;
     }

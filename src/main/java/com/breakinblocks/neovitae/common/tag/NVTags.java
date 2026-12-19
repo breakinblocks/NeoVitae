@@ -212,6 +212,7 @@ public class NVTags {
         public static final TagKey<EntityType<?>> NO_SENTIENT_TRAINING = tag(bm("no_sentient_training"));
         public static final TagKey<EntityType<?>> DENY_IMPRISONMENT = tag(bm("deny_imprisonment"));
         public static final TagKey<EntityType<?>> WARD_RETRIEVABLE = tag(bm("ward_retrievable"));
+        public static final TagKey<EntityType<?>> NEXUS_CUSTOM_DEATH_LOOT = tag(bm("nexus_custom_death_loot"));
 
         private static TagKey<EntityType<?>> tag(ResourceLocation id) {
             return TagKey.create(Registries.ENTITY_TYPE, id);

@@ -201,8 +201,6 @@ public class SigilItem extends Item implements IBindable, IActivatable, ISigil {
             return InteractionResultHolder.success(player.getItemInHand(hand));
         }
 
-        // Toggleable sigils are toggled by shift + right-click in open air only.
-        // useOn / interactLivingEntity handle block / entity right-clicks; use() is the air path.
         if (isToggleable(stack, level) && player.isShiftKeyDown()) {
             if (!level.isClientSide && !isUnusable(stack)) {
                 boolean newState = !getActivated(stack);
@@ -248,10 +246,23 @@ public class SigilItem extends Item implements IBindable, IActivatable, ISigil {
 
     @Override
     public InteractionResult useOn(UseOnContext context) {
+        Player player = context.getPlayer();
+        ItemStack stack = ISigil.resolveHeldStack(context.getItemInHand(), player);
+
+        InteractionResult result = useOnBlock(context, stack);
+        if (result != InteractionResult.PASS) {
+            return result;
+        }
+        if (player == null) {
+            return InteractionResult.CONSUME;
+        }
+        return use(context.getLevel(), player, context.getHand(), stack).getResult();
+    }
+
+    public InteractionResult useOnBlock(UseOnContext context, ItemStack stack) {
         Level level = context.getLevel();
         BlockPos blockPos = context.getClickedPos();
         Player player = context.getPlayer();
-        ItemStack stack = ISigil.resolveHeldStack(context.getItemInHand(), player);
 
         Binding binding = getBinding(stack);
         if (binding == null) {
@@ -280,7 +291,7 @@ public class SigilItem extends Item implements IBindable, IActivatable, ISigil {
             }
         }
 
-        return InteractionResult.CONSUME;
+        return InteractionResult.PASS;
     }
 
     @Override
@@ -288,32 +299,30 @@ public class SigilItem extends Item implements IBindable, IActivatable, ISigil {
         ItemStack useStack = ISigil.resolveHeldStack(stack, player);
         ISigil.revokeFakeBinding(useStack, player);
 
-        Binding binding = getBinding(useStack);
-        if (binding == null) {
-            return InteractionResult.CONSUME;
-        }
-
         Level level = player.level();
-        if (!ISigil.canPayFor(binding, player,
-                getReducedCost(getLpCost(useStack, level, SigilType.UseContext.ENTITY), player))) {
-            return InteractionResult.CONSUME;
-        }
+        Binding binding = getBinding(useStack);
+        if (binding != null) {
+            if (!ISigil.canPayFor(binding, player,
+                    getReducedCost(getLpCost(useStack, level, SigilType.UseContext.ENTITY), player))) {
+                return InteractionResult.CONSUME;
+            }
 
-        ISigilEffect effect = getSigilEffect(useStack, level);
-        if (effect != null && effect.useOnEntity(level, player, useStack, target)) {
-            if (!level.isClientSide && !player.isCreative()) {
-                int cost = getReducedCost(getLpCost(useStack, level, SigilType.UseContext.ENTITY), player);
-                if (cost > 0) {
-                    Anima network = AnimaHelper.getAnima(binding);
-                    if (network != null) {
-                        setUnusable(useStack, !network.syphonAndDamage(player, AnimaTicket.create(cost)).success());
+            ISigilEffect effect = getSigilEffect(useStack, level);
+            if (effect != null && effect.useOnEntity(level, player, useStack, target)) {
+                if (!level.isClientSide && !player.isCreative()) {
+                    int cost = getReducedCost(getLpCost(useStack, level, SigilType.UseContext.ENTITY), player);
+                    if (cost > 0) {
+                        Anima network = AnimaHelper.getAnima(binding);
+                        if (network != null) {
+                            setUnusable(useStack, !network.syphonAndDamage(player, AnimaTicket.create(cost)).success());
+                        }
                     }
                 }
+                return InteractionResult.SUCCESS;
             }
-            return InteractionResult.SUCCESS;
         }
 
-        return InteractionResult.CONSUME;
+        return use(level, player, hand).getResult();
     }
 
     @Override

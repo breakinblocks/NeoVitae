@@ -58,7 +58,7 @@ public class SigilTypes {
         context.register(BLOOD_LIGHT, simple(10, new BloodLightSigilEffect(15)));
         context.register(TELEPOSITION, simple(1000, new TelepositionSigilEffect()));
         context.register(NECROMANCY, simple(2000, new NecromancySigilEffect()));
-        context.register(BOUND_TREASURES, simple(200, new BoundTreasuresSigilEffect()));
+        context.register(BOUND_TREASURES, SigilType.simple(200, new BoundTreasuresSigilEffect()));
     }
 
     /**

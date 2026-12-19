@@ -83,22 +83,21 @@ public class ItemSigilHolding extends ItemSigilBase implements ISigil.Holding {
         NonNullList<ItemStack> inv = getInternalInventory(stack);
         ItemStack itemUsing = inv.get(currentSlot);
 
-        if (itemUsing.isEmpty()) {
-            return InteractionResult.CONSUME;
-        }
-
-        if (itemUsing.getItem() instanceof IBindable bindable) {
-            Binding binding = bindable.getBinding(itemUsing);
-            if (binding == null) {
-                return InteractionResult.CONSUME;
+        boolean unbound = itemUsing.getItem() instanceof IBindable bindable && bindable.getBinding(itemUsing) == null;
+        if (!itemUsing.isEmpty() && !unbound) {
+            UseOnContext containedContext = new UseOnContext(context.getLevel(), player, hand, itemUsing,
+                    new BlockHitResult(context.getClickLocation(), context.getClickedFace(),
+                            context.getClickedPos(), context.isInside()));
+            InteractionResult blockResult = itemUsing.getItem() instanceof SigilItem sigil
+                    ? sigil.useOnBlock(containedContext, itemUsing)
+                    : itemUsing.getItem().useOn(containedContext);
+            saveInventory(stack, inv);
+            if (blockResult != InteractionResult.PASS) {
+                return blockResult;
             }
         }
 
-        UseOnContext containedContext = new UseOnContext(context.getLevel(), player, hand, itemUsing,
-                new BlockHitResult(context.getClickLocation(), context.getClickedFace(),
-                        context.getClickedPos(), context.isInside()));
-        InteractionResult result = itemUsing.getItem().useOn(containedContext);
-        saveInventory(stack, inv);
+        InteractionResult result = use(context.getLevel(), player, hand).getResult();
 
         // Don't let PASS propagate to attack action
         return result == InteractionResult.PASS ? InteractionResult.CONSUME : result;

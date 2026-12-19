@@ -26,9 +26,12 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.GameType;
@@ -56,6 +59,18 @@ public final class GameplayRegressionTests {
         } catch (ReflectiveOperationException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    private static ItemStack boundSigil(Item item, Player player) {
+        ItemStack sigil = new ItemStack(item);
+        sigil.set(NVDataComponents.BINDING, new Binding(player.getUUID(), "Regression Test"));
+        return sigil;
+    }
+
+    private static UseOnContext clickBlock(GameTestHelper h, Player player, BlockPos relative) {
+        BlockPos target = h.absolutePos(relative);
+        return new UseOnContext(player, InteractionHand.MAIN_HAND,
+                new BlockHitResult(Vec3.atCenterOf(target), Direction.UP, target, false));
     }
 
     private static void link(TeleposerBlockEntity tile, ServerLevel target, BlockPos pos) {
@@ -262,6 +277,78 @@ public final class GameplayRegressionTests {
             h.assertTrue(ItemSigilHolding.getInternalInventory(holding).get(0).has(NVDataComponents.BLOOD_LIGHT_COLOR),
                     "Rainbow color chosen during air use must be saved to the contained sigil");
             h.assertTrue(player.getMainHandItem() == holding, "Air use must retain the holding item in hand");
+            h.succeed();
+        });
+        r.add("regression/sigil_air_use_runs_when_aimed_at_block", 20, h -> {
+            BlockPos relative = new BlockPos(2, 1, 2);
+            h.setBlock(relative, Blocks.STONE);
+            var player = h.makeMockPlayer(GameType.CREATIVE);
+            ItemStack sigil = boundSigil(NVItems.SIGIL_AIR.get(), player);
+            player.setItemInHand(InteractionHand.MAIN_HAND, sigil);
+            player.fallDistance = 5;
+            InteractionResult result = sigil.getItem().useOn(clickBlock(h, player, relative));
+            h.assertTrue(result.consumesAction(), "Air sigil aimed at a block returned " + result);
+            h.assertTrue(player.fallDistance == 0, "Air sigil aimed at a block must still run its air use");
+            h.succeed();
+        });
+        r.add("regression/sigil_toggles_when_aimed_at_block", 20, h -> {
+            BlockPos relative = new BlockPos(2, 1, 2);
+            h.setBlock(relative, Blocks.STONE);
+            var player = h.makeMockPlayer(GameType.SURVIVAL);
+            ItemStack sigil = boundSigil(NVItems.SIGIL_MAGNETISM.get(), player);
+            player.setItemInHand(InteractionHand.MAIN_HAND, sigil);
+            player.setShiftKeyDown(true);
+            sigil.getItem().useOn(clickBlock(h, player, relative));
+            h.assertTrue(NVItems.SIGIL_MAGNETISM.get().getActivated(sigil),
+                    "Sneak-use aimed at a block must toggle the sigil on");
+            sigil.getItem().useOn(clickBlock(h, player, relative));
+            h.assertTrue(!NVItems.SIGIL_MAGNETISM.get().getActivated(sigil),
+                    "A second sneak-use aimed at a block must toggle the sigil off");
+            h.succeed();
+        });
+        r.add("regression/sigil_air_use_runs_when_aimed_at_entity", 20, h -> {
+            var player = h.makeMockPlayer(GameType.CREATIVE);
+            var pig = h.spawn(EntityType.PIG, new BlockPos(2, 1, 2));
+            ItemStack sigil = boundSigil(NVItems.SIGIL_AIR.get(), player);
+            player.setItemInHand(InteractionHand.MAIN_HAND, sigil);
+            player.fallDistance = 5;
+            InteractionResult result = sigil.getItem().interactLivingEntity(sigil, player, pig, InteractionHand.MAIN_HAND);
+            h.assertTrue(result.consumesAction(), "Air sigil aimed at an entity returned " + result);
+            h.assertTrue(player.fallDistance == 0, "Air sigil aimed at an entity must still run its air use");
+            h.succeed();
+        });
+        r.add("regression/holding_air_use_runs_when_aimed_at_block", 20, h -> {
+            BlockPos relative = new BlockPos(2, 1, 2);
+            h.setBlock(relative, Blocks.STONE);
+            var player = h.makeMockPlayer(GameType.CREATIVE);
+            ItemStack holding = new ItemStack(NVItems.SIGIL_HOLDING.get());
+            NonNullList<ItemStack> inventory = NonNullList.withSize(5, ItemStack.EMPTY);
+            inventory.set(0, boundSigil(NVItems.SIGIL_AIR.get(), player));
+            NVItems.SIGIL_HOLDING.get().saveInventory(holding, inventory);
+            player.setItemInHand(InteractionHand.MAIN_HAND, holding);
+            player.fallDistance = 5;
+            InteractionResult result = holding.getItem().useOn(clickBlock(h, player, relative));
+            h.assertTrue(result.consumesAction(), "Holding aimed at a block returned " + result);
+            h.assertTrue(player.fallDistance == 0, "A held Air sigil aimed at a block must still run its air use");
+            h.succeed();
+        });
+        r.add("regression/bound_treasures_link_is_free_and_stops_there", 20, h -> {
+            BlockPos relative = new BlockPos(2, 1, 2);
+            h.setBlock(relative, Blocks.CHEST);
+            var player = h.makeMockPlayer(GameType.SURVIVAL);
+            ItemStack sigil = boundSigil(NVItems.SIGIL_BOUND_TREASURES.get(), player);
+            Binding binding = sigil.get(NVDataComponents.BINDING);
+            var network = AnimaHelper.getAnima(binding);
+            network.add(AnimaTicket.create(1000), 1000);
+            int before = network.getCurrentEV();
+            player.setItemInHand(InteractionHand.MAIN_HAND, sigil);
+            player.setShiftKeyDown(true);
+            InteractionResult result = sigil.getItem().useOn(clickBlock(h, player, relative));
+            h.assertTrue(result == InteractionResult.SUCCESS, "Linking a container returned " + result);
+            h.assertTrue(h.absolutePos(relative).equals(sigil.get(NVDataComponents.TELEPOSER_POS)),
+                    "Sneak-use on a chest must link it");
+            h.assertTrue(network.getCurrentEV() == before,
+                    "Linking a container must not cost EV, network went from " + before + " to " + network.getCurrentEV());
             h.succeed();
         });
         r.add("regression/holding_persists_tick_deactivation", 20, h -> {

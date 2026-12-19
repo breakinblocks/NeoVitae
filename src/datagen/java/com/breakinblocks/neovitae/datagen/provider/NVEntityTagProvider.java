@@ -39,5 +39,8 @@ public class NVEntityTagProvider extends EntityTypeTagsProvider {
                 .add(EntityType.ENDER_DRAGON)
                 .add(EntityType.WITHER)
                 .add(EntityType.WARDEN);
+
+        getOrCreateRawBuilder(NVTags.Entities.NEXUS_CUSTOM_DEATH_LOOT)
+                .addOptionalElement(Identifier.fromNamespaceAndPath("thaumaturge", "wisp"));
     }
 }

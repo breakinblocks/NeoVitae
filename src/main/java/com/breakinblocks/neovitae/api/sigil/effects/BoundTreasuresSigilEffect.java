@@ -47,7 +47,7 @@ public record BoundTreasuresSigilEffect() implements SigilEffect {
 
         if (!BoundTreasureLeases.isContainer(level, blockPos)) {
             player.sendOverlayMessage(Component.translatable("tooltip.neovitae.bound_treasures.not_a_container"));
-            return false;
+            return true;
         }
 
         stack.set(NVDataComponents.TELEPOSER_POS.get(), blockPos);
@@ -61,7 +61,7 @@ public record BoundTreasuresSigilEffect() implements SigilEffect {
         }
 
         player.sendOverlayMessage(Component.translatable("tooltip.neovitae.bound_treasures.linked"));
-        return false;
+        return true;
     }
 
     @Override

@@ -700,6 +700,7 @@ For one-off anointment applicability (for example restricting Honing Oil to Neth
 | `no_sentient_training` | `dummmmmmy:target_dummy` (optional) | Entities that do not train Sentient Armor upgrades when hit. Add target dummies and other punching bags here. |
 | `loyal_friends_blacklist` | Empty | Tamed animals the Array of Loyal Friends will not summon, and will not store or revive on death. |
 | `deny_imprisonment` | Ender Dragon, Wither, Warden | Mobs the Array of Imprisonment ignores. A spawner next to the array will not be rebound to one of these when it dies nearby. |
+| `nexus_custom_death_loot` | `thaumaturge:wisp` (optional) | Mobs whose drops come from their own death code instead of a loot table. For these, the Torment Nexus and Deus Torment Nexus let each sampled mob run one AI step, then collect what its death code drops, in addition to its loot table. Add mobs here when the nexus yields EV for them but none of the items they drop when killed by hand. |
 
 ### Fluid Tags
 

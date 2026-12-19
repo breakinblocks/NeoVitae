@@ -76,6 +76,7 @@ public class NVGameTestRegistration {
         SentientScytheEnchantTests.register(r);
         SentientSpearTests.register(r);
         SuppressionRitualTests.register(r);
+        TormentNexusTests.register(r);
         CelerityRitualTests.register(r);
         RitualAnchorTests.register(r);
         DungeonBlockRotationTests.register(r);

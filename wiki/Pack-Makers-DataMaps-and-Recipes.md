@@ -326,6 +326,8 @@ The bundled circular layout fires these effects (cumulative):
 
 NeoVitae adds several recipe types that can be customized via datapacks.
 
+With Almost Unified installed, all of these recipe types are unified through NeoVitae's own plugin. See [Almost Unified](Pack-Makers-Materials-and-Dungeons#almost-unified).
+
 ### Ingredient Syntax Across Minecraft Versions
 
 NeoVitae's ingredient codecs accept the 1.21.1 object form and the 26.1.2 string form for plain items, fluids and tags. When copying a recipe with components or a custom ingredient, start from the example shipped for your Minecraft version.
@@ -508,7 +510,7 @@ second, so `2.5` yields two copies plus a 50% chance of a third.
 
 **Location:** `data/neovitae/recipe/meteor/`
 
-Defines what blocks spawn when the Meteor ritual is activated.
+Defines what blocks spawn when the Meteor ritual is activated. Tag entries in a meteor's layers follow [Almost Unified](Pack-Makers-Materials-and-Dungeons#almost-unified) when it is installed, so a meteor only places the unified ores.
 
 The `input` ingredient of every loaded meteor recipe is also collected into the `neovitae:meteor` item tag at runtime, so quests, filters and other recipes can match "any meteor catalyst" without listing them by hand.
 

@@ -42,8 +42,8 @@ Each entry defines a processable material:
 | `display_name` | No | Override display name. Defaults to capitalized material name. |
 | `id_overrides` | No | Map to override generated item IDs per stage. |
 | `generative` | No | Whether this ore feeds NeoVitae's generation systems (Prismatic Demonite drops, dungeon iron-ore deposits, meteors). Defaults to `true`. Set `false` to exclude the ore. |
-| `gen_ore` | No | Preferred ore block id for generation (e.g. `"thermal:nickel_ore"`). Use when a material resolves to multiple ore blocks (stone/deepslate variants, cross-mod duplicates) and you want generation to use one specific block. Defaults to the material's whole `c:ores/<name>` tag. |
-| `gen_raw` | No | Preferred raw item id for Prismatic Demonite drops (e.g. `"thermal:raw_nickel"`). Use when a material's `raw_tag` resolves to multiple items and you want drops to use one specific item. Defaults to every item in the material's `raw_tag`. |
+| `gen_ore` | No | Preferred ore block id for generation (e.g. `"thermal:nickel_ore"`). Use when a material resolves to multiple ore blocks (stone/deepslate variants, cross-mod duplicates) and you want generation to use one specific block. Defaults to the material's whole `c:ores/<name>` tag, or to the unified ores in it when [Almost Unified](#almost-unified) is installed. |
+| `gen_raw` | No | Preferred raw item id for Prismatic Demonite drops (e.g. `"thermal:raw_nickel"`). Use when a material's `raw_tag` resolves to multiple items and you want drops to use one specific item. Defaults to every item in the material's `raw_tag`, or to the unified items in it when [Almost Unified](#almost-unified) is installed. |
 
 ### Auto-Generated Content
 
@@ -68,7 +68,41 @@ Set `generative` to include a material in the pool for dungeon ore placement, dr
 
 Dungeon ore placement and meteor recipes can draw blocks from `neovitae:generative_ores`. Prismatic Demonite selects raw item drops.
 
-To pull a single ore out of all of this, set `"generative": false` on its material entry. When a material maps to more than one candidate (a stone and deepslate variant, or duplicate ores/raw items from several mods), pin the exact output: `gen_ore` chooses the block used by the block-placing systems (dungeon deposits, meteors) and `gen_raw` chooses the raw item used by Prismatic Demonite drops. Without them, generation uses the material's whole `c:ores/<name>` tag and `raw_tag` respectively.
+To pull a single ore out of all of this, set `"generative": false` on its material entry. When a material maps to more than one candidate (a stone and deepslate variant, or duplicate ores/raw items from several mods), pin the exact output: `gen_ore` chooses the block used by the block-placing systems (dungeon deposits, meteors) and `gen_raw` chooses the raw item used by Prismatic Demonite drops. Without them, generation uses the material's whole `c:ores/<name>` tag and `raw_tag` respectively. With Almost Unified installed, that default narrows to the unified ores and raw items (see below).
+
+### Almost Unified
+
+With [Almost Unified](https://github.com/AlmostReliable/almostunified) installed, NeoVitae follows the pack's unification with no extra setup. This needs NeoVitae 1.1.61 or newer on Minecraft 1.21.1. It was tested with Almost Unified 1.5.0.
+
+#### Ore and Raw Material Generation
+
+Meteors, dungeon iron-ore deposits and Prismatic Demonite drops only produce the blocks and items Almost Unified unifies to. Stone variants stay separate, so a deepslate ore becomes the unified deepslate ore. JEI, EMI and the book's meteor catalog list the same reduced set, so meteor recipes stay visible in EMI with `emi_strict_hiding` turned on.
+
+For each material, the first rule that applies wins:
+
+1. `gen_ore` / `gen_raw`, when set.
+2. The Almost Unified target of each block or item in the material's tag.
+3. The whole tag, for anything Almost Unified does not unify.
+
+In a meteor recipe, a plain block id is always placed as written. A tag entry such as `#c:ores/tin` is unified the same way as the generative ore pool.
+
+#### Recipes
+
+NeoVitae registers its own Almost Unified plugin. Every NeoVitae recipe type has its inputs and outputs unified, including the Athanor's `guaranteed_outputs` and `chance_outputs`.
+
+#### NeoVitae's Dusts
+
+Each material's dust is added to `c:dusts/<name>`, a tag Almost Unified unifies by default. When a mod with a higher priority has a dust in that tag, NeoVitae's dust is hidden and the Athanor and Tabula Vitae give that mod's dust instead. The generated smelting and blasting recipes are rewritten to take the whole tag, so the replacement dust still smelts to the material's `smelt_to` item. This also makes dusts from other mods smeltable where they were not before, such as Mekanism's diamond dust.
+
+Fragments and gravels are not in Almost Unified's default tags and are left alone.
+
+To keep NeoVitae's dusts as the pack's dusts, edit `config/almostunified/unification/materials.json` in one of these ways:
+
+| Setting | Change | Result |
+|---------|--------|--------|
+| `mod_priorities` | Add `"neovitae"` above the other dust mods | NeoVitae's dusts become the unified dusts for every material |
+| `priority_overrides` | Add an entry such as `"c:dusts/iron": "neovitae"` | NeoVitae's dust wins for that tag only |
+| `ignored_tags` | List the dust tags, such as `"c:dusts/iron"` | Those tags are left out of unification and every dust stays visible |
 
 ### Auto-Discovery Command
 

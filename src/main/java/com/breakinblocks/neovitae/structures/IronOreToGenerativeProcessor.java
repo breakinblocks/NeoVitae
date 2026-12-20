@@ -13,6 +13,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProc
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import com.breakinblocks.neovitae.common.tag.NVTags;
+import com.breakinblocks.neovitae.compat.almostunified.AlmostUnifiedCompat;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
@@ -45,13 +46,10 @@ public class IronOreToGenerativeProcessor extends StructureProcessor {
 
     @Nullable
     private static Block pickGenerativeOre(RandomSource random) {
-        List<Block> candidates = new ArrayList<>();
-        BuiltInRegistries.BLOCK.getTagOrEmpty(NVTags.Blocks.GENERATIVE_ORES).forEach(holder -> {
-            Block block = holder.value();
-            if (block != Blocks.IRON_ORE && block != Blocks.DEEPSLATE_IRON_ORE) {
-                candidates.add(block);
-            }
-        });
+        List<Block> ores = new ArrayList<>();
+        BuiltInRegistries.BLOCK.getTagOrEmpty(NVTags.Blocks.GENERATIVE_ORES).forEach(holder -> ores.add(holder.value()));
+        List<Block> candidates = AlmostUnifiedCompat.unifyBlocks(ores);
+        candidates.removeIf(block -> block == Blocks.IRON_ORE || block == Blocks.DEEPSLATE_IRON_ORE);
         if (candidates.isEmpty()) return null;
         return candidates.get(random.nextInt(candidates.size()));
     }

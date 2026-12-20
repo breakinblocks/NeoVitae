@@ -18,6 +18,7 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.storage.loot.LootParams;
 import com.breakinblocks.neovitae.common.material.MaterialDefinition;
 import com.breakinblocks.neovitae.common.material.MaterialRegistry;
+import com.breakinblocks.neovitae.compat.almostunified.AlmostUnifiedCompat;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
@@ -61,7 +62,9 @@ public class BlockPrismaticDemonite extends Block {
             TagKey<Item> tag = TagKey.create(Registries.ITEM, tagId);
             var holders = BuiltInRegistries.ITEM.getTag(tag);
             if (holders.isPresent()) {
-                holders.get().forEach(holder -> candidates.add(new ItemStack(holder.value())));
+                List<Item> rawItems = new ArrayList<>();
+                holders.get().forEach(holder -> rawItems.add(holder.value()));
+                AlmostUnifiedCompat.unifyItems(rawItems).forEach(item -> candidates.add(new ItemStack(item)));
             }
         }
 

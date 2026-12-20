@@ -214,6 +214,8 @@ dependencies {
     compileOnly("maven.modrinth:apotheosis:${apotheosis_version}") {transitive=false}
     compileOnly("maven.modrinth:placebo:${placebo_version}") {transitive=false}
 
+    compileOnly("com.almostreliable.mods:almostunified-neoforge:${minecraft_version}-${almostunified_version}:api") {transitive=false}
+
     compileOnly("curse.maven:sable-1312371:8242682")
     compileOnly("dev.ryanhcode.sable-companion:sable-companion-common-${minecraft_version}:${sable_companion_version}")
 

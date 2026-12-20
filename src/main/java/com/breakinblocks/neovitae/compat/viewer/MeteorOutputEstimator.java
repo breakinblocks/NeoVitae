@@ -4,6 +4,7 @@ import com.breakinblocks.neovitae.common.meteor.MeteorLayer;
 import com.breakinblocks.neovitae.common.meteor.RandomBlockContainer;
 import com.breakinblocks.neovitae.common.meteor.RandomBlockTagContainer;
 import com.breakinblocks.neovitae.common.recipe.meteor.MeteorRecipe;
+import com.breakinblocks.neovitae.compat.almostunified.AlmostUnifiedCompat;
 import org.apache.commons.lang3.tuple.Pair;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -130,11 +131,12 @@ public final class MeteorOutputEstimator {
             int index = tagContainer.getIndex();
             if (index >= 0) {
                 if (index >= blocks.size()) return List.of();
-                Block block = blocks.get(index);
+                Block block = AlmostUnifiedCompat.unifyBlock(blocks.get(index));
                 return block == Blocks.AIR ? List.of() : List.of(block);
             }
-            blocks.removeIf(block -> block == Blocks.AIR);
-            return blocks;
+            List<Block> pool = AlmostUnifiedCompat.unifyBlocks(blocks);
+            pool.removeIf(block -> block == Blocks.AIR);
+            return pool;
         }
 
         Block block = singleBlock(container);

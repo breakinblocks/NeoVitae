@@ -5,6 +5,7 @@
 
 package com.breakinblocks.neovitae.common.meteor;
 
+import com.breakinblocks.neovitae.compat.almostunified.AlmostUnifiedCompat;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
@@ -40,10 +41,11 @@ public class RandomBlockTagContainer extends RandomBlockContainer {
         }
 
         if (index >= 0 && index < list.size()) {
-            return list.get(index);
+            return AlmostUnifiedCompat.unifyBlock(list.get(index));
         }
 
-        return list.get(rand.nextInt(list.size()));
+        List<Block> pool = AlmostUnifiedCompat.unifyBlocks(list);
+        return pool.get(rand.nextInt(pool.size()));
     }
 
     @Override
@@ -51,9 +53,9 @@ public class RandomBlockTagContainer extends RandomBlockContainer {
         List<Block> list = new ArrayList<>();
         BuiltInRegistries.BLOCK.getTagOrEmpty(tag).forEach(holder -> list.add(holder.value()));
         if (index >= 0 && index < list.size()) {
-            return list.get(index).defaultBlockState().is(filter);
+            return AlmostUnifiedCompat.unifyBlock(list.get(index)).defaultBlockState().is(filter);
         }
-        for (Block block : list) {
+        for (Block block : AlmostUnifiedCompat.unifyBlocks(list)) {
             if (block.defaultBlockState().is(filter)) {
                 return true;
             }

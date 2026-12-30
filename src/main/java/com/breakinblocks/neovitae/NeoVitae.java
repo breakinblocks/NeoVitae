@@ -103,15 +103,6 @@ public class NeoVitae {
         RoutingChannelRegistry.register(new EnergyRoutingChannel());
         RoutingChannelRegistry.register(new SpiritusRoutingChannel());
 
-        try {
-            Class<?> testSetup = Class.forName("com.breakinblocks.neovitae.gametest.NVGameTestSetup");
-            testSetup.getMethod("register", IEventBus.class).invoke(null, modBus);
-        } catch (ClassNotFoundException ignored) {
-        } catch (ReflectiveOperationException e) {
-            LOGGER.error("Failed to register game test setup", e);
-        }
-
-
         NVLegacyNames.register();
 
 

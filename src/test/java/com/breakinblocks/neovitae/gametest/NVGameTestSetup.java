@@ -4,12 +4,14 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import com.breakinblocks.neovitae.NeoVitae;
 
+@Mod(NeoVitae.MODID)
 public class NVGameTestSetup {
 
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.createBlocks(NeoVitae.MODID);
@@ -24,7 +26,7 @@ public class NVGameTestSetup {
                     () -> BlockEntityType.Builder.of(TestEnergyBlock.TestEnergyBlockEntity::new,
                             TEST_ENERGY_BLOCK.get()).build(null));
 
-    public static void register(IEventBus modBus) {
+    public NVGameTestSetup(IEventBus modBus) {
         BLOCKS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
         modBus.addListener(NVGameTestSetup::registerCapabilities);

@@ -134,14 +134,15 @@ public class RitualMeteor extends Ritual {
         }
 
         BlockPos targetPos = RitualHelper.firstPositionInRange(ctx.master(), this, METEOR_PLACEMENT, ctx.masterPos())
-                .orElse(ctx.masterPos());
-        int targetY = targetPos.getY() + 1 + recipe.getMaxRadius();
+                .orElse(ctx.masterPos().above());
+        int targetY = targetPos.getY() + recipe.getMaxRadius();
         long now = ctx.level().getGameTime();
         if (now < nextLandingCheck) {
             return false;
         }
         BlockPos landing = new BlockPos(targetPos.getX(), targetY, targetPos.getZ());
-        if (!recipe.isLandingAreaClear(ctx.level(), landing, MAX_LANDING_OCCUPANCY)) {
+        UUID owner = ctx.master().getOwner();
+        if (owner == null || !recipe.canLand(ctx.serverLevel(), landing, MAX_LANDING_OCCUPANCY, owner)) {
             nextLandingCheck = now + LANDING_RECHECK_TICKS;
             return false;
         }
@@ -162,6 +163,7 @@ public class RitualMeteor extends Ritual {
         meteor.setDeltaMovement(0, -0.1, 0);
         meteor.setContainedStack(catalyst.copyWithCount(1));
         meteor.setTargetY(targetY);
+        meteor.setRitualOwner(owner);
         meteor.setOresOnly(spawnsOresOnly());
         ctx.level().addFreshEntity(meteor);
         pendingMeteor = meteor.getUUID();

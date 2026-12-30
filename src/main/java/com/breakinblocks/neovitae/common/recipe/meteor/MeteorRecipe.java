@@ -3,6 +3,10 @@ package com.breakinblocks.neovitae.common.recipe.meteor;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.UUID;
+import java.util.function.Predicate;
+import com.breakinblocks.neovitae.ritual.RitualHelper;
+import com.breakinblocks.neovitae.util.helper.BlockProtectionHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -157,7 +161,19 @@ public class MeteorRecipe implements Recipe<MeteorInput> {
         return max;
     }
 
+    public boolean canLand(ServerLevel level, BlockPos center, double maxOccupiedFraction, UUID owner) {
+        int radius = getMaxRadius();
+        if (center.getY() - radius < level.getMinBuildHeight() || center.getY() + radius >= level.getMaxBuildHeight()) return false;
+        var player = RitualHelper.createRitualFakePlayer(level, owner, "Meteor", center);
+        return isLandingAreaClear(level, center, maxOccupiedFraction,
+                pos -> level.getWorldBorder().isWithinBounds(pos) && BlockProtectionHelper.canModifyBlock(level, pos, player));
+    }
+
     public boolean isLandingAreaClear(Level level, BlockPos centerPos, double maxOccupiedFraction) {
+        return isLandingAreaClear(level, centerPos, maxOccupiedFraction, pos -> true);
+    }
+
+    private boolean isLandingAreaClear(Level level, BlockPos centerPos, double maxOccupiedFraction, Predicate<BlockPos> permitted) {
         int radius = getMaxRadius();
         float limit = (radius + 0.5F) * (radius + 0.5F);
         int volume = 0;
@@ -177,6 +193,7 @@ public class MeteorRecipe implements Recipe<MeteorInput> {
                 for (int k = -radius; k <= radius; k++) {
                     if (i * i + j * j + k * k > limit) continue;
                     pos.setWithOffset(centerPos, i, j, k);
+                    if (!permitted.test(pos)) return false;
                     BlockState state = level.getBlockState(pos);
                     if (!state.isAir() && !state.canBeReplaced() && ++occupied > allowed) {
                         return false;

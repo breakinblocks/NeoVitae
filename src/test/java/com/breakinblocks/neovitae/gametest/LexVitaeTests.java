@@ -7,6 +7,7 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -25,11 +26,13 @@ import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import com.breakinblocks.neovitae.common.datacomponent.NVDataComponents;
+import com.breakinblocks.neovitae.common.datacomponent.SpiritusType;
 import com.breakinblocks.neovitae.common.item.NVItems;
 import com.breakinblocks.neovitae.common.item.soul.LexVitaeForm;
 import com.breakinblocks.neovitae.common.item.soul.LexVitaeGrowth;
 import com.breakinblocks.neovitae.common.item.soul.LexVitaeItem;
 import com.breakinblocks.neovitae.ritual.RitualHelper;
+import com.breakinblocks.neovitae.spiritus.SpiritusHelper;
 import com.breakinblocks.neovitae.util.helper.BlockProtectionHelper;
 
 import java.util.UUID;
@@ -51,6 +54,81 @@ public class LexVitaeTests {
         Vec3 standAt = helper.absoluteVec(Vec3.atCenterOf(new BlockPos(2, 1, 3)));
         player.setPos(standAt.x, standAt.y, standAt.z);
         return player;
+    }
+
+    private static Player beamPlayer(GameTestHelper helper) {
+        Player player = armedPlayer(helper, 0);
+        Vec3 pos = helper.absoluteVec(new Vec3(2.5, 1, 0.5));
+        player.setPos(pos.x, pos.y, pos.z);
+        player.setYRot(0);
+        player.setXRot(0);
+        LexVitaeItem.setBeaming(player, true);
+        return player;
+    }
+
+    @GameTest(template = "empty_5x5x7", timeoutTicks = 60)
+    public void lexVitaeBeamPiercesOnlyVisibleTargets(GameTestHelper helper) {
+        Player player = beamPlayer(helper);
+        ItemStack lex = player.getMainHandItem();
+        lex.set(NVDataComponents.LEX_MODE.get(), LexVitaeItem.MODE_DAMAGING);
+        var first = helper.spawn(EntityType.COW, new BlockPos(2, 2, 1));
+        var second = helper.spawn(EntityType.COW, new BlockPos(2, 2, 3));
+        var beside = helper.spawn(EntityType.COW, new BlockPos(3, 2, 1));
+        var behind = helper.spawn(EntityType.COW, new BlockPos(2, 2, 5));
+        BlockPos wall = new BlockPos(2, 2, 4);
+        helper.setBlock(wall, Blocks.STONE.defaultBlockState());
+        try {
+            first.hurt(player.damageSources().generic(), 2.0F);
+            float before = first.getHealth();
+            helper.assertTrue(before < first.getMaxHealth() && first.invulnerableTime > 10, "First cow needs active hurt immunity");
+            LexVitaeItem.fireBeam(helper.getLevel(), player, lex);
+            float damage = before - first.getHealth();
+            helper.assertTrue(damage > 0, "Beam should pierce hurt immunity on the first tick");
+            helper.assertTrue(second.getMaxHealth() - second.getHealth() == damage, "Every target should take the same full pulse");
+            helper.assertTrue(beside.getHealth() == beside.getMaxHealth(), "Beam must not sweep sideways");
+            helper.assertTrue(behind.getHealth() == behind.getMaxHealth(), "Beam must stop at the wall");
+            helper.assertBlockPresent(Blocks.STONE, wall);
+            helper.assertTrue(lex.getDamageValue() == 1, "Piercing should cost one use");
+            LexVitaeItem.setBeaming(player, false);
+            LexVitaeItem.setBeaming(player, true);
+            LexVitaeItem.fireBeam(helper.getLevel(), player, lex);
+            helper.assertTrue(first.getHealth() == before - damage, "Tapping must not bypass the attack interval");
+            helper.succeed();
+        } finally {
+            LexVitaeItem.clearBeaming(player.getUUID());
+        }
+    }
+
+    @GameTest(template = "empty_5x5x7", timeoutTicks = 60)
+    public void lexVitaeBeamUnbreakingReducesSpiritus(GameTestHelper helper) {
+        Player player = beamPlayer(helper);
+        ItemStack lex = player.getMainHandItem();
+        ItemStack gem = new ItemStack(NVItems.SPIRITUS_GEM_COMMON.get());
+        SpiritusHelper.setSpiritus(gem, SpiritusType.RAW, 100);
+        player.setItemInHand(InteractionHand.OFF_HAND, gem);
+        lex.enchant(helper.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT)
+                .getOrThrow(Enchantments.UNBREAKING), 3);
+        var target = helper.spawn(EntityType.COW, new BlockPos(2, 2, 2));
+        helper.spawn(EntityType.COW, new BlockPos(2, 2, 3));
+        helper.setBlock(new BlockPos(2, 2, 4), Blocks.STONE.defaultBlockState());
+        try {
+            lex.set(NVDataComponents.LEX_MODE.get(), LexVitaeItem.MODE_MINING);
+            LexVitaeItem.fireBeam(helper.getLevel(), player, lex);
+            helper.assertTrue(target.getHealth() == target.getMaxHealth(), "Mining beam should spare creatures");
+            helper.assertTrue(SpiritusHelper.getSpiritus(gem, SpiritusType.RAW) == 100, "Aiming should be free");
+            lex.set(NVDataComponents.LEX_MODE.get(), LexVitaeItem.MODE_BOTH);
+            LexVitaeItem.fireBeam(helper.getLevel(), player, lex);
+            helper.assertTrue(target.getHealth() < target.getMaxHealth(), "Combined mode should prioritize creatures");
+            double spent = 100 - SpiritusHelper.getSpiritus(gem, SpiritusType.RAW);
+            helper.assertTrue(Math.abs(spent - 1.1 / 4) < 0.00001, "Unbreaking III should quarter one pulse including wear, spent " + spent);
+            helper.assertTrue(lex.getDamageValue() == 0, "Spiritus should pay for wear");
+            lex.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
+            double total = 100 - SpiritusHelper.getSpiritus(gem, SpiritusType.RAW);
+            helper.assertTrue(Math.abs(total - spent - 1) < 0.00001, "Normal wear must keep its existing cost while holding the key");
+            helper.succeed();
+        } finally {
+            LexVitaeItem.clearBeaming(player.getUUID());
+        }
     }
 
     private static boolean postBreak(GameTestHelper helper, Player player, BlockPos absPos) {

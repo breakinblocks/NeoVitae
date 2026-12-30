@@ -34,7 +34,7 @@ public class RitualMeteorEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Heaven's Wrath");
-        this.pageText("Put an offering in a [#](8B0000)chest on the Master Ritual Stone[#]() or drop it on the stone. When the rite takes the offering and its EV, a meteor forms overhead with its lowest block one block above the stone. A larger meteor needs more room.\\\n"
+        this.pageText("Put an offering in a [#](8B0000)chest on the Master Ritual Stone[#]() or drop it on the stone. When the rite takes the offering and its EV, a meteor forms overhead with its lowest block one block above the stone. Use the Ritual Configurator to move that lowest block. The whole meteor must fit within the build height and land where you can edit.\\\n"
                 + "\\\n"
                 + "The impact leaves solid blocks in place and fills the open space with ore and rock. If more than a tenth of the meteor's space is blocked, the rite waits. An offering on the ground won't despawn while it waits.\\\n"
                 + "\\\n"

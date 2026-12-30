@@ -37,6 +37,21 @@ public class MeteorLandingTests {
     private static final BlockPos CENTER = new BlockPos(2, 3, 2);
     private static final UUID OWNER = UUID.fromString("a7f3c9e2-41b6-4d0a-8e5f-2c9d71b04e38");
 
+    @GameTest(template = "empty_5x5x7", timeoutTicks = 20)
+    public void landingRespectsBuildHeight(GameTestHelper helper) {
+        var level = helper.getLevel();
+        BlockPos center = helper.absolutePos(CENTER);
+        int bottom = level.getMinBuildHeight();
+        int top = level.getMaxBuildHeight() - 1;
+        helper.assertTrue(!smallMeteor().canLand(level, new BlockPos(center.getX(), bottom + 1, center.getZ()), 1.0, OWNER),
+                "Reject a deposit crossing the world floor");
+        helper.assertTrue(!smallMeteor().canLand(level, new BlockPos(center.getX(), top - 1, center.getZ()), 1.0, OWNER),
+                "Reject a deposit crossing the build ceiling");
+        helper.assertTrue(smallMeteor().canLand(level, new BlockPos(center.getX(), top - 2, center.getZ()), 1.0, OWNER),
+                "Allow a deposit whose top is the highest buildable block");
+        helper.succeed();
+    }
+
     private static MeteorRecipe smallMeteor() {
         return new MeteorRecipe(Ingredient.EMPTY, 0, 0, List.of(new MeteorLayer(2, 0, Blocks.STONE)));
     }

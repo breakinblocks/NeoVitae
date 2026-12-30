@@ -28,16 +28,17 @@ public class LexVitaeEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("The Beam");
-        this.pageText("Assign the [#](8B0000)Fire Beam[#]() key in Controls. Hold it while the Lex Vitae is active to mine at "
-                + "range. Drops go to your inventory. Sneak-scroll to adjust the [#](8B0000)mining radius[#]().");
+        this.pageText("Assign [#](8B0000)Fire Beam[#]() in Controls. Hold it to fire up to 32 blocks. The beam hits every "
+                + "creature in its path at once, even those just hurt. Blocks stop it. Unbreaking reduces the Spiritus "
+                + "cost of firing and mining with the beam.");
 
         this.page("modes", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Modes");
-        this.pageText("Press [#](8B0000)Cycle Mode[#]() to choose [#](8B0000)Mining & Damage[#](), [#](8B0000)Mining[#]() or "
-                + "[#](8B0000)Damage[#](). In Mining mode the beam ignores creatures. In Damage mode the Lex Vitae breaks no "
-                + "blocks, by hand or by beam. Check the tooltip before using the beam near a mob you want to keep.");
+        this.pageText("Press [#](8B0000)Cycle Mode[#]() to switch between Mining & Damage, Mining and Damage. Mining spares "
+                + "creatures. Sneak-scroll to set the mining radius. Drops go to your inventory. Damage mode breaks no "
+                + "blocks, by hand or by beam.");
 
         this.page("felling", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())

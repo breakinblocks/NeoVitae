@@ -18,6 +18,7 @@ public class NVTags {
     public static class Items {
         public static final TagKey<Item> BLOOD_MENDING_BLACKLIST = tag(bm("blood_mending_blacklist"));
         public static final TagKey<Item> NEXUS_LOOT_BLACKLIST = tag(bm("nexus_loot_blacklist"));
+        public static final TagKey<Item> SIGILS_WITH_DEDICATED_BLOCK_USE = tag(bm("sigils_with_dedicated_block_use"));
         public static final TagKey<Item> SPIRITUS_CAPABLE = tag(bm("spiritus_capable"));
         public static final TagKey<Item> SPIRITUS_GEM = tag(bm("spiritus_gems"));
         public static final TagKey<Item> SPIRITUS_CRYSTALS = tag(bm("crystals/demon"));

@@ -322,6 +322,15 @@ public class ClientModEventHandler {
     public static final KeyMapping OPEN_GUIDE = new KeyMapping(
             "key.neovitae.open_guide", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, "key.categories.neovitae");
 
+    public static final KeyMapping STEP_ASSIST = new KeyMapping(
+            "key.neovitae.step_assist", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, "key.categories.neovitae");
+
+    public static final KeyMapping NIGHT_VISION = new KeyMapping(
+            "key.neovitae.night_vision", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, "key.categories.neovitae");
+
+    public static final KeyMapping PURIFY = new KeyMapping(
+            "key.neovitae.purify", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, "key.categories.neovitae");
+
     @SubscribeEvent
     public static void onRegisterKeyMappings(RegisterKeyMappingsEvent event) {
         event.register(OPEN_HUD_EDIT);
@@ -329,6 +338,9 @@ public class ClientModEventHandler {
         event.register(BLOOD_SHIELD);
         event.register(LEX_MODE);
         event.register(OPEN_GUIDE);
+        event.register(STEP_ASSIST);
+        event.register(NIGHT_VISION);
+        event.register(PURIFY);
     }
 
     @SubscribeEvent

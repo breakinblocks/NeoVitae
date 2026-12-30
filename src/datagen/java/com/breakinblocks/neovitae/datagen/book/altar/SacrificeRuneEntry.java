@@ -24,7 +24,7 @@ public class SacrificeRuneEntry extends EntryProvider {
                 .withText(this.context().pageText()));
         this.pageTitle("Rune of Sacrifice");
         this.pageText("Each [#](8B0000)Rune of Sacrifice[#]() adds [#](8B0000)10%%[#]() to EV from creature sacrifices "
-                + "delivered to this altar. Kills harvested by an off-hand orb go into the orb's own tank.");
+                + "delivered to this altar. The same bonus applies when an orb deposits EV harvested from kills into the altar.");
 
         this.page("recipe", () -> BookCraftingRecipePageModel.create()
                 .withRecipeId1(ResourceLocation.fromNamespaceAndPath(NeoVitae.MODID, "rune_sacrifice")));

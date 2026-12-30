@@ -31,6 +31,28 @@
         "type": "modonomicon:none"
       },
       "show_title_separator": true,
+      "text": "book.neovitae.guide.alchemy_arrays.utility_arrays.global_traveler.text",
+      "title": "book.neovitae.guide.alchemy_arrays.utility_arrays.global_traveler.title",
+      "use_markdown_in_title": false
+    },
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.neovitae.guide.alchemy_arrays.utility_arrays.global_traveler2.text",
+      "title": "",
+      "use_markdown_in_title": false
+    },
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
       "text": "book.neovitae.guide.alchemy_arrays.utility_arrays.light.text",
       "title": "book.neovitae.guide.alchemy_arrays.utility_arrays.light.title",
       "use_markdown_in_title": false

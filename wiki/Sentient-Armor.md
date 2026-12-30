@@ -47,6 +47,16 @@ Some skills gain XP in proportion to the event, such as the damage you deal or t
 | Tough Palms | Tough Palms adds 15% to the EV you gain from self-sacrifice per level, up to a 150% bonus. | Take self-sacrifice damage. |
 | Unbounded Flight | Apply a Tome of Unbounded Flight to a fully evolved set to fly and hover. This upgrade costs 20 Upgrade Points. | Apply the Tome of Unbounded Flight to fully evolved armor. |
 
+## Exploration and Purification
+
+Wear a full Sentient set. Jump 40 times to learn Step Assist (12 points), or travel 200 blocks on foot at light level 7 or lower to learn Night Vision (15 points). Assign their controls under Neo Vitae to toggle each ability.
+
+Taking 4, 12, 24, 48 and 80 total Wither damage trains five ranks of Wither Resistance. Higher ranks cure stronger Wither more often. A Hellforged chestplate with Gift of Ignis V grants continuous Fire Resistance while you wear the full set.
+
+Max out Poison Resistance and Wither Resistance on a Hellforged chestplate. Bind Purification in Controls and wear the full set to cleanse eligible combat debuffs once per minute. Poisoned Blood keeps its poison. Pack makers can edit the neovitae:purification_cleansable effect tag.
+
+By default, Purification clears Blindness, Hunger, Mining Fatigue, Nausea, Poison, Slowness, Weakness and Wither. You can also use `/neovitae armor step_assist`, `/neovitae armor night_vision` and `/neovitae armor purify` in chat.
+
 ## Downgrades
 
 A downgrade frees points for another skill on the same chestplate. Check the penalty before choosing a catalyst.

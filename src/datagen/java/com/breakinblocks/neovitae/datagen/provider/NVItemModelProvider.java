@@ -230,6 +230,7 @@ public class NVItemModelProvider extends ItemModelProvider {
         singleTexture("array_elevator", mcLoc("item/generated"), "layer0", modLoc("models/alchemyarrays/elevatorarray"));
         singleTexture("array_repulsion", mcLoc("item/generated"), "layer0", modLoc("models/alchemyarrays/repulsionarray"));
         singleTexture("array_collection", mcLoc("item/generated"), "layer0", modLoc("models/alchemyarrays/collectionarray"));
+        singleTexture("array_global_traveler", mcLoc("item/generated"), "layer0", modLoc("models/alchemyarrays/globaltravelerarray"));
         singleTexture("array_light", mcLoc("item/generated"), "layer0", modLoc("models/alchemyarrays/lightarray"));
         singleTexture("array_furnace", mcLoc("item/generated"), "layer0", modLoc("models/alchemyarrays/furnacearray"));
         singleTexture("array_rain", mcLoc("item/generated"), "layer0", modLoc("models/alchemyarrays/rainarray"));

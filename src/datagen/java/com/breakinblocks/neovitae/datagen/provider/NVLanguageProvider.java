@@ -1097,6 +1097,18 @@ public class NVLanguageProvider extends LanguageProvider implements com.klikli_d
         add("key.neovitae.lex_beam", "Lex Vitae: Fire Beam");
         add("key.neovitae.lex_mode", "Lex Vitae: Cycle Mode");
         add("key.neovitae.blood_shield", "Blood Shield (Orb of Vitae)");
+        addJei("upgrade_tome.step_assist.info", "Step up one-block ledges. Train by jumping 40 times in a full Sentient set, then bind Toggle Step Assist in Controls.");
+        addJei("upgrade_tome.night_vision.info", "Walk, sprint or sneak 200 blocks at light level 7 or below in a full Sentient set, then bind Toggle Night Vision in Controls.");
+        addJei("upgrade_tome.wither_resist.info", "Train by taking Wither damage. Ranks I to V cure Wither I, II, III, III and IV respectively, with cooldowns of 60, 40, 30, 15 and 5 seconds.");
+        add("key.neovitae.step_assist", "Toggle Step Assist");
+        add("key.neovitae.night_vision", "Toggle Night Vision");
+        add("key.neovitae.purify", "Activate Purification");
+        add("chat.neovitae.armor.locked", "Your equipped Sentient Armor has not unlocked this ability.");
+        add("chat.neovitae.armor.enabled", "%s enabled");
+        add("chat.neovitae.armor.disabled", "%s disabled");
+        add("chat.neovitae.armor.cooldown", "Purification recharges in %s seconds.");
+        add("chat.neovitae.armor.clean", "You have no eligible effects to cleanse.");
+        add("chat.neovitae.armor.purified", "Purification cleansed %s effects.");
         add("key.neovitae.open_guide", "Open Scriptura Vitae for Hovered Item");
         add("key.categories.neovitae", "Neo Vitae");
         add("ritual.neovitae.offset.info", "Offset: X=%d, Y=%d, Z=%d");
@@ -1577,7 +1589,9 @@ public class NVLanguageProvider extends LanguageProvider implements com.klikli_d
         addJei("effect.repulsion.name", "Repulsion Array");
         addJei("effect.repulsion.desc", "Pushes hostile mobs away from the array");
         addJei("effect.collection.name", "Collection Array");
+        addJei("effect.global_traveler.name", "Global Traveler Array");
         addJei("effect.collection.desc", "Pulls nearby items toward the array center");
+        addJei("effect.global_traveler.desc", "Sends matching backpack items to the eastern chest using samples in the western chest.");
         addJei("effect.light.name", "Light Array");
         addJei("effect.light.desc", "Emits light in a radius without placing torches");
         addJei("effect.furnace.name", "Furnace Array");
@@ -1621,6 +1635,7 @@ public class NVLanguageProvider extends LanguageProvider implements com.klikli_d
         add(NVItems.ARRAY_ELEVATOR.get(), "Teleposition Array");
         add(NVItems.ARRAY_REPULSION.get(), "Repulsion Array");
         add(NVItems.ARRAY_COLLECTION.get(), "Collection Array");
+        add(NVItems.ARRAY_GLOBAL_TRAVELER.get(), "Global Traveler Array");
         add(NVItems.ARRAY_LIGHT.get(), "Light Array");
         add(NVItems.ARRAY_FURNACE.get(), "Furnace Array");
         add(NVItems.ARRAY_RAIN.get(), "Tempest Array");
@@ -1652,6 +1667,10 @@ public class NVLanguageProvider extends LanguageProvider implements com.klikli_d
         addTooltip("array_effect.elevator", "Requires another Teleposition Array above or below. Jump to teleport up, sneak to go down. Range: 64 blocks.");
         addTooltip("array_effect.repulsion", "Pushes hostile mobs away in a 5-block radius.");
         addTooltip("array_effect.collection", "Pulls dropped items within 2 blocks. Place over a chest to auto-collect.");
+        addTooltip("array_effect.global_traveler", "Place a sample chest west and a delivery chest east. Use the array empty-handed to toggle routing.");
+        add("chat.neovitae.global_traveler.enabled", "Global Traveler routing enabled");
+        add("chat.neovitae.global_traveler.prismatic", "Global Traveler can now reach you across dimensions");
+        add("chat.neovitae.global_traveler.disabled", "Global Traveler routing paused");
         addTooltip("array_effect.light", "Places invisible light sources in a radius above the array.");
         addTooltip("array_effect.furnace", "Smelts items on the ground using furnace recipes. 10 EV per stack. Prevents item despawn.");
         addTooltip("array_effect.rain", "Toggles rain on or off. Costs 500 EV. Consumed on use.");

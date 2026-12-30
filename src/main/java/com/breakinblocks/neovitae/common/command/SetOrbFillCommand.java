@@ -41,6 +41,7 @@ public class SetOrbFillCommand {
         int capacity = OrbFluidHandler.getOrbFluidCapacity(held);
         int clamped = Math.min(amount, capacity);
 
+        held.remove(NVDataComponents.ORB_HARVESTED_EV);
         if (clamped <= 0) {
             held.remove(NVDataComponents.ORB_FLUID.get());
         } else {

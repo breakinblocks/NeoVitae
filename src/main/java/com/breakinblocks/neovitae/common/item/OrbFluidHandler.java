@@ -63,6 +63,18 @@ public class OrbFluidHandler implements IFluidHandlerItem {
         return orb.fluidCapacity();
     }
 
+    public static int fillFromKill(ItemStack stack, FluidStack fluid, FluidAction action) {
+        int filled = fillInternal(stack, fluid, action);
+        if (action.execute() && filled > 0) {
+            stack.set(NVDataComponents.ORB_HARVESTED_EV, getHarvestedEV(stack) + filled);
+        }
+        return filled;
+    }
+
+    public static int getHarvestedEV(ItemStack stack) {
+        return stack.getOrDefault(NVDataComponents.ORB_HARVESTED_EV, 0);
+    }
+
     public static int fillInternal(ItemStack stack, FluidStack fluid, FluidAction action) {
         if (fluid.isEmpty() || fluid.getFluid() != NVFluids.ESSENTIA_VITAE_SOURCE.get()) return 0;
 
@@ -98,6 +110,13 @@ public class OrbFluidHandler implements IFluidHandlerItem {
         FluidStack drained = new FluidStack(NVFluids.ESSENTIA_VITAE_SOURCE.get(), toDrain);
 
         if (action.execute()) {
+            // All destinations draw harvested EV first, even when the transfer earns no rune bonus.
+            int harvested = Math.min(currentAmount, getHarvestedEV(stack));
+            if (harvested > toDrain) {
+                stack.set(NVDataComponents.ORB_HARVESTED_EV, harvested - toDrain);
+            } else {
+                stack.remove(NVDataComponents.ORB_HARVESTED_EV);
+            }
             int remaining = currentAmount - toDrain;
             if (remaining <= 0) {
                 stack.remove(NVDataComponents.ORB_FLUID.get());

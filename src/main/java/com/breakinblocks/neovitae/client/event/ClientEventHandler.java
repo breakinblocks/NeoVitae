@@ -66,6 +66,19 @@ public class ClientEventHandler {
             }
         }
 
+        while (ClientModEventHandler.STEP_ASSIST.consumeClick()) {
+            var connection = Minecraft.getInstance().getConnection();
+            if (connection != null) connection.sendCommand("neovitae armor step_assist");
+        }
+        while (ClientModEventHandler.NIGHT_VISION.consumeClick()) {
+            var connection = Minecraft.getInstance().getConnection();
+            if (connection != null) connection.sendCommand("neovitae armor night_vision");
+        }
+        while (ClientModEventHandler.PURIFY.consumeClick()) {
+            var connection = Minecraft.getInstance().getConnection();
+            if (connection != null) connection.sendCommand("neovitae armor purify");
+        }
+
         while (ClientModEventHandler.OPEN_GUIDE.consumeClick()) {
             GuideQuickOpen.openFor(GuideQuickOpen.hoveredStack());
         }

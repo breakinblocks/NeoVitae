@@ -60,6 +60,7 @@ public class AlchemyArrayEffectEmiRecipe extends BasicEmiRecipe {
             case ELEVATOR -> new ItemStack(NVItems.ARRAY_ELEVATOR.get());
             case REPULSION -> new ItemStack(NVItems.ARRAY_REPULSION.get());
             case COLLECTION -> new ItemStack(NVItems.ARRAY_COLLECTION.get());
+            case GLOBAL_TRAVELER -> new ItemStack(NVItems.ARRAY_GLOBAL_TRAVELER.get());
             case LIGHT -> new ItemStack(NVItems.ARRAY_LIGHT.get());
             case FURNACE -> new ItemStack(NVItems.ARRAY_FURNACE.get());
             case RAIN -> new ItemStack(NVItems.ARRAY_RAIN.get());

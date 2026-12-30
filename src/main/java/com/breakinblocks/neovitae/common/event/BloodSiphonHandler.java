@@ -167,7 +167,7 @@ public class BloodSiphonHandler {
         if (totalEV <= 0) return;
 
         FluidStack blood = new FluidStack(NVFluids.ESSENTIA_VITAE_SOURCE.get(), totalEV);
-        int filled = OrbFluidHandler.fillInternal(offhand, blood, FluidAction.EXECUTE);
+        int filled = OrbFluidHandler.fillFromKill(offhand, blood, FluidAction.EXECUTE);
 
         if (filled > 0) {
             ServerLevel serverLevel = player.serverLevel();

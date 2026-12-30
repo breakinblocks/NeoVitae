@@ -9,6 +9,7 @@ public class NVGameTestRegistration {
         NVTestRegistrar r = new NVTestRegistrar(event);
 
         AlchemyArrayTests.register(r);
+        r.add("alchemy_array/global_traveler", 100, GlobalTravelerTests::globalTravelerRoutesFilteredItems);
         AnimaTests.register(r);
         AnointmentTests.register(r);
         AraVitaeTests.register(r);
@@ -50,6 +51,7 @@ public class NVGameTestRegistration {
         TabulaVitaeTests.register(r);
         UnboundedFlightTests.register(r);
         AquaticArmorTests.register(r);
+        r.add("sentient/armor_abilities", 40, SentientAbilitiesTests::armorAbilities);
         ArrayRedstoneTests.register(r);
         VasMaleficumTests.register(r);
         EnchantedVitaeTests.register(r);

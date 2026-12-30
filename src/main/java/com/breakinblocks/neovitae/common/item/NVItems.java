@@ -438,6 +438,7 @@ public class NVItems {
     public static final DeferredHolder<Item, ArrayEffectItem> ARRAY_ELEVATOR = ARRAY_ITEMS.registerItem("array_elevator", props -> new ArrayEffectItem(props, AlchemyArrayEffectType.ELEVATOR));
     public static final DeferredHolder<Item, ArrayEffectItem> ARRAY_REPULSION = ARRAY_ITEMS.registerItem("array_repulsion", props -> new ArrayEffectItem(props, AlchemyArrayEffectType.REPULSION));
     public static final DeferredHolder<Item, ArrayEffectItem> ARRAY_COLLECTION = ARRAY_ITEMS.registerItem("array_collection", props -> new ArrayEffectItem(props, AlchemyArrayEffectType.COLLECTION));
+    public static final DeferredHolder<Item, ArrayEffectItem> ARRAY_GLOBAL_TRAVELER = ARRAY_ITEMS.registerItem("array_global_traveler", props -> new ArrayEffectItem(props, AlchemyArrayEffectType.GLOBAL_TRAVELER));
     public static final DeferredHolder<Item, ArrayEffectItem> ARRAY_LIGHT = ARRAY_ITEMS.registerItem("array_light", props -> new ArrayEffectItem(props, AlchemyArrayEffectType.LIGHT));
     public static final DeferredHolder<Item, ArrayEffectItem> ARRAY_FURNACE = ARRAY_ITEMS.registerItem("array_furnace", props -> new ArrayEffectItem(props, AlchemyArrayEffectType.FURNACE));
     public static final DeferredHolder<Item, ArrayEffectItem> ARRAY_RAIN = ARRAY_ITEMS.registerItem("array_rain", props -> new ArrayEffectItem(props, AlchemyArrayEffectType.RAIN));

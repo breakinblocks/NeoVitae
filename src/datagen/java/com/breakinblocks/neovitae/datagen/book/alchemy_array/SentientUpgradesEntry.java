@@ -53,6 +53,21 @@ public class SentientUpgradesEntry extends EntryProvider {
         this.pageText("With a full set and Fire Resistance, spend 600 ticks in lava to train Lava Strider for 20 points. It lets"
                 + " you walk on source lava while Fire Resistance lasts. Crouch to sink. If the effect wears off, you lose "
                 + "your footing.");
+
+        this.page("exploration", () -> BookTextPageModel.create()
+                .withTitle(this.context().pageTitle()).withText(this.context().pageText()));
+        this.pageTitle("Step Assist and Night Vision");
+        this.pageText("Wear a full Sentient set. Jump 40 times to learn Step Assist (12 points), or travel 200 blocks on foot at light level 7 or lower to learn Night Vision (15 points). Assign their controls under Neo Vitae to toggle each ability.");
+
+        this.page("resistance", () -> BookTextPageModel.create()
+                .withTitle(this.context().pageTitle()).withText(this.context().pageText()));
+        this.pageTitle("Wither Resistance and Gift of Ignis");
+        this.pageText("Taking 4, 12, 24, 48 and 80 total Wither damage trains five ranks of Wither Resistance. Higher ranks cure stronger Wither more often. A Hellforged chestplate with Gift of Ignis V grants continuous Fire Resistance while you wear the full set.");
+
+        this.page("purification", () -> BookTextPageModel.create()
+                .withTitle(this.context().pageTitle()).withText(this.context().pageText()));
+        this.pageTitle("Purification");
+        this.pageText("Max out Poison Resistance and Wither Resistance on a Hellforged chestplate. Bind Purification in Controls and wear the full set to cleanse eligible combat debuffs once per minute. Poisoned Blood keeps its poison. Pack makers can edit the neovitae:purification_cleansable effect tag.");
     }
 
     @Override

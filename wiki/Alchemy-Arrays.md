@@ -67,12 +67,19 @@ A Trigger Array emits a half-second redstone pulse when a mob or player touches 
 | Array | Base, then catalyst | What happens |
 | --- | --- | --- |
 | Collection | Hopper, Redstone Dust | Pulls nearby drops into a container below. Redstone pauses collection. |
+| Global Traveler | Hopper, Eye of Ender | Sends matching backpack items to the delivery chest. |
 | Light | Glowstone Dust, Gold Ingot | Places invisible light blocks above the glyph. |
 | Furnace | Coal, Block of Iron | Smelts dropped stacks within two blocks. |
 | Endless Fountain | Block of Lapis Lazuli, Sea Pickle | Supplies adjacent tanks with water. |
 | Miner | Iron Pickaxe, Redstone Dust | Mines the block below and puts its drops in adjacent storage. |
 | Liquified Experience | Amethyst Shard, Lapis Lazuli | Transfers XP between Tomes of Peritia in a chest below the array and an adjacent tank. Power the glyph to refill the tomes. |
 | Imprisonment | Blood Pearl, Lead | Place above a Monster Spawner and kill an eligible mob within the surrounding 11 × 11 × 11 area to change what the spawner produces. |
+
+### The Global Traveler Array
+
+Use a Hopper followed by an Eye of Ender. Place a sample chest directly west of the glyph and a delivery chest directly east. Barrels also work. Click the array empty-handed to link your backpack.
+
+Once per second, the loaded array sends one matching backpack stack to the delivery chest while you are in the same dimension. Samples match item components, including names and enchantments. Your hotbar and equipment stay with you. Redstone pauses routing. Excess items stay in your backpack. Use a Prismatic Spiritus Gem on the array to consume it and unlock cross-dimensional delivery.
 
 ### The Light Array
 

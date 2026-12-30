@@ -24,6 +24,8 @@ import com.breakinblocks.neovitae.common.datacomponent.NVDataComponents;
 import com.breakinblocks.neovitae.common.fluid.NVFluids;
 import com.breakinblocks.neovitae.common.item.NVItems;
 import com.breakinblocks.neovitae.common.item.OrbFluidCapability;
+import com.breakinblocks.neovitae.common.item.OrbFluidHandler;
+import net.neoforged.neoforge.fluids.FluidStack;
 import com.breakinblocks.neovitae.gametest.base.NVTestRegistrar;
 
 public final class CapabilityTests {
@@ -193,6 +195,22 @@ public final class CapabilityTests {
                 }
                 helper.succeed();
             });
+        });
+
+        r.add("caps/orb_harvest_credit", 20, helper -> {
+            ItemStack orb = new ItemStack(NVItems.ORB_WEAK.get());
+            OrbFluidHandler.fillFromKill(orb, new FluidStack(NVFluids.ESSENTIA_VITAE_SOURCE.get(), 100), true);
+            ItemAccess access = ItemAccess.forStack(orb).oneByOne();
+            var fluids = access.getCapability(Capabilities.Fluid.ITEM);
+            FluidResource vitae = FluidResource.of(NVFluids.ESSENTIA_VITAE_SOURCE.get());
+            try (Transaction tx = Transaction.openRoot()) {
+                helper.assertTrue(fluids.extract(0, vitae, 40, tx) == 40, "Pipe should extract 40 EV");
+                helper.assertTrue(fluids.insert(0, vitae, 40, tx) == 40, "Pipe should return 40 ordinary EV");
+                tx.commit();
+            }
+            helper.assertTrue(OrbFluidHandler.getHarvestedEV(access.getResource().toStack(1)) == 60,
+                    "Returning extracted EV must not restore its harvest credit");
+            helper.succeed();
         });
 
         r.add("caps/orb_fluid_item", 40, helper -> {

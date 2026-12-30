@@ -1,5 +1,6 @@
 package com.breakinblocks.neovitae.common.command;
 
+import com.breakinblocks.neovitae.common.sentient.SentientArmorAbilities;
 import com.mojang.brigadier.CommandDispatcher;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
@@ -13,6 +14,10 @@ public class NVCommands {
 
         dispatcher.register(
                 Commands.literal("neovitae")
+                        .then(Commands.literal("armor")
+                                .then(Commands.literal("step_assist").executes(ctx -> SentientArmorAbilities.toggleStep(ctx.getSource().getPlayerOrException())))
+                                .then(Commands.literal("night_vision").executes(ctx -> SentientArmorAbilities.toggleVision(ctx.getSource().getPlayerOrException())))
+                                .then(Commands.literal("purify").executes(ctx -> SentientArmorAbilities.purify(ctx.getSource().getPlayerOrException()))))
                         .then(AltarCommand.build())
                         .then(AnimaCommand.build())
                         .then(AuraCommand.build())

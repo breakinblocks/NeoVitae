@@ -1,5 +1,8 @@
 {
   "values": [
+    "neovitae:step_assist",
+    "neovitae:night_vision",
+    "neovitae:wither_resist",
     "neovitae:aquatic_agility",
     "neovitae:gills",
     "neovitae:lava_strider",

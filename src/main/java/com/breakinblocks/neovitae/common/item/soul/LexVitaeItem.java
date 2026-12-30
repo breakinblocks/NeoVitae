@@ -6,14 +6,19 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.effect.MobEffectUtil;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -22,7 +27,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemInstance;
 import net.minecraft.world.item.ItemStack;
@@ -32,6 +36,8 @@ import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.component.Tool;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -40,11 +46,12 @@ import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.common.ItemAbility;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 import com.breakinblocks.neovitae.NeoVitae;
 import com.breakinblocks.neovitae.client.particle.ColoredParticleOptions;
 import com.breakinblocks.neovitae.common.datacomponent.NVDataComponents;
@@ -150,8 +157,9 @@ public class LexVitaeItem extends Item implements ISentientTool {
         if (amount <= 0) return 0;
         if (entity instanceof Player player) {
             SpiritusType type = PlayerSpiritusHandler.getLargestSpiritusType(player);
-            if (PlayerSpiritusHandler.getTotalSpiritus(type, player) >= amount
-                    && PlayerSpiritusHandler.consumeSpiritus(type, player, amount) > 0) {
+            double cost = BEAM_ACTION.get() == stack ? beamCost(stack, player, amount) : amount;
+            if (PlayerSpiritusHandler.getTotalSpiritus(type, player) >= cost
+                    && PlayerSpiritusHandler.consumeSpiritus(type, player, cost) > 0) {
                 return 0;
             }
         }
@@ -189,6 +197,7 @@ public class LexVitaeItem extends Item implements ISentientTool {
     private static final ItemAttributeModifiers BASE_ACTIVE_MODIFIERS = buildWeaponModifiers("lex_vitae", BASE_WEAPON_DAMAGE, DEFAULT_ATTACK_SPEED, 0);
 
     private static final Map<UUID, Long> BEAM_COOLDOWN = new HashMap<>();
+    private static final ThreadLocal<ItemStack> BEAM_ACTION = new ThreadLocal<>();
     private static final Set<UUID> BEAMING = ConcurrentHashMap.newKeySet();
     private static final Map<UUID, BeamTarget> BEAM_TARGET = new ConcurrentHashMap<>();
     private static final ThreadLocal<Boolean> AOE_UNCHARGED = ThreadLocal.withInitial(() -> false);
@@ -326,7 +335,6 @@ public class LexVitaeItem extends Item implements ISentientTool {
             BEAMING.add(player.getUUID());
         } else {
             BEAMING.remove(player.getUUID());
-            BEAM_COOLDOWN.remove(player.getUUID());
             clearBeamTarget(player);
         }
     }
@@ -354,33 +362,47 @@ public class LexVitaeItem extends Item implements ISentientTool {
         LAST_BLOCK_MINED.remove(id);
     }
 
-    public static void fireBeam(Level level, Player player, ItemStack stack) {
-        Vec3 origin = player.getEyePosition();
-        Vec3 dir = player.getLookAngle();
-        Vec3 reach = origin.add(dir.scale(BEAM_RANGE));
-        long now = level.getGameTime();
-        long cooldownEnd = BEAM_COOLDOWN.getOrDefault(player.getUUID(), 0L);
+    private static double beamCost(ItemStack stack, Player player, double amount) {
+        var unbreaking = player.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.UNBREAKING);
+        return amount / (1.0 + stack.getEnchantmentLevel(unbreaking));
+    }
 
+    public static void fireBeam(Level level, Player player, ItemStack stack) {
+        if (!(level instanceof ServerLevel server) || !(stack.getItem() instanceof LexVitaeItem lex)
+                || !isActive(stack) || !player.isAlive() || player.isSpectator()) return;
+        // Only discount wear caused by the beam itself, even if the player swings while holding the key.
+        BEAM_ACTION.set(stack);
+        try {
+            lex.tickBeam(server, player, stack);
+        } finally {
+            BEAM_ACTION.remove();
+        }
+    }
+
+    private void tickBeam(ServerLevel level, Player player, ItemStack stack) {
+        Vec3 origin = player.getEyePosition();
+        Vec3 reach = origin.add(player.getLookAngle().scale(BEAM_RANGE));
+        BlockHitResult bhr = level.clip(new ClipContext(origin, reach,
+                ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, player));
+        long now = level.getGameTime();
         if (canAttack(stack)) {
-            EntityHitResult ehr = ProjectileUtil.getEntityHitResult(player, origin, reach,
-                    new AABB(origin, reach).inflate(2.0),
-                    e -> !e.isSpectator() && e.isPickable() && e != player && e.isAlive(),
-                    0.0);
-            if (ehr != null && ehr.getEntity() instanceof LivingEntity living && now >= cooldownEnd) {
+            if (now < BEAM_COOLDOWN.getOrDefault(player.getUUID(), 0L)) return;
+            Vec3 end = bhr.getLocation();
+            List<LivingEntity> targets = level.getEntitiesOfClass(LivingEntity.class, new AABB(origin, end).inflate(0.1),
+                    target -> target != player && target.isAlive() && !target.isSpectator() && target.isPickable()
+                            && (target.getBoundingBox().contains(origin) || target.getBoundingBox().clip(origin, end).isPresent()));
+            if (!targets.isEmpty()) {
+                clearBeamTarget(player);
+                if (minedRecently(player)) return;
                 int attackCd = Math.max(2,
                         (int) Math.ceil(20.0 / Math.max(0.1, player.getAttributeValue(Attributes.ATTACK_SPEED))));
                 BEAM_COOLDOWN.put(player.getUUID(), now + attackCd);
-                player.attack(living);
-                player.resetAttackStrengthTicker();
+                attackWithBeam(level, player, stack, targets);
                 return;
             }
         }
 
-        if (!canMine(stack)) return;
-
-        BlockHitResult bhr = level.clip(new ClipContext(origin, reach,
-                ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, player));
-        if (bhr.getType() != HitResult.Type.BLOCK) {
+        if (!canMine(stack) || bhr.getType() != HitResult.Type.BLOCK) {
             clearBeamTarget(player);
             return;
         }
@@ -392,7 +414,6 @@ public class LexVitaeItem extends Item implements ISentientTool {
             clearBeamTarget(player);
             return;
         }
-        if (now < cooldownEnd) return;
 
         BeamTarget target = BEAM_TARGET.get(player.getUUID());
         if (target == null || !target.pos().equals(pos)) {
@@ -410,14 +431,43 @@ public class LexVitaeItem extends Item implements ISentientTool {
         clearBeamTarget(player);
 
         if (player instanceof ServerPlayer sp) {
-            if (sp.gameMode.destroyBlock(pos) && level instanceof ServerLevel serverLevel) {
+            if (sp.gameMode.destroyBlock(pos)) {
                 Vec3 hit = bhr.getLocation();
-                serverLevel.sendParticles(new ColoredParticleOptions(NVParticles.BLOOD_GLOW.get(), beamColor(getCurrentType(stack)), true),
+                level.sendParticles(new ColoredParticleOptions(NVParticles.BLOOD_GLOW.get(), beamColor(getCurrentType(stack)), true),
                         hit.x, hit.y, hit.z, 12, 0.25, 0.25, 0.25, 0.02);
             }
             if (!(canFell(sp, state) && fellTree(level, sp, stack, pos))) {
                 breakAoe(level, sp, stack, pos, bhr.getDirection().getAxis());
             }
+        }
+    }
+
+    private void attackWithBeam(ServerLevel level, Player player, ItemStack stack, List<LivingEntity> targets) {
+        // Preserve player damage attribution and defenses. Only this pulse bypasses the hurt cooldown.
+        DamageSource source = new DamageSource(player.damageSources().playerAttack(player).typeHolder(), player) {
+            @Override
+            public boolean is(TagKey<DamageType> tag) {
+                return tag.equals(DamageTypeTags.BYPASSES_COOLDOWN) || super.is(tag);
+            }
+        };
+        recalculatePowers(stack, level, player);
+        float baseDamage = (float) player.getAttributeValue(Attributes.ATTACK_DAMAGE);
+        boolean hit = false;
+        for (LivingEntity target : targets) {
+            if (!target.isAttackable() || target.skipAttackInteraction(player)
+                    || NeoForge.EVENT_BUS.post(new AttackEntityEvent(player, target)).isCanceled()) continue;
+            float damage = EnchantmentHelper.modifyDamage(level, stack, target, source, baseDamage);
+            if (!target.hurtServer(level, source, damage)) continue;
+            hit = true;
+            EnchantmentHelper.doPostAttackEffects(level, target, source);
+            applyHitEffects(stack, target, player);
+        }
+        if (hit) {
+            markEntityHit(player);
+            player.resetAttackStrengthTicker();
+            double drain = beamCost(stack, player, getDrainAmount(stack));
+            if (drain > 0) PlayerSpiritusHandler.consumeSpiritus(getCurrentType(stack), player, drain);
+            stack.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
         }
     }
 
@@ -603,17 +653,21 @@ public class LexVitaeItem extends Item implements ISentientTool {
         if (!isActive(stack)) return;
         if (attacker instanceof Player player) {
             recalculatePowers(stack, player.level(), player);
-            SpiritusType type = getCurrentType(stack);
-            double will = PlayerSpiritusHandler.getTotalSpiritus(type, player);
-            int bracket = getLevel(will);
-            if (bracket >= 0) {
-                applyEffectToEntity(type, bracket, target, player);
-            }
-            if (target.isDeadOrDying()) {
-                LexVitaeGrowth.addExperience(stack, player, LexVitaeGrowth.killExperience(target));
-            }
+            applyHitEffects(stack, target, player);
         }
         stack.hurtAndBreak(1, attacker, EquipmentSlot.MAINHAND);
+    }
+
+    private static void applyHitEffects(ItemStack stack, LivingEntity target, Player player) {
+        SpiritusType type = getCurrentType(stack);
+        double will = PlayerSpiritusHandler.getTotalSpiritus(type, player);
+        int bracket = getLevel(will);
+        if (bracket >= 0) {
+            applyEffectToEntity(type, bracket, target, player);
+        }
+        if (target.isDeadOrDying()) {
+            LexVitaeGrowth.addExperience(stack, player, LexVitaeGrowth.killExperience(target));
+        }
     }
 
     @Override

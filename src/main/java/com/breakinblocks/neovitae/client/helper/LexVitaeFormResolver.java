@@ -15,7 +15,15 @@ import com.breakinblocks.neovitae.common.item.soul.LexVitaeForm;
 import com.breakinblocks.neovitae.common.item.soul.LexVitaeItem;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Map;
+import java.util.WeakHashMap;
+
 public final class LexVitaeFormResolver {
+
+    private record RecentForm(int holderId, int mode, long tick, LexVitaeForm form) {}
+
+    private static final Map<ItemStack, RecentForm> RECENT_FORMS = new WeakHashMap<>();
+    private static final int IDLE_DELAY_TICKS = 3;
 
     private static final double DEFAULT_REACH = 4.5;
 
@@ -24,7 +32,20 @@ public final class LexVitaeFormResolver {
     public static float resolve(ItemStack stack, @Nullable LivingEntity holder) {
         if (holder == null || !LexVitaeItem.isActive(stack)) return LexVitaeForm.BASE.ordinal();
         if (holder.getMainHandItem() != stack && holder.getOffhandItem() != stack) return LexVitaeForm.BASE.ordinal();
-        return LexVitaeForm.forTarget(stack, holder.level(), target(holder, stack)).ordinal();
+        LexVitaeForm form = LexVitaeForm.forTarget(stack, holder.level(), target(holder, stack));
+        long tick = holder.level().getGameTime();
+        int mode = LexVitaeItem.getMode(stack);
+        RecentForm recent = RECENT_FORMS.get(stack);
+        if (form != LexVitaeForm.BASE) {
+            if (recent == null || recent.tick() != tick || recent.form() != form || recent.mode() != mode
+                    || recent.holderId() != holder.getId()) {
+                RECENT_FORMS.put(stack, new RecentForm(holder.getId(), mode, tick, form));
+            }
+        } else if (recent != null && recent.holderId() == holder.getId() && recent.mode() == mode
+                && tick >= recent.tick() && tick - recent.tick() < IDLE_DELAY_TICKS) {
+            form = recent.form();
+        }
+        return form.ordinal();
     }
 
     @Nullable

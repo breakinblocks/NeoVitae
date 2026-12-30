@@ -12,6 +12,8 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.GameType;
@@ -54,6 +56,29 @@ public class LexVitaeTests {
         Vec3 standAt = helper.absoluteVec(Vec3.atCenterOf(new BlockPos(2, 1, 3)));
         player.setPos(standAt.x, standAt.y, standAt.z);
         return player;
+    }
+
+    @GameTest(template = "empty_5x5x7", timeoutTicks = 40)
+    public void combatOnlyBlockUse(GameTestHelper helper) {
+        Player player = armedPlayer(helper, 1);
+        ItemStack lex = player.getMainHandItem();
+        BlockPos center = new BlockPos(2, 1, 2);
+        BlockPos adjacent = center.east();
+        helper.setBlock(center, Blocks.OAK_LOG.defaultBlockState());
+        helper.setBlock(adjacent, Blocks.OAK_LOG.defaultBlockState());
+        BlockPos target = helper.absolutePos(center);
+        UseOnContext context = new UseOnContext(player, InteractionHand.MAIN_HAND,
+                new BlockHitResult(Vec3.atCenterOf(target), Direction.UP, target, false));
+        lex.set(NVDataComponents.LEX_MODE.get(), LexVitaeItem.MODE_DAMAGING);
+        lex.getItem().useOn(context);
+        helper.assertBlockPresent(Blocks.OAK_LOG, center);
+        helper.assertBlockPresent(Blocks.OAK_LOG, adjacent);
+        helper.assertTrue(lex.getDamageValue() == 0, "Combat mode must not spend durability on block use");
+        lex.set(NVDataComponents.LEX_MODE.get(), LexVitaeItem.MODE_MINING);
+        lex.getItem().useOn(context);
+        helper.assertBlockPresent(Blocks.STRIPPED_OAK_LOG, center);
+        helper.assertBlockPresent(Blocks.STRIPPED_OAK_LOG, adjacent);
+        helper.succeed();
     }
 
     private static Player beamPlayer(GameTestHelper helper) {

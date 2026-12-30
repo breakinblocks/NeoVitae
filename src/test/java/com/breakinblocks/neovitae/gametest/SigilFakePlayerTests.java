@@ -5,6 +5,10 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.inventory.ClickAction;
+import com.breakinblocks.neovitae.common.item.sigil.ItemSigilHolding;
 import net.minecraft.world.level.GameType;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -24,6 +28,25 @@ import java.util.UUID;
 @GameTestHolder("neovitae")
 @PrefixGameTestTemplate(false)
 public class SigilFakePlayerTests {
+
+    @GameTest(template = "empty_5x5x7", timeoutTicks = 40)
+    public void holdingInventoryTransfer(GameTestHelper helper) {
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        ItemStack holding = new ItemStack(NVItems.SIGIL_HOLDING.get());
+        Slot slot = new Slot(new SimpleContainer(1), 0, 0, 0);
+        slot.set(new ItemStack(NVItems.SIGIL_AIR.get()));
+        helper.assertTrue(holding.overrideStackedOnOther(slot, ClickAction.SECONDARY, player), "Insert first sigil");
+        helper.assertTrue(slot.getItem().isEmpty(), "Insertion must consume the offered sigil");
+        slot.set(new ItemStack(NVItems.SIGIL_WATER.get()));
+        helper.assertTrue(holding.overrideStackedOnOther(slot, ClickAction.SECONDARY, player), "Insert second sigil");
+        ItemSigilHolding.cycleToNextSigil(holding, 1);
+        helper.assertTrue(holding.overrideStackedOnOther(slot, ClickAction.SECONDARY, player), "Extract selected sigil");
+        helper.assertTrue(slot.getItem().is(NVItems.SIGIL_WATER.get()), "Selection must take priority over slot order");
+        slot.set(ItemStack.EMPTY);
+        helper.assertTrue(holding.overrideStackedOnOther(slot, ClickAction.SECONDARY, player), "Extract remaining sigil");
+        helper.assertTrue(slot.getItem().is(NVItems.SIGIL_AIR.get()), "Empty selection must fall back to an occupied slot");
+        helper.succeed();
+    }
 
     private static final int COST = 100;
 

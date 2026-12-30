@@ -16,6 +16,9 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.SlotAccess;
+import net.minecraft.world.inventory.ClickAction;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -77,6 +80,10 @@ public class ItemSigilHolding extends ItemSigilBase implements ISigil.Holding {
 
         if (player == null || PlayerHelper.isFakePlayer(player)) {
             return InteractionResult.FAIL;
+        }
+
+        if (player.isShiftKeyDown()) {
+            return use(context.getLevel(), player, hand).getResult();
         }
 
         int currentSlot = getCurrentItemOrdinal(stack);
@@ -142,6 +149,56 @@ public class ItemSigilHolding extends ItemSigilBase implements ISigil.Holding {
         saveInventory(stack, inv);
 
         return result;
+    }
+
+    private static int transferSlot(ItemStack holding, NonNullList<ItemStack> inventory, ItemStack offered) {
+        if (!offered.isEmpty() && (!(offered.getItem() instanceof ISigil) || offered.getItem() instanceof ItemSigilHolding)) {
+            return -1;
+        }
+        int selected = getCurrentItemOrdinal(holding);
+        for (int offset = 0; offset < INVENTORY_SIZE; offset++) {
+            int index = (selected + offset) % INVENTORY_SIZE;
+            if (inventory.get(index).isEmpty() != offered.isEmpty()) return index;
+        }
+        return -1;
+    }
+
+    @Override
+    public boolean overrideStackedOnOther(ItemStack holding, Slot slot, ClickAction action, Player player) {
+        if (action != ClickAction.SECONDARY || !slot.allowModification(player)) return false;
+        NonNullList<ItemStack> inventory = getInternalInventory(holding);
+        ItemStack offered = slot.getItem();
+        int index = transferSlot(holding, inventory, offered);
+        if (index < 0) return false;
+        if (offered.isEmpty()) {
+            ItemStack extracted = inventory.get(index);
+            if (!slot.mayPlace(extracted) || slot.getMaxStackSize(extracted) < extracted.getCount()) return false;
+            slot.setByPlayer(extracted);
+            inventory.set(index, ItemStack.EMPTY);
+        } else {
+            ItemStack taken = slot.safeTake(1, 1, player);
+            if (taken.isEmpty()) return false;
+            inventory.set(index, taken);
+        }
+        saveInventory(holding, inventory);
+        return true;
+    }
+
+    @Override
+    public boolean overrideOtherStackedOnMe(ItemStack holding, ItemStack offered, Slot slot,
+                                            ClickAction action, Player player, SlotAccess cursor) {
+        if (action != ClickAction.SECONDARY || !slot.allowModification(player)) return false;
+        NonNullList<ItemStack> inventory = getInternalInventory(holding);
+        int index = transferSlot(holding, inventory, offered);
+        if (index < 0) return false;
+        if (offered.isEmpty()) {
+            if (!cursor.set(inventory.get(index))) return false;
+            inventory.set(index, ItemStack.EMPTY);
+        } else {
+            inventory.set(index, offered.split(1));
+        }
+        saveInventory(holding, inventory);
+        return true;
     }
 
     private void openGui(ServerPlayer player, ItemStack holdingStack, int slot) {

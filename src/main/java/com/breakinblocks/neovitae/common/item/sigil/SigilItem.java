@@ -25,6 +25,7 @@ import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
+import com.breakinblocks.neovitae.common.tag.NVTags;
 import net.minecraft.world.phys.Vec3;
 import com.breakinblocks.neovitae.api.sigil.ISigilEffect;
 import com.breakinblocks.neovitae.api.sigil.SigilEffect;
@@ -293,6 +294,7 @@ public class SigilItem extends Item implements IBindable, IActivatable, ISigil {
             }
         }
 
+        if (stack.is(NVTags.Items.SIGILS_WITH_DEDICATED_BLOCK_USE)) return InteractionResult.CONSUME;
         return InteractionResult.PASS;
     }
 

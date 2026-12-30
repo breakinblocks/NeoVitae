@@ -582,7 +582,7 @@ public class LexVitaeItem extends Item implements ISentientTool {
     @Override
     public InteractionResult useOn(UseOnContext context) {
         ItemStack stack = context.getItemInHand();
-        if (!isActive(stack)) return InteractionResult.PASS;
+        if (!isActive(stack) || !canMine(stack)) return InteractionResult.PASS;
 
         Player ctxPlayer = context.getPlayer();
         if (ctxPlayer != null) {

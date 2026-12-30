@@ -37,6 +37,7 @@ public class RitualMeteor extends Ritual {
 
     public static final String CHECK_RANGE = "itemRange";
     public static final String CHEST_RANGE = "chestRange";
+    public static final String METEOR_PLACEMENT = "meteorPlacement";
     private static final int CONTRAPTION_FALL_HEIGHT = 24;
     private static final double MAX_LANDING_OCCUPANCY = 0.1;
     private static final int LANDING_RECHECK_TICKS = 100;
@@ -54,6 +55,8 @@ public class RitualMeteor extends Ritual {
         setMaximumVolumeAndDistanceOfRange(CHECK_RANGE, 27, 10, 10);
         addBlockRange(CHEST_RANGE, new AreaDescriptor.Rectangle(new BlockPos(0, 1, 0), 1, 1, 1));
         setMaximumVolumeAndDistanceOfRange(CHEST_RANGE, 1, 3, 3);
+        addBlockRange(METEOR_PLACEMENT, new AreaDescriptor.Rectangle(new BlockPos(0, 1, 0), 1, 1, 1));
+        setMaximumVolumeAndDistanceOfRange(METEOR_PLACEMENT, 1, 16, 32);
     }
 
     @Override
@@ -130,12 +133,14 @@ public class RitualMeteor extends Ritual {
             return false;
         }
 
-        int targetY = ctx.masterPos().getY() + 1 + recipe.getMaxRadius();
+        BlockPos targetPos = RitualHelper.firstPositionInRange(ctx.master(), this, METEOR_PLACEMENT, ctx.masterPos())
+                .orElse(ctx.masterPos());
+        int targetY = targetPos.getY() + 1 + recipe.getMaxRadius();
         long now = ctx.level().getGameTime();
         if (now < nextLandingCheck) {
             return false;
         }
-        BlockPos landing = new BlockPos(ctx.masterPos().getX(), targetY, ctx.masterPos().getZ());
+        BlockPos landing = new BlockPos(targetPos.getX(), targetY, targetPos.getZ());
         if (!recipe.isLandingAreaClear(ctx.level(), landing, MAX_LANDING_OCCUPANCY)) {
             nextLandingCheck = now + LANDING_RECHECK_TICKS;
             return false;
@@ -146,14 +151,14 @@ public class RitualMeteor extends Ritual {
         }
 
         double spawnY = ctx.level().getMaxBuildHeight() + 10;
-        if (SableCompat.isOnContraption(ctx.level(), Vec3.atCenterOf(ctx.masterPos()))) {
+        if (SableCompat.isOnContraption(ctx.level(), Vec3.atCenterOf(targetPos))) {
             spawnY = targetY + CONTRAPTION_FALL_HEIGHT;
         }
 
         EntityMeteor meteor = new EntityMeteor(ctx.level(),
-                ctx.masterPos().getX() + 0.5,
+                targetPos.getX() + 0.5,
                 spawnY,
-                ctx.masterPos().getZ() + 0.5);
+                targetPos.getZ() + 0.5);
         meteor.setDeltaMovement(0, -0.1, 0);
         meteor.setContainedStack(catalyst.copyWithCount(1));
         meteor.setTargetY(targetY);

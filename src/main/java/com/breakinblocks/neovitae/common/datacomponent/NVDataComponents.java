@@ -104,6 +104,7 @@ public class NVDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Boolean>> BLOOD_LIGHT_RAINBOW = DATA_COMPONENTS.registerComponentType("blood_light_rainbow", builder -> builder.persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL));
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<SimpleFluidContent>> ORB_FLUID = DATA_COMPONENTS.registerComponentType("orb_fluid", builder -> builder.persistent(SimpleFluidContent.CODEC).networkSynchronized(SimpleFluidContent.STREAM_CODEC));
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> ORB_HARVESTED_EV = DATA_COMPONENTS.registerComponentType("orb_harvested_ev", builder -> builder.persistent(Codec.intRange(0, Integer.MAX_VALUE)).networkSynchronized(ByteBufCodecs.VAR_INT));
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<DyeColor>> ALCHEMY_ARRAY_COLOR = DATA_COMPONENTS.registerComponentType("alchemy_array_color", builder -> builder.persistent(DyeColor.CODEC).networkSynchronized(DyeColor.STREAM_CODEC));
 

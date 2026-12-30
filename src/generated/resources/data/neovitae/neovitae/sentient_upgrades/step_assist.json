@@ -1,0 +1,11 @@
+{
+  "effects": {},
+  "levels": {
+    "exp_to_level": {
+      "40": 1
+    },
+    "level_to_cost": {
+      "1": 12
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "neovitae:array",
+  "addedinput": "minecraft:ender_eye",
+  "baseinput": "minecraft:hopper",
+  "effect_type": "global_traveler",
+  "texture": "neovitae:textures/models/alchemyarrays/globaltravelerarray.png"
+}

@@ -72,6 +72,9 @@ public class SentientUpgrades {
     public static final ResourceKey<SentientUpgrade> KNOCKBACK_RESIST = key("knockback_resist");
     public static final ResourceKey<SentientUpgrade> MELEE_DAMAGE = key("melee_damage");
     public static final ResourceKey<SentientUpgrade> PHYSICAL_PROTECT = key("physical_protect");
+    public static final ResourceKey<SentientUpgrade> STEP_ASSIST = key("step_assist");
+    public static final ResourceKey<SentientUpgrade> NIGHT_VISION = key("night_vision");
+    public static final ResourceKey<SentientUpgrade> WITHER_RESIST = key("wither_resist");
     public static final ResourceKey<SentientUpgrade> POISON_RESIST = key("poison_resist");
     public static final ResourceKey<SentientUpgrade> REPAIR = key("repair");
     public static final ResourceKey<SentientUpgrade> SELF_SACRIFICE = key("self_sacrifice");
@@ -427,6 +430,12 @@ public class SentientUpgrades {
                         .withEffect(SentientEffectComponents.TAKING_DAMAGE.get(), new MultiplyReduceValue(LevelBasedValue.lookup(List.of(0.1F, 0.2F, 0.3F, 0.4F, 0.5F, 0.6F, 0.65F, 0.7F, 0.75F, 0.8F), LevelBasedValue.constant(0))), physicalDamage)
                         .build()
         );
+        context.register(STEP_ASSIST, new SentientUpgrade.Builder()
+                .level(40, 12).build());
+        context.register(NIGHT_VISION, new SentientUpgrade.Builder()
+                .level(200, 15).build());
+        context.register(WITHER_RESIST, new SentientUpgrade.Builder()
+                .level(4, 2).level(12, 6).level(24, 14).level(48, 25).level(80, 40).build());
         context.register(
                 POISON_RESIST,
                 new SentientUpgrade.Builder()
@@ -683,6 +692,7 @@ public class SentientUpgrades {
             ELYTRA, NETHERITE_PROTECT, GILDED, LUCK, CURIOS_SOCKET, UNBOUNDED_FLIGHT);
 
     private static final List<ResourceKey<SentientUpgrade>> upgrades = List.of(
+            STEP_ASSIST, NIGHT_VISION, WITHER_RESIST,
             AQUATIC_AGILITY, GILLS, LAVA_STRIDER,
             KNOCKBACK_RESIST,  // Body Builder
             SPRINT_ATTACK,     // Charging Strike
@@ -738,6 +748,9 @@ public class SentientUpgrades {
     }
 
     public static void translations(BiConsumer<String, String> translator) {
+        addUpgrade(STEP_ASSIST.identifier(), "Step Assist", translator);
+        addUpgrade(NIGHT_VISION.identifier(), "Night Vision", translator);
+        addUpgrade(WITHER_RESIST.identifier(), "Wither Resistance", translator);
         addUpgrade(GILLS.identifier(), "Gills", translator);
         addUpgrade(AQUATIC_AGILITY.identifier(), "Aquatic Agility", translator);
         addUpgrade(LAVA_STRIDER.identifier(), "Lava Strider", translator);

@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:blindness",
+    "minecraft:hunger",
+    "minecraft:mining_fatigue",
+    "minecraft:nausea",
+    "minecraft:poison",
+    "minecraft:slowness",
+    "minecraft:weakness",
+    "minecraft:wither"
+  ]
+}

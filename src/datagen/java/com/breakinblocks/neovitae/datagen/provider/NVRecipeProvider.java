@@ -2255,6 +2255,12 @@ public class NVRecipeProvider extends RecipeProvider {
                 .texture("textures/models/alchemyarrays/collectionarray.png")
                 .save(output, "collection");
 
+        AlchemyArrayEffectRecipeBuilder.effect(AlchemyArrayEffectType.GLOBAL_TRAVELER)
+                .base(Items.HOPPER)
+                .added(Items.ENDER_EYE)
+                .texture("textures/models/alchemyarrays/globaltravelerarray.png")
+                .save(output, "global_traveler");
+
         AlchemyArrayEffectRecipeBuilder.effect(AlchemyArrayEffectType.MINER)
                 .base(Items.IRON_PICKAXE)
                 .added(Ingredient.of(items.getOrThrow(Tags.Items.DUSTS_REDSTONE)))

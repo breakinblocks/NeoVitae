@@ -228,6 +228,15 @@ public class ClientModEventHandler {
     public static final KeyMapping OPEN_GUIDE = new KeyMapping(
             "key.neovitae.open_guide", InputConstants.Type.KEYBOARD, InputConstants.UNKNOWN.getValue(), HUD_CATEGORY);
 
+    public static final KeyMapping STEP_ASSIST = new KeyMapping(
+            "key.neovitae.step_assist", InputConstants.Type.KEYBOARD, InputConstants.UNKNOWN.getValue(), HUD_CATEGORY);
+
+    public static final KeyMapping NIGHT_VISION = new KeyMapping(
+            "key.neovitae.night_vision", InputConstants.Type.KEYBOARD, InputConstants.UNKNOWN.getValue(), HUD_CATEGORY);
+
+    public static final KeyMapping PURIFY = new KeyMapping(
+            "key.neovitae.purify", InputConstants.Type.KEYBOARD, InputConstants.UNKNOWN.getValue(), HUD_CATEGORY);
+
     @SubscribeEvent
     public static void onRegisterKeyMappings(RegisterKeyMappingsEvent event) {
         event.registerCategory(HUD_CATEGORY);
@@ -236,6 +245,9 @@ public class ClientModEventHandler {
         event.register(BLOOD_SHIELD);
         event.register(LEX_MODE);
         event.register(OPEN_GUIDE);
+        event.register(STEP_ASSIST);
+        event.register(NIGHT_VISION);
+        event.register(PURIFY);
     }
 
     @SubscribeEvent

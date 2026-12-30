@@ -112,6 +112,7 @@ public class AraVitaeTile extends BaseBlockEntity implements IAraVitae, GeoBlock
     private int chargingTank = 0;
     private int reserveTank = 0;
     private volatile boolean isSignaling = false;
+    private double orbBonusRemainder;
     private boolean orbDepleted = false;
 
     private static final int CAPACITY_GRACE_PERIOD = 100; // 5 seconds
@@ -242,7 +243,7 @@ public class AraVitaeTile extends BaseBlockEntity implements IAraVitae, GeoBlock
         }
     }
 
-    private AltarRuneModifiers modifiers = new AltarRuneModifiers(1, 20, 1, 1, 1, 1, 1, 1, 1, 1);
+    private AltarRuneModifiers modifiers = new AltarRuneModifiers(1, 20, 1, 0, 1, 1, 1, 1, 1, 1);
 
     public AraVitaeTile(BlockPos pos, BlockState blockState) {
         super(NVTiles.ARA_VITAE_TYPE.get(), pos, blockState);
@@ -561,6 +562,31 @@ public class AraVitaeTile extends BaseBlockEntity implements IAraVitae, GeoBlock
         NeoForge.EVENT_BUS.post(new AraVitaeCraftEvent.Crafted(this, recipe, inputStack, legacyEvent.getOutput()));
     }
 
+    private int depositOrbVitae(ItemStack stack, int amount, int room) {
+        int harvested = OrbFluidHandler.getHarvestedEV(stack);
+        double rate = Math.max(0, modifiers.getSacrificeMod());
+        // Find the largest whole transfer that fits, including its rune bonus.
+        int lower = 0;
+        int upper = amount;
+        int candidate = upper;
+        while (lower < upper) {
+            double bonus = orbBonusRemainder + Math.min(candidate, harvested) * rate;
+            if (candidate + Math.floor(bonus) <= room) {
+                lower = candidate;
+            } else {
+                upper = candidate - 1;
+            }
+            candidate = upper - (upper - lower) / 2;
+        }
+
+        int drained = OrbFluidHandler.drainInternal(stack, lower, true).getAmount();
+        double bonus = orbBonusRemainder + Math.min(drained, harvested) * rate;
+        orbBonusRemainder = bonus - Math.floor(bonus);
+        int deposit = drained + (int) bonus;
+        setMainTank(getMainTank() + deposit);
+        return deposit;
+    }
+
     private void tickOrbFilling(ItemStack inputStack) {
         Binding binding = inputStack.getOrDefault(NVDataComponents.BINDING, Binding.EMPTY);
         BloodOrb orb = inputStack.typeHolder().getData(NVDataMaps.BLOOD_ORB_STATS);
@@ -577,9 +603,8 @@ public class AraVitaeTile extends BaseBlockEntity implements IAraVitae, GeoBlock
                 int transferRate = (int) (orb.fillRate() * 10 * (1 + modifiers.getConsumptionMod()));
                 int toDrain = Math.min(transferRate, Math.min(orbAmount, altarRoom));
                 if (toDrain > 0) {
-                    FluidStack drained = OrbFluidHandler.drainInternal(inputStack, toDrain, true);
-                    setMainTank(getMainTank() + drained.getAmount());
-                    if (!drained.isEmpty() && getTicks() % 2 == 0) {
+                    int deposited = depositOrbVitae(inputStack, toDrain, altarRoom);
+                    if (deposited > 0 && getTicks() % 2 == 0) {
                         double angle = (getTicks() * 0.15) % (Math.PI * 2);
                         double radius = 0.2;
                         double offsetX = Math.cos(angle) * radius;
@@ -916,6 +941,7 @@ public class AraVitaeTile extends BaseBlockEntity implements IAraVitae, GeoBlock
 
         this.isSignaling = tag.getBooleanOr("signal", false);
         this.orbDepleted = tag.getBooleanOr("orbDepleted", false);
+        orbBonusRemainder = tag.getDoubleOr("orbBonusRemainder", 0);
         this.isActive = tag.getBooleanOr("active", false);
         this.cooldownAfterCrafting = tag.getIntOr("craftCooldown", 0);
 
@@ -956,6 +982,7 @@ public class AraVitaeTile extends BaseBlockEntity implements IAraVitae, GeoBlock
         tag.putInt("tier", this.tier);
         tag.putBoolean("signal", isSignaling);
         tag.putBoolean("orbDepleted", orbDepleted);
+        tag.putDouble("orbBonusRemainder", orbBonusRemainder);
         tag.putBoolean("active", isActive);
         tag.putInt("craftCooldown", cooldownAfterCrafting);
         tag.putInt("capacityGrace", capacityGraceTicks);

@@ -1,0 +1,11 @@
+{
+  "type": "modonomicon:text",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "id": "global_traveler",
+  "show_title_separator": true,
+  "sort_number": 7,
+  "text": "book.neovitae.guide.alchemy_arrays.utility_arrays.global_traveler.text",
+  "title": "book.neovitae.guide.alchemy_arrays.utility_arrays.global_traveler.title"
+}

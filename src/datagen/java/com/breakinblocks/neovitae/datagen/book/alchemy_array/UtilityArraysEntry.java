@@ -63,6 +63,16 @@ public class UtilityArraysEntry extends EntryProvider {
                 .withText(this.context().pageText()));
         this.pageText("A redstone signal pauses mining and output without losing progress. If storage is full, the array holds its drops "
                 + "and retries at intervals of up to five seconds. Give it room to unload before expecting it to mine again.");
+
+        this.page("global_traveler", () -> BookTextPageModel.create()
+                .withTitle(this.context().pageTitle())
+                .withText(this.context().pageText()));
+        this.pageTitle("Global Traveler Array");
+        this.pageText("Use a Hopper followed by an Eye of Ender. Place a sample chest directly west of the glyph and a delivery chest directly east. Barrels also work. Click the array empty-handed to link your backpack.");
+
+        this.page("global_traveler2", () -> BookTextPageModel.create()
+                .withText(this.context().pageText()));
+        this.pageText("Once per second, the loaded array sends one matching backpack stack to the delivery chest while you are in the same dimension. Samples match item components, including names and enchantments. Your hotbar and equipment stay with you. Redstone pauses routing. Excess items stay in your backpack. Use a Prismatic Spiritus Gem on the array to consume it and unlock cross-dimensional delivery.");
     }
 
     @Override

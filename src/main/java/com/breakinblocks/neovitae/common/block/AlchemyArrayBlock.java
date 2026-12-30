@@ -34,6 +34,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
+import com.breakinblocks.neovitae.common.alchemyarray.AlchemyArrayEffectGlobalTraveler;
 import com.breakinblocks.neovitae.common.alchemyarray.AlchemyArrayEffectLight;
 import com.breakinblocks.neovitae.common.alchemyarray.AlchemyArrayEffectMiner;
 import com.breakinblocks.neovitae.common.alchemyarray.AlchemyArrayEffectVortex;
@@ -116,6 +117,15 @@ public class AlchemyArrayBlock extends BaseEntityBlock implements SimpleWaterlog
         ItemStack playerItem = player.getItemInHand(hand);
         if (playerItem.isEmpty()) {
             return InteractionResult.TRY_WITH_EMPTY_HAND;
+        }
+
+        if (playerItem.is(NVItems.PRISMATIC_SPIRITUS_GEM.get())
+                && array.arrayEffect instanceof AlchemyArrayEffectGlobalTraveler traveler) {
+            if (!world.isClientSide() && traveler.installPrismaticGem(array, player, playerItem)) {
+                world.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.6f, 1.4f);
+                player.sendOverlayMessage(Component.translatable("chat.neovitae.global_traveler.prismatic"));
+            }
+            return InteractionResult.SUCCESS;
         }
 
         if (playerItem.is(Items.GLOWSTONE) && array.arrayEffect instanceof AlchemyArrayEffectLight lightEffect) {

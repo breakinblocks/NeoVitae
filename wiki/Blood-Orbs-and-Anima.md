@@ -10,7 +10,7 @@ Use a new orb once to bind it to yourself. Use it again in your main hand to off
 
 - **To fill the basin**, place a bound orb containing EV on the altar. With at least 1,000 EV of room in the basin, it empties at ten times the orb's usual fill rate. With less room, it sends EV to your Anima at the normal rate.
 - **To fill your Anima**, place an empty bound orb on an altar containing EV. If you just emptied the orb there, lift it out and put it back. Speed Runes increase the transfer rate.
-- **To fill an orb in combat**, hold it in your off hand when you kill a creature. You gain 10 EV per point of its maximum health, up to the space left in the orb. A creature with 20 health gives 200 EV before Bonus Sacrifice modifiers. This harvest goes into the orb you carry.
+- **To fill an orb in combat**, hold it in your off hand when you kill a creature. You gain 10 EV per point of its maximum health, up to the space left in the orb. A creature with 20 health gives 200 EV before Bonus Sacrifice modifiers. Harvested EV receives the altar's Rune of Sacrifice bonus when the orb drains into the basin. The orb drains harvested EV first. Self-sacrifice and transfers into Anima give their usual amounts.
 - **For automatic charging**, place the orb in an [Orb Vitae Link](Automating-the-Ara-Vitae#with-an-orb-vitae-link). It draws from the basin whenever the altar and its crafting Links are idle.
 
 ## Orb tiers

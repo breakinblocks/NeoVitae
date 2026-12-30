@@ -34,7 +34,14 @@ public final class OrbFluidCapability extends ItemAccessResourceHandler<FluidRes
     @Override
     protected ItemResource update(ItemResource accessResource, int index, FluidResource newResource, int newAmount) {
         if (newAmount <= 0 || newResource.isEmpty()) {
-            return accessResource.without(NVDataComponents.ORB_FLUID);
+            return accessResource.without(NVDataComponents.ORB_FLUID).without(NVDataComponents.ORB_HARVESTED_EV);
+        }
+        int extracted = getAmountFrom(accessResource, index) - newAmount;
+        if (extracted > 0) {
+            int harvested = accessResource.getOrDefault(NVDataComponents.ORB_HARVESTED_EV, 0);
+            accessResource = harvested > extracted
+                    ? accessResource.with(NVDataComponents.ORB_HARVESTED_EV, harvested - extracted)
+                    : accessResource.without(NVDataComponents.ORB_HARVESTED_EV);
         }
         FluidStack stack = newResource.toStack(newAmount);
         return accessResource.with(NVDataComponents.ORB_FLUID, SimpleFluidContent.copyOf(stack));

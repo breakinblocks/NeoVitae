@@ -69,9 +69,6 @@ import com.breakinblocks.neovitae.impl.AltarRuneBlockRegistry;
 import com.breakinblocks.neovitae.impl.NeoVitaeAPIImpl;
 import com.klikli_dev.modonomicon.registry.PredicateRegistry;
 import net.neoforged.fml.loading.FMLLoader;
-import net.neoforged.neoforge.event.RegisterGameTestsEvent;
-
-import java.lang.reflect.Method;
 
 @Mod(NeoVitae.MODID)
 public class NeoVitae {
@@ -147,30 +144,6 @@ public class NeoVitae {
             modBus.addListener(SpiritusBarDecorator::registerAll);
         }
         NeoForge.EVENT_BUS.addListener(NVCommands::register);
-
-        wireGameTests(modBus);
-    }
-
-    private static void wireGameTests(IEventBus modBus) {
-        try {
-            Class<?> setup = Class.forName("com.breakinblocks.neovitae.gametest.NVGameTestSetup");
-            setup.getMethod("register", IEventBus.class).invoke(null, modBus);
-
-            Class<?> reg = Class.forName("com.breakinblocks.neovitae.gametest.NVGameTestRegistration");
-            Method handler = reg.getMethod("registerTests",
-                    RegisterGameTestsEvent.class);
-            modBus.addListener(RegisterGameTestsEvent.class, event -> {
-                try {
-                    handler.invoke(null, event);
-                } catch (ReflectiveOperationException t) {
-                    LOGGER.error("Failed to invoke NVGameTestRegistration.registerTests", t);
-                }
-            });
-        } catch (ClassNotFoundException expected) {
-            // Test source set not on classpath — production build
-        } catch (ReflectiveOperationException e) {
-            LOGGER.error("Failed to wire gametest hooks", e);
-        }
     }
 
     private void commonSetup(final FMLCommonSetupEvent event) {

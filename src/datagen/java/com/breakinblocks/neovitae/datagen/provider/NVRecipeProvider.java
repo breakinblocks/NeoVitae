@@ -2418,7 +2418,7 @@ public class NVRecipeProvider extends RecipeProvider {
                 .input(Items.NETHERITE_BLOCK)
                 .input(Items.TOTEM_OF_UNDYING)
                 .syphon(1000000)
-                .minimumTier(6)
+                .minimumTier(5)
                 .save(output, "deus_sanguinis_tome");
 
         // Reagent Water - sugar, water bucket x2

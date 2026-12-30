@@ -5,6 +5,9 @@
 
 package com.breakinblocks.neovitae.common.entity.projectile;
 
+import java.util.UUID;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -36,6 +39,11 @@ public class EntityMeteor extends ThrowableProjectile {
     private ItemStack containedStack = ItemStack.EMPTY;
     private int targetY = NO_TARGET_Y;
     private boolean oresOnly;
+    private UUID ritualOwner;
+
+    public void setRitualOwner(UUID owner) {
+        ritualOwner = owner;
+    }
 
     public EntityMeteor(EntityType<EntityMeteor> type, Level level) {
         super(type, level);
@@ -76,6 +84,7 @@ public class EntityMeteor extends ThrowableProjectile {
         if (targetY != NO_TARGET_Y) {
             compound.putInt("targetY", targetY);
         }
+        if (ritualOwner != null) compound.store("ritualOwner", UUIDUtil.CODEC, ritualOwner);
         if (oresOnly) {
             compound.putBoolean("oresOnly", true);
         }
@@ -87,6 +96,7 @@ public class EntityMeteor extends ThrowableProjectile {
         containedStack = compound.read("item", ItemStack.CODEC).orElse(ItemStack.EMPTY);
         targetY = compound.getIntOr("targetY", NO_TARGET_Y);
         this.entityData.set(TUNNELING, targetY != NO_TARGET_Y);
+        ritualOwner = compound.read("ritualOwner", UUIDUtil.CODEC).orElse(null);
         oresOnly = compound.getBooleanOr("oresOnly", false);
     }
 
@@ -128,8 +138,10 @@ public class EntityMeteor extends ThrowableProjectile {
 
     private void detonateAt(int x, int y, int z) {
         MeteorRecipe recipe = MeteorRecipeHelper.findRecipe(level(), containedStack);
-        if (recipe != null) {
-            recipe.spawnMeteorInWorld(level(), new BlockPos(x, y, z), oresOnly);
+        BlockPos landing = new BlockPos(x, y, z);
+        if (recipe != null && (ritualOwner == null || (level() instanceof ServerLevel server
+                && recipe.canLand(server, landing, 1.0, ritualOwner)))) {
+            recipe.spawnMeteorInWorld(level(), landing, oresOnly);
         }
         this.discard();
     }

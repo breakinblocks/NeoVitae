@@ -33,6 +33,7 @@ public final class MeteorLandingTests {
     private MeteorLandingTests() {}
 
     public static void register(NVTestRegistrar r) {
+        r.add("meteor/landing_respects_build_height", 20, MeteorLandingTests::landingRespectsBuildHeight);
         r.add("meteor/empty_landing_area_is_clear", 20, MeteorLandingTests::emptyLandingAreaIsClear);
         r.add("meteor/filled_landing_area_is_blocked", 20, MeteorLandingTests::filledLandingAreaIsBlocked);
         r.add("meteor/stray_leftovers_do_not_block_landing", 20, MeteorLandingTests::strayLeftoversDoNotBlockLanding);
@@ -45,6 +46,20 @@ public final class MeteorLandingTests {
 
     private static final BlockPos CENTER = new BlockPos(2, 2, 2);
     private static final UUID OWNER = UUID.fromString("a7f3c9e2-41b6-4d0a-8e5f-2c9d71b04e38");
+
+    private static void landingRespectsBuildHeight(GameTestHelper helper) {
+        var level = helper.getLevel();
+        BlockPos center = helper.absolutePos(CENTER);
+        int bottom = level.getMinY();
+        int top = level.getMaxY();
+        helper.assertTrue(!smallMeteor().canLand(level, new BlockPos(center.getX(), bottom + 1, center.getZ()), 1.0, OWNER),
+                "Reject a deposit crossing the world floor");
+        helper.assertTrue(!smallMeteor().canLand(level, new BlockPos(center.getX(), top - 1, center.getZ()), 1.0, OWNER),
+                "Reject a deposit crossing the build ceiling");
+        helper.assertTrue(smallMeteor().canLand(level, new BlockPos(center.getX(), top - 2, center.getZ()), 1.0, OWNER),
+                "Allow a deposit whose top is the highest buildable block");
+        helper.succeed();
+    }
 
     private static MeteorRecipe smallMeteor() {
         return new MeteorRecipe(Ingredient.of(Items.BARRIER), 0, 0, List.of(new MeteorLayer(2, 0, Blocks.STONE)));

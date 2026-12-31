@@ -87,6 +87,7 @@ import com.breakinblocks.neovitae.common.blockentity.SanguineCrafterBlockEntity;
 import com.breakinblocks.neovitae.common.menu.AthanorMenu;
 import com.breakinblocks.neovitae.common.menu.HellfireForgeMenu;
 import com.breakinblocks.neovitae.common.menu.NVMenus;
+import com.breakinblocks.neovitae.common.menu.TabulaVitaeMenu;
 import com.breakinblocks.neovitae.compat.jei.athanor.AthanorRecipeCategory;
 import com.breakinblocks.neovitae.compat.jei.athanor.DisenchantCategory;
 import com.breakinblocks.neovitae.compat.jei.athanor.DisenchantJEIRecipe;
@@ -217,6 +218,12 @@ public class NeoVitaeJEIPlugin implements IModPlugin {
     public void registerRecipeTransferHandlers(IRecipeTransferRegistration registration) {
         registration.addRecipeTransferHandler(HellfireForgeMenu.class, NVMenus.HELLFIRE_FORGE.get(),
                 HellfireForgeRecipeCategory.RECIPE_TYPE, 0, 4, 6, 36);
+        registration.addRecipeTransferHandler(TabulaVitaeMenu.class, NVMenus.TABULA_VITAE.get(),
+                TabulaVitaeRecipeCategory.RECIPE_TYPE, 0, 6, 8, 36);
+        registration.addRecipeTransferHandler(TabulaVitaeMenu.class, NVMenus.TABULA_VITAE.get(),
+                FlaskRecipeCategory.RECIPE_TYPE, 0, 6, 8, 36);
+        registration.addRecipeTransferHandler(TabulaVitaeMenu.class, NVMenus.TABULA_VITAE.get(),
+                FlaskCombinationCategory.RECIPE_TYPE, 0, 6, 8, 36);
 
         registration.addRecipeTransferHandler(new SanguineCrafterTransferHandler<>(RecipeTypes.CRAFTING,
                 SanguineCrafterBlockEntity.Mode.CRAFTING), RecipeTypes.CRAFTING);

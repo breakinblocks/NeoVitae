@@ -23,7 +23,7 @@ public class MeteorCommand {
 
     public static LiteralArgumentBuilder<CommandSourceStack> build(CommandBuildContext buildContext) {
         return Commands.literal("meteor")
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .requires(CommandAccess::canUse)
                 .then(Commands.argument("pos", BlockPosArgument.blockPos())
                         .then(Commands.argument("catalyst", ItemArgument.item(buildContext))
                                 .executes(context -> summon(context, false))

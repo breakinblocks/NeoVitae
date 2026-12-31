@@ -49,7 +49,7 @@ public class ImperfectRitualCommand {
 
     public static LiteralArgumentBuilder<CommandSourceStack> build() {
         return Commands.literal("imperfect")
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .requires(CommandAccess::canUse)
                 .then(
                         Commands.argument("pos", BlockPosArgument.blockPos())
                                 .then(

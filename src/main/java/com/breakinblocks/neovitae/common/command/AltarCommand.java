@@ -37,7 +37,7 @@ public class AltarCommand {
 
     public static LiteralArgumentBuilder<CommandSourceStack> build() {
         return Commands.literal("altar")
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .requires(CommandAccess::canUse)
                 .executes(ctx -> execute(ctx, -1))
                 .then(Commands.argument("tier", IntegerArgumentType.integer(1))
                         .suggests((c, b) -> {

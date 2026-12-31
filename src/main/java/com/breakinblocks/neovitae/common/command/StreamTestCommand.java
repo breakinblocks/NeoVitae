@@ -38,7 +38,7 @@ public class StreamTestCommand {
 
     public static LiteralArgumentBuilder<CommandSourceStack> build() {
         return Commands.literal("stream")
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .requires(CommandAccess::canUse)
                 .then(Commands.argument("preset", StringArgumentType.word())
                         .suggests(SUGGEST_PRESETS)
                         .executes(StreamTestCommand::execute));

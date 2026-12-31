@@ -4,8 +4,6 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 import com.breakinblocks.neovitae.common.datacomponent.SpiritusType;
 
 import java.util.EnumMap;
-import java.util.List;
-import java.util.UUID;
 
 public class ServerConfig {
 
@@ -90,8 +88,6 @@ public class ServerConfig {
     public final ModConfigSpec.DoubleValue SENTIENT_SPIRITUS_MAX;
     public final ModConfigSpec.DoubleValue SENTIENT_OVERCHARGE_BONUS;
     public final ModConfigSpec.BooleanValue SENTIENT_OVERCHARGE_DRAIN;
-
-    public final ModConfigSpec.ConfigValue<List<? extends String>> COMMAND_ALLOWED_UUIDS;
 
     protected ServerConfig(ModConfigSpec.Builder builder) {
         SELF_SACRIFICE_CONVERSION = builder.define("self_sacrifice_conversion", 100);
@@ -409,25 +405,6 @@ public class ServerConfig {
                 .define("overcharge_drain", true);
 
         builder.pop();
-
-        builder.push("commands");
-
-        COMMAND_ALLOWED_UUIDS = builder
-                .comment("Player UUIDs that can use every /neovitae command without operator permission.",
-                        "Use the full UUID with dashes. Players must rejoin after a change to see the commands suggested.",
-                        "Leave this empty on offline-mode servers, where UUIDs can be impersonated.")
-                .defineListAllowEmpty("command_allowed_uuids", List.of(), () -> "", ServerConfig::isUuid);
-
-        builder.pop();
-    }
-
-    private static boolean isUuid(Object value) {
-        if (!(value instanceof String text)) return false;
-        try {
-            return UUID.fromString(text).toString().equalsIgnoreCase(text);
-        } catch (IllegalArgumentException e) {
-            return false;
-        }
     }
 
     public double getBaseMaxSpiritus(SpiritusType type) {

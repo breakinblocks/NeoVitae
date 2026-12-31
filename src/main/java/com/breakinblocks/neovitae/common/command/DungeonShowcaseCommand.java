@@ -39,7 +39,7 @@ public class DungeonShowcaseCommand {
 
     public static LiteralArgumentBuilder<CommandSourceStack> build() {
         return Commands.literal("dungeon-showcase")
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .requires(CommandAccess::canUse)
                 .executes(DungeonShowcaseCommand::placeShowcase);
     }
 

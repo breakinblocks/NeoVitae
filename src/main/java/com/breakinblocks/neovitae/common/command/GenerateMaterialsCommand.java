@@ -20,7 +20,7 @@ public class GenerateMaterialsCommand {
 
     public static LiteralArgumentBuilder<CommandSourceStack> build() {
         return Commands.literal("generate-materials")
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .requires(CommandAccess::canUse)
                 .executes(GenerateMaterialsCommand::execute);
     }
 

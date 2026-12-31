@@ -33,6 +33,8 @@ public class NVGameTestRegistration {
         QuarryBackfillTests.register(r);
         QuarryThroughputTests.register(r);
         MeteorLandingTests.register(r);
+        CommandAccessTests.register(r);
+        SanguineWardRenderTests.register(r);
         RecipeSyntaxTests.register(r);
         RitualReaderTests.register(r);
         RoutingNodeTests.register(r);

@@ -10,6 +10,8 @@ import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.Vec3;
 
 public class BloodShieldRenderer extends GeoEntityRenderer<BloodShieldEntity, BloodShieldRenderer.State> {
 
@@ -27,6 +29,23 @@ public class BloodShieldRenderer extends GeoEntityRenderer<BloodShieldEntity, Bl
     @Override
     public State createRenderState(BloodShieldEntity entity, Void v) {
         return new State();
+    }
+
+    @Override
+    public void extractRenderState(BloodShieldEntity entity, State state, float partialTick) {
+        super.extractRenderState(entity, state, partialTick);
+        Player owner = entity.getOwner();
+        if (owner == null) return;
+        Vec3 position = entity.getRenderPosition(owner, partialTick);
+        state.x = position.x;
+        state.y = position.y;
+        state.z = position.z;
+    }
+
+    @Override
+    protected float calculateYRot(BloodShieldEntity entity, float yHeadRot, float partialTick) {
+        Player owner = entity.getOwner();
+        return owner != null ? owner.getViewYRot(partialTick) : super.calculateYRot(entity, yHeadRot, partialTick);
     }
 
     @Override

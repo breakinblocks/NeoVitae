@@ -35,7 +35,7 @@ public class SentientUpgradesCommand {
 
     public static LiteralArgumentBuilder<CommandSourceStack> build(CommandBuildContext buildContext) {
         return Commands.literal("upgrade")
-                        .requires(source -> source.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                        .requires(CommandAccess::canUse)
                         .then(
                                 Commands.argument("target", EntityArgument.player())
                                         .then(

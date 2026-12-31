@@ -86,6 +86,14 @@ public class BloodShieldEntity extends Entity implements GeoEntity {
         this.setXRot(0);
     }
 
+    public Vec3 getRenderPosition(Player owner, float partialTick) {
+        float yawRad = (float) Math.toRadians(owner.getViewYRot(partialTick));
+        return owner.getPosition(partialTick).add(
+                -Math.sin(yawRad) * SHIELD_DISTANCE,
+                owner.getBbHeight() * 0.5,
+                Math.cos(yawRad) * SHIELD_DISTANCE);
+    }
+
     public static void raise(Player player) {
         Level level = player.level();
         if (level.isClientSide()) return;

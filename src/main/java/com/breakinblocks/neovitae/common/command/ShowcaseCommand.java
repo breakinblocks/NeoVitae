@@ -60,7 +60,7 @@ public class ShowcaseCommand {
 
     public static LiteralArgumentBuilder<CommandSourceStack> build() {
         return Commands.literal("showcase")
-                .requires(source -> source.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .requires(CommandAccess::canUse)
                 .executes(ShowcaseCommand::placeShowcase);
     }
 

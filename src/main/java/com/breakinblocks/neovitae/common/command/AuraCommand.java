@@ -49,7 +49,7 @@ public class AuraCommand {
 
     public static LiteralArgumentBuilder<CommandSourceStack> build() {
         return Commands.literal("aura")
-                .requires(source -> source.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .requires(CommandAccess::canUse)
                 .then(
                         Commands.literal("get")
                                 .executes(AuraCommand::getAllSpiritus)

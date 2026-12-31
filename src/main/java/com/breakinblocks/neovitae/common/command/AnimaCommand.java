@@ -15,7 +15,7 @@ import com.breakinblocks.neovitae.api.soul.AnimaTicket;
 public class AnimaCommand {
     public static LiteralArgumentBuilder<CommandSourceStack> build() {
         return Commands.literal("anima-network")
-                .requires(source -> source.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .requires(CommandAccess::canUse)
                 .then(
                         Commands.argument("target", EntityArgument.player())
                                 .then(

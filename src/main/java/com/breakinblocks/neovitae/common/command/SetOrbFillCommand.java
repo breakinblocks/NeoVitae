@@ -19,7 +19,7 @@ import net.neoforged.neoforge.fluids.SimpleFluidContent;
 public class SetOrbFillCommand {
     public static LiteralArgumentBuilder<CommandSourceStack> build() {
         return Commands.literal("setorbfill")
-                .requires(source -> source.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .requires(CommandAccess::canUse)
                 .then(Commands.argument("amount", IntegerArgumentType.integer(0))
                         .executes(SetOrbFillCommand::execute));
     }

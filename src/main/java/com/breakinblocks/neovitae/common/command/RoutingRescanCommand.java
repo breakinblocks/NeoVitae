@@ -26,7 +26,7 @@ public final class RoutingRescanCommand {
 
     public static LiteralArgumentBuilder<CommandSourceStack> build() {
         return Commands.literal("rescan")
-                .requires(source -> source.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .requires(CommandAccess::canUse)
                 .executes(RoutingRescanCommand::execute);
     }
 

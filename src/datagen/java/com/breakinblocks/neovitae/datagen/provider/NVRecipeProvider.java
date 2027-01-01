@@ -926,6 +926,15 @@ public class NVRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_altar", has(NVBlocks.ARA_VITAE.block().get()))
                 .save(output, rKey(NeoVitae.rl("cobbled_deepslate")));
 
+        AltarRecipeBuilder.build(Items.SEA_PICKLE)
+                .from(Items.KELP)
+                .minTier(1)
+                .bloodNeeded(1000)
+                .consumption(5)
+                .drain(2)
+                .unlockedBy("has_altar", has(NVBlocks.ARA_VITAE.block().get()))
+                .save(output, rKey(NeoVitae.rl("sea_pickle")));
+
         AltarRecipeBuilder.build(NVItems.TABULA_ROBUR.get())
                 .from(NVItems.TABULA_RASA.get())
                 .minTier(1)

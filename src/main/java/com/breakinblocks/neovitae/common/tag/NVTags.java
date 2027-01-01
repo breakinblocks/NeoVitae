@@ -217,6 +217,7 @@ public class NVTags {
         public static final TagKey<EntityType<?>> DENY_IMPRISONMENT = tag(bm("deny_imprisonment"));
         public static final TagKey<EntityType<?>> WARD_RETRIEVABLE = tag(bm("ward_retrievable"));
         public static final TagKey<EntityType<?>> NEXUS_CUSTOM_DEATH_LOOT = tag(bm("nexus_custom_death_loot"));
+        public static final TagKey<EntityType<?>> VORTEX_BLACKLIST = tag(bm("vortex_blacklist"));
 
         private static TagKey<EntityType<?>> tag(Identifier id) {
             return TagKey.create(Registries.ENTITY_TYPE, id);

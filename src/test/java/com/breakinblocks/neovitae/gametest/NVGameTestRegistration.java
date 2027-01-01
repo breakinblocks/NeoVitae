@@ -28,6 +28,7 @@ public class NVGameTestRegistration {
         HellfireForgeTests.register(r);
         ImperfectRitualTests.register(r);
         LexVitaeTests.register(r);
+        BlockProtectionTests.register(r);
         MinorSystemTests.register(r);
         MultiblockTests.register(r);
         QuarryBackfillTests.register(r);

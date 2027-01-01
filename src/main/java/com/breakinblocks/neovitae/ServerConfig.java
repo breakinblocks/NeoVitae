@@ -31,7 +31,9 @@ public class ServerConfig {
     public final ModConfigSpec.IntValue BLOOD_MENDING_REPAIR_COST;
 
     public final ModConfigSpec.BooleanValue LANTERN_SPAWN_SUPPRESSION;
+    public final ModConfigSpec.BooleanValue LANTERN_SPAWNERS_IGNORE_LIGHT;
     public final ModConfigSpec.IntValue DEMON_LANTERN_UPKEEP;
+    public final ModConfigSpec.IntValue DEMON_LANTERN_SPAWNER_SPEED;
     public final ModConfigSpec.IntValue ATHANOR_DEUS_TOOL_EV_PER_USE;
 
     // Blood Siphon / Blood Shield config
@@ -174,6 +176,9 @@ public class ServerConfig {
                 .comment("Allow Blood and Demon Lanterns to suppress non-monster spawns.",
                         "Disable to bypass lantern indexing and spawn suppression. Demon Lantern hostile spawning is unaffected.")
                 .define("spawn_suppression", true);
+        LANTERN_SPAWNERS_IGNORE_LIGHT = builder
+                .comment("Allow mob spawners within 16 blocks of a Blood or Demon Lantern to ignore light level.")
+                .define("spawners_ignore_light", true);
         builder.pop();
 
         builder.comment("Demon Lantern Configuration");
@@ -182,6 +187,10 @@ public class ServerConfig {
         DEMON_LANTERN_UPKEEP = builder
                 .comment("EV drained from the bound player's network each second while the Demon Lantern is running")
                 .defineInRange("upkeep_per_second", 20, 0, 1000000);
+
+        DEMON_LANTERN_SPAWNER_SPEED = builder
+                .comment("How many times faster mob spawners within 16 blocks run while a Demon Lantern is fueled. 1 disables the bonus.")
+                .defineInRange("spawner_speed_multiplier", 2, 1, 100);
 
         builder.pop();
 

@@ -7,10 +7,12 @@
   "mixins": [
     "BaseSpawnerMixin",
     "BlockItemMixin",
+    "EntitySpawnReasonMixin",
     "LevelMixin",
     "LivingEntityInvoker",
     "LivingEntityMixin",
     "MenuTypeAccessor",
+    "PathfinderMobMixin",
     "ServerPlayerMixin",
     "SignalGetterMixin",
     "TrialSpawnerMixin"

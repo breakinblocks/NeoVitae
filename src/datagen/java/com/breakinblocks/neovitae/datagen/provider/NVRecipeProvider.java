@@ -3948,6 +3948,11 @@ public class NVRecipeProvider extends RecipeProvider {
                 .guaranteedOutput(NVItems.WEAK_BLOOD_SHARD.get())
                 .save(output, rKey(NeoVitae.rl("reversion/master_blood_orb")));
 
+        AthanorRecipeBuilder.build(NVTags.Items.REVERTER)
+                .input(Items.MAGMA_CREAM)
+                .guaranteedOutput(Items.BLAZE_POWDER)
+                .save(output, rKey(NeoVitae.rl("reversion/magma_cream")));
+
         // === HELLFORGED PROCESSING ===
         // Demonite Fragments from raw hellforged (cutting fluid, spiritus-boosted)
         AthanorRecipeBuilder.build(NVTags.Items.CUTTING_FLUIDS)

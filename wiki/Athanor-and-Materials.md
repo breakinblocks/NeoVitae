@@ -16,7 +16,7 @@ Some recipes also need specific Aspects in the chunk. If the Athanor lacks the r
 
 ### Reversion and disenchanting
 
-The **Sanguine Reverter** comes from the [Hellfire Forge](Hellfire-Forge-and-Sentient-Equipment). Fit it to recover materials from Novicius, Discipulus, Veneficus and Magus Orbs, or to recover a base rune from its reinforced form.
+The **Sanguine Reverter** comes from the [Hellfire Forge](Hellfire-Forge-and-Sentient-Equipment). Fit it to recover materials from Novicius, Discipulus, Veneficus and Magus Orbs, or to recover a base rune from its reinforced form. It also turns Magma Cream back into Blaze Powder.
 
 To disenchant, supply plain books and a single enchanted item or enchanted book. Each operation removes one enchantment from the item and transfers it to a book. Keep **5 Raw Spiritus** in the chunk, **100 mB of Essentia Vitae** in the input tank and space in the outputs for each operation. The stripped item comes out when its last enchantment is removed.
 

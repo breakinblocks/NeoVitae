@@ -109,3 +109,9 @@ The **Blood Lantern** is a soul lantern reforged within the [Ara Vitae](Ara-Vita
 ### What It Does
 
 A Blood Lantern suppresses ordinary passive and ambient spawns within **16 blocks**, counting movement along each axis. It doesn't block monsters or creatures placed during terrain generation. The ward is disabled in the dungeon dimension, and servers can turn it off elsewhere.
+
+Mob spawners within the same **16 blocks** ignore light level, so a monster spawner keeps working in a lit room. Every other spawn rule still applies. The ward also turns away passive mobs made by a spawner.
+
+### The Demon Lantern
+
+The **Demon Lantern** is a Blood Lantern reforged in the [Hellfire Forge](Hellfire-Forge-and-Sentient-Equipment). It has the same ward and the same effect on spawner light level. While it is fueled by its owner's EV, mob spawners within 16 blocks also run **twice as fast**. Extra lanterns don't add more speed. A redstone signal turns all of this off. Servers can change the speed or disable either spawner effect.

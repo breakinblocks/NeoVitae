@@ -15,7 +15,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import com.breakinblocks.neovitae.compat.ftbchunks.FTBChunksCompat;
 import com.breakinblocks.neovitae.compat.ftbultimine.FTBUltimineCompat;
-import net.neoforged.bus.api.Event;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.util.BlockSnapshot;
 import net.neoforged.neoforge.common.util.FakePlayer;
@@ -54,20 +53,15 @@ public class BlockProtectionHelper {
         return fake;
     }
 
-    private static void postEmptyHanded(Event event, @Nullable Player player) {
+    private static Runnable emptyHand(@Nullable Player player) {
         if (!(player instanceof FakePlayer fake)) {
-            NeoForge.EVENT_BUS.post(event);
-            return;
+            return () -> {};
         }
         Inventory inventory = fake.getInventory();
         int slot = inventory.getSelectedSlot();
         ItemStack held = inventory.getItem(slot);
         inventory.setItem(slot, ItemStack.EMPTY);
-        try {
-            NeoForge.EVENT_BUS.post(event);
-        } finally {
-            inventory.setItem(slot, held);
-        }
+        return () -> inventory.setItem(slot, held);
     }
 
     public static boolean tryBreakBlock(Level level, BlockPos pos, @Nullable Player player) {
@@ -182,11 +176,13 @@ public class BlockProtectionHelper {
         Player breaker = automationPlayer(level, player);
         BreakBlockEvent event =
                 new BreakBlockEvent(serverLevel, pos, state, breaker);
+        Runnable restoreHand = emptyHand(breaker);
         FTBUltimineCompat.beginSuppress();
         try {
-            postEmptyHanded(event, breaker);
+            NeoForge.EVENT_BUS.post(event);
         } finally {
             FTBUltimineCompat.endSuppress();
+            restoreHand.run();
         }
         return !event.isCanceled();
     }
@@ -203,7 +199,12 @@ public class BlockProtectionHelper {
         BlockSnapshot snapshot = BlockSnapshot.create(serverLevel.dimension(), serverLevel, pos);
         Player placer = automationPlayer(level, player);
         BlockEvent.EntityPlaceEvent event = new BlockEvent.EntityPlaceEvent(snapshot, oldState, placer);
-        postEmptyHanded(event, placer);
+        Runnable restoreHand = emptyHand(placer);
+        try {
+            NeoForge.EVENT_BUS.post(event);
+        } finally {
+            restoreHand.run();
+        }
         return !event.isCanceled();
     }
 

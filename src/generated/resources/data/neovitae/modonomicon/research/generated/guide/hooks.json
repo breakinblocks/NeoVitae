@@ -102,6 +102,12 @@
     "trigger_type": "modonomicon:entry_viewed_once"
   },
   {
+    "fact_id": "neovitae:generated/guide/facts/entry_viewed_once/tabula_vitae_flask_soul_snare",
+    "id": "neovitae:generated/guide/facts/entry_viewed_once/tabula_vitae_flask_soul_snare_hook",
+    "trigger_target": "neovitae:tabula_vitae/flask_soul_snare",
+    "trigger_type": "modonomicon:entry_viewed_once"
+  },
+  {
     "fact_id": "neovitae:generated/guide/facts/entry_viewed_once/altar_ara_vitae",
     "id": "neovitae:generated/guide/facts/entry_viewed_once/altar_ara_vitae_hook",
     "trigger_target": "neovitae:altar/ara_vitae",

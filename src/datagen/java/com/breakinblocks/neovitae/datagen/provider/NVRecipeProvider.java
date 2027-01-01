@@ -8,6 +8,7 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.Potion;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -50,6 +51,7 @@ import com.breakinblocks.neovitae.datagen.builder.recipe.FlaskRecipeBuilder;
 import com.breakinblocks.neovitae.datagen.builder.recipe.SentientDowngradeRecipeBuilder;
 import com.breakinblocks.neovitae.common.meteor.MeteorLayer;
 import com.breakinblocks.neovitae.common.effect.NVMobEffects;
+import com.breakinblocks.neovitae.common.effect.NVPotions;
 import com.breakinblocks.neovitae.common.recipe.AnointmentApplyRecipe;
 import com.breakinblocks.neovitae.common.recipe.ArcaneScribeDyeRecipe;
 import com.breakinblocks.neovitae.common.recipe.SigilColorResetRecipe;
@@ -71,6 +73,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.core.component.DataComponentPatch;
+import net.minecraft.data.recipes.BrewingRecipeBuilder;
 import net.minecraft.data.recipes.SpecialRecipeBuilder;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.world.item.ItemStackTemplate;
@@ -123,6 +126,7 @@ public class NVRecipeProvider extends RecipeProvider {
         addDungeonRecipes(output);
         addMeteorRecipes(output);
         addFlaskRecipes(output);
+        addBrewingRecipes(output);
         addSentientDowngradeRecipes(output);
         addSpecialRecipes(output);
     }
@@ -4366,6 +4370,12 @@ public class NVRecipeProvider extends RecipeProvider {
                 .syphon(500).ticks(200).minimumTier(1)
                 .save(output, rKey(NeoVitae.rl("spiritus_snare")));
 
+        FlaskRecipeBuilder.effect(NVMobEffects.SOUL_REAPER, 3600)
+                .addIngredient(NVItems.SIMPLE_CATALYST.get())
+                .addIngredient(NVItems.MONSTER_SOUL_RAW.get())
+                .syphon(500).ticks(200).minimumTier(1)
+                .save(output, rKey(NeoVitae.rl("soul_reaper")));
+
         // ==================== Effect Transform Recipes ====================
         // Transform one effect into another using fermented spider eye or other items
 
@@ -4489,6 +4499,11 @@ public class NVRecipeProvider extends RecipeProvider {
         addPotencyRecipes(output, NVMobEffects.FLIGHT, "flight");
         addPotencyRecipes(output, NVMobEffects.SPECTRAL_SIGHT, "spectral_sight");
 
+        FlaskRecipeBuilder.potency(NVMobEffects.SOUL_REAPER, 1, 0.5)
+                .addIngredient(NVItems.MUNDANE_POWER_CATALYST.get())
+                .syphon(200).ticks(100).minimumTier(1).exampleBaseDuration(3600)
+                .save(output, rKey(NeoVitae.rl("potency_soul_reaper")));
+
         // Instant effects (health/harm) have different modifiers
         FlaskRecipeBuilder.potency(MobEffects.INSTANT_HEALTH, 1, 0.5)
                 .addIngredient(NVItems.MUNDANE_POWER_CATALYST.get())
@@ -4539,6 +4554,7 @@ public class NVRecipeProvider extends RecipeProvider {
         addLengthOnlyRecipes(output, NVMobEffects.GROUNDED, "grounded");
         addLengthOnlyRecipes(output, NVMobEffects.SUSPENDED, "suspended");
         addLengthOnlyRecipes(output, NVMobEffects.SPIRITUS_SNARE, "spiritus_snare");
+        addLengthRecipes(output, NVMobEffects.SOUL_REAPER, "soul_reaper");
 
         // ==================== Fill Recipes ====================
         // Refill depleted flasks
@@ -4637,6 +4653,22 @@ public class NVRecipeProvider extends RecipeProvider {
     }
 
     // ==================== Sentient Downgrade Recipes ====================
+
+    private void addBrewingRecipes(RecipeOutput output) {
+        for (Item container : List.of(Items.POTION, Items.SPLASH_POTION, Items.LINGERING_POTION)) {
+            saveBrewing(output, BrewingRecipeBuilder.brewingMix(container, Potions.AWKWARD, NVItems.MONSTER_SOUL_RAW.get(), NVPotions.SOUL_REAPER));
+            saveBrewing(output, BrewingRecipeBuilder.brewingMix(container, NVPotions.SOUL_REAPER, Items.REDSTONE, NVPotions.LONG_SOUL_REAPER));
+            saveBrewing(output, BrewingRecipeBuilder.brewingMix(container, NVPotions.SOUL_REAPER, Items.GLOWSTONE_DUST, NVPotions.STRONG_SOUL_REAPER));
+        }
+        for (Holder<Potion> potion : List.<Holder<Potion>>of(NVPotions.SOUL_REAPER, NVPotions.LONG_SOUL_REAPER, NVPotions.STRONG_SOUL_REAPER)) {
+            saveBrewing(output, BrewingRecipeBuilder.brewingContainerTransform(Items.POTION, potion, Items.GUNPOWDER, Items.SPLASH_POTION));
+            saveBrewing(output, BrewingRecipeBuilder.brewingContainerTransform(Items.SPLASH_POTION, potion, Items.DRAGON_BREATH, Items.LINGERING_POTION));
+        }
+    }
+
+    private static void saveBrewing(RecipeOutput output, BrewingRecipeBuilder builder) {
+        builder.save(output, rKey(NeoVitae.rl(builder.defaultId().identifier().getPath())));
+    }
 
     private void addSentientDowngradeRecipes(RecipeOutput output) {
         String basePath = "downgrade/";

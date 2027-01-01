@@ -102,6 +102,12 @@
     ]
   },
   {
+    "id": "neovitae:generated/guide/nodes/entry_viewed_once/required/tabula_vitae_flask_soul_snare",
+    "required_facts": [
+      "neovitae:generated/guide/facts/entry_viewed_once/tabula_vitae_flask_soul_snare"
+    ]
+  },
+  {
     "id": "neovitae:generated/guide/nodes/entry_viewed_once/required/altar_ara_vitae",
     "required_facts": [
       "neovitae:generated/guide/facts/entry_viewed_once/altar_ara_vitae"

@@ -1,0 +1,10 @@
+{
+  "type": "neovitae:flask_recipe",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "id": "recipe1",
+  "recipe_id_1": "neovitae:flask/soul_reaper",
+  "recipe_id_2": "neovitae:flask/potency_soul_reaper",
+  "sort_number": 2
+}

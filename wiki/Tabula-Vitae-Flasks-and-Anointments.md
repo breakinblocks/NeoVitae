@@ -53,6 +53,7 @@ For a **Throwable Alchemy Flask**, add a Simple Catalyst and gunpowder. For a **
 | Regeneration | Restores health over time. |
 | Slow Falling | Slows your descent. |
 | Slowness | Reduces movement speed. |
+| Soul Reaper | Doubles the Spiritus you collect from kills with sentient weapons. Level II collects four times as much. |
 | Soul Snare | Collect Raw Spiritus from marked enemies. |
 | Spectral Sight | Shows outlines of nearby creatures. |
 | Speed | Increases movement speed. |
@@ -60,6 +61,12 @@ For a **Throwable Alchemy Flask**, add a Simple Catalyst and gunpowder. For a **
 | Suspended | Switches off gravity. |
 | Water Breathing | Breathe underwater. |
 | Weakness | Reduces attack damage. |
+
+### Soul Reaper in a brewing stand
+
+Soul Reaper can also be brewed as a regular potion. Add **Spiritus Essence** to an Awkward Potion for three minutes of the effect. Redstone extends it to eight minutes, and Glowstone Dust raises it to level II for 90 seconds. Splash, lingering and tipped arrow versions work as usual.
+
+Spiritus Essence drops from enemies under Soul Snare, and any amount of Spiritus in it will do. Spiritus Gems absorb Essence as you pick it up, so set yours aside before collecting some to brew with. In a flask, use a Simple Catalyst and Spiritus Essence.
 
 ## Anointments
 

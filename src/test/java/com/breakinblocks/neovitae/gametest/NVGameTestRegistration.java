@@ -67,6 +67,7 @@ public class NVGameTestRegistration {
         SentientClientSyncTests.register(r);
         GameplayRegressionTests.register(r);
         BloodLanternTests.register(r);
+        SoulReaperTests.register(r);
         RevenantBlockTests.register(r);
         BloodLightTests.register(r);
         BurdenGroundingTests.register(r);

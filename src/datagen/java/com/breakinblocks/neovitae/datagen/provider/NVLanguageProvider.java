@@ -1688,6 +1688,11 @@ public class NVLanguageProvider extends LanguageProvider implements ModonomiconL
         add("effect.neovitae.obsidian_cloak", "Obsidian Cloak");
         add("effect.neovitae.hard_cloak", "Hard Cloak");
         add("effect.neovitae.anima_severance", "Anima Severance");
+        add("effect.neovitae.soul_reaper", "Soul Reaper");
+        add("item.minecraft.potion.effect.neovitae.soul_reaper", "Potion of Soul Reaping");
+        add("item.minecraft.splash_potion.effect.neovitae.soul_reaper", "Splash Potion of Soul Reaping");
+        add("item.minecraft.lingering_potion.effect.neovitae.soul_reaper", "Lingering Potion of Soul Reaping");
+        add("item.minecraft.tipped_arrow.effect.neovitae.soul_reaper", "Arrow of Soul Reaping");
 
         // Imperfect Rituals
         add("ritual.neovitae.imperfect.night", "Turn Day to Night");

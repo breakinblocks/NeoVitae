@@ -34,6 +34,12 @@ public class BloodLanternEntry extends EntryProvider {
                 .withText(this.context().pageText()));
         this.pageTitle("The Quieting Glow");
         this.pageText("The ward blocks ordinary passive and ambient spawns, including livestock, bats and fish. Count 16 blocks of travel along the axes from the flame. Monsters still spawn, and the ward skips newly generated terrain and the dungeon dimension. Server configuration can disable spawn suppression.");
+
+        this.page("spawners", () -> BookTextPageModel.create()
+                .withTitle(this.context().pageTitle())
+                .withText(this.context().pageText()));
+        this.pageTitle("Caged Flames");
+        this.pageText("Mob spawners within 16 blocks of the lantern ignore light level, so monsters keep coming in a fully lit room. Every other spawn rule still applies, and the ward still turns away passive mobs made by a spawner.");
     }
 
     @Override

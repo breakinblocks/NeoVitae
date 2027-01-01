@@ -41,6 +41,17 @@
       "text": "book.neovitae.guide.utility.blood_lantern.warding.text",
       "title": "book.neovitae.guide.utility.blood_lantern.warding.title",
       "use_markdown_in_title": false
+    },
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.neovitae.guide.utility.blood_lantern.spawners.text",
+      "title": "book.neovitae.guide.utility.blood_lantern.spawners.title",
+      "use_markdown_in_title": false
     }
   ],
   "show_when_any_parent_unlocked": false,

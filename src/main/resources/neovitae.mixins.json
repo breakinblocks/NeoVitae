@@ -10,6 +10,8 @@
     "LivingEntityInvoker",
     "LivingEntityMixin",
     "MenuTypeAccessor",
+    "MobSpawnTypeMixin",
+    "PathfinderMobMixin",
     "PlayerMixin",
     "ServerPlayerMixin",
     "SignalGetterMixin",

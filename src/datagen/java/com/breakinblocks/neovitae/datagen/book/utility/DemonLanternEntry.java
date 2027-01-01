@@ -38,6 +38,12 @@ public class DemonLanternEntry extends EntryProvider {
         this.pageTitle("A Hungry Glow");
         this.pageText("With EV to burn, the lantern looks for solid floors up to eight blocks away horizontally, from its own height to four blocks below. Leave two spaces clear above each floor. It chooses monsters from the local biome. It stops adding them when 40 monsters fill the nearby area and won't summon any on Peaceful.");
 
+        this.page("spawners", () -> BookTextPageModel.create()
+                .withTitle(this.context().pageTitle())
+                .withText(this.context().pageText()));
+        this.pageTitle("Restless Cages");
+        this.pageText("Mob spawners within 16 blocks ignore light level, just as they do near a Blood Lantern. While the lantern has EV to burn, those spawners also run [#](8B0000)twice as fast[#]() by default. More lanterns don't add more speed.");
+
         this.page("upkeep", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));

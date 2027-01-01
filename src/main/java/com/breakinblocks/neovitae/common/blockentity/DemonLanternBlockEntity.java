@@ -52,6 +52,7 @@ public class DemonLanternBlockEntity extends BlockEntity {
     private int upkeepTimer = UPKEEP_INTERVAL;
     private int rescanTimer = 0;
     private boolean fueled = false;
+    private boolean running = false;
     private Binding binding = Binding.EMPTY;
     private List<BlockPos> spawnSpots = null;
 
@@ -68,8 +69,13 @@ public class DemonLanternBlockEntity extends BlockEntity {
         return binding;
     }
 
+    public boolean isRunning() {
+        return running;
+    }
+
     public static void tick(Level level, BlockPos pos, BlockState state, DemonLanternBlockEntity tile) {
         if (!(level instanceof ServerLevel serverLevel)) return;
+        tile.running = false;
         if (level.hasNeighborSignal(pos)) {
             tile.activationTimer = 0;
             tile.upkeepTimer = UPKEEP_INTERVAL;
@@ -85,6 +91,7 @@ public class DemonLanternBlockEntity extends BlockEntity {
             tile.activationTimer = 0;
             return;
         }
+        tile.running = true;
 
         if (tile.spawnSpots == null || --tile.rescanTimer <= 0) {
             tile.spawnSpots = tile.scanSpawnSpots(serverLevel, pos);

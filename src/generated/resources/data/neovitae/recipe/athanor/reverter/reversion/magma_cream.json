@@ -1,0 +1,17 @@
+{
+  "type": "neovitae:athanor",
+  "guaranteed_outputs": [
+    {
+      "count": 1,
+      "id": "minecraft:blaze_powder"
+    }
+  ],
+  "inputs": [
+    {
+      "item": "minecraft:magma_cream"
+    }
+  ],
+  "tool": {
+    "tag": "neovitae:athanor_tool/reverter"
+  }
+}

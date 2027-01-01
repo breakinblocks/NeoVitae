@@ -51,7 +51,7 @@ See [Ara Vitae and Runes](Ara-Vitae-and-Runes) for the ring layouts and [Blood O
 | Master Ritual Stone | Anchor a ritual layout. The inverted stone supports upside-down layouts. |
 | Imperfect Ritual Stone | Activate individual workings with a block above the stone. |
 | Blood Light | Adjust brightness, color and redstone control. |
-| Blood Lantern | Suppresses nearby non-monster spawns within 16 blocks by taxicab distance. Chunk-generation spawns and the dungeon dimension are exempt. |
+| Blood Lantern | Suppresses nearby non-monster spawns within 16 blocks by taxicab distance. Chunk-generation spawns and the dungeon dimension are exempt. Mob spawners in range ignore light level, and a fueled Demon Lantern doubles their speed. |
 | Incense Altar | Prepare a Blessed Sacrifice with a tranquility garden. |
 | Blood Tank | Store and transfer fluid. |
 | Blood Battery | Store energy for powered blocks. |

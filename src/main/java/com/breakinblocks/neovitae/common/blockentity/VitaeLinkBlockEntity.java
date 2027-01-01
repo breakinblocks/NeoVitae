@@ -13,10 +13,12 @@ import net.minecraft.world.level.block.state.BlockState;
 import com.breakinblocks.neovitae.util.helper.BlockEntityHelper;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.neoforged.neoforge.transfer.DelegatingResourceHandler;
 import net.neoforged.neoforge.transfer.RangedResourceHandler;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
+import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 import org.jetbrains.annotations.Nullable;
 import com.breakinblocks.neovitae.client.event.VitaeLinkBeamHandler;
 import com.breakinblocks.neovitae.api.recipe.AraVitaeInput;
@@ -389,7 +391,17 @@ public class VitaeLinkBlockEntity extends BaseBlockEntity {
         if (side == null) return tile.inv;
         return switch (side) {
             case DOWN -> RangedResourceHandler.of(tile.inv, OUTPUT_SLOT, OUTPUT_SLOT + 1);
-            default -> RangedResourceHandler.of(tile.inv, INPUT_SLOT, INPUT_SLOT + 1);
+            default -> new DelegatingResourceHandler<>(tile.inv) {
+                @Override
+                public int extract(int index, ItemResource resource, int amount, TransactionContext transaction) {
+                    return index == OUTPUT_SLOT ? super.extract(index, resource, amount, transaction) : 0;
+                }
+
+                @Override
+                public int extract(ItemResource resource, int amount, TransactionContext transaction) {
+                    return extract(OUTPUT_SLOT, resource, amount, transaction);
+                }
+            };
         };
     }
 

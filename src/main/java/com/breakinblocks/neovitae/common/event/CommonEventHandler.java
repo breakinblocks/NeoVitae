@@ -7,6 +7,7 @@ import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.event.entity.EntityTeleportEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
@@ -71,7 +72,9 @@ import com.breakinblocks.neovitae.util.helper.AnimaHelper;
 import com.breakinblocks.neovitae.common.network.AnimaSyncPayload;
 import com.breakinblocks.neovitae.common.network.NVPayloads;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
@@ -81,6 +84,8 @@ import net.minecraft.world.level.storage.TagValueOutput;
 
 @EventBusSubscriber(modid = NeoVitae.MODID)
 public class CommonEventHandler {
+
+    private static final int BLOOD_MENDING_REPAIR_PER_SECOND = 3;
 
     private static final Map<UUID, Double> bounceMap = new HashMap<>();
     private static final Map<UUID, Integer> dungeonGracePeriod = new HashMap<>();
@@ -433,15 +438,25 @@ public class CommonEventHandler {
         Anima anima = AnimaHelper.getAnima(orbBinding);
         if (anima == null || anima.getCurrentEV() < repairCost) return;
 
+        List<ItemStack> candidates = new ArrayList<>();
         for (EquipmentSlot slot : EquipmentSlot.values()) {
-            ItemStack stack = player.getItemBySlot(slot);
+            candidates.add(player.getItemBySlot(slot));
+        }
+        for (int i = 0; i < Inventory.getSelectionSize(); i++) {
+            ItemStack stack = player.getInventory().getItem(i);
+            if (stack != player.getMainHandItem()) candidates.add(stack);
+        }
+
+        for (ItemStack stack : candidates) {
             if (stack.isEmpty() || !stack.has(NVDataComponents.BLOOD_MENDING.get())) continue;
             if (!stack.isDamaged()) continue;
             if (stack.is(NVTags.Items.BLOOD_MENDING_BLACKLIST)) continue;
             if (anima.getCurrentEV() < repairCost) break;
 
-            stack.setDamageValue(stack.getDamageValue() - 1);
-            anima.syphon(AnimaTicket.create(repairCost));
+            int affordable = anima.getCurrentEV() / repairCost;
+            int repaired = Math.min(BLOOD_MENDING_REPAIR_PER_SECOND, Math.min(stack.getDamageValue(), affordable));
+            stack.setDamageValue(stack.getDamageValue() - repaired);
+            anima.syphon(AnimaTicket.create(repaired * repairCost));
         }
     }
 

@@ -1,0 +1,36 @@
+{
+  "values": [
+    {
+      "id": "kindredspirits:nightfox",
+      "required": false
+    },
+    {
+      "id": "kindredspirits:trex",
+      "required": false
+    },
+    {
+      "id": "kindredspirits:mini_player",
+      "required": false
+    },
+    {
+      "id": "kindredspirits:baby_dragon",
+      "required": false
+    },
+    {
+      "id": "kindredspirits:quokka",
+      "required": false
+    },
+    {
+      "id": "kindredspirits:gremlin",
+      "required": false
+    },
+    {
+      "id": "kindredspirits:direwolf",
+      "required": false
+    },
+    {
+      "id": "kindredspirits:muaddib",
+      "required": false
+    }
+  ]
+}

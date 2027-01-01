@@ -63,14 +63,20 @@ public class ForgeUpgradeRecipe extends ForgeRecipe {
 
             if (!matchedCatalyst) {
                 if (foundTarget) return false;
-                if (!stack.isDamageableItem()) return false;
-                if (stack.is(NVTags.Items.BLOOD_MENDING_BLACKLIST)) return false;
-                if (stack.has(NVDataComponents.BLOOD_MENDING.get())) return false;
+                if (!isGearTarget(stack)) return false;
                 foundTarget = true;
             }
         }
 
         return remaining.isEmpty() && foundTarget;
+    }
+
+    @Override
+    public boolean isGearTarget(ItemStack stack) {
+        return stack.isDamageableItem()
+                && !stack.is(NVTags.Items.BLOOD_MENDING_BLACKLIST)
+                && !stack.has(NVDataComponents.BLOOD_MENDING.get())
+                && ingredients.stream().noneMatch(ingredient -> ingredient.test(stack));
     }
 
     @Override

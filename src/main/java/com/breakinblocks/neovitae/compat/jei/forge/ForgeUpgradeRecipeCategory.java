@@ -13,6 +13,7 @@ import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -130,6 +131,15 @@ public class ForgeUpgradeRecipeCategory implements IRecipeCategory<ForgeRecipe> 
             int y = index / 2;
             IRecipeSlotBuilder input = builder.addSlot(RecipeIngredientRole.INPUT, x * 18 + 1, y * 18 + 1);
             input.addIngredients(inputs.get(index));
+        }
+
+        List<ItemStack> targets = BuiltInRegistries.ITEM.stream()
+                .map(ItemStack::new)
+                .filter(recipe::isGearTarget)
+                .toList();
+        if (!targets.isEmpty() && inputs.size() < 4) {
+            int index = inputs.size();
+            builder.addSlot(RecipeIngredientRole.RENDER_ONLY, index % 2 * 18 + 1, index / 2 * 18 + 1).addItemStacks(targets);
         }
     }
 

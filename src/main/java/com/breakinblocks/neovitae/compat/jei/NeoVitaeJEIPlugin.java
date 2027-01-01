@@ -75,12 +75,6 @@ import com.breakinblocks.neovitae.compat.jei.dungeon.DungeonStoneSpreadCategory;
 import com.breakinblocks.neovitae.compat.jei.dungeon.DungeonStoneSpreadJEIRecipe;
 import com.breakinblocks.neovitae.compat.jei.tabulavitae.TabulaVitaeRecipeCategory;
 import com.breakinblocks.neovitae.compat.jei.altar.AraVitaeRecipeCategory;
-import com.breakinblocks.neovitae.common.blockentity.AthanorBlockEntity;
-import com.breakinblocks.neovitae.common.blockentity.SanguineCrafterBlockEntity;
-import com.breakinblocks.neovitae.common.menu.AthanorMenu;
-import com.breakinblocks.neovitae.common.menu.HellfireForgeMenu;
-import com.breakinblocks.neovitae.common.menu.NVMenus;
-import com.breakinblocks.neovitae.common.menu.TabulaVitaeMenu;
 import com.breakinblocks.neovitae.compat.jei.athanor.AthanorRecipeCategory;
 import com.breakinblocks.neovitae.compat.jei.athanor.DisenchantCategory;
 import com.breakinblocks.neovitae.common.block.BlockSpiritusCrystal;
@@ -97,6 +91,7 @@ import com.breakinblocks.neovitae.compat.jei.bloodtank.BloodTankSubtypeInterpret
 import com.breakinblocks.neovitae.compat.jei.bloodtank.BloodTankUpgradeCategory;
 import com.breakinblocks.neovitae.compat.jei.bloodtank.BloodTankUpgradeJEIRecipe;
 import com.breakinblocks.neovitae.compat.jei.flask.FlaskSubtypeInterpreter;
+import com.breakinblocks.neovitae.compat.jei.transfer.NVRecipeTransfers;
 import com.breakinblocks.neovitae.compat.jei.tome.UpgradeTomeSubtypeInterpreter;
 import com.breakinblocks.neovitae.compat.jei.forge.ForgeUpgradeRecipeCategory;
 import com.breakinblocks.neovitae.compat.jei.forge.HellfireForgeRecipeCategory;
@@ -209,26 +204,7 @@ public class NeoVitaeJEIPlugin implements IModPlugin {
 
     @Override
     public void registerRecipeTransferHandlers(IRecipeTransferRegistration registration) {
-        registration.addRecipeTransferHandler(HellfireForgeMenu.class, NVMenus.HELLFIRE_FORGE.get(),
-                HellfireForgeRecipeCategory.RECIPE_TYPE, 0, 4, 6, 36);
-        registration.addRecipeTransferHandler(TabulaVitaeMenu.class, NVMenus.TABULA_VITAE.get(),
-                TabulaVitaeRecipeCategory.RECIPE_TYPE, 0, 6, 8, 36);
-        registration.addRecipeTransferHandler(TabulaVitaeMenu.class, NVMenus.TABULA_VITAE.get(),
-                FlaskRecipeCategory.RECIPE_TYPE, 0, 6, 8, 36);
-        registration.addRecipeTransferHandler(TabulaVitaeMenu.class, NVMenus.TABULA_VITAE.get(),
-                FlaskCombinationCategory.RECIPE_TYPE, 0, 6, 8, 36);
-
-        registration.addRecipeTransferHandler(new SanguineCrafterTransferHandler<>(RecipeTypes.CRAFTING,
-                SanguineCrafterBlockEntity.Mode.CRAFTING), RecipeTypes.CRAFTING);
-        registration.addRecipeTransferHandler(new SanguineCrafterTransferHandler<>(TabulaVitaeRecipeCategory.RECIPE_TYPE,
-                SanguineCrafterBlockEntity.Mode.TABULA), TabulaVitaeRecipeCategory.RECIPE_TYPE);
-        registration.addRecipeTransferHandler(new SanguineCrafterTransferHandler<>(HellfireForgeRecipeCategory.RECIPE_TYPE,
-                SanguineCrafterBlockEntity.Mode.FORGE), HellfireForgeRecipeCategory.RECIPE_TYPE);
-
-        int athanorInventoryStart = 1 + AthanorBlockEntity.NUM_INPUTS + 2 + AthanorBlockEntity.NUM_OUTPUTS;
-        registration.addRecipeTransferHandler(AthanorMenu.class, NVMenus.ARC.get(),
-                AthanorRecipeCategory.RECIPE_TYPE, AthanorBlockEntity.INPUT_START, AthanorBlockEntity.NUM_INPUTS,
-                athanorInventoryStart, 36);
+        NVRecipeTransfers.register(registration);
     }
 
     private static List<CrystalGrowthJEIRecipe> buildCrystalGrowthRecipes() {
@@ -282,7 +258,8 @@ public class NeoVitaeJEIPlugin implements IModPlugin {
         registration.addRecipeCatalyst(new ItemStack(NVBlocks.VAS_MALEFICUM.block().get()), CrystalGrowthCategory.RECIPE_TYPE);
         registration.addRecipeCatalyst(new ItemStack(Items.CRAFTING_TABLE), DungeonStoneSpreadCategory.RECIPE_TYPE);
         ItemStack crafter = new ItemStack(NVBlocks.SANGUINE_CRAFTER.block().get());
-        registration.addRecipeCatalyst(crafter, RecipeTypes.CRAFTING, TabulaVitaeRecipeCategory.RECIPE_TYPE, HellfireForgeRecipeCategory.RECIPE_TYPE);
+        registration.addRecipeCatalyst(crafter, RecipeTypes.CRAFTING, TabulaVitaeRecipeCategory.RECIPE_TYPE, HellfireForgeRecipeCategory.RECIPE_TYPE,
+                ForgeUpgradeRecipeCategory.RECIPE_TYPE, BloodTankUpgradeCategory.RECIPE_TYPE, DungeonStoneSpreadCategory.RECIPE_TYPE);
     }
 
     private static ItemStack bloodTankStack(int tier) {
@@ -454,7 +431,6 @@ public class NeoVitaeJEIPlugin implements IModPlugin {
                 new ItemStack(NVItems.BOSS_KEY.get()),
                 new ItemStack(NVBlocks.SPATIAL_RIFT.item().get()),
                 new ItemStack(NVItems.RAW_SPIRITUS.get()),
-                new ItemStack(NVItems.MONSTER_SOUL_RAW.get()),
                 new ItemStack(NVItems.MONSTER_SOUL_RUINA.get()),
                 new ItemStack(NVItems.MONSTER_SOUL_NIHILUM.get()),
                 new ItemStack(NVItems.MONSTER_SOUL_VINDICTA.get()),

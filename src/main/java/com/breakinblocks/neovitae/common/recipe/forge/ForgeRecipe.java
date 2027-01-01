@@ -126,6 +126,10 @@ public class ForgeRecipe implements Recipe<ForgeInput> {
         return NVRecipes.HELLFIRE_FORGE_TYPE.get();
     }
 
+    public boolean isGearTarget(ItemStack stack) {
+        return false;
+    }
+
     public Double getMinSpiritus() {
         return minSpiritus;
     }

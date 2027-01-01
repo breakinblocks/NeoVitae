@@ -21,6 +21,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
@@ -45,6 +46,7 @@ import java.util.List;
 public class AraVitaeRenderer extends GeoBlockRenderer<AraVitaeTile, AraVitaeRenderer.State> {
 
     private static final Identifier RITUAL_TEXTURE = NeoVitae.rl("textures/particle/ritual.png");
+    private static final float RITUAL_HALF_SIZE = 1.682f;
 
     private static final Identifier[] CAPSTONE_ARRAY_TEXTURES = {
             NeoVitae.rl("textures/models/alchemyarrays/basearray.png"),
@@ -118,6 +120,17 @@ public class AraVitaeRenderer extends GeoBlockRenderer<AraVitaeTile, AraVitaeRen
         Direction facing = info.getOrDefaultGeckolibData(
                 GeoBlockRenderer.DIRECTION_FACING, Direction.NORTH);
         poseStack.mulPose(Axis.YP.rotationDegrees(facing.toYRot()));
+    }
+
+    @Override
+    public AABB getRenderBoundingBox(AraVitaeTile altar) {
+        BlockPos pos = altar.getBlockPos();
+        AABB bounds = new AABB(pos).inflate(RITUAL_HALF_SIZE);
+        if (!altar.isVisuallyActive()) return bounds;
+        for (BlockPos cap : resolveHoverCaps(altar.getLevel(), altar.getTier())) {
+            bounds = bounds.minmax(new AABB(pos.offset(cap)).inflate(1.0).expandTowards(0, CASCADE_HEIGHT, 0));
+        }
+        return bounds;
     }
 
     @Override
@@ -224,7 +237,7 @@ public class AraVitaeRenderer extends GeoBlockRenderer<AraVitaeTile, AraVitaeRen
         poseStack.translate(0.5, 0.01, 0.5);
         poseStack.mulPose(Axis.YP.rotationDegrees(-rotation));
 
-        final float half = 1.682f;
+        final float half = RITUAL_HALF_SIZE;
         final int packedOverlay = OverlayTexture.NO_OVERLAY;
         final int fullbright = 0xF000F0;
 

@@ -33,13 +33,23 @@ public final class NVTestRegistrar {
         add(name, maxTicks, 0, ISOLATED_STRUCTURE, body);
     }
 
+    public void addInOwnBatch(String name, int maxTicks, Consumer<GameTestHelper> body) {
+        Holder<TestEnvironmentDefinition<?>> ownEnvironment = event.registerEnvironment(NeoVitae.rl(name), new TestEnvironmentDefinition.AllOf(List.of()));
+        add(name, maxTicks, 0, STRUCTURE, ownEnvironment, body);
+    }
+
     public void add(String name, int maxTicks, int setupTicks, Consumer<GameTestHelper> body) {
         add(name, maxTicks, setupTicks, STRUCTURE, body);
     }
 
     public void add(String name, int maxTicks, int setupTicks, Identifier structure, Consumer<GameTestHelper> body) {
+        add(name, maxTicks, setupTicks, structure, environment, body);
+    }
+
+    private void add(String name, int maxTicks, int setupTicks, Identifier structure,
+                     Holder<TestEnvironmentDefinition<?>> testEnvironment, Consumer<GameTestHelper> body) {
         TestData<Holder<TestEnvironmentDefinition<?>>> info = new TestData<>(
-                environment,
+                testEnvironment,
                 structure,
                 maxTicks,
                 setupTicks,

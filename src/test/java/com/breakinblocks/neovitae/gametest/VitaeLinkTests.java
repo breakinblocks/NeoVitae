@@ -8,11 +8,13 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
+import com.breakinblocks.neovitae.NeoVitae;
 import com.breakinblocks.neovitae.common.block.NVBlocks;
 import com.breakinblocks.neovitae.common.blockentity.AraVitaeTile;
 import com.breakinblocks.neovitae.common.blockentity.VitaeLinkBlockEntity;
 import com.breakinblocks.neovitae.common.item.NVItems;
 import com.breakinblocks.neovitae.gametest.base.NVTestRegistrar;
+import com.breakinblocks.neovitae.util.AltarUtil;
 
 public final class VitaeLinkTests {
 
@@ -57,9 +59,54 @@ public final class VitaeLinkTests {
 
             helper.succeedWhen(() -> {
                 if (link == null) return;
-                helper.assertTrue(link.isLinked(), "Link should bind to an altar within 8 blocks");
+                helper.assertTrue(link.isLinked(), "Link should bind to a nearby altar");
                 BlockPos bound = link.getAltarPos();
                 helper.assertTrue(!(bound == null || !bound.equals(helper.absolutePos(altarPos))), "Link bound to " + bound + ", expected " + helper.absolutePos(altarPos));
+            });
+        });
+
+        r.add("vitae_link/binds_at_full_default_range", 100, helper -> {
+            BlockPos altarPos = new BlockPos(2, 120, 2);
+            placeAltar(helper, altarPos);
+            VitaeLinkBlockEntity link = placeLink(helper, altarPos.above(32));
+
+            helper.succeedWhen(() -> helper.assertTrue(helper.absolutePos(altarPos).equals(link.getAltarPos()),
+                    "Link should bind to an altar 32 blocks away, got " + link.getAltarPos()));
+        });
+
+        r.addIsolated("vitae_link/altar_search_nearest_within_range", 40, helper -> {
+            BlockPos from = new BlockPos(1, 200, 1);
+            BlockPos far = new BlockPos(21, 200, 1);
+            BlockPos near = new BlockPos(1, 200, 13);
+            placeAltar(helper, far);
+            BlockPos origin = helper.absolutePos(from);
+
+            helper.assertTrue(helper.absolutePos(far).equals(AltarUtil.findNearestLoadedAltar(helper.getLevel(), origin, 20)),
+                    "An altar exactly at the range should be found");
+            helper.assertTrue(AltarUtil.findNearestLoadedAltar(helper.getLevel(), origin, 19) == null,
+                    "An altar one block past the range should not be found");
+
+            placeAltar(helper, near);
+            helper.assertTrue(helper.absolutePos(near).equals(AltarUtil.findNearestLoadedAltar(helper.getLevel(), origin, 20)),
+                    "The nearest of two altars should be picked");
+            helper.succeed();
+        });
+
+        r.addInOwnBatch("vitae_link/lowering_range_unbinds_distant_link", 160, helper -> {
+            BlockPos altarPos = new BlockPos(2, 120, 2);
+            placeAltar(helper, altarPos);
+            VitaeLinkBlockEntity link = placeLink(helper, altarPos.above(20));
+            int previous = NeoVitae.SERVER_CONFIG.VITAE_LINK_RANGE.get();
+
+            helper.runAfterDelay(50, () -> {
+                helper.assertTrue(link.isLinked(), "Link should bind 20 blocks away at the default range");
+                NeoVitae.SERVER_CONFIG.VITAE_LINK_RANGE.set(10);
+                helper.runAfterDelay(50, () -> {
+                    boolean linked = link.isLinked();
+                    NeoVitae.SERVER_CONFIG.VITAE_LINK_RANGE.set(previous);
+                    helper.assertFalse(linked, "Link should unbind when the range drops below its distance");
+                    helper.succeed();
+                });
             });
         });
 

@@ -124,6 +124,7 @@ public class VitaeLinkBlockEntity extends BaseBlockEntity {
                 }
                 if (grantedThisWindow) {
                     nowCrafting = tickCraft(altar, input, recipe);
+                    if (nowCrafting) altar.showLinkCraft();
                 }
             } else {
                 grantedThisWindow = false;

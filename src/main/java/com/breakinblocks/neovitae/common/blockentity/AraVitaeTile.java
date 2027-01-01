@@ -1121,12 +1121,6 @@ public class AraVitaeTile extends BaseBlockEntity implements IFluidHandler, IAra
         return modifiers.getTickRate();
     }
 
-    public AABB getRenderBoundingBox() {
-        return new AABB(
-                worldPosition.getX() - 64, worldPosition.getY() - 64, worldPosition.getZ() - 64,
-                worldPosition.getX() + 64, worldPosition.getY() + 320, worldPosition.getZ() + 64);
-    }
-
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
         controllers.add(new AnimationController<>(this, "main", 0, state -> PlayState.STOP)

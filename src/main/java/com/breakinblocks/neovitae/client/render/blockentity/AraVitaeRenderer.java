@@ -17,6 +17,7 @@ import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.client.RenderTypeHelper;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import org.joml.Matrix4f;
@@ -38,6 +39,7 @@ import com.breakinblocks.neovitae.util.helper.RenderHelper;
 public class AraVitaeRenderer extends GeoBlockRenderer<AraVitaeTile> {
 
     private static final ResourceLocation RITUAL_TEXTURE = NeoVitae.rl("textures/particle/ritual.png");
+    private static final float RITUAL_HALF_SIZE = 1.682f;
 
     public AraVitaeRenderer(BlockEntityRendererProvider.Context context) {
         super(new AraVitaeModel());
@@ -47,6 +49,23 @@ public class AraVitaeRenderer extends GeoBlockRenderer<AraVitaeTile> {
     @Override
     public boolean shouldRenderOffScreen(AraVitaeTile blockEntity) {
         return true;
+    }
+
+    @Override
+    public AABB getRenderBoundingBox(AraVitaeTile altar) {
+        BlockPos pos = altar.getBlockPos();
+        AABB bounds = new AABB(pos).inflate(RITUAL_HALF_SIZE);
+        Level level = altar.getLevel();
+        if (level == null || !altar.isVisuallyActive()) return bounds;
+        AltarTier tierData = NVMultiblock.tierData(level.registryAccess(), altar.getTier()).orElse(null);
+        if (tierData == null) return bounds;
+        for (AltarEffect effect : tierData.effects()) {
+            if (effect.type() != AltarEffectType.CAP_RENDER_HOVER_ARRAY) continue;
+            for (BlockPos cap : effect.origins()) {
+                bounds = bounds.minmax(new AABB(pos.offset(cap)).inflate(1.0).expandTowards(0, CASCADE_HEIGHT, 0));
+            }
+        }
+        return bounds;
     }
 
     @Override
@@ -92,7 +111,7 @@ public class AraVitaeRenderer extends GeoBlockRenderer<AraVitaeTile> {
         poseStack.translate(0.5, 0.01, 0.5);
         poseStack.mulPose(Axis.YP.rotationDegrees(-rotation));
 
-        float half = 1.682f;
+        float half = RITUAL_HALF_SIZE;
         VertexConsumer buf = bufferSource.getBuffer(RenderType.entityTranslucentEmissive(RITUAL_TEXTURE));
         PoseStack.Pose pose = poseStack.last();
         Matrix4f matrix = pose.pose();
@@ -212,6 +231,10 @@ public class AraVitaeRenderer extends GeoBlockRenderer<AraVitaeTile> {
         poseStack.scale(pulse, 1f, pulse);
         poseStack.translate(-0.5, 0, -0.5);
 
+        AlchemyArrayRenderer.renderArrayQuad(texture, poseStack, bufferSource, 255, 255, 255, a);
+        poseStack.translate(0.5, 0, 0.5);
+        poseStack.mulPose(Axis.XP.rotationDegrees(180f));
+        poseStack.translate(-0.5, 0, -0.5);
         AlchemyArrayRenderer.renderArrayQuad(texture, poseStack, bufferSource, 255, 255, 255, a);
 
         poseStack.popPose();

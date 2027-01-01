@@ -35,8 +35,9 @@ public class VitaeLinkEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Binding");
-        this.pageText("Place the Link within [#](8B0000)eight blocks[#]() of an altar. A crimson thread shows the "
-                + "connection. The Link uses that altar's EV, charge and rune bonuses.");
+        this.pageText("Place the Link within [#](8B0000)32 blocks[#]() of an altar. A crimson thread shows the "
+                + "connection. The Link uses that altar's EV, charge and rune bonuses. With several altars in reach, it picks the nearest. "
+                + "Server configuration can change the distance.");
 
         this.page("tier", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())
@@ -67,7 +68,7 @@ public class VitaeLinkEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Orb Vitae Link");
-        this.pageText("Seat a bound orb in an [#](8B0000)Orb Vitae Link[#]() within eight blocks of the altar. When the "
+        this.pageText("Seat a bound orb in an [#](8B0000)Orb Vitae Link[#]() within 32 blocks of the altar. When the "
                 + "altar and its crafting Links are idle, it draws basin EV into the orb owner's Anima. Power the "
                 + "Orb Vitae Link with redstone to pause it.");
 

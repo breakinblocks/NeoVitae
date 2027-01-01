@@ -43,6 +43,16 @@ public class OrbVitaeLinkTests {
         return link;
     }
 
+    @GameTest(template = "empty_5x5x7", timeoutTicks = 100)
+    public void orbLinkBindsAtFullDefaultRange(GameTestHelper helper) {
+        BlockPos altarPos = new BlockPos(2, 120, 2);
+        placeAltar(helper, altarPos);
+        OrbFillingLinkBlockEntity link = placeOrbLink(helper, altarPos.above(32));
+
+        helper.succeedWhen(() -> helper.assertTrue(helper.absolutePos(altarPos).equals(link.getAltarPos()),
+                "Orb link should bind to an altar 32 blocks away, got " + link.getAltarPos()));
+    }
+
     @GameTest(template = "empty_5x5x7", timeoutTicks = 120)
     public void orbLinkFillsNetworkFromAltar(GameTestHelper helper) {
         BlockPos altarPos = new BlockPos(3, 1, 2);

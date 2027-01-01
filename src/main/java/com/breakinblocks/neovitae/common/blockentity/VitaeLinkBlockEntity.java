@@ -28,7 +28,6 @@ public class VitaeLinkBlockEntity extends BaseBlockEntity {
     public static final int INPUT_SLOT = 0;
     public static final int OUTPUT_SLOT = 1;
 
-    private static final int BIND_RADIUS = 8;
     private static final int REVALIDATE_INTERVAL = 40;
     private static final int ARBITRATION_INTERVAL = 4;
     private static final int SIPHON_INTERVAL = 8;
@@ -127,7 +126,7 @@ public class VitaeLinkBlockEntity extends BaseBlockEntity {
     private AraVitaeTile getAltar() {
         if (cachedAltar != null && !cachedAltar.isRemoved()) return cachedAltar;
         cachedAltar = null;
-        if (altarPos == null || level == null) return null;
+        if (altarPos == null || level == null || !isAltarChunkLoaded()) return null;
         if (level.getBlockEntity(altarPos) instanceof AraVitaeTile altar) {
             cachedAltar = altar;
             return altar;
@@ -135,10 +134,20 @@ public class VitaeLinkBlockEntity extends BaseBlockEntity {
         return null;
     }
 
+    private boolean isAltarChunkLoaded() {
+        return level.hasChunk(altarPos.getX() >> 4, altarPos.getZ() >> 4);
+    }
+
     private void validateBinding() {
         if (level == null) return;
         if (altarPos != null) {
-            if (!level.hasChunk(altarPos.getX() >> 4, altarPos.getZ() >> 4)) return;
+            if (!AltarUtil.isInLinkRange(worldPosition, altarPos)) {
+                clearAltar();
+            } else if (!isAltarChunkLoaded()) {
+                return;
+            }
+        }
+        if (altarPos != null) {
             if (!(level.getBlockEntity(altarPos) instanceof AraVitaeTile)) {
                 clearAltar();
             }
@@ -150,6 +159,13 @@ public class VitaeLinkBlockEntity extends BaseBlockEntity {
     }
 
     private void refreshAltar() {
+        if (altarPos != null) {
+            if (!AltarUtil.isInLinkRange(worldPosition, altarPos)) {
+                clearAltar();
+            } else if (!isAltarChunkLoaded()) {
+                return;
+            }
+        }
         AraVitaeTile altar = getAltar();
         if (altar == null) {
             tryBind();
@@ -176,7 +192,7 @@ public class VitaeLinkBlockEntity extends BaseBlockEntity {
 
     private void tryBind() {
         if (level == null) return;
-        BlockPos found = AltarUtil.findAltar(level, worldPosition, BIND_RADIUS);
+        BlockPos found = AltarUtil.findLinkableAltar(level, worldPosition);
         if (found != null && level.getBlockEntity(found) instanceof AraVitaeTile) {
             altarPos = found.immutable();
             cachedAltar = null;

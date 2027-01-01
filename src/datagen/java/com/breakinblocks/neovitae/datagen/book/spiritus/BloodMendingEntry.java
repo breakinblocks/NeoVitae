@@ -23,9 +23,9 @@ public class BloodMendingEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Blood Mending");
-        this.pageText("Equip the damaged item or hold it in your hand and carry a bound [#](8B0000)Orb of Vitae[#](). "
-                + "[#](8B0000)Blood Mending[#]() draws EV from the bound network to restore durability. By default one "
-                + "durability costs 100 EV.");
+        this.pageText("Wear the damaged item, hold it or keep it on your hotbar, and carry a bound [#](8B0000)Orb of Vitae[#](). "
+                + "[#](8B0000)Blood Mending[#]() draws EV from the bound network to restore 3 durability per second to each item. "
+                + "By default one durability costs 100 EV.");
 
         this.page("recipe", () -> BookTextPageModel.create()
                 .withTitle(this.context().pageTitle())

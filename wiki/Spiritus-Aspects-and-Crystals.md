@@ -94,6 +94,6 @@ Charge the infused piece in a powered Spiritus Crucible. The colored bar on the 
 
 ## Blood Mending
 
-Equip the damaged item or hold it in your hand and carry a bound Orb of Vitae. Blood Mending draws EV from the bound network to restore durability. By default one durability costs 100 EV.
+Wear the damaged item, hold it or keep it on your hotbar, and carry a bound Orb of Vitae. Blood Mending draws EV from the bound network to restore 3 durability per second to each item. By default one durability costs 100 EV.
 
 Put the item in the Hellfire Forge with a Tabula Robur, Lapis Lazuli and Nether Wart. The forge needs at least 400 Spiritus and spends 200. The item keeps its enchantments. See [Blood Orbs and Anima](Blood-Orbs-and-Anima) if your item stops repairing.

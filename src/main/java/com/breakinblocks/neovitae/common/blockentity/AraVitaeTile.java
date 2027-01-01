@@ -82,6 +82,7 @@ public class AraVitaeTile extends BaseBlockEntity implements IFluidHandler, IAra
     private volatile boolean canFill = false;
     private AraVitaeRecipe currentRecipe = null;
     private int cooldownAfterCrafting = 0;
+    private int linkCraftTicks = 0;
     private int progress = 0;
     private int syncedRequired = 0;
     private int syncedConsumption = 0;
@@ -227,6 +228,7 @@ public class AraVitaeTile extends BaseBlockEntity implements IFluidHandler, IAra
         }
 
         tile.tickReserve();
+        tile.tickLinkCraftEffects();
 
         // Ambient blood drip when altar has LP
         if (tile.getMainTank() > 0 && tile.getTicks() % 10 == 0) {
@@ -813,6 +815,7 @@ public class AraVitaeTile extends BaseBlockEntity implements IFluidHandler, IAra
         orbBonusRemainder = tag.getDouble("orbBonusRemainder");
         this.isActive = tag.getBoolean("active");
         this.cooldownAfterCrafting = tag.getInt("craftCooldown");
+        this.linkCraftTicks = tag.getInt("linkCraftTicks");
 
         this.tier = tag.getInt("tier");
         this.capacityGraceTicks = tag.getInt("capacityGrace");
@@ -927,7 +930,7 @@ public class AraVitaeTile extends BaseBlockEntity implements IFluidHandler, IAra
     }
 
     public boolean isActive() { return isActive; }
-    public boolean isVisuallyActive() { return isActive || cooldownAfterCrafting > 0; }
+    public boolean isVisuallyActive() { return isActive || cooldownAfterCrafting > 0 || linkCraftTicks > 0; }
     public boolean canFill() { return canFill; }
     public AraVitaeRecipe getCurrentRecipe() { return currentRecipe; }
     public int getCooldownAfterCrafting() { return cooldownAfterCrafting; }
@@ -1143,6 +1146,26 @@ public class AraVitaeTile extends BaseBlockEntity implements IFluidHandler, IAra
 
     public void unregisterLink(BlockPos pos) {
         linkRegistry.remove(pos);
+    }
+
+    public void showLinkCraft() {
+        boolean started = linkCraftTicks <= 0;
+        linkCraftTicks = AltarConstants.CRAFTING_COOLDOWN_TICKS;
+        if (started) setChanged();
+    }
+
+    private void tickLinkCraftEffects() {
+        if (linkCraftTicks <= 0) return;
+        if (!isActive() && getCooldownAfterCrafting() <= 0) tickTierEffects();
+        linkCraftTicks--;
+        if (linkCraftTicks == 0) setChanged();
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        CompoundTag tag = super.getUpdateTag(registries);
+        tag.putInt("linkCraftTicks", linkCraftTicks);
+        return tag;
     }
 
     public boolean grantsCraftTo(BlockPos requester) {

@@ -163,6 +163,7 @@ public class NVItemModels {
         generated("array_endless_fountain", new Material(NeoVitae.rl("models/alchemyarrays/fountainarray")));
         generated("array_freeze", new Material(NeoVitae.rl("models/alchemyarrays/freezearray")));
         generated("array_furnace", new Material(NeoVitae.rl("models/alchemyarrays/furnacearray")));
+        generated("array_global_traveler", new Material(NeoVitae.rl("models/alchemyarrays/globaltravelerarray")));
         generated("array_growth", new Material(NeoVitae.rl("models/alchemyarrays/growtharray")));
         generated("array_imprisonment", new Material(NeoVitae.rl("models/alchemyarrays/imprisonmentarray")));
         generated("array_light", new Material(NeoVitae.rl("models/alchemyarrays/lightarray")));

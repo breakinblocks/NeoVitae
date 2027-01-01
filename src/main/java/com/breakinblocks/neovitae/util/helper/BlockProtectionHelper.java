@@ -7,6 +7,7 @@ package com.breakinblocks.neovitae.util.helper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -15,6 +16,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import com.breakinblocks.neovitae.compat.ftbchunks.FTBChunksCompat;
 import com.breakinblocks.neovitae.compat.ftbultimine.FTBUltimineCompat;
+import net.neoforged.bus.api.Event;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.util.BlockSnapshot;
 import net.neoforged.neoforge.common.util.FakePlayer;
@@ -50,6 +52,22 @@ public class BlockProtectionHelper {
         FakePlayer fake = FakePlayerFactory.get(serverLevel, player.getGameProfile());
         fake.setPos(player.getX(), player.getY(), player.getZ());
         return fake;
+    }
+
+    private static void postEmptyHanded(Event event, @Nullable Player player) {
+        if (!(player instanceof FakePlayer fake)) {
+            NeoForge.EVENT_BUS.post(event);
+            return;
+        }
+        Inventory inventory = fake.getInventory();
+        int slot = inventory.selected;
+        ItemStack held = inventory.getItem(slot);
+        inventory.setItem(slot, ItemStack.EMPTY);
+        try {
+            NeoForge.EVENT_BUS.post(event);
+        } finally {
+            inventory.setItem(slot, held);
+        }
     }
 
     public static boolean tryBreakBlock(Level level, BlockPos pos, @Nullable Player player) {
@@ -161,10 +179,11 @@ public class BlockProtectionHelper {
             return true;
         }
 
-        BlockEvent.BreakEvent event = new BlockEvent.BreakEvent(serverLevel, pos, state, automationPlayer(level, player));
+        Player breaker = automationPlayer(level, player);
+        BlockEvent.BreakEvent event = new BlockEvent.BreakEvent(serverLevel, pos, state, breaker);
         FTBUltimineCompat.beginSuppress();
         try {
-            NeoForge.EVENT_BUS.post(event);
+            postEmptyHanded(event, breaker);
         } finally {
             FTBUltimineCompat.endSuppress();
         }
@@ -181,8 +200,9 @@ public class BlockProtectionHelper {
         }
 
         BlockSnapshot snapshot = BlockSnapshot.create(serverLevel.dimension(), serverLevel, pos);
-        BlockEvent.EntityPlaceEvent event = new BlockEvent.EntityPlaceEvent(snapshot, oldState, automationPlayer(level, player));
-        NeoForge.EVENT_BUS.post(event);
+        Player placer = automationPlayer(level, player);
+        BlockEvent.EntityPlaceEvent event = new BlockEvent.EntityPlaceEvent(snapshot, oldState, placer);
+        postEmptyHanded(event, placer);
         return !event.isCanceled();
     }
 

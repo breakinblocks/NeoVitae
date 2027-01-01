@@ -12,11 +12,11 @@ An [Ara Vitae](Ara-Vitae-and-Runes) leaves the finished item in the slot where i
 
 Use a **Vitae Link** when you want to stop at a particular slate or keep input and output separate. It binds to an altar within eight blocks. Sneak and use the idle Link to set its maximum recipe tier, up to one below the altar's tier. For example, a tier 2 Link on a tier 3 altar stops at Tabula Animata.
 
-Feed the altar EV. Pipe ingredients into any face of the Link except the bottom and collect finished products underneath. The input holds one item. Empty the output slot before feeding another. Several Links can queue work with different tier settings. The altar handles its own crafts first, then serves one waiting Link at a time, giving higher tiers priority.
+Feed the altar EV. Pipe ingredients into any face of the Link except the bottom and collect finished products from any face. The input holds one item. Empty the output slot before feeding another. Several Links can queue work with different tier settings. The altar handles its own crafts first, then serves one waiting Link at a time, giving higher tiers priority.
 
 ### Processing patterns
 
-Use the Link's sided item slots to set up a processing pattern in a storage network. Send the ingredient to an input face and return the finished item from below. The Link's tier setting needs to agree with the pattern. For eight Tabula Animata from deepslate, set the Link to tier 2 and supply **64,000 EV** for all three stages (8 × 8,000 EV).
+Use the Link's sided item slots to set up a processing pattern in a storage network. Send the ingredient to any face except the bottom and return the finished item from any face. The Link's tier setting needs to agree with the pattern. For eight Tabula Animata from deepslate, set the Link to tier 2 and supply **64,000 EV** for all three stages (8 × 8,000 EV).
 
 ## With an Orb Vitae Link
 

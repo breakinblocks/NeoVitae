@@ -373,7 +373,12 @@ public class VitaeLinkBlockEntity extends BaseBlockEntity {
         if (side == null) return tile.inv;
         return switch (side) {
             case DOWN -> new RangedWrapper(tile.inv, OUTPUT_SLOT, OUTPUT_SLOT + 1);
-            default -> new RangedWrapper(tile.inv, INPUT_SLOT, INPUT_SLOT + 1);
+            default -> new RangedWrapper(tile.inv, INPUT_SLOT, OUTPUT_SLOT + 1) {
+                @Override
+                public ItemStack extractItem(int slot, int amount, boolean simulate) {
+                    return slot == OUTPUT_SLOT ? super.extractItem(slot, amount, simulate) : ItemStack.EMPTY;
+                }
+            };
         };
     }
 

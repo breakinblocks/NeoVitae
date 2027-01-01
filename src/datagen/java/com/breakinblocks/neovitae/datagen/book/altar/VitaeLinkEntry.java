@@ -58,7 +58,7 @@ public class VitaeLinkEntry extends EntryProvider {
                 .withTitle(this.context().pageTitle())
                 .withText(this.context().pageText()));
         this.pageTitle("Many Hands");
-        this.pageText("Pipe ingredients into any face except the bottom and extract finished items underneath. The "
+        this.pageText("Pipe ingredients into any face except the bottom. Extract finished items from any face. The "
                 + "input holds one item. Remove the finished product before feeding the next ingredient.\\\n\\\n"
                 + "Several Links can use one altar. The altar's own work goes first, then the waiting Link with the "
                 + "highest tier.");

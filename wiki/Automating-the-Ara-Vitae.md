@@ -10,7 +10,7 @@ An [Ara Vitae](Ara-Vitae-and-Runes) leaves the finished item in the slot where i
 
 ## With a Vitae Link
 
-Use a **Vitae Link** when you want to stop at a particular slate or keep input and output separate. It binds to an altar within eight blocks. Sneak and use the idle Link to set its maximum recipe tier, up to one below the altar's tier. For example, a tier 2 Link on a tier 3 altar stops at Tabula Animata.
+Use a **Vitae Link** when you want to stop at a particular slate or keep input and output separate. It binds to the nearest altar within 32 blocks. Server operators can change this distance with the `range` option in the `vitae_link` section of the server config. Sneak and use the idle Link to set its maximum recipe tier, up to one below the altar's tier. For example, a tier 2 Link on a tier 3 altar stops at Tabula Animata.
 
 Feed the altar EV. Pipe ingredients into any face of the Link except the bottom and collect finished products from any face. The input holds one item. Empty the output slot before feeding another. Several Links can queue work with different tier settings. The altar handles its own crafts first, then serves one waiting Link at a time, giving higher tiers priority.
 
@@ -20,7 +20,7 @@ Use the Link's sided item slots to set up a processing pattern in a storage netw
 
 ## With an Orb Vitae Link
 
-Combine a Vitae Link, two iron ingots and a colorless glass block. Place the Orb Vitae Link within eight blocks of the altar, then use it with a bound orb to seat it. Use an empty hand to retrieve the orb.
+Combine a Vitae Link, two iron ingots and a colorless glass block. Place the Orb Vitae Link within 32 blocks of the altar, then use it with a bound orb to seat it. Use an empty hand to retrieve the orb.
 
 The Orb Vitae Link transfers basin EV into the orb owner's [Anima](Blood-Orbs-and-Anima). One Link has five times the orb's normal fill rate, including the altar's Speed Rune bonuses. Multiple active Orb Vitae Links share the rate. They pause while the altar or its crafting Links have work, when the Anima reaches its fill limit, or while the Orb Vitae Link receives a redstone signal.
 

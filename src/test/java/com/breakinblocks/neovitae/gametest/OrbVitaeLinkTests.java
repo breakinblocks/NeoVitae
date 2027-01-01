@@ -39,6 +39,15 @@ public final class OrbVitaeLinkTests {
     }
 
     public static void register(NVTestRegistrar r) {
+        r.add("orb_link/binds_at_full_default_range", 100, helper -> {
+            BlockPos altarPos = new BlockPos(2, 120, 2);
+            placeAltar(helper, altarPos);
+            OrbFillingLinkBlockEntity link = placeOrbLink(helper, altarPos.above(32));
+
+            helper.succeedWhen(() -> helper.assertTrue(helper.absolutePos(altarPos).equals(link.getAltarPos()),
+                    "Orb link should bind to an altar 32 blocks away, got " + link.getAltarPos()));
+        });
+
         r.add("orb_link/fills_network_from_altar", 120, helper -> {
             BlockPos altarPos = new BlockPos(3, 1, 2);
             helper.setBlock(new BlockPos(3, 0, 2), Blocks.STONE.defaultBlockState());

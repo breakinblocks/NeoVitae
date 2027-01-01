@@ -906,6 +906,12 @@ Blood attribute multipliers under `[blood_attributes]`:
 
 The client config (`config/neovitae-client.toml`, `[effects]`) has `blood_siphon_streams`: `ORB_ONLY` (default) draws only the stream from kills siphoned into an offhand Orb of Vitae, `ALL` also draws Blood Siphon attribute streams, and `NEVER` draws neither.
 
+Vitae Links under `[vitae_link]`:
+
+| Config Key | Default | Description |
+|-----------|---------|-------------|
+| `range` | 32 | Blocks along each axis that a Vitae Link or Orb Vitae Link can reach to an Ara Vitae, from 1 to 64 |
+
 Hellforged equipment under `[hellforged]`:
 
 | Config Key | Default | Description |

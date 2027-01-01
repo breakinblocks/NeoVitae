@@ -16,11 +16,13 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import org.jetbrains.annotations.Nullable;
 import com.breakinblocks.neovitae.NeoVitae;
 import com.breakinblocks.neovitae.api.altar.rune.IAltarRuneType;
 import com.breakinblocks.neovitae.api.altar.rune.RuneInstance;
 import com.breakinblocks.neovitae.common.attribute.NVAttributes;
 import com.breakinblocks.neovitae.common.block.NVBlocks;
+import com.breakinblocks.neovitae.common.blockentity.AraVitaeTile;
 import com.breakinblocks.neovitae.common.damagesource.NVDamageSources;
 import com.breakinblocks.neovitae.common.registry.AltarComponent;
 import com.breakinblocks.neovitae.common.structure.NVMultiblock;
@@ -44,6 +46,42 @@ public class AltarUtil {
             }
         }
         return null;
+    }
+
+    public static boolean isInLinkRange(BlockPos link, BlockPos altar) {
+        return isInCube(link, altar, NeoVitae.SERVER_CONFIG.VITAE_LINK_RANGE.get());
+    }
+
+    @Nullable
+    public static BlockPos findLinkableAltar(Level level, BlockPos pos) {
+        return findNearestLoadedAltar(level, pos, NeoVitae.SERVER_CONFIG.VITAE_LINK_RANGE.get());
+    }
+
+    @Nullable
+    public static BlockPos findNearestLoadedAltar(Level level, BlockPos pos, int radius) {
+        BlockPos nearest = null;
+        double nearestDistance = Double.MAX_VALUE;
+        for (int chunkX = (pos.getX() - radius) >> 4; chunkX <= (pos.getX() + radius) >> 4; chunkX++) {
+            for (int chunkZ = (pos.getZ() - radius) >> 4; chunkZ <= (pos.getZ() + radius) >> 4; chunkZ++) {
+                if (!level.hasChunk(chunkX, chunkZ)) continue;
+                for (BlockEntity blockEntity : level.getChunk(chunkX, chunkZ).getBlockEntities().values()) {
+                    if (!(blockEntity instanceof AraVitaeTile) || blockEntity.isRemoved()) continue;
+                    BlockPos altarPos = blockEntity.getBlockPos();
+                    double distance = altarPos.distSqr(pos);
+                    if (distance < nearestDistance && isInCube(pos, altarPos, radius)) {
+                        nearest = altarPos;
+                        nearestDistance = distance;
+                    }
+                }
+            }
+        }
+        return nearest;
+    }
+
+    private static boolean isInCube(BlockPos center, BlockPos pos, int radius) {
+        return Math.abs(center.getX() - pos.getX()) <= radius
+                && Math.abs(center.getY() - pos.getY()) <= radius
+                && Math.abs(center.getZ() - pos.getZ()) <= radius;
     }
 
     public static DamageSource sacrificeDamage(Player causer) {

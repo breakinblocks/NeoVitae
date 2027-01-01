@@ -32,7 +32,6 @@ public class OrbFillingLinkBlockEntity extends BaseBlockEntity {
 
     public static final int ORB_SLOT = 0;
 
-    private static final int BIND_RADIUS = 8;
     private static final int REVALIDATE_INTERVAL = 40;
     private static final int SIPHON_INTERVAL = 8;
     private static final int RATE_MULTIPLIER = 5;
@@ -126,7 +125,7 @@ public class OrbFillingLinkBlockEntity extends BaseBlockEntity {
         if (drained > 0) {
             altar.drainMainTank(drained);
             if (ticks % SIPHON_INTERVAL == 0 && level instanceof ServerLevel server) {
-                StreamPresets.bloodTendril(altar.getBlockPos(), worldPosition).build().sendToNearby(server, worldPosition, 32);
+                StreamPresets.bloodTendril(altar.getBlockPos(), worldPosition).build().sendToNearby(server, worldPosition, 64);
                 level.playSound(null, worldPosition, NVSounds.BLOOD_TANK_FILL.get(), SoundSource.BLOCKS, 0.4f, 1.0f);
             }
         }
@@ -173,7 +172,7 @@ public class OrbFillingLinkBlockEntity extends BaseBlockEntity {
     private AraVitaeTile getAltar() {
         if (cachedAltar != null && !cachedAltar.isRemoved()) return cachedAltar;
         cachedAltar = null;
-        if (altarPos == null || level == null) return null;
+        if (altarPos == null || level == null || !isAltarChunkLoaded()) return null;
         if (level.getBlockEntity(altarPos) instanceof AraVitaeTile altar) {
             cachedAltar = altar;
             return altar;
@@ -181,10 +180,20 @@ public class OrbFillingLinkBlockEntity extends BaseBlockEntity {
         return null;
     }
 
+    private boolean isAltarChunkLoaded() {
+        return level.hasChunk(altarPos.getX() >> 4, altarPos.getZ() >> 4);
+    }
+
     private void validateBinding() {
         if (level == null) return;
         if (altarPos != null) {
-            if (!level.hasChunk(altarPos.getX() >> 4, altarPos.getZ() >> 4)) return;
+            if (!AltarUtil.isInLinkRange(worldPosition, altarPos)) {
+                clearAltar();
+            } else if (!isAltarChunkLoaded()) {
+                return;
+            }
+        }
+        if (altarPos != null) {
             if (!(level.getBlockEntity(altarPos) instanceof AraVitaeTile)) clearAltar();
         }
         if (altarPos == null) tryBind();
@@ -192,6 +201,13 @@ public class OrbFillingLinkBlockEntity extends BaseBlockEntity {
     }
 
     private void refreshAltar() {
+        if (altarPos != null) {
+            if (!AltarUtil.isInLinkRange(worldPosition, altarPos)) {
+                clearAltar();
+            } else if (!isAltarChunkLoaded()) {
+                return;
+            }
+        }
         if (getAltar() == null) {
             tryBind();
             if (getAltar() == null) clearAltar();
@@ -200,7 +216,7 @@ public class OrbFillingLinkBlockEntity extends BaseBlockEntity {
 
     private void tryBind() {
         if (level == null) return;
-        BlockPos found = AltarUtil.findAltar(level, worldPosition, BIND_RADIUS);
+        BlockPos found = AltarUtil.findLinkableAltar(level, worldPosition);
         if (found != null && level.getBlockEntity(found) instanceof AraVitaeTile) {
             altarPos = found.immutable();
             cachedAltar = null;

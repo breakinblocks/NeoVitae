@@ -68,7 +68,7 @@ Fluid pipes use separate input and output buffers. Each holds 10% of the basin's
 
 ## Vitae Link
 
-Transmute an Ara Vitae in a tier 1 or higher altar for **1,500 EV** to make a Vitae Link. Place it within eight blocks of the altar. A crimson thread marks the connection. Sneak and use the idle Link to choose a tier, up to one below the altar. A tier 3 altar with its Link set to tier 2 can take deepslate all the way to Tabula Animata and stop there.
+Transmute an Ara Vitae in a tier 1 or higher altar for **1,500 EV** to make a Vitae Link. Place it within 32 blocks of the altar. A crimson thread marks the connection. Sneak and use the idle Link to choose a tier, up to one below the altar. A tier 3 altar with its Link set to tier 2 can take deepslate all the way to Tabula Animata and stop there.
 
 Use the Link with an ingredient to insert one item by hand. Use it again after the craft to collect the result, or during a craft to cancel that step and recover its current ingredient. Feed one item at a time through any face except the bottom. Collect the finished item from below before feeding another.
 

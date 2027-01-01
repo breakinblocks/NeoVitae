@@ -35,6 +35,7 @@ public class ServerConfig {
     public final ModConfigSpec.IntValue DEMON_LANTERN_UPKEEP;
     public final ModConfigSpec.IntValue DEMON_LANTERN_SPAWNER_SPEED;
     public final ModConfigSpec.IntValue ATHANOR_DEUS_TOOL_EV_PER_USE;
+    public final ModConfigSpec.IntValue VITAE_LINK_RANGE;
 
     // Blood Siphon / Blood Shield config
     public final ModConfigSpec.IntValue BLOOD_SIPHON_PLAYER_MULTIPLIER;
@@ -191,6 +192,16 @@ public class ServerConfig {
         DEMON_LANTERN_SPAWNER_SPEED = builder
                 .comment("How many times faster mob spawners within 16 blocks run while a Demon Lantern is fueled. 1 disables the bonus.")
                 .defineInRange("spawner_speed_multiplier", 2, 1, 100);
+
+        builder.pop();
+
+        builder.comment("Vitae Link Configuration");
+        builder.push("vitae_link");
+
+        VITAE_LINK_RANGE = builder
+                .comment("How many blocks away, along each axis, a Vitae Link or Orb Vitae Link can bind to an Ara Vitae.",
+                        "Links bound to an altar farther away than this look for a closer one.")
+                .defineInRange("range", 32, 1, 64);
 
         builder.pop();
 

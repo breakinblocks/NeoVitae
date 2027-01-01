@@ -1183,12 +1183,6 @@ public class AraVitaeTile extends BaseBlockEntity implements IAraVitae, GeoBlock
         return modifiers.getTickRate();
     }
 
-    public AABB getRenderBoundingBox() {
-        return new AABB(
-                worldPosition.getX() - 64, worldPosition.getY() - 64, worldPosition.getZ() - 64,
-                worldPosition.getX() + 64, worldPosition.getY() + 320, worldPosition.getZ() + 64);
-    }
-
     private static final int LINK_STALE_TICKS = 12;
     private final Map<BlockPos, LinkEntry> linkRegistry = new HashMap<>();
 

@@ -17,12 +17,14 @@ import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.level.ChunkEvent;
 import net.neoforged.neoforge.event.level.LevelEvent;
 import com.breakinblocks.neovitae.NeoVitae;
+import com.breakinblocks.neovitae.common.blockentity.DemonLanternBlockEntity;
 import com.breakinblocks.neovitae.common.dimension.DungeonDimensionHelper;
 
 import java.util.HashMap;
 import java.util.IdentityHashMap;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.BiPredicate;
 import java.util.function.Predicate;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 
@@ -43,17 +45,41 @@ public final class BloodLanternSpawnHandler {
         if (!(event.getLevel() instanceof ServerLevel level) || !level.getServer().isSameThread()) return;
         if (level.dimension().equals(DungeonDimensionHelper.DUNGEON_DIMENSION)) return;
         if (!NeoVitae.SERVER_CONFIG.LANTERN_SPAWN_SUPPRESSION.get()) {
-            INDICES.remove(level);
+            if (!indexingEnabled()) INDICES.remove(level);
             return;
         }
 
         BlockPos center = BlockPos.containing(event.getX(), event.getY(), event.getZ());
-        LanternIndex index = INDICES.computeIfAbsent(level, ignored -> new LanternIndex());
-        index.ensureLoadedChunks(level, center);
-        if (index.hasBlockingLantern(level, center)) {
+        if (indexAround(level, center).hasBlockingLantern(level, center)) {
             event.setSpawnCancelled(true);
             event.setCanceled(true);
         }
+    }
+
+    public static boolean ignoresLight(ServerLevel level, BlockPos spawner) {
+        return NeoVitae.SERVER_CONFIG.LANTERN_SPAWNERS_IGNORE_LIGHT.get() && affectsSpawners(level)
+                && indexAround(level, spawner).hasBlockingLantern(level, spawner);
+    }
+
+    public static boolean hastensSpawner(ServerLevel level, BlockPos spawner) {
+        return NeoVitae.SERVER_CONFIG.DEMON_LANTERN_SPAWNER_SPEED.get() > 1 && affectsSpawners(level)
+                && indexAround(level, spawner).hasFueledDemonLantern(level, spawner);
+    }
+
+    private static boolean affectsSpawners(ServerLevel level) {
+        return level.getServer().isSameThread() && !level.dimension().equals(DungeonDimensionHelper.DUNGEON_DIMENSION);
+    }
+
+    private static LanternIndex indexAround(ServerLevel level, BlockPos center) {
+        LanternIndex index = INDICES.computeIfAbsent(level, ignored -> new LanternIndex());
+        index.ensureLoadedChunks(level, center);
+        return index;
+    }
+
+    private static boolean indexingEnabled() {
+        return NeoVitae.SERVER_CONFIG.LANTERN_SPAWN_SUPPRESSION.get()
+                || NeoVitae.SERVER_CONFIG.LANTERN_SPAWNERS_IGNORE_LIGHT.get()
+                || NeoVitae.SERVER_CONFIG.DEMON_LANTERN_SPAWNER_SPEED.get() > 1;
     }
 
     @SubscribeEvent
@@ -82,7 +108,7 @@ public final class BloodLanternSpawnHandler {
     @SubscribeEvent
     public static void onBlockPlace(BlockEvent.EntityPlaceEvent event) {
         if (event.getLevel() instanceof ServerLevel level && level.getServer().isSameThread()
-                && NeoVitae.SERVER_CONFIG.LANTERN_SPAWN_SUPPRESSION.get() && isLantern(event.getPlacedBlock())) {
+                && indexingEnabled() && isLantern(event.getPlacedBlock())) {
             INDICES.computeIfAbsent(level, ignored -> new LanternIndex()).add(event.getPos());
         }
     }
@@ -128,6 +154,15 @@ public final class BloodLanternSpawnHandler {
         }
 
         boolean hasBlockingLantern(ServerLevel level, BlockPos center) {
+            return anyLantern(level, center, LanternIndex::isBlocking);
+        }
+
+        boolean hasFueledDemonLantern(ServerLevel level, BlockPos center) {
+            return anyLantern(level, center, (chunk, lantern) -> chunk.getBlockState(lantern).is(NVBlocks.DEMON_LANTERN.block().get())
+                    && chunk.getBlockEntity(lantern) instanceof DemonLanternBlockEntity tile && tile.isRunning());
+        }
+
+        private boolean anyLantern(ServerLevel level, BlockPos center, BiPredicate<LevelChunk, BlockPos> test) {
             int chunkX = center.getX() >> 4, chunkZ = center.getZ() >> 4;
             for (int x = chunkX - 1; x <= chunkX + 1; x++) for (int z = chunkZ - 1; z <= chunkZ + 1; z++) {
                 Set<Long> positions = positionsByChunk.get(ChunkPos.pack(x, z));
@@ -138,18 +173,22 @@ public final class BloodLanternSpawnHandler {
                     BlockPos lantern = BlockPos.of(packed);
                     if (Math.abs(lantern.getX() - center.getX()) + Math.abs(lantern.getY() - center.getY())
                             + Math.abs(lantern.getZ() - center.getZ()) > RADIUS) continue;
-                    BlockState state = chunk.getBlockState(lantern);
-                    if (state.is(NVBlocks.BLOOD_LANTERN.block().get())) return true;
-                    // Vanilla weak-power checks can read two blocks away. Skip suppression
-                    // at an unloaded boundary instead of pulling more chunks into a spawn check.
-                    if (state.is(NVBlocks.DEMON_LANTERN.block().get()) && hasLoadedSignalArea(level, lantern)
-                            && !level.hasNeighborSignal(lantern)) return true;
+                    if (test.test(chunk, lantern)) return true;
                 }
             }
             return false;
         }
 
-        private boolean hasLoadedSignalArea(ServerLevel level, BlockPos pos) {
+        private static boolean isBlocking(LevelChunk chunk, BlockPos lantern) {
+            BlockState state = chunk.getBlockState(lantern);
+            if (state.is(NVBlocks.BLOOD_LANTERN.block().get())) return true;
+            // Vanilla weak-power checks can read two blocks away. Skip suppression
+            // at an unloaded boundary instead of pulling more chunks into a spawn check.
+            return state.is(NVBlocks.DEMON_LANTERN.block().get()) && chunk.getLevel() instanceof ServerLevel level
+                    && hasLoadedSignalArea(level, lantern) && !level.hasNeighborSignal(lantern);
+        }
+
+        private static boolean hasLoadedSignalArea(ServerLevel level, BlockPos pos) {
             for (int x = (pos.getX() - 2) >> 4; x <= (pos.getX() + 2) >> 4; x++) {
                 for (int z = (pos.getZ() - 2) >> 4; z <= (pos.getZ() + 2) >> 4; z++) {
                     if (level.getChunkSource().getChunkNow(x, z) == null) return false;

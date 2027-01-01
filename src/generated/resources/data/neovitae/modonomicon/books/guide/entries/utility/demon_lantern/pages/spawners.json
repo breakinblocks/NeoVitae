@@ -1,0 +1,11 @@
+{
+  "type": "modonomicon:text",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "id": "spawners",
+  "show_title_separator": true,
+  "sort_number": 3,
+  "text": "book.neovitae.guide.utility.demon_lantern.spawners.text",
+  "title": "book.neovitae.guide.utility.demon_lantern.spawners.title"
+}

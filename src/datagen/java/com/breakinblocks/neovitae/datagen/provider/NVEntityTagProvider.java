@@ -23,6 +23,16 @@ public class NVEntityTagProvider extends EntityTypeTagsProvider {
 
         tag(NVTags.Entities.LOYAL_FRIENDS_BLACKLIST);
 
+        tag(NVTags.Entities.VORTEX_BLACKLIST)
+                .addOptional(ResourceLocation.fromNamespaceAndPath("kindredspirits", "nightfox"))
+                .addOptional(ResourceLocation.fromNamespaceAndPath("kindredspirits", "trex"))
+                .addOptional(ResourceLocation.fromNamespaceAndPath("kindredspirits", "mini_player"))
+                .addOptional(ResourceLocation.fromNamespaceAndPath("kindredspirits", "baby_dragon"))
+                .addOptional(ResourceLocation.fromNamespaceAndPath("kindredspirits", "quokka"))
+                .addOptional(ResourceLocation.fromNamespaceAndPath("kindredspirits", "gremlin"))
+                .addOptional(ResourceLocation.fromNamespaceAndPath("kindredspirits", "direwolf"))
+                .addOptional(ResourceLocation.fromNamespaceAndPath("kindredspirits", "muaddib"));
+
         tag(NVTags.Entities.RITUAL_BOSS_BLACKLIST)
                 .add(EntityType.ENDER_DRAGON)
                 .add(EntityType.WITHER)

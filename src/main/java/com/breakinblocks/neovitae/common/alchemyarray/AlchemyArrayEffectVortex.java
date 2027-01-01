@@ -17,6 +17,7 @@ import com.breakinblocks.neovitae.common.datacomponent.Anima;
 import com.breakinblocks.neovitae.common.datacomponent.Binding;
 import com.breakinblocks.neovitae.common.item.BloodOrbItem;
 import com.breakinblocks.neovitae.common.item.NVItems;
+import com.breakinblocks.neovitae.common.tag.NVTags;
 import com.breakinblocks.neovitae.util.helper.AnimaHelper;
 
 import java.util.List;
@@ -77,6 +78,8 @@ public class AlchemyArrayEffectVortex extends AlchemyArrayEffect {
 
         List<LivingEntity> entities = level.getEntitiesOfClass(LivingEntity.class, area);
         for (LivingEntity entity : entities) {
+            if (entity.getType().is(NVTags.Entities.VORTEX_BLACKLIST)) continue;
+
             if (entity instanceof Player p) {
                 if (ignorePlayers) continue;
                 if (p.isCreative() || p.isSpectator() || p.isShiftKeyDown()) continue;

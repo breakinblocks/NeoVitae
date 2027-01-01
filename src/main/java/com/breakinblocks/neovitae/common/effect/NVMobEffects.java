@@ -83,6 +83,9 @@ public class NVMobEffects {
     public static final DeferredHolder<MobEffect, MobEffect> ANIMA_SEVERANCE =
             MOB_EFFECTS.register("anima_severance", () -> new AnimaSeveranceEffect(MobEffectCategory.HARMFUL, 0x5A0010));
 
+    public static final DeferredHolder<MobEffect, SoulReaperEffect> SOUL_REAPER =
+            MOB_EFFECTS.register("soul_reaper", () -> new SoulReaperEffect(MobEffectCategory.BENEFICIAL, 0x7CF2F5));
+
     public static void register(IEventBus modBus) {
         MOB_EFFECTS.register(modBus);
     }

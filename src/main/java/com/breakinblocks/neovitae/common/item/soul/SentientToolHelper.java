@@ -16,6 +16,7 @@ import com.breakinblocks.neovitae.NeoVitae;
 import com.breakinblocks.neovitae.common.attribute.NVAttributes;
 import com.breakinblocks.neovitae.common.datacomponent.NVDataComponents;
 import com.breakinblocks.neovitae.common.datacomponent.SpiritusType;
+import com.breakinblocks.neovitae.common.effect.SoulReaperEffect;
 import com.breakinblocks.neovitae.common.item.NVItems;
 import com.breakinblocks.neovitae.spiritus.PlayerSpiritusHandler;
 
@@ -235,6 +236,7 @@ public final class SentientToolHelper {
                 spiritusBonus = 1 + bonusSpiritus / 100;
             }
         }
+        spiritusBonus *= SoulReaperEffect.getSpiritusMultiplier(attackingEntity);
 
         for (int i = 0; i <= looting; i++) {
             if (i == 0 || attackingEntity.level().getRandom().nextDouble() < 0.4) {

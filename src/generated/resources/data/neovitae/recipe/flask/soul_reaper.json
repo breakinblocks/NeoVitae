@@ -1,0 +1,12 @@
+{
+  "type": "neovitae:flask_effect",
+  "baseDuration": 3600,
+  "effect": "neovitae:soul_reaper",
+  "input": [
+    "neovitae:simple_catalyst",
+    "neovitae:base_spiritus_soul_raw"
+  ],
+  "syphon": 500,
+  "ticks": 200,
+  "upgradeLevel": 1
+}

@@ -22,7 +22,7 @@ public class TabulaVitaeCategory extends CategoryProvider {
                 "_d_e_f__p_q_r_s_u",
                 "_g_h_i__v_x_y_z_A",
                 "_j_k_l__D_E_J_M_O",
-                "_m_n_o__B_t______",
+                "_m_n_o__B_t_____P",
                 "________w_N______",
                 "________G_C_K____",
                 "________H________",
@@ -246,6 +246,11 @@ public class TabulaVitaeCategory extends CategoryProvider {
         soulSnare.withParent(this.parent(potions));
         soulSnare.withCondition(this.condition().entryViewedOnce(potions));
         soulSnare.hideWhileLocked(false);
+
+        var soulReaper = this.add(new SoulReaperFlaskEntry(this).generate('P'));
+        soulReaper.withParent(this.parent(soulSnare));
+        soulReaper.withCondition(this.condition().entryViewedOnce(soulSnare));
+        soulReaper.hideWhileLocked(false);
     }
 
     @Override

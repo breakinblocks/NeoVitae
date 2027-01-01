@@ -1,0 +1,35 @@
+{
+  "type": "modonomicon:content",
+  "background": {
+    "height": 26,
+    "sprite": "modonomicon:modonomicon/themes/default/node/entry_backgrounds/square_gold",
+    "width": 26
+  },
+  "category": "neovitae:tabula_vitae",
+  "condition": {
+    "type": "modonomicon:research_node_unlocked",
+    "node_id": "neovitae:generated/guide/nodes/entry_viewed_once/required/tabula_vitae_flask_soul_snare",
+    "tooltip": {
+      "translate": "tooltip.modonomicon.condition.entry_unlocked",
+      "with": [
+        {
+          "translate": "book.neovitae.guide.tabula_vitae.flask_soul_snare.name"
+        }
+      ]
+    }
+  },
+  "description": "book.neovitae.guide.tabula_vitae.flask_soul_reaper.description",
+  "icon": {
+    "id": "neovitae:alchemy_flask"
+  },
+  "id": "neovitae:tabula_vitae/flask_soul_reaper",
+  "name": "book.neovitae.guide.tabula_vitae.flask_soul_reaper.name",
+  "parents": [
+    {
+      "entry": "neovitae:tabula_vitae/flask_soul_snare"
+    }
+  ],
+  "sort_number": 41,
+  "x": 8,
+  "y": 0
+}

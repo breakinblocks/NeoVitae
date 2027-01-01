@@ -3,6 +3,7 @@ package com.breakinblocks.neovitae.common.blockentity;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -101,6 +102,7 @@ public class AraVitaeTile extends BaseBlockEntity implements IAraVitae, GeoBlock
     private volatile boolean canFill = false;
     private AraVitaeRecipe currentRecipe = null;
     private int cooldownAfterCrafting = 0;
+    private int linkCraftTicks = 0;
     private int progress = 0;
     private int syncedRequired = 0;
     private int syncedConsumption = 0;
@@ -354,6 +356,7 @@ public class AraVitaeTile extends BaseBlockEntity implements IAraVitae, GeoBlock
         }
 
         tile.tickReserve();
+        tile.tickLinkCraftEffects();
 
         // Ambient blood drip when altar has LP
         if (tile.getMainTank() > 0 && tile.getTicks() % 10 == 0) {
@@ -944,6 +947,7 @@ public class AraVitaeTile extends BaseBlockEntity implements IAraVitae, GeoBlock
         orbBonusRemainder = tag.getDoubleOr("orbBonusRemainder", 0);
         this.isActive = tag.getBooleanOr("active", false);
         this.cooldownAfterCrafting = tag.getIntOr("craftCooldown", 0);
+        this.linkCraftTicks = tag.getIntOr("linkCraftTicks", 0);
 
         this.tier = tag.getIntOr("tier", 0);
         this.capacityGraceTicks = tag.getIntOr("capacityGrace", 0);
@@ -989,7 +993,7 @@ public class AraVitaeTile extends BaseBlockEntity implements IAraVitae, GeoBlock
     }
 
     public boolean isActive() { return isActive; }
-    public boolean isVisuallyActive() { return isActive || cooldownAfterCrafting > 0; }
+    public boolean isVisuallyActive() { return isActive || cooldownAfterCrafting > 0 || linkCraftTicks > 0; }
     public boolean canFill() { return canFill; }
     public AraVitaeRecipe getCurrentRecipe() { return currentRecipe; }
     public int getCooldownAfterCrafting() { return cooldownAfterCrafting; }
@@ -1194,6 +1198,26 @@ public class AraVitaeTile extends BaseBlockEntity implements IAraVitae, GeoBlock
 
     public void unregisterLink(BlockPos pos) {
         linkRegistry.remove(pos);
+    }
+
+    public void showLinkCraft() {
+        boolean started = linkCraftTicks <= 0;
+        linkCraftTicks = AltarConstants.CRAFTING_COOLDOWN_TICKS;
+        if (started) setChanged();
+    }
+
+    private void tickLinkCraftEffects() {
+        if (linkCraftTicks <= 0) return;
+        if (!isActive() && getCooldownAfterCrafting() <= 0) tickTierEffects();
+        linkCraftTicks--;
+        if (linkCraftTicks == 0) setChanged();
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        CompoundTag tag = super.getUpdateTag(registries);
+        tag.putInt("linkCraftTicks", linkCraftTicks);
+        return tag;
     }
 
     public boolean grantsCraftTo(BlockPos requester) {

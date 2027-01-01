@@ -1,6 +1,7 @@
 package com.breakinblocks.neovitae.gametest;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -129,6 +130,33 @@ public final class VitaeLinkTests {
                         return;
                     }
                     helper.succeed();
+                });
+            });
+        });
+
+        r.add("vitae_link/craft_shows_altar_effects", 800, helper -> {
+            BlockPos altarPos = new BlockPos(3, 2, 2);
+            AraVitaeTile altar = placeAltar(helper, altarPos);
+            buildApprenticeRing(helper, altarPos);
+            VitaeLinkBlockEntity link = placeLink(helper, new BlockPos(1, 2, 2));
+            HolderLookup.Provider registries = helper.getLevel().registryAccess();
+
+            helper.runAfterDelay(150, () -> {
+                helper.assertFalse(altar.isVisuallyActive(), "An idle altar should not show its crafting effects");
+                altar.addSacrificeEV(20000, false);
+                link.inv.setStackInSlot(VitaeLinkBlockEntity.INPUT_SLOT, new ItemStack(Items.DEEPSLATE));
+
+                helper.runAfterDelay(20, () -> {
+                    helper.assertTrue(link.isClientCrafting(), "The Link should be crafting");
+                    helper.assertTrue(altar.isVisuallyActive(), "The altar should show its crafting effects while a Link crafts");
+                    helper.assertFalse(altar.isActive(), "A Link craft must not mark the altar itself as crafting");
+                    helper.assertFalse(altar.getUpdateTag(registries).getIntOr("linkCraftTicks", 0) <= 0, "Clients should be told about the Link craft");
+                    helper.assertFalse(altar.saveWithoutMetadata(registries).contains("linkCraftTicks"), "The effect state should not be saved to disk");
+
+                    helper.succeedWhen(() -> {
+                        helper.assertTrue(link.inv.getStackInSlot(VitaeLinkBlockEntity.OUTPUT_SLOT).is(NVItems.TABULA_RASA.get()), "The Link should finish its craft");
+                        helper.assertFalse(altar.isVisuallyActive(), "The altar effects should stop after the Link finishes");
+                    });
                 });
             });
         });

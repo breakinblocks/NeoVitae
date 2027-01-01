@@ -4316,6 +4316,12 @@ public class NVRecipeProvider extends RecipeProvider {
                 .syphon(500).ticks(200).minimumTier(1)
                 .save(output, NeoVitae.rl("spiritus_snare"));
 
+        FlaskRecipeBuilder.effect(NVMobEffects.SOUL_REAPER, 3600)
+                .addIngredient(NVItems.SIMPLE_CATALYST.get())
+                .addIngredient(NVItems.MONSTER_SOUL_RAW.get())
+                .syphon(500).ticks(200).minimumTier(1)
+                .save(output, NeoVitae.rl("soul_reaper"));
+
         // ==================== Effect Transform Recipes ====================
         // Transform one effect into another using fermented spider eye or other items
 
@@ -4439,6 +4445,11 @@ public class NVRecipeProvider extends RecipeProvider {
         addPotencyRecipes(output, NVMobEffects.FLIGHT, "flight");
         addPotencyRecipes(output, NVMobEffects.SPECTRAL_SIGHT, "spectral_sight");
 
+        FlaskRecipeBuilder.potency(NVMobEffects.SOUL_REAPER, 1, 0.5)
+                .addIngredient(NVItems.MUNDANE_POWER_CATALYST.get())
+                .syphon(200).ticks(100).minimumTier(1).exampleBaseDuration(3600)
+                .save(output, NeoVitae.rl("potency_soul_reaper"));
+
         // Instant effects (health/harm) have different modifiers
         FlaskRecipeBuilder.potency(MobEffects.HEAL, 1, 0.5)
                 .addIngredient(NVItems.MUNDANE_POWER_CATALYST.get())
@@ -4489,6 +4500,7 @@ public class NVRecipeProvider extends RecipeProvider {
         addLengthOnlyRecipes(output, NVMobEffects.GROUNDED, "grounded");
         addLengthOnlyRecipes(output, NVMobEffects.SUSPENDED, "suspended");
         addLengthOnlyRecipes(output, NVMobEffects.SPIRITUS_SNARE, "spiritus_snare");
+        addLengthRecipes(output, NVMobEffects.SOUL_REAPER, "soul_reaper");
 
         // ==================== Fill Recipes ====================
         // Refill depleted flasks

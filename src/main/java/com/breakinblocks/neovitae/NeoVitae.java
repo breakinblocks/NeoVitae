@@ -24,6 +24,7 @@ import com.breakinblocks.neovitae.common.dataattachment.NVDataAttachments;
 import com.breakinblocks.neovitae.common.datacomponent.NVDataComponents;
 import com.breakinblocks.neovitae.common.datamap.NVDataMaps;
 import com.breakinblocks.neovitae.common.effect.NVMobEffects;
+import com.breakinblocks.neovitae.common.effect.NVPotions;
 import com.breakinblocks.neovitae.common.fluid.NVFluids;
 import com.breakinblocks.neovitae.common.NVSounds;
 import com.breakinblocks.neovitae.common.item.NVItems;
@@ -122,6 +123,7 @@ public class NeoVitae {
         NVDataAttachments.register(modBus);
         NVAttributes.register(modBus);
         NVMobEffects.register(modBus);
+        NVPotions.register(modBus);
         NVRecipes.register(modBus);
         NVIngredientTypes.register(modBus);
         NVLootFunctions.register(modBus);

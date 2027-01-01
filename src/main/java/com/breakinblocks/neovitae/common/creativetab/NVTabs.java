@@ -152,7 +152,8 @@ public class NVTabs {
                 NVMobEffects.HEAVY_HEART.getDelegate(),
                 NVMobEffects.PASSIVITY.getDelegate(),
                 NVMobEffects.SPECTRAL_SIGHT.getDelegate(),
-                NVMobEffects.SPIRITUS_SNARE.getDelegate()
+                NVMobEffects.SPIRITUS_SNARE.getDelegate(),
+                NVMobEffects.SOUL_REAPER.getDelegate()
         );
 
         for (Holder<MobEffect> effect : flaskEffects) {

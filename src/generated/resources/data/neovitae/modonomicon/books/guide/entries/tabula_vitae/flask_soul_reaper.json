@@ -1,0 +1,97 @@
+{
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "category": "tabula_vitae",
+  "condition": {
+    "type": "modonomicon:entry_read",
+    "entry_id": "tabula_vitae/flask_soul_snare"
+  },
+  "description": "book.neovitae.guide.tabula_vitae.flask_soul_reaper.description",
+  "hide_while_locked": false,
+  "icon": {
+    "components": {
+      "minecraft:potion_contents": {
+        "custom_effects": [
+          {
+            "duration": 3600,
+            "id": "neovitae:soul_reaper",
+            "show_icon": true
+          }
+        ]
+      },
+      "neovitae:flask_effects": {
+        "effects": [
+          {
+            "amp_duration_mod": 1.0,
+            "amplifier": 0,
+            "base_duration": 3600,
+            "effect": "neovitae:soul_reaper",
+            "length_duration_mod": 1.0
+          }
+        ]
+      }
+    },
+    "item": "neovitae:alchemy_flask"
+  },
+  "name": "book.neovitae.guide.tabula_vitae.flask_soul_reaper.name",
+  "pages": [
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.neovitae.guide.tabula_vitae.flask_soul_reaper.intro.text",
+      "title": "book.neovitae.guide.tabula_vitae.flask_soul_reaper.intro.title",
+      "use_markdown_in_title": false
+    },
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.neovitae.guide.tabula_vitae.flask_soul_reaper.brewing.text",
+      "title": "book.neovitae.guide.tabula_vitae.flask_soul_reaper.brewing.title",
+      "use_markdown_in_title": false
+    },
+    {
+      "type": "neovitae:flask_recipe",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "recipe_id_1": "neovitae:flask/soul_reaper",
+      "recipe_id_2": "neovitae:flask/potency_soul_reaper",
+      "text": "",
+      "title1": "",
+      "title2": ""
+    },
+    {
+      "type": "neovitae:flask_recipe",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "recipe_id_1": "neovitae:flask/length_soul_reaper",
+      "recipe_id_2": "neovitae:flask/length_average_soul_reaper",
+      "text": "",
+      "title1": "",
+      "title2": ""
+    }
+  ],
+  "parents": [
+    {
+      "draw_arrow": true,
+      "entry": "tabula_vitae/flask_soul_snare",
+      "line_enabled": true,
+      "line_reversed": false
+    }
+  ],
+  "show_when_any_parent_unlocked": false,
+  "sort_number": 41,
+  "x": 8,
+  "y": 0
+}

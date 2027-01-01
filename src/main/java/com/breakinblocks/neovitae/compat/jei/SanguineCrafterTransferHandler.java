@@ -18,6 +18,7 @@ import com.breakinblocks.neovitae.common.menu.SanguineCrafterMenu;
 import com.breakinblocks.neovitae.common.network.SanguineCrafterTemplatePayload;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
@@ -25,10 +26,12 @@ public class SanguineCrafterTransferHandler<R> implements IRecipeTransferHandler
 
     private final IRecipeType<R> recipeType;
     private final SanguineCrafterBlockEntity.Mode mode;
+    private final int[] cells;
 
-    public SanguineCrafterTransferHandler(IRecipeType<R> recipeType, SanguineCrafterBlockEntity.Mode mode) {
+    public SanguineCrafterTransferHandler(IRecipeType<R> recipeType, SanguineCrafterBlockEntity.Mode mode, int... cells) {
         this.recipeType = recipeType;
         this.mode = mode;
+        this.cells = cells;
     }
 
     @Override
@@ -62,13 +65,12 @@ public class SanguineCrafterTransferHandler<R> implements IRecipeTransferHandler
         if (!doTransfer) {
             return null;
         }
-        List<ItemStack> stacks = new ArrayList<>(SanguineCrafterBlockEntity.TEMPLATE_SIZE);
-        for (IRecipeSlotView view : recipeSlots.getSlotViews(RecipeIngredientRole.INPUT)) {
-            if (stacks.size() >= SanguineCrafterBlockEntity.TEMPLATE_SIZE) break;
-            stacks.add(view.getDisplayedItemStack().map(stack -> stack.copyWithCount(1)).orElse(ItemStack.EMPTY));
-        }
-        while (stacks.size() < SanguineCrafterBlockEntity.TEMPLATE_SIZE) {
-            stacks.add(ItemStack.EMPTY);
+        List<ItemStack> stacks = new ArrayList<>(Collections.nCopies(SanguineCrafterBlockEntity.TEMPLATE_SIZE, ItemStack.EMPTY));
+        List<IRecipeSlotView> views = recipeSlots.getSlotViews(RecipeIngredientRole.INPUT);
+        for (int i = 0; i < views.size(); i++) {
+            int cell = i < cells.length ? cells[i] : i;
+            if (cell >= SanguineCrafterBlockEntity.TEMPLATE_SIZE) break;
+            stacks.set(cell, views.get(i).getDisplayedItemStack().map(stack -> stack.copyWithCount(1)).orElse(ItemStack.EMPTY));
         }
         SanguineCrafterBlockEntity tile = container.tile;
         tile.setTemplate(mode, stacks);

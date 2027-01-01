@@ -113,6 +113,11 @@ public class ForgeSpiritusInfusionRecipe extends ForgeRecipe {
         return result;
     }
 
+    @Override
+    public boolean isGearTarget(ItemStack stack) {
+        return isInfusionTarget(stack);
+    }
+
     private static boolean isInfusionTarget(ItemStack stack) {
         return stack.is(NVTags.Items.SPIRITUS_CAPABLE)
                 && !stack.has(NVDataComponents.SPIRITUS_MAX)

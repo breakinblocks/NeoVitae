@@ -934,6 +934,15 @@ public class NVRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_altar", has(NVBlocks.ARA_VITAE.block().get()))
                 .save(output, rKey(NeoVitae.rl("sea_pickle")));
 
+        AltarRecipeBuilder.build(Items.GHAST_TEAR)
+                .from(Items.WIND_CHARGE)
+                .minTier(2)
+                .bloodNeeded(10000)
+                .consumption(10)
+                .drain(5)
+                .unlockedBy("has_altar", has(NVBlocks.ARA_VITAE.block().get()))
+                .save(output, rKey(NeoVitae.rl("ghast_tear")));
+
         AltarRecipeBuilder.build(NVItems.TABULA_ROBUR.get())
                 .from(NVItems.TABULA_RASA.get())
                 .minTier(1)
@@ -2469,7 +2478,7 @@ public class NVRecipeProvider extends RecipeProvider {
 
         // Reagent Air - ghast tear, feather x2
         TabulaVitaeRecipeBuilder.build(NVItems.REAGENT_AIR.get())
-                .input(Items.GHAST_TEAR)
+                .input(Ingredient.of(Items.GHAST_TEAR, Items.WIND_CHARGE))
                 .input(Items.FEATHER)
                 .input(Items.FEATHER)
                 .syphon(2000)

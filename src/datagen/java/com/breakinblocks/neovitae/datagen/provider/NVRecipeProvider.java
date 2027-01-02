@@ -2488,7 +2488,7 @@ public class NVRecipeProvider extends RecipeProvider {
                 .input(Ingredient.of(Tags.Items.DUSTS_REDSTONE))
                 .syphon(1000)
                 .ticks(200)
-                .minimumTier(3)
+                .minimumTier(2)
                 .save(output, "reagent_blood_light");
 
         // Reagent Sight - glowstone_dust, glass x2, divination sigil

@@ -35,6 +35,8 @@ public class TabulaVitaeTests {
     private static final Binding DRAINED_BINDING = new Binding(DRAINED_UUID, "DrainedTestPlayer");
     private static final UUID TIER_UUID = UUID.fromString("0f4d2ab3-5e6c-4f1a-9d8b-7c2e4a6b0d33");
     private static final Binding TIER_BINDING = new Binding(TIER_UUID, "TierTestPlayer");
+    private static final UUID LAMP_UUID = UUID.fromString("0f4d2ab3-5e6c-4f1a-9d8b-7c2e4a6b0d34");
+    private static final Binding LAMP_BINDING = new Binding(LAMP_UUID, "LampTestPlayer");
 
     private static TabulaVitaeBlockEntity placeTable(GameTestHelper helper, BlockPos pos) {
         helper.setBlock(pos, NVBlocks.TABULA_VITAE.block().get().defaultBlockState());
@@ -60,6 +62,29 @@ public class TabulaVitaeTests {
                 helper.fail("Standalone table should not be slave");
             }
             helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty_5x5x7", timeoutTicks = 300)
+    public void bloodLightReagentAcceptsVeneficusOrb(GameTestHelper helper) {
+        helper.setBlock(new BlockPos(3, 0, 2), Blocks.STONE.defaultBlockState());
+        TabulaVitaeBlockEntity table = placeTable(helper, new BlockPos(3, 1, 2));
+        Anima anima = AnimaHelper.getAnima(LAMP_UUID);
+        anima.add(AnimaTicket.create(10000), 150000);
+
+        helper.runAfterDelay(1, () -> {
+            if (table == null) return;
+            ItemStack orb = new ItemStack(NVItems.ORB_MAGICIAN.get());
+            orb.set(NVDataComponents.BINDING.get(), LAMP_BINDING);
+            table.inv.setStackInSlot(TabulaVitaeBlockEntity.ORB_SLOT, orb);
+            table.inv.setStackInSlot(0, new ItemStack(Items.GLOWSTONE_DUST));
+            table.inv.setStackInSlot(1, new ItemStack(Items.TORCH));
+            table.inv.setStackInSlot(2, new ItemStack(Items.REDSTONE));
+            table.inv.setStackInSlot(3, new ItemStack(Items.REDSTONE));
+
+            helper.succeedWhen(() -> helper.assertTrue(
+                    table.inv.getStackInSlot(TabulaVitaeBlockEntity.OUTPUT_SLOT).is(NVItems.REAGENT_BLOOD_LIGHT.get()),
+                    "Veneficus Orb should craft Reagent Blood Light"));
         });
     }
 

@@ -28,6 +28,7 @@ import com.breakinblocks.neovitae.common.event.EnderSeverArrayHandler;
 import com.breakinblocks.neovitae.common.event.ImprisonmentArrayHandler;
 import com.breakinblocks.neovitae.common.NVSounds;
 import com.breakinblocks.neovitae.common.datacomponent.Binding;
+import com.breakinblocks.neovitae.client.helper.ClientArrayRecipeLookup;
 import com.breakinblocks.neovitae.client.particle.ColoredParticleOptions;
 import com.breakinblocks.neovitae.common.particle.NVParticles;
 import com.breakinblocks.neovitae.common.recipe.NVRecipes;
@@ -178,13 +179,32 @@ public class AlchemyArrayBlockEntity extends BaseBlockEntity {
         if (craftComplete) {
             return;
         }
+        if (level != null && level.isClientSide()) {
+            clientTick();
+            return;
+        }
         if (isActive && attemptCraft()) {
             activeCounter++;
         } else {
-            isActive = false;
+            if (isActive) {
+                isActive = false;
+                setChanged();
+            }
             doDropIngredients = true;
             activeCounter = 0;
             arrayEffect = null;
+        }
+        if (rotateCooldown > 0)
+            rotateCooldown--;
+    }
+
+    private void clientTick() {
+        if (isActive) {
+            attemptCraft();
+            activeCounter++;
+        } else {
+            arrayEffect = null;
+            activeCounter = 0;
         }
         if (rotateCooldown > 0)
             rotateCooldown--;
@@ -218,7 +238,7 @@ public class AlchemyArrayBlockEntity extends BaseBlockEntity {
 
         if (arrayEffect != null) {
             isActive = true;
-            if (arrayEffect.update(this, this.activeCounter)) {
+            if (arrayEffect.update(this, this.activeCounter) && !level.isClientSide()) {
                 craftComplete = true;
                 doDropIngredients = false;
                 if (level != null && !level.isClientSide()) {
@@ -247,7 +267,7 @@ public class AlchemyArrayBlockEntity extends BaseBlockEntity {
 
         Optional<RecipeHolder<AlchemyArrayRecipe>> holderOpt = level instanceof ServerLevel serverLevel
                 ? serverLevel.recipeAccess().getRecipeFor(NVRecipes.ALCHEMY_ARRAY_TYPE.get(), input, serverLevel)
-                : Optional.empty();
+                : ClientArrayRecipeLookup.find(input, level);
         holderOpt.ifPresent(h -> {
             Identifier tex = h.value().getTexture();
             if (!Objects.equals(tex, cachedTexture)) {

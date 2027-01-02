@@ -16,6 +16,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
@@ -56,6 +57,9 @@ public class HarvestHandlerPlantable implements IHarvestHandler {
         addThirdPartyCrop("roots", "aubergine", 7);
         addThirdPartyCrop("roots", "spirit_herb", 7);
 
+        addThirdPartyCrop("auroral", "aurora_bloom", 3);
+        addThirdPartyCrop("auroral", "ender_bloom", 3);
+
         addMysticalCrops();
     }
 
@@ -82,7 +86,7 @@ public class HarvestHandlerPlantable implements IHarvestHandler {
         }
 
         if (foundSeed) {
-            BlockState newState = state.getBlock().defaultBlockState();
+            BlockState newState = replantedState(state);
             if (!BlockProtectionHelper.tryReplaceBlock(level, pos, newState, ownerUUID)) {
                 return false;
             }
@@ -101,9 +105,24 @@ public class HarvestHandlerPlantable implements IHarvestHandler {
 
     @Override
     public boolean test(Level level, BlockPos pos, BlockState state) {
-        return HarvestRegistry.getStandardCrops().containsKey(state.getBlock())
-                && state.getBlock() instanceof CropBlock crop
-                && crop.isMaxAge(state);
+        Integer matureAge = HarvestRegistry.getStandardCrops().get(state.getBlock());
+        if (matureAge == null) {
+            return false;
+        }
+        if (state.getBlock() instanceof CropBlock crop) {
+            return crop.isMaxAge(state);
+        }
+        IntegerProperty age = HarvestHandlerBerryBush.ageProperty(state);
+        return age != null && state.getValue(age) >= matureAge;
+    }
+
+    private static BlockState replantedState(BlockState state) {
+        Block block = state.getBlock();
+        IntegerProperty age = HarvestHandlerBerryBush.ageProperty(state);
+        if (block instanceof CropBlock || age == null) {
+            return block.defaultBlockState();
+        }
+        return state.setValue(age, block.defaultBlockState().getValue(age));
     }
 
     private static void addThirdPartyCrop(String modid, String regName, int matureMeta) {

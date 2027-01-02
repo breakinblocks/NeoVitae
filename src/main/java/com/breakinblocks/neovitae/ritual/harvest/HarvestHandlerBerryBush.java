@@ -72,7 +72,7 @@ public class HarvestHandlerBerryBush implements IHarvestHandler {
     }
 
     @Nullable
-    private static IntegerProperty ageProperty(BlockState state) {
+    static IntegerProperty ageProperty(BlockState state) {
         for (Property<?> p : state.getProperties()) {
             if (p instanceof IntegerProperty ip && ip.getName().equals("age")) {
                 return ip;

@@ -1,0 +1,14 @@
+{
+  "type": "neovitae:ara_vitae_recipe",
+  "bloodNeeded": 10000,
+  "craftSpeed": 10,
+  "drainSpeed": 5,
+  "input": {
+    "item": "minecraft:wind_charge"
+  },
+  "minTier": 2,
+  "output": {
+    "count": 1,
+    "id": "minecraft:ghast_tear"
+  }
+}

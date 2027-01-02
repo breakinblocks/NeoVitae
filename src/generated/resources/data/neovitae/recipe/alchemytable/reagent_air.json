@@ -1,9 +1,14 @@
 {
   "type": "neovitae:alchemytable",
   "input": [
-    {
-      "item": "minecraft:ghast_tear"
-    },
+    [
+      {
+        "item": "minecraft:ghast_tear"
+      },
+      {
+        "item": "minecraft:wind_charge"
+      }
+    ],
     {
       "item": "minecraft:feather"
     },

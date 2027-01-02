@@ -5,10 +5,13 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
 
+import javax.annotation.Nullable;
 import java.util.List;
 
 final class HarvestHelper {
@@ -42,5 +45,15 @@ final class HarvestHelper {
         return state.getDrops(new LootParams.Builder(level)
                 .withParameter(LootContextParams.ORIGIN, center)
                 .withParameter(LootContextParams.TOOL, tool));
+    }
+
+    @Nullable
+    static IntegerProperty ageProperty(BlockState state) {
+        for (Property<?> p : state.getProperties()) {
+            if (p instanceof IntegerProperty ip && ip.getName().equals("age")) {
+                return ip;
+            }
+        }
+        return null;
     }
 }

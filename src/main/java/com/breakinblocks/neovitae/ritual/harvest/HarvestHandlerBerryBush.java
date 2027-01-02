@@ -17,7 +17,6 @@ import net.minecraft.world.level.block.BushBlock;
 import net.minecraft.world.level.block.SweetBerryBushBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
-import net.minecraft.world.level.block.state.properties.Property;
 import com.breakinblocks.neovitae.util.helper.BlockProtectionHelper;
 
 import javax.annotation.Nullable;
@@ -31,7 +30,7 @@ public class HarvestHandlerBerryBush implements IHarvestHandler {
         if (!(level instanceof ServerLevel serverLevel) || !test(level, pos, state)) {
             return false;
         }
-        IntegerProperty age = ageProperty(state);
+        IntegerProperty age = HarvestHelper.ageProperty(state);
         if (age == null) {
             return false;
         }
@@ -49,7 +48,7 @@ public class HarvestHandlerBerryBush implements IHarvestHandler {
     @Override
     public boolean test(Level level, BlockPos pos, BlockState state) {
         Block block = state.getBlock();
-        IntegerProperty age = ageProperty(state);
+        IntegerProperty age = HarvestHelper.ageProperty(state);
         if (age == null) {
             return false;
         }
@@ -60,15 +59,5 @@ public class HarvestHandlerBerryBush implements IHarvestHandler {
         }
         int max = age.getPossibleValues().stream().mapToInt(Integer::intValue).max().orElse(0);
         return state.getValue(age) >= max;
-    }
-
-    @Nullable
-    private static IntegerProperty ageProperty(BlockState state) {
-        for (Property<?> p : state.getProperties()) {
-            if (p instanceof IntegerProperty ip && ip.getName().equals("age")) {
-                return ip;
-            }
-        }
-        return null;
     }
 }
